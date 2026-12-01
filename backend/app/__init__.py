@@ -1,0 +1,1 @@
+"""Etymonix FastAPI application package."""

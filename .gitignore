@@ -1,43 +1,37 @@
 # Dependencies
-node_modules
+node_modules/
+frontend/node_modules/
 
-# Python (Week1 参考代码)
+# Python
 venv/
+.venv/
+backend/.venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
-
-# Wrangler
-.wrangler/
-.dev.vars
+backend/.env
+deploy/.env
 
 # Yarn 4+ (state/cache; not committed)
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/sdks
-!.yarn/versions
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/plugins
+!frontend/.yarn/releases
+!frontend/.yarn/sdks
+!frontend/.yarn/versions
 
 # Build
 dist
 dist-ssr
-# publish-dist-to-root 仅在 CI 写入，勿提交
 /assets/
 
 *.local
 
-# Electron
-release
-*.dmg
-*.exe
-*.AppImage
-*.deb
-*.rpm
-
 # Environment
 .env
 .env.*.local
+frontend/.env
+frontend/.env.*.local
 
 # Logs
 logs
@@ -56,9 +50,6 @@ yarn-error.log*
 # Test / coverage
 coverage
 *.tsbuildinfo
-
-# Generated (optional: commit if team prefers)
-# src/types/generated-api.ts
 
 # Local docs / planning (do not commit)
 docs/
