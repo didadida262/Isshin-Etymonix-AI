@@ -37,13 +37,19 @@ Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
 
 ### Deploy (Aliyun)
 
+Server layout: `/opt/etymonix/{backend,frontend,deploy}`.
+
+Nginx 配置在 `deploy/nginx.conf`，前端镜像由 `deploy/Dockerfile.web` 构建（context 为仓库根目录）。
+
 ```bash
 cd deploy
 cp .env.example .env   # set SECRET_KEY / POSTGRES_PASSWORD
 docker compose up -d --build
 ```
 
-Project path on server: `/opt/etymonix` (`backend` + `deploy`).
+- Site: `http://<公网IP>/`（Nginx + 前端静态）
+- API via Nginx: `http://<公网IP>/api/...`
+- API debug on server only: `http://127.0.0.1:8000`
 
 ## Auth API (Phase 1)
 

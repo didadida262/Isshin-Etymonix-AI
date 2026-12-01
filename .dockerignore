@@ -1,0 +1,13 @@
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.DS_Store
+.git
+docs
+*.zip
+frontend/.yarn/install-state.gz
+frontend/.env
+frontend/.env.*
+backend/.env
+deploy/.env
