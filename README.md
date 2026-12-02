@@ -89,3 +89,5 @@ Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
 | GET | `/api/rounds/{id}/answers` | Answers in a round (ordered by `round_no`) |
 | POST | `/api/answers` | Persist one answer (`round_id` + word/root/explanation/verdict/feedback) |
 | GET | `/api/stats/summary` | Accuracy / recent rounds |
+| GET | `/api/units` | Curriculum units 1–30 with unlock flags |
+| GET | `/api/units/{id}` | Unit roots + words (404 if empty/unpublished) |

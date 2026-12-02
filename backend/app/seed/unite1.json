@@ -1,0 +1,186 @@
+[
+  {
+    "root": "BENE",
+    "rootMeaning": "well",
+    "rootNote": null,
+    "words": [
+      {
+        "word": "benediction",
+        "definition": "well + speaking"
+      },
+      {
+        "word": "benefactor",
+        "definition": "someone who helps another person or groups.especially by giving money"
+      },
+      {
+        "word": "beneficiary",
+        "definition": "a person or organization who will get money or property when someone die"
+      },
+      {
+        "word": "benevolence",
+        "definition": "kindness"
+      }
+    ]
+  },
+  {
+    "root": "AM",
+    "rootMeaning": "to love",
+    "rootNote": null,
+    "words": [
+      {
+        "word": "amicable",
+        "definition": "friendly,peaceful.describe relations between group or nations"
+      },
+      {
+        "word": "enamored",
+        "definition": "be fascinated"
+      },
+      {
+        "word": "amorous",
+        "definition": "describe a couple, or another"
+      },
+      {
+        "word": "paramour",
+        "definition": "a lover, often secret,not allowed by law or custom"
+      }
+    ]
+  },
+  {
+    "root": "BELL",
+    "rootMeaning": "war",
+    "rootNote": "Bellona is the roman godness of war, her husband was mars,who is also the godness of war in roman",
+    "words": [
+      {
+        "word": "antebellum",
+        "definition": "before war"
+      },
+      {
+        "word": "bellicose",
+        "definition": "aggressive,describe nation or nation's leaders"
+      },
+      {
+        "word": "belligerence",
+        "definition": "His speech was full of belligerence"
+      },
+      {
+        "word": "rebellion",
+        "definition": "you know"
+      }
+    ]
+  },
+  {
+    "root": "PAC",
+    "rootMeaning": "peace",
+    "rootNote": null,
+    "words": [
+      {
+        "word": "pacify",
+        "definition": "安抚情绪。可以是宝宝，也可以是人民。 use army to pacify people"
+      },
+      {
+        "word": "pacifist",
+        "definition": "a person oppose any war"
+      },
+      {
+        "word": "pact",
+        "definition": "treaty,agreement"
+      },
+      {
+        "word": "pace",
+        "definition": "slow pace；He paced up and down；contrary to the opinion of"
+      }
+    ]
+  },
+  {
+    "root": "CRIM",
+    "rootMeaning": "fault or crime",
+    "rootNote": null,
+    "words": [
+      {
+        "word": "criminology",
+        "definition": "study of crime"
+      },
+      {
+        "word": "decriminalize",
+        "definition": "非罪化"
+      },
+      {
+        "word": "incriminate",
+        "definition": "you know"
+      },
+      {
+        "word": "recrimination",
+        "definition": "There was no anger, no recrimination"
+      }
+    ]
+  },
+  {
+    "root": "PROB",
+    "rootMeaning": "prove or proof",
+    "rootNote": null,
+    "words": [
+      {
+        "word": "approbation",
+        "definition": "a formal or official act of approving"
+      },
+      {
+        "word": "probate",
+        "definition": "遗产诉讼"
+      },
+      {
+        "word": "probity",
+        "definition": "absolute honesty"
+      },
+      {
+        "word": "reprobate",
+        "definition": "a person of thoroughly bad character"
+      }
+    ]
+  },
+  {
+    "root": "GRAV",
+    "rootMeaning": "heavy",
+    "rootNote": "weighty",
+    "words": [
+      {
+        "word": "grave",
+        "definition": "require serious thought or concern"
+      },
+      {
+        "word": "gravitas",
+        "definition": "great seriousness"
+      },
+      {
+        "word": "gravitate",
+        "definition": "attract"
+      },
+      {
+        "word": "aggravate",
+        "definition": "to make more serious"
+      }
+    ]
+  },
+  {
+    "root": "LEV",
+    "rootMeaning": "light",
+    "rootNote": null,
+    "words": [
+      {
+        "word": "alleviate",
+        "definition": "to lighten, especially physical or mental suffering"
+      },
+      {
+        "word": "elevation",
+        "definition": "the height of place,elevate/upgrade"
+      },
+      {
+        "word": "cantilever",
+        "definition": "cantilever balcony"
+      },
+      {
+        "word": "levity",
+        "definition": "refers to lightness in manner"
+      }
+    ]
+  }
+]

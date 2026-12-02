@@ -1,0 +1,75 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
+
+from app.models.content_root import ContentRoot
+from app.models.content_unit import ContentUnit
+from app.models.content_word import ContentWord
+
+SEED_DIR = Path(__file__).resolve().parent
+
+
+def _load_json(unit_id: int) -> list[dict] | None:
+    path = SEED_DIR / f"unite{unit_id}.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        return None
+    return data
+
+
+def seed_unit_from_json(db: Session, unit_id: int, *, force: bool = False) -> bool:
+    """Idempotent seed: skip if unit already has roots unless force=True."""
+    payload = _load_json(unit_id)
+    if payload is None:
+        return False
+
+    unit = db.get(ContentUnit, unit_id)
+    if unit is None:
+        unit = ContentUnit(id=unit_id, title=f"Unit {unit_id}", is_published=True)
+        db.add(unit)
+        db.flush()
+    else:
+        existing = db.scalar(
+            select(ContentRoot.id).where(ContentRoot.unit_id == unit_id).limit(1)
+        )
+        if existing is not None and not force:
+            return False
+        if force:
+            db.execute(delete(ContentRoot).where(ContentRoot.unit_id == unit_id))
+            db.flush()
+
+    for i, item in enumerate(payload):
+        root = ContentRoot(
+            unit_id=unit_id,
+            root=str(item.get("root") or "").strip(),
+            meaning=str(item.get("rootMeaning") or "").strip(),
+            note=str(item.get("rootNote") or "").strip()
+            if item.get("rootNote") is not None
+            else "",
+            sort_order=i,
+        )
+        db.add(root)
+        db.flush()
+        words = item.get("words") or []
+        for j, w in enumerate(words):
+            db.add(
+                ContentWord(
+                    root_id=root.id,
+                    word=str(w.get("word") or "").strip(),
+                    definition=str(w.get("definition") or "").strip(),
+                    sort_order=j,
+                )
+            )
+    db.commit()
+    return True
+
+
+def seed_default_units(db: Session) -> None:
+    for unit_id in (1, 2):
+        seed_unit_from_json(db, unit_id, force=False)

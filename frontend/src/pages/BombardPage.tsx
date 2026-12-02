@@ -214,12 +214,20 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       setError(null);
       
       try {
-        const data = await loadUnitData(unitId);
+        const token = await getAccessToken();
+        if (!token) {
+          if (mounted) {
+            setUnitData([]);
+            setError('请先登录后再加载词库');
+          }
+          return;
+        }
+        const data = await loadUnitData(unitId, token);
         if (mounted) {
           setUnitData(data);
           
           if (data.length === 0) {
-            setError(`Unit ${unitId} 数据暂未找到，请运行 \`npm run gen\` 转换 docs 文件夹中的 TXT 文件`);
+            setError(`Unit ${unitId} 在服务器词库中暂无数据`);
           }
         }
       } catch (err) {
@@ -233,12 +241,12 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       }
     };
     
-    loadData();
+    void loadData();
     
     return () => {
       mounted = false;
     };
-  }, [unitId]);
+  }, [unitId, getAccessToken]);
 
   /* 翻转状态：rootIdx → wordIdx → true=正面 / false=背面 */
   const [flipped, setFlipped] = useState<Record<number, Record<number, boolean>>>({});
@@ -1018,24 +1026,24 @@ const FlipCard = React.memo(
           style={{ WebkitBackfaceVisibility: 'hidden' }}
         >
           <CardFrame face="front" highlighted={highlighted} fill className="h-full w-full">
-            <div className="relative z-10 flex h-full min-h-0 flex-col px-3.5 pb-4 pt-4 sm:px-4 sm:pb-5 sm:pt-5">
-              <div className="flex min-h-[2.75rem] shrink-0 items-start text-left sm:min-h-[3rem]">
+            <div className="relative z-10 flex h-full min-h-0 flex-col px-3.5 pb-3.5 pt-3.5 sm:px-4 sm:pb-4 sm:pt-4">
+              <div className="shrink-0 text-left">
                 <span className="font-display text-sm font-semibold leading-snug break-words text-cyan-50 sm:text-base">
                   {word.word}
                 </span>
               </div>
 
-              <div className="mt-1 h-px w-full shrink-0 bg-cyan-400/20" aria-hidden />
+              <div className="mt-2 h-px w-full shrink-0 bg-cyan-400/20" aria-hidden />
 
               <motion.div
-                className="mt-2.5 min-h-[4.25rem] w-full shrink-0 sm:mt-3 sm:min-h-[4.75rem]"
+                className="mt-2.5 min-h-0 w-full flex-1 sm:mt-3"
                 initial={{ opacity: 0 }}
                 animate={showDef ? { opacity: 1 } : { opacity: 0 }}
                 transition={{ duration: immediateDefinition ? 0.2 : 0.4, ease: 'easeOut' }}
               >
                 <div
                   className={cn(
-                    'scrollbar-chat h-full max-h-[4.75rem] overflow-x-hidden overflow-y-auto overscroll-contain sm:max-h-[5.25rem]',
+                    'scrollbar-chat h-full overflow-x-hidden overflow-y-auto overscroll-contain',
                     !showDef && 'pointer-events-none'
                   )}
                   title={word.definition}

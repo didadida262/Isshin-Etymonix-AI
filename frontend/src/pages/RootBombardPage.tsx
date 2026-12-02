@@ -8,6 +8,7 @@ import { SettingsButton } from '../components/SettingsButton';
 import { UserMenu } from '../components/UserMenu';
 import { SiteBrand } from '../components/SiteBrand';
 import { useSettingsModal } from '../context/SettingsModalContext';
+import { useAuth } from '../context/AuthContext';
 import { getAvailableRootUnits } from '../data/rootUnits';
 import type { RootUnit } from '../types/rootUnit';
 import { useAppLanguage } from '../context/AppLanguageContext';
@@ -66,6 +67,7 @@ interface RootBombardPageProps {
 export function RootBombardPage({ onStartBombard }: RootBombardPageProps) {
   const { lang, toggleLang } = useAppLanguage();
   const { openSettings } = useSettingsModal();
+  const { getAccessToken } = useAuth();
   const t = TRANSLATIONS[lang];
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -81,14 +83,32 @@ export function RootBombardPage({ onStartBombard }: RootBombardPageProps) {
     preloadBrainLogo();
   }, []);
   
-  // 动态加载可用单元
+  // 动态加载可用单元（解锁状态来自后端词库）
   const [availableUnits, setAvailableUnits] = useState<RootUnit[]>([]);
 
   useEffect(() => {
-    getAvailableRootUnits().then(units => {
-      setAvailableUnits(units);
-    });
-  }, []);
+    let mounted = true;
+    void (async () => {
+      const token = await getAccessToken();
+      if (!token || !mounted) {
+        if (mounted) {
+          setAvailableUnits(
+            Array.from({ length: 30 }, (_, i) => ({
+              id: i + 1,
+              label: `Unit ${i + 1}`,
+              locked: true,
+            }))
+          );
+        }
+        return;
+      }
+      const units = await getAvailableRootUnits(token);
+      if (mounted) setAvailableUnits(units);
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, [getAccessToken]);
 
   const unitCount = availableUnits.length;
   const gridRows = Math.ceil(unitCount / GRID_COLS);
