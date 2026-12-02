@@ -31,13 +31,13 @@ const CARD_ASPECT = 'aspect-[2/3]';
 
 /** 固定宽度 + 比例，避免 grid 列宽撑高卡牌 */
 const CARD_WRAPPER =
-  'relative w-[9rem] shrink-0 overflow-hidden aspect-[2/3] sm:w-[9.75rem] md:w-[10.5rem] lg:w-[11.25rem]';
+  'relative w-[9rem] shrink-0 overflow-hidden rounded-xl aspect-[2/3] sm:w-[9.75rem] md:w-[10.5rem] lg:w-[11.25rem]';
 
 const CARD_BASE =
-  'relative w-full overflow-hidden rounded-xl border border-cyan-400/35 bg-[#050a0f] shadow-[0_0_18px_rgba(0,242,255,0.12)]';
+  'relative h-full w-full overflow-hidden rounded-xl border border-cyan-400/35 bg-[#050a0f] shadow-[0_0_18px_rgba(0,242,255,0.12)]';
 
 const CARD_FRONT_BASE =
-  'relative w-full overflow-hidden rounded-xl border border-cyan-400/30 bg-[#050a0f] shadow-[0_0_14px_rgba(0,242,255,0.1)]';
+  'relative h-full w-full overflow-hidden rounded-xl border border-cyan-400/30 bg-[#050a0f] shadow-[0_0_14px_rgba(0,242,255,0.1)]';
 
 const CARD_DOT_GRID =
   'absolute inset-0 bg-[radial-gradient(circle_1px_at_center,rgba(26,58,82,0.9)_1px,transparent_1px)] bg-[length:18px_18px]';
@@ -965,6 +965,7 @@ const FlipCard = React.memo(
       transition={centerTransition}
       whileHover={isFocused ? undefined : { scale: hoverScale }}
     >
+      {/* 注意：preserve-3d 节点不能加 overflow:hidden，否则 3D 翻面会被拍扁失效 */}
       <motion.div
         className="relative h-full w-full [transform-style:preserve-3d]"
         animate={{ rotateY: flipped ? 180 : 0 }}
@@ -975,7 +976,7 @@ const FlipCard = React.memo(
       >
         {/* 背面 */}
         <div
-          className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(0deg)_translateZ(1px)]"
+          className="absolute inset-0 overflow-hidden rounded-xl [backface-visibility:hidden] [transform:rotateY(0deg)_translateZ(1px)]"
           style={{ WebkitBackfaceVisibility: 'hidden' }}
         >
           <CardFrame
@@ -999,7 +1000,7 @@ const FlipCard = React.memo(
 
         {/* 正面：独立 3D 层，与背面对齐 */}
         <div
-          className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(1px)]"
+          className="absolute inset-0 overflow-hidden rounded-xl [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(1px)]"
           style={{ WebkitBackfaceVisibility: 'hidden' }}
         >
           <CardFrame face="front" highlighted={highlighted} fill className="h-full w-full">
