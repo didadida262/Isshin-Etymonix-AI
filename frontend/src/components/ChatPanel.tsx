@@ -698,7 +698,7 @@ export function ChatPanel() {
               <div className="shrink-0 border-t border-white/[0.07] p-3">
                 {showJudgeInputPrompt && (
                   <p className="mb-2 flex items-center gap-2 text-xs font-medium text-cyan-300/95">
-                    <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400 animate-pulse" />
+                    <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
                     {t.judgeInputPrompt}
                   </p>
                 )}
@@ -706,7 +706,7 @@ export function ChatPanel() {
                   className={cn(
                     'flex items-end gap-2 rounded-xl border px-2 py-2 transition-colors',
                     showJudgeInputPrompt
-                      ? 'animate-judge-input-prompt border-cyan-400/50 bg-cyan-950/25'
+                      ? 'border-cyan-400/55 bg-cyan-950/25 shadow-[inset_0_0_12px_-8px_rgba(34,211,238,0.2)]'
                       : 'border-white/10 bg-white/[0.04]'
                   )}
                   style={

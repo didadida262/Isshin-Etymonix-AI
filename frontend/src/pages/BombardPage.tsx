@@ -30,8 +30,9 @@ import { createStudySession, endStudySession } from '../lib/studyApi';
 const CARD_ASPECT = 'aspect-[2/3]';
 
 /** 固定宽度 + 比例，避免 grid 列宽撑高卡牌 */
+/** 外层勿用 overflow-hidden：3D 翻转时牌面会超出盒子，会被裁掉 */
 const CARD_WRAPPER =
-  'relative w-[9rem] shrink-0 overflow-hidden rounded-xl aspect-[2/3] sm:w-[9.75rem] md:w-[10.5rem] lg:w-[11.25rem]';
+  'relative w-[9rem] shrink-0 overflow-visible rounded-xl aspect-[2/3] sm:w-[9.75rem] md:w-[10.5rem] lg:w-[11.25rem]';
 
 const CARD_BASE =
   'relative h-full w-full overflow-hidden rounded-xl border border-cyan-400/35 bg-[#050a0f] shadow-[0_0_18px_rgba(0,242,255,0.12)]';
@@ -828,9 +829,9 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
               ref={(el) => {
                 sectionRefs.current[ri] = el;
               }}
-              className="scroll-mt-32 md:scroll-mt-36"
+              className="scroll-mt-32 overflow-visible md:scroll-mt-36"
             >
-              <div className="mx-auto flex w-fit max-w-full flex-col gap-1.5 sm:gap-2">
+              <div className="mx-auto flex w-fit max-w-full flex-col gap-1.5 overflow-visible sm:gap-2">
               {/* 词根标题 — 紧贴本行卡牌左缘 */}
               <div className="group relative flex items-center gap-2 sm:gap-3">
                 {/* 词根 - 突出显示 */}
@@ -853,7 +854,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
               </div>
 
               {/* 卡牌行：固定每行最多 4 张，避免 8 张词根（如 MYTHOLOGY）在宽屏下排成 5+3 */}
-              <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-3 sm:grid-cols-3 sm:gap-x-7 md:grid-cols-4 md:gap-x-9 lg:gap-x-11">
+              <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-5 overflow-visible sm:grid-cols-3 sm:gap-x-7 sm:gap-y-6 md:grid-cols-4 md:gap-x-9 lg:gap-x-11">
                 {root.words.map((word, wi) => {
                   const isFlipped = testRevealAll || !!flipped[ri]?.[wi];
                   const isCurrent =
@@ -954,7 +955,7 @@ const FlipCard = React.memo(
       className={cn(
         'perspective-[800px] cursor-pointer group/card',
         CARD_WRAPPER,
-        isFocused && 'relative z-[45]'
+        isFocused ? 'z-[45]' : flipped ? 'z-20' : 'z-0'
       )}
       style={{ perspective: '800px', transformOrigin: 'center center' }}
       animate={{
