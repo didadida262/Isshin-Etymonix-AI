@@ -36,6 +36,9 @@ const COPY = {
     roundNo: (n: number) => `第 ${n} 题`,
     answers: (n: number) => `${n} 题`,
     score: (c: number, w: number) => `${c} 对 / ${w} 错`,
+    hit: '对',
+    miss: '错',
+    accuracy: '正确率',
     inProgress: '进行中',
     finished: '已结束',
     word: '单词',
@@ -60,6 +63,9 @@ const COPY = {
     roundNo: (n: number) => `Q${n}`,
     answers: (n: number) => `${n} answers`,
     score: (c: number, w: number) => `${c} correct / ${w} wrong`,
+    hit: 'OK',
+    miss: 'NG',
+    accuracy: 'Accuracy',
     inProgress: 'In progress',
     finished: 'Finished',
     word: 'Word',
@@ -98,6 +104,9 @@ function RoundRow({
   const t = COPY[lang];
   const done = !!item.ended_at;
   const answerCount = item.answer_count ?? 0;
+  const total = item.correct_count + item.wrong_count;
+  const accuracyPct =
+    total > 0 ? Math.round((item.correct_count / total) * 100) : null;
 
   return (
     <button
@@ -121,16 +130,43 @@ function RoundRow({
             {done ? t.finished : t.inProgress}
           </span>
         </div>
-        <p className="mt-1.5 text-sm text-zinc-200">
-          {t.score(item.correct_count, item.wrong_count)}
-          <span className="mx-1.5 text-zinc-600">·</span>
-          <span className="text-zinc-400">{t.answers(answerCount)}</span>
-        </p>
+        <p className="mt-1.5 text-xs text-zinc-500">{t.answers(answerCount)}</p>
       </div>
-      <FontAwesomeIcon
-        icon={faChevronRight}
-        className="h-3.5 w-3.5 shrink-0 text-zinc-500"
-      />
+
+      <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div className="flex items-stretch overflow-hidden rounded-xl border border-white/10 bg-zinc-950/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+          <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-white/10 bg-emerald-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+            <span className="font-display text-lg font-bold tabular-nums leading-none text-emerald-300 sm:text-xl">
+              {item.correct_count}
+            </span>
+            <span className="text-[10px] font-medium uppercase tracking-wide text-emerald-400/80">
+              {t.hit}
+            </span>
+          </div>
+          <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 bg-red-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+            <span className="font-display text-lg font-bold tabular-nums leading-none text-red-300 sm:text-xl">
+              {item.wrong_count}
+            </span>
+            <span className="text-[10px] font-medium uppercase tracking-wide text-red-400/80">
+              {t.miss}
+            </span>
+          </div>
+        </div>
+        {accuracyPct != null ? (
+          <div className="hidden min-w-[3.5rem] flex-col items-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 px-2 py-1.5 sm:flex">
+            <span className="font-display text-base font-bold tabular-nums leading-none text-cyan-200">
+              {accuracyPct}%
+            </span>
+            <span className="mt-0.5 text-[9px] font-medium text-cyan-400/75">
+              {t.accuracy}
+            </span>
+          </div>
+        ) : null}
+        <FontAwesomeIcon
+          icon={faChevronRight}
+          className="h-3.5 w-3.5 shrink-0 text-zinc-500"
+        />
+      </div>
     </button>
   );
 }
