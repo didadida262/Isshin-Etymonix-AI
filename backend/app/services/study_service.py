@@ -50,7 +50,19 @@ def finish_round(
         correct_count=body.correct_count,
         wrong_count=body.wrong_count,
     )
-    return _round_out(row)
+    answer_count = study_repo.count_answers_for_round(db, round_id=row.id)
+    return _round_out(row, answer_count=answer_count)
+
+
+def abandon_round(db: Session, *, user_id: UUID, round_id: UUID) -> None:
+    """Mid-stop: remove the round and its answers entirely (do not keep partial runs)."""
+    row = study_repo.get_round_for_user(db, round_id=round_id, user_id=user_id)
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Round not found")
+    if row.ended_at is not None:
+        # Already completed — leave history alone.
+        return
+    study_repo.delete_round(db, round_=row)
 
 
 def record_answer(db: Session, *, user_id: UUID, body: AnswerCreate) -> AnswerOut:

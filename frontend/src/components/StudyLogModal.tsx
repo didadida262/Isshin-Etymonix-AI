@@ -207,6 +207,8 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [error, setError] = useState('');
+  /** 1 = list→detail, -1 = detail→list */
+  const [slideDir, setSlideDir] = useState(1);
 
   const loadRounds = useCallback(
     async (offset: number, append: boolean) => {
@@ -236,6 +238,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
 
   const openRound = useCallback(
     async (round: StudyRoundDto) => {
+      setSlideDir(1);
       setSelected(round);
       setAnswers([]);
       setLoadingDetail(true);
@@ -260,6 +263,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
   );
 
   const backToList = useCallback(() => {
+    setSlideDir(-1);
     setSelected(null);
     setAnswers([]);
     setError('');
@@ -269,6 +273,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
     if (!open) return;
     setSelected(null);
     setAnswers([]);
+    setSlideDir(1);
     void loadRounds(0, false);
   }, [open, loadRounds]);
 
@@ -313,110 +318,162 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
             role="dialog"
             aria-modal
             aria-label={inDetail ? t.detailTitle : t.title}
-            className="flex max-h-[min(88vh,800px)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl shadow-black/50"
+            className="flex h-[min(88vh,800px)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl shadow-black/50"
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.18 }}
           >
-            <header className="flex items-center gap-2 border-b border-white/[0.08] px-4 py-3">
-              {inDetail ? (
-                <button
-                  type="button"
-                  onClick={backToList}
-                  aria-label={t.back}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200"
-                >
-                  <FontAwesomeIcon icon={faChevronLeft} className="h-3.5 w-3.5" />
-                </button>
-              ) : (
-                <FontAwesomeIcon
-                  icon={faClockRotateLeft}
-                  className="h-4 w-4 text-cyan-400"
-                />
-              )}
-              <h2 className="flex-1 font-display text-sm font-semibold text-white">
-                {inDetail ? t.detailTitle : t.title}
-                {!inDetail && total > 0 ? (
-                  <span className="ml-2 text-xs font-normal text-zinc-500">
-                    ({total})
-                  </span>
-                ) : null}
-                {inDetail && selected ? (
-                  <span className="ml-2 text-xs font-normal text-zinc-500">
-                    {t.unit(selected.unit_id)} ·{' '}
-                    {t.score(selected.correct_count, selected.wrong_count)}
-                  </span>
-                ) : null}
-              </h2>
+            <header className="flex h-14 shrink-0 items-center gap-2 border-b border-white/[0.08] px-4">
+              <AnimatePresence mode="wait" initial={false}>
+                {inDetail ? (
+                  <motion.button
+                    key="back"
+                    type="button"
+                    onClick={backToList}
+                    aria-label={t.back}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200"
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -6 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <FontAwesomeIcon icon={faChevronLeft} className="h-3.5 w-3.5" />
+                  </motion.button>
+                ) : (
+                  <motion.span
+                    key="icon"
+                    className="inline-flex h-8 w-8 items-center justify-center"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <FontAwesomeIcon
+                      icon={faClockRotateLeft}
+                      className="h-4 w-4 text-cyan-400"
+                    />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              <div className="min-w-0 flex-1 overflow-hidden">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.h2
+                    key={inDetail ? 'detail' : 'list'}
+                    className="truncate font-display text-sm font-semibold text-white"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    {inDetail ? t.detailTitle : t.title}
+                    {!inDetail && total > 0 ? (
+                      <span className="ml-2 text-xs font-normal text-zinc-500">
+                        ({total})
+                      </span>
+                    ) : null}
+                    {inDetail && selected ? (
+                      <span className="ml-2 text-xs font-normal text-zinc-500">
+                        {t.unit(selected.unit_id)} ·{' '}
+                        {t.score(selected.correct_count, selected.wrong_count)}
+                      </span>
+                    ) : null}
+                  </motion.h2>
+                </AnimatePresence>
+              </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={t.close}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200"
               >
                 <FontAwesomeIcon icon={faXmark} className="h-3.5 w-3.5" />
               </button>
             </header>
 
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
-              {inDetail ? (
-                loadingDetail ? (
-                  <div className="flex items-center justify-center gap-2 py-16 text-sm text-zinc-400">
-                    <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4" />
-                    {t.loading}
-                  </div>
-                ) : error ? (
-                  <p className="py-12 text-center text-sm text-red-300/90">{error}</p>
-                ) : answers.length === 0 ? (
-                  <p className="py-12 text-center text-sm text-zinc-500">
-                    {t.emptyAnswers}
-                  </p>
-                ) : (
-                  <div className="space-y-3">
-                    {answers.map((item) => (
-                      <AnswerCard key={item.id} item={item} lang={lang} />
-                    ))}
-                  </div>
-                )
-              ) : loading ? (
-                <div className="flex items-center justify-center gap-2 py-16 text-sm text-zinc-400">
-                  <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4" />
-                  {t.loading}
-                </div>
-              ) : error ? (
-                <p className="py-12 text-center text-sm text-red-300/90">{error}</p>
-              ) : rounds.length === 0 ? (
-                <p className="py-12 text-center text-sm text-zinc-500">{t.empty}</p>
-              ) : (
-                <div className="space-y-3">
-                  {rounds.map((item) => (
-                    <RoundRow
-                      key={item.id}
-                      item={item}
-                      lang={lang}
-                      onOpen={() => void openRound(item)}
-                    />
-                  ))}
-                </div>
-              )}
+            <div className="relative min-h-0 flex-1 overflow-hidden">
+              <AnimatePresence mode="wait" initial={false} custom={slideDir}>
+                <motion.div
+                  key={inDetail ? `detail-${selected?.id ?? 'x'}` : 'list'}
+                  className="absolute inset-0 overflow-y-auto px-4 py-3"
+                  custom={slideDir}
+                  variants={{
+                    enter: (dir: number) => ({
+                      opacity: 0,
+                      x: dir > 0 ? 28 : -28,
+                    }),
+                    center: { opacity: 1, x: 0 },
+                    exit: (dir: number) => ({
+                      opacity: 0,
+                      x: dir > 0 ? -28 : 28,
+                    }),
+                  }}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {inDetail ? (
+                    loadingDetail ? (
+                      <div className="flex h-full items-center justify-center gap-2 text-sm text-zinc-400">
+                        <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4" />
+                        {t.loading}
+                      </div>
+                    ) : error ? (
+                      <p className="py-12 text-center text-sm text-red-300/90">{error}</p>
+                    ) : answers.length === 0 ? (
+                      <p className="py-12 text-center text-sm text-zinc-500">
+                        {t.emptyAnswers}
+                      </p>
+                    ) : (
+                      <div className="space-y-3">
+                        {answers.map((item) => (
+                          <AnswerCard key={item.id} item={item} lang={lang} />
+                        ))}
+                      </div>
+                    )
+                  ) : loading ? (
+                    <div className="flex h-full items-center justify-center gap-2 text-sm text-zinc-400">
+                      <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4" />
+                      {t.loading}
+                    </div>
+                  ) : error ? (
+                    <p className="py-12 text-center text-sm text-red-300/90">{error}</p>
+                  ) : rounds.length === 0 ? (
+                    <p className="py-12 text-center text-sm text-zinc-500">{t.empty}</p>
+                  ) : (
+                    <div className="space-y-3">
+                      {rounds.map((item) => (
+                        <RoundRow
+                          key={item.id}
+                          item={item}
+                          lang={lang}
+                          onOpen={() => void openRound(item)}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            {!inDetail && hasMore && !loading && !error ? (
-              <div className="border-t border-white/[0.08] p-3">
-                <button
-                  type="button"
-                  disabled={loadingMore}
-                  onClick={() => void loadRounds(rounds.length, true)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-white/[0.07] disabled:opacity-60"
-                >
-                  {loadingMore ? (
-                    <FontAwesomeIcon icon={faSpinner} spin className="h-3.5 w-3.5" />
-                  ) : null}
-                  {t.loadMore}
-                </button>
-              </div>
-            ) : null}
+            <div className="h-[3.25rem] shrink-0 border-t border-white/[0.08]">
+              {!inDetail && hasMore && !loading && !error ? (
+                <div className="p-3">
+                  <button
+                    type="button"
+                    disabled={loadingMore}
+                    onClick={() => void loadRounds(rounds.length, true)}
+                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-white/[0.07] disabled:opacity-60"
+                  >
+                    {loadingMore ? (
+                      <FontAwesomeIcon icon={faSpinner} spin className="h-3.5 w-3.5" />
+                    ) : null}
+                    {t.loadMore}
+                  </button>
+                </div>
+              ) : null}
+            </div>
           </motion.div>
         </motion.div>
       )}

@@ -50,6 +50,22 @@ def end_round(
     return round_
 
 
+def delete_round(db: Session, *, round_: StudyRound) -> None:
+    db.delete(round_)
+    db.commit()
+
+
+def count_answers_for_round(db: Session, *, round_id: UUID) -> int:
+    return (
+        db.scalar(
+            select(func.count())
+            .select_from(AnswerRecord)
+            .where(AnswerRecord.round_id == round_id)
+        )
+        or 0
+    )
+
+
 def create_answer(
     db: Session,
     *,
@@ -91,11 +107,12 @@ def list_rounds_for_user(
     limit: int = 50,
     offset: int = 0,
 ) -> tuple[list[tuple[StudyRound, int]], int]:
+    # Log only shows rounds that actually have answers (skip abandoned empty starts).
     total = (
         db.scalar(
-            select(func.count())
-            .select_from(StudyRound)
-            .where(StudyRound.user_id == user_id)
+            select(func.count(func.distinct(AnswerRecord.round_id))).where(
+                AnswerRecord.user_id == user_id
+            )
         )
         or 0
     )
@@ -109,8 +126,8 @@ def list_rounds_for_user(
     )
     rows = list(
         db.execute(
-            select(StudyRound, func.coalesce(answer_count_sq.c.answer_count, 0))
-            .outerjoin(
+            select(StudyRound, answer_count_sq.c.answer_count)
+            .join(
                 answer_count_sq, StudyRound.id == answer_count_sq.c.round_id
             )
             .where(StudyRound.user_id == user_id)

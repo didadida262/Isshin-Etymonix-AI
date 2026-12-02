@@ -56,6 +56,15 @@ def end_round(
     )
 
 
+@router.delete("/rounds/{round_id}", status_code=204)
+def abandon_round(
+    round_id: UUID,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> None:
+    study_service.abandon_round(db, user_id=user.id, round_id=round_id)
+
+
 @router.get("/rounds/{round_id}/answers", response_model=AnswerListOut)
 def list_round_answers(
     round_id: UUID,

@@ -24,7 +24,11 @@ import {
 import { cn } from '../lib/cn';
 import { loadUnitData, type RootGroup, type WordItem } from '../lib/loadUnitData';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
-import { createStudyRound, endStudyRound } from '../lib/studyApi';
+import {
+  abandonStudyRound,
+  createStudyRound,
+  endStudyRound,
+} from '../lib/studyApi';
 
 /* ── 卡牌：竖版 2:3，卡背参考图二 ── */
 const CARD_ASPECT = 'aspect-[2/3]';
@@ -473,7 +477,16 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       setCountdown(0);
       setFlipped({});
       roundRef.current = 0;
+      const roundId = game.serverRoundId;
       game.stopSession();
+      // Empty start → delete; mid-stop with answers → end + score from server
+      if (roundId) {
+        void (async () => {
+          const token = await getAccessToken();
+          if (!token) return;
+          await abandonStudyRound(token, roundId);
+        })();
+      }
       return;
     }
 

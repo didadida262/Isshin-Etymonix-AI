@@ -85,6 +85,22 @@ export async function endStudyRound(
   }
 }
 
+/** Mid-stop: delete the round and its answers (no partial history). */
+export async function abandonStudyRound(
+  accessToken: string,
+  roundId: string
+): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE}/rounds/${roundId}`, {
+      method: 'DELETE',
+      headers: authHeaders(accessToken),
+    });
+    return res.ok || res.status === 204;
+  } catch {
+    return false;
+  }
+}
+
 export async function recordAnswer(
   accessToken: string,
   payload: {
