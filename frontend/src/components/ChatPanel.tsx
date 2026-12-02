@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { useGameSessionOptional } from '../context/GameSessionContext';
 import { useLlmSettings } from '../context/LlmSettingsContext';
 import { sendChatStream, sendJudgeStream, type ChatMessagePayload } from '../lib/api';
+import { recordAnswer } from '../lib/studyApi';
 import {
   DOCKED_COLLAPSED_HEIGHT,
   DOCKED_INSET,
@@ -354,6 +355,18 @@ export function ChatPanel() {
               });
             }
           );
+          if (game.serverSessionId && game.unitId != null) {
+            void recordAnswer(accessToken, {
+              sessionId: game.serverSessionId,
+              unitId: game.unitId,
+              roundNo: game.round || 1,
+              word: card.word,
+              root: card.root,
+              userExplanation: text,
+              verdict: result.verdict,
+              feedback: result.feedback,
+            });
+          }
           game.recordVerdict(result.verdict);
           const verdictColor = result.verdict === '正确' ? '✅' : '❌';
           const verdictLabel =

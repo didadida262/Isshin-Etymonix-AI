@@ -24,6 +24,7 @@ import {
 import { cn } from '../lib/cn';
 import { loadUnitData, type RootGroup, type WordItem } from '../lib/loadUnitData';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
+import { createStudySession, endStudySession } from '../lib/studyApi';
 
 /* ── 卡牌：竖版 2:3，卡背参考图二 ── */
 const CARD_ASPECT = 'aspect-[2/3]';
@@ -185,7 +186,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
   const reduceMotion = useReducedMotion();
   const { openSettings } = useSettingsModal();
   const { lang, toggleLang } = useAppLanguage();
-  const { signOut } = useAuth();
+  const { signOut, getAccessToken } = useAuth();
   const ui = BOMBARD_UI[lang];
   const game = useGameSession();
   const roundRef = useRef(0);
@@ -381,7 +382,18 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
         setCurrent(null);
         setActiveCardTransform(null);
         setFlipped({});
-        game.completeSession();
+        const ended = game.completeSession();
+        void (async () => {
+          if (!ended.serverSessionId) return;
+          const token = await getAccessToken();
+          if (!token) return;
+          await endStudySession(
+            token,
+            ended.serverSessionId,
+            ended.correct,
+            ended.wrong
+          );
+        })();
         return;
       }
 
@@ -444,6 +456,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       flipClose,
       flipOpen,
       game,
+      getAccessToken,
       scrollToCard,
       settleAfterScroll,
     ],
@@ -460,13 +473,23 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       setFlipped({});
       roundRef.current = 0;
       game.stopSession();
-    } else {
+      return;
+    }
+
+    void (async () => {
       roundRef.current = 0;
-      game.startSession();
+      const token = await getAccessToken();
+      const server = token
+        ? await createStudySession(token, unitId, MAX_ROUNDS)
+        : null;
+      game.startSession({
+        unitId,
+        serverSessionId: server?.id ?? null,
+      });
       setRunning(true);
       nextRound(null);
-    }
-  }, [clearTimers, game, nextRound, running]);
+    })();
+  }, [clearTimers, game, getAccessToken, nextRound, running, unitId]);
   
   /* 性能优化：缓存 allCards 长度 */
   const cardsCount = allCards.length;

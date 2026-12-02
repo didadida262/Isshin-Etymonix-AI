@@ -19,6 +19,11 @@ export interface ActiveCard {
 
 export type Verdict = '正确' | '错误';
 
+interface StartSessionOptions {
+  unitId?: number;
+  serverSessionId?: string | null;
+}
+
 interface GameSessionContextValue {
   active: boolean;
   round: number;
@@ -31,14 +36,17 @@ interface GameSessionContextValue {
   currentCard: ActiveCard | null;
   showFinale: boolean;
   lastVerdict: Verdict | null;
-  startSession: () => void;
+  /** 服务端 study_sessions.id；未创建成功时为 null */
+  serverSessionId: string | null;
+  unitId: number | null;
+  startSession: (opts?: StartSessionOptions) => void;
   stopSession: () => void;
   beginRound: (card: ActiveCard, round: number) => void;
   setJudging: (judging: boolean) => void;
   recordVerdict: (verdict: Verdict) => void;
   registerAdvanceRound: (handler: () => void) => void;
   unregisterAdvanceRound: () => void;
-  completeSession: () => void;
+  completeSession: () => { serverSessionId: string | null; correct: number; wrong: number };
   dismissFinale: () => void;
   canJudge: boolean;
 }
@@ -55,9 +63,20 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
   const [currentCard, setCurrentCard] = useState<ActiveCard | null>(null);
   const [showFinale, setShowFinale] = useState(false);
   const [lastVerdict, setLastVerdict] = useState<Verdict | null>(null);
+  const [serverSessionId, setServerSessionId] = useState<string | null>(null);
+  const [unitId, setUnitId] = useState<number | null>(null);
   const advanceRoundRef = useRef<(() => void) | null>(null);
+  const correctRef = useRef(0);
+  const wrongRef = useRef(0);
+  const serverSessionIdRef = useRef<string | null>(null);
 
-  const startSession = useCallback(() => {
+  const startSession = useCallback((opts?: StartSessionOptions) => {
+    correctRef.current = 0;
+    wrongRef.current = 0;
+    const sid = opts?.serverSessionId ?? null;
+    serverSessionIdRef.current = sid;
+    setServerSessionId(sid);
+    setUnitId(opts?.unitId ?? null);
     setActive(true);
     setRound(0);
     setCorrect(0);
@@ -70,6 +89,9 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const stopSession = useCallback(() => {
+    serverSessionIdRef.current = null;
+    setServerSessionId(null);
+    setUnitId(null);
     setActive(false);
     setRound(0);
     setJudgedThisRound(false);
@@ -101,9 +123,11 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
 
   const recordVerdict = useCallback((verdict: Verdict) => {
     if (verdict === '正确') {
-      setCorrect((c) => c + 1);
+      correctRef.current += 1;
+      setCorrect(correctRef.current);
     } else {
-      setWrong((w) => w + 1);
+      wrongRef.current += 1;
+      setWrong(wrongRef.current);
     }
     setJudgedThisRound(true);
     setLastVerdict(verdict);
@@ -114,9 +138,17 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
     setActive(false);
     setCurrentCard(null);
     setShowFinale(true);
+    return {
+      serverSessionId: serverSessionIdRef.current,
+      correct: correctRef.current,
+      wrong: wrongRef.current,
+    };
   }, []);
 
   const dismissFinale = useCallback(() => {
+    serverSessionIdRef.current = null;
+    setServerSessionId(null);
+    setUnitId(null);
     setShowFinale(false);
     setRound(0);
     setCorrect(0);
@@ -140,6 +172,8 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
       currentCard,
       showFinale,
       lastVerdict,
+      serverSessionId,
+      unitId,
       startSession,
       stopSession,
       beginRound,
@@ -161,6 +195,8 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
       currentCard,
       showFinale,
       lastVerdict,
+      serverSessionId,
+      unitId,
       startSession,
       stopSession,
       beginRound,

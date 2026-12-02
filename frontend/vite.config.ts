@@ -3,8 +3,9 @@ import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  // 本机前端默认代理到阿里云 API；本地自起后端时设 VITE_API_PROXY_TARGET=http://127.0.0.1:8000
-  const apiTarget = env.VITE_API_PROXY_TARGET || 'http://47.98.156.56:8000';
+  // 默认走阿里云 Nginx:80（:8000 仅服务器本机监听，外网不可达）
+  // 本地自起后端 + Postgres：VITE_API_PROXY_TARGET=http://127.0.0.1:8000
+  const apiTarget = env.VITE_API_PROXY_TARGET || 'http://47.98.156.56';
 
   return {
     plugins: [react()],

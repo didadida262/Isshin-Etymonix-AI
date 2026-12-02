@@ -37,13 +37,22 @@ Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
 
 ### Deploy (Aliyun)
 
-**当前（推荐）**：服务器上有源码时直接构建（ACR 个人版 `crpi-…` 域名曾出现 NXDOMAIN，推镜像暂不可用时用这套）：
+**当前（推荐）**：本机一键同步源码（自动排除 `node_modules` / `.venv` / `dist`），服务器 Docker 再 build：
 
 ```bash
-cd /opt/etymonix/deploy
-cp .env.example .env   # 设置 SECRET_KEY / POSTGRES_PASSWORD / CORS_ORIGINS
-docker compose up -d --build
+# 改完后端（含 Phase 2 API）
+./deploy/sync-to-server.sh api
+
+# 改完前端
+./deploy/sync-to-server.sh web
+
+# 前后端都改
+./deploy/sync-to-server.sh all
 ```
+
+首次或只同步不重建：`./deploy/sync-to-server.sh sync`，再 SSH 到服务器 `docker compose up -d --build`。
+
+服务器目录 `/opt/etymonix`，`.env` 不会被覆盖。
 
 **目标（ACR 域名恢复后）**：本地 `./deploy/build-push.sh` 或 GitHub Actions 推镜像 → 服务器 `docker compose pull && up -d`。仓库与脚本已就绪（`etymonix/etymonix-api`、`etymonix/etymonix-web`）。
 
@@ -51,7 +60,9 @@ docker compose up -d --build
 - API via Nginx: `/api/...`
 - API debug on server only: `http://127.0.0.1:8000`
 
-## Auth API (Phase 1)
+## API surface
+
+### Auth (Phase 1)
 
 | Method | Path | Description |
 |--------|------|-------------|
@@ -61,3 +72,18 @@ docker compose up -d --build
 | POST | `/api/auth/refresh` | Refresh tokens |
 | POST | `/api/auth/logout` | Revoke refresh token |
 | GET | `/api/me` | Current user (Bearer) |
+
+### LLM + study (Phase 2)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/test` | LLM connectivity (BYOK) |
+| POST | `/api/chat` | Non-streaming chat |
+| POST | `/api/chat/stream` | SSE chat |
+| POST | `/api/judge` | Sync grading |
+| POST | `/api/judge/stream` | SSE grading |
+| GET | `/api/models` | Proxy upstream model list |
+| POST | `/api/sessions` | Start study session |
+| PATCH | `/api/sessions/{id}` | End session + scores |
+| POST | `/api/answers` | Persist one answer |
+| GET | `/api/stats/summary` | Accuracy / recent sessions |
