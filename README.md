@@ -1,4 +1,4 @@
-# Etymonix · English Root Zhan
+# Etymonix · English Root Kill
 
 Drill English word roots with **bombard sessions** and **AI grading**.
 

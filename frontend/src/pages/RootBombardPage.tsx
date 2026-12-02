@@ -51,7 +51,7 @@ const TRANSLATIONS = {
     lang: 'EN',
   },
   en: {
-    title: 'Isshin English Root Zhan',
+    title: 'Isshin English Root Kill',
     startBtn: 'Start Bombard',
     locked: 'LOCKED',
     unlocked: 'Not Unlocked',

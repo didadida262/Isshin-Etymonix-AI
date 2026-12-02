@@ -16,11 +16,12 @@ function getFocusSafeArea() {
   const vh = window.innerHeight;
   const vw = window.innerWidth;
   const header = document.querySelector('header');
-  const safeTop = (header?.getBoundingClientRect().bottom ?? 72) + 8;
+  // 多留一点边距，避免放大后顶/底仍被顶栏或判官面板压住
+  const safeTop = (header?.getBoundingClientRect().bottom ?? 72) + 16;
   const chatEl = document.getElementById('judge-chat-panel');
   const safeBottom = chatEl
-    ? chatEl.getBoundingClientRect().top - 8
-    : vh - measureJudgePanelHeight(vh) - DOCKED_INSET - 8;
+    ? chatEl.getBoundingClientRect().top - 16
+    : vh - measureJudgePanelHeight(vh) - DOCKED_INSET - 16;
   return { vw, vh, safeTop, safeBottom };
 }
 
@@ -33,7 +34,8 @@ export function computeCardFocusTransform(cardEl: HTMLElement): CardFocusTransfo
   const availH = Math.max(120, safeBottom - safeTop - pad * 2);
 
   const maxW = Math.min(availW * 0.78, 420);
-  const maxH = Math.min(availH * 0.72, maxW * (3 / 2));
+  // 优先吃满顶栏与判官之间的可视高度，避免只占半截
+  const maxH = Math.min(availH * 0.92, maxW * (3 / 2));
   const scaleW = maxW / rect.width;
   const scaleH = maxH / rect.height;
   const scale = Math.max(

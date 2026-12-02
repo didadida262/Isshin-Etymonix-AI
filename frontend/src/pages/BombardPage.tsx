@@ -129,19 +129,21 @@ interface FlatCard {
 }
 
 /* ── 工具 ── */
-function pickRandom(cards: FlatCard[], exclude?: { rootIdx: number; wordIdx: number }): FlatCard {
+function cardKey(card: { rootIdx: number; wordIdx: number }) {
+  return `${card.rootIdx}-${card.wordIdx}`;
+}
+
+/** 本轮内不重复；池抽空后才允许再洗牌 */
+function pickRandom(cards: FlatCard[], usedKeys: Set<string>): FlatCard {
   if (cards.length === 0) {
     throw new Error('No cards to pick');
   }
-  let card: FlatCard;
-  do {
-    card = cards[Math.floor(Math.random() * cards.length)];
-  } while (
-    exclude &&
-    card.rootIdx === exclude.rootIdx &&
-    card.wordIdx === exclude.wordIdx
-  );
-  return card;
+  const pool = cards.filter((c) => !usedKeys.has(cardKey(c)));
+  const source = pool.length > 0 ? pool : cards;
+  if (pool.length === 0) {
+    usedKeys.clear();
+  }
+  return source[Math.floor(Math.random() * source.length)];
 }
 
 const BOMBARD_UI = {
@@ -163,7 +165,7 @@ const BOMBARD_UI = {
     signOut: '退出登录',
   },
   en: {
-    titleSuffix: 'Root Zhan',
+    titleSuffix: 'Root Kill',
     revealAll: 'Reveal all',
     restore: 'Restore',
     back: '← Back',
@@ -196,6 +198,8 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
   const game = useGameSession();
   const roundRef = useRef(0);
   const currentRef = useRef<FlatCard | null>(null);
+  /** 本轮轰炸已抽过的卡，避免同轮重复词 */
+  const usedCardKeysRef = useRef<Set<string>>(new Set());
   
   // 动态加载单元数据
   const [unitData, setUnitData] = useState<RootGroup[]>([]);
@@ -395,6 +399,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
         setCurrent(null);
         setActiveCardTransform(null);
         setFlipped({});
+        usedCardKeysRef.current.clear();
         const ended = game.completeSession();
         void (async () => {
           if (!ended.serverRoundId) return;
@@ -411,7 +416,8 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       }
 
       try {
-        const card = pickRandom(allCards, prev ?? undefined);
+        const card = pickRandom(allCards, usedCardKeysRef.current);
+        usedCardKeysRef.current.add(cardKey(card));
         roundRef.current = nextRoundNum;
         setCurrent(card);
 
@@ -485,6 +491,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       setCountdown(0);
       setFlipped({});
       roundRef.current = 0;
+      usedCardKeysRef.current.clear();
       const roundId = game.serverRoundId;
       game.stopSession();
       // Empty start → delete; mid-stop with answers → end + score from server
@@ -500,6 +507,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
 
     void (async () => {
       roundRef.current = 0;
+      usedCardKeysRef.current.clear();
       const token = await getAccessToken();
       const server = token
         ? await createStudyRound(token, unitId, MAX_ROUNDS)
@@ -637,7 +645,13 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       {/* ── 顶栏 ── */}
       <FinaleOverlay />
 
-      <header className="relative z-40 sticky top-0 flex min-h-[3.5rem] items-center border-b border-white/[0.08] bg-zinc-950/70 px-3 py-3 backdrop-blur-xl md:grid md:min-h-[4rem] md:grid-cols-[1fr_auto_1fr] md:px-6 md:py-3.5">
+      <header
+        className={cn(
+          'sticky top-0 flex min-h-[3.5rem] items-center border-b border-white/[0.08] bg-zinc-950/70 px-3 py-3 backdrop-blur-xl md:grid md:min-h-[4rem] md:grid-cols-[1fr_auto_1fr] md:px-6 md:py-3.5',
+          // 聚焦卡在 main 内放大时需盖过顶栏，故聚焦中降低顶栏层级
+          showFocusBackdrop ? 'z-20' : 'relative z-40'
+        )}
+      >
           {/* 移动端：左侧 Logo + 标题 */}
           <div className="flex min-w-0 shrink-0 items-center gap-2 md:hidden">
             <img
@@ -794,7 +808,13 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       </header>
 
       {/* ── 主体内容 ── */}
-      <main className="relative z-10 mx-auto max-w-6xl px-3 py-4 pb-8 sm:px-4 sm:py-6 sm:pb-10 md:px-6 md:py-8 md:pb-12">
+      <main
+        className={cn(
+          'relative mx-auto max-w-6xl px-3 py-4 pb-8 sm:px-4 sm:py-6 sm:pb-10 md:px-6 md:py-8 md:pb-12',
+          // 聚焦时抬到顶栏之上、判官面板（z-50）之下，避免放大卡被 sticky header 挡住
+          showFocusBackdrop ? 'z-[45]' : 'z-10'
+        )}
+      >
         <div className="relative z-10 flex flex-col gap-6 sm:gap-8 md:gap-10">
         <AnimatePresence>
           {showFocusBackdrop && (

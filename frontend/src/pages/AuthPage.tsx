@@ -38,7 +38,7 @@ const COPY = {
     authEmailDisabled: '注册暂不可用',
   },
   en: {
-    brand: 'Isshin English Root Zhan',
+    brand: 'Isshin English Root Kill',
     login: 'Sign in',
     register: 'Sign up',
     email: 'Email',

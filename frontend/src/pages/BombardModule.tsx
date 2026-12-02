@@ -27,7 +27,7 @@ const TRANSLATIONS = {
     lang: 'EN',
   },
   en: {
-    title: (unit: number) => `Unit ${unit} · Root Zhan`,
+    title: (unit: number) => `Unit ${unit} · Root Kill`,
     back: 'Back',
     allWords: 'All Words',
     startBtn: 'Start Bombard',
