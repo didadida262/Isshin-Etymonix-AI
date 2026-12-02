@@ -1,4 +1,5 @@
-# Aliyun /opt/etymonix — web(Nginx+前端) + api + postgres
+# 当前默认：服务器上 build（ACR 个人版域名 NXDOMAIN，暂不可用）
+# ACR 恢复后：本地/CI push 镜像，服务器只 pull（仍可用 IMAGE_REGISTRY + IMAGE_TAG）
 services:
   postgres:
     image: postgres:16-alpine
@@ -19,6 +20,7 @@ services:
       retries: 10
 
   api:
+    image: ${IMAGE_REGISTRY:-etymonix}/etymonix-api:${IMAGE_TAG:-local}
     build:
       context: ../backend
       dockerfile: Dockerfile
@@ -34,8 +36,7 @@ services:
       ACCESS_TOKEN_EXPIRE_MINUTES: 30
       REFRESH_TOKEN_EXPIRE_DAYS: 14
       DATABASE_URL: postgresql+psycopg://etymonix:${POSTGRES_PASSWORD:-etymonix}@postgres:5432/etymonix
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://47.98.156.56}
-    # 仅本机调试；对外走 Nginx :80
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://47.98.156.56,https://mileswang262.com,https://www.mileswang262.com}
     ports:
       - "127.0.0.1:8000:8000"
     command: >
@@ -43,6 +44,7 @@ services:
              uvicorn app.main:app --host 0.0.0.0 --port 8000"
 
   web:
+    image: ${IMAGE_REGISTRY:-etymonix}/etymonix-web:${IMAGE_TAG:-local}
     build:
       context: ..
       dockerfile: deploy/Dockerfile.web

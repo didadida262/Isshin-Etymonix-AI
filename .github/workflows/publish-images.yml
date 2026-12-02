@@ -1,0 +1,55 @@
+# push 到 main 后：构建镜像并推到阿里云 ACR
+# 需在 GitHub repo Settings → Secrets 配置：
+#   ACR_REGISTRY   例 crpi-xxxx.cn-hangzhou.personal.cr.aliyuncs.com（访问凭证页域名）
+#   ACR_NAMESPACE  例 etymonix
+#   ACR_USERNAME   阿里云账号（访问凭证页展示的用户名）
+#   ACR_PASSWORD   ACR 固定密码（不是控制台登录密码）
+name: Publish images to ACR
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to ACR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ secrets.ACR_REGISTRY }}
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Set image names / tags
+        id: meta
+        run: |
+          REGISTRY="${{ secrets.ACR_REGISTRY }}/${{ secrets.ACR_NAMESPACE }}"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          echo "registry=${REGISTRY}" >> "$GITHUB_OUTPUT"
+          echo "sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Build & push api
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.registry }}/etymonix-api:${{ steps.meta.outputs.sha }}
+            ${{ steps.meta.outputs.registry }}/etymonix-api:latest
+
+      - name: Build & push web
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./deploy/Dockerfile.web
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.registry }}/etymonix-web:${{ steps.meta.outputs.sha }}
+            ${{ steps.meta.outputs.registry }}/etymonix-web:latest

@@ -37,18 +37,18 @@ Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
 
 ### Deploy (Aliyun)
 
-Server layout: `/opt/etymonix/{backend,frontend,deploy}`.
-
-Nginx 配置在 `deploy/nginx.conf`，前端镜像由 `deploy/Dockerfile.web` 构建（context 为仓库根目录）。
+**当前（推荐）**：服务器上有源码时直接构建（ACR 个人版 `crpi-…` 域名曾出现 NXDOMAIN，推镜像暂不可用时用这套）：
 
 ```bash
-cd deploy
-cp .env.example .env   # set SECRET_KEY / POSTGRES_PASSWORD
+cd /opt/etymonix/deploy
+cp .env.example .env   # 设置 SECRET_KEY / POSTGRES_PASSWORD / CORS_ORIGINS
 docker compose up -d --build
 ```
 
-- Site: `http://<公网IP>/`（Nginx + 前端静态）
-- API via Nginx: `http://<公网IP>/api/...`
+**目标（ACR 域名恢复后）**：本地 `./deploy/build-push.sh` 或 GitHub Actions 推镜像 → 服务器 `docker compose pull && up -d`。仓库与脚本已就绪（`etymonix/etymonix-api`、`etymonix/etymonix-web`）。
+
+- Site: `https://mileswang262.com` / `http://<公网IP>/`
+- API via Nginx: `/api/...`
 - API debug on server only: `http://127.0.0.1:8000`
 
 ## Auth API (Phase 1)

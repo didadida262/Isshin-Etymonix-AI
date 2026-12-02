@@ -1,0 +1,14 @@
+# 应急：在有源码的机器上本地 build（不走镜像仓库）
+# 用法：docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    image: ${IMAGE_REGISTRY:-etymonix}/etymonix-api:${IMAGE_TAG:-local}
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    image: ${IMAGE_REGISTRY:-etymonix}/etymonix-web:${IMAGE_TAG:-local}
