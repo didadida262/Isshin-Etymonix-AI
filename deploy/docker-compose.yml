@@ -36,7 +36,7 @@ services:
       ACCESS_TOKEN_EXPIRE_MINUTES: 30
       REFRESH_TOKEN_EXPIRE_DAYS: 14
       DATABASE_URL: postgresql+psycopg://etymonix:${POSTGRES_PASSWORD:-etymonix}@postgres:5432/etymonix
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://47.98.156.56,https://mileswang262.com,https://www.mileswang262.com}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://47.98.156.56,https://isshin-kai.com,https://www.isshin-kai.com}
     ports:
       - "127.0.0.1:8000:8000"
     command: >

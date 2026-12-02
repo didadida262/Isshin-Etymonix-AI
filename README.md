@@ -56,7 +56,7 @@ Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
 
 **目标（ACR 域名恢复后）**：本地 `./deploy/build-push.sh` 或 GitHub Actions 推镜像 → 服务器 `docker compose pull && up -d`。仓库与脚本已就绪（`etymonix/etymonix-api`、`etymonix/etymonix-web`）。
 
-- Site: `https://mileswang262.com` / `http://<公网IP>/`
+- Site: `https://isshin-kai.com` / `http://<公网IP>/`
 - API via Nginx: `/api/...`
 - API debug on server only: `http://127.0.0.1:8000`
 
