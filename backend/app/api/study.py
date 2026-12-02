@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -56,13 +56,14 @@ def end_round(
     )
 
 
-@router.delete("/rounds/{round_id}", status_code=204)
+@router.delete("/rounds/{round_id}", status_code=204, response_class=Response)
 def abandon_round(
     round_id: UUID,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
-) -> None:
+) -> Response:
     study_service.abandon_round(db, user_id=user.id, round_id=round_id)
+    return Response(status_code=204)
 
 
 @router.get("/rounds/{round_id}/answers", response_model=AnswerListOut)
