@@ -7,7 +7,7 @@ function authHeaders(accessToken: string): HeadersInit {
   };
 }
 
-export interface StudySessionDto {
+export interface StudyRoundDto {
   id: string;
   unit_id: number;
   max_rounds: number;
@@ -15,34 +15,62 @@ export interface StudySessionDto {
   wrong_count: number;
   started_at: string;
   ended_at: string | null;
+  answer_count?: number;
 }
 
-export async function createStudySession(
+export interface RoundListDto {
+  items: StudyRoundDto[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface AnswerLogDto {
+  id: string;
+  round_id: string;
+  unit_id: number;
+  round_no: number;
+  word: string;
+  definition: string;
+  root: string;
+  root_meaning: string;
+  user_explanation: string;
+  verdict: string;
+  feedback: string;
+  created_at: string;
+}
+
+export interface AnswerListDto {
+  items: AnswerLogDto[];
+  total: number;
+}
+
+export async function createStudyRound(
   accessToken: string,
   unitId: number,
   maxRounds = 5
-): Promise<StudySessionDto | null> {
+): Promise<StudyRoundDto | null> {
   try {
-    const res = await fetch(`${API_BASE}/sessions`, {
+    const res = await fetch(`${API_BASE}/rounds`, {
       method: 'POST',
       headers: authHeaders(accessToken),
       body: JSON.stringify({ unit_id: unitId, max_rounds: maxRounds }),
     });
     if (!res.ok) return null;
-    return (await res.json()) as StudySessionDto;
+    return (await res.json()) as StudyRoundDto;
   } catch {
     return null;
   }
 }
 
-export async function endStudySession(
+export async function endStudyRound(
   accessToken: string,
-  sessionId: string,
+  roundId: string,
   correctCount: number,
   wrongCount: number
-): Promise<StudySessionDto | null> {
+): Promise<StudyRoundDto | null> {
   try {
-    const res = await fetch(`${API_BASE}/sessions/${sessionId}`, {
+    const res = await fetch(`${API_BASE}/rounds/${roundId}`, {
       method: 'PATCH',
       headers: authHeaders(accessToken),
       body: JSON.stringify({
@@ -51,7 +79,7 @@ export async function endStudySession(
       }),
     });
     if (!res.ok) return null;
-    return (await res.json()) as StudySessionDto;
+    return (await res.json()) as StudyRoundDto;
   } catch {
     return null;
   }
@@ -60,11 +88,13 @@ export async function endStudySession(
 export async function recordAnswer(
   accessToken: string,
   payload: {
-    sessionId: string;
+    roundId: string;
     unitId: number;
     roundNo: number;
     word: string;
+    definition: string;
     root: string;
+    rootMeaning: string;
     userExplanation: string;
     verdict: string;
     feedback: string;
@@ -75,11 +105,13 @@ export async function recordAnswer(
       method: 'POST',
       headers: authHeaders(accessToken),
       body: JSON.stringify({
-        session_id: payload.sessionId,
+        round_id: payload.roundId,
         unit_id: payload.unitId,
         round_no: payload.roundNo,
         word: payload.word,
+        definition: payload.definition,
         root: payload.root,
+        root_meaning: payload.rootMeaning,
         user_explanation: payload.userExplanation,
         verdict: payload.verdict,
         feedback: payload.feedback,
@@ -88,5 +120,38 @@ export async function recordAnswer(
     return res.ok;
   } catch {
     return false;
+  }
+}
+
+export async function fetchRounds(
+  accessToken: string,
+  opts?: { limit?: number; offset?: number }
+): Promise<RoundListDto | null> {
+  const limit = opts?.limit ?? 50;
+  const offset = opts?.offset ?? 0;
+  try {
+    const res = await fetch(
+      `${API_BASE}/rounds?limit=${limit}&offset=${offset}`,
+      { headers: authHeaders(accessToken) }
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as RoundListDto;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchRoundAnswers(
+  accessToken: string,
+  roundId: string
+): Promise<AnswerListDto | null> {
+  try {
+    const res = await fetch(`${API_BASE}/rounds/${roundId}/answers`, {
+      headers: authHeaders(accessToken),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as AnswerListDto;
+  } catch {
+    return null;
   }
 }

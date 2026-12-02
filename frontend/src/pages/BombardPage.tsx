@@ -24,7 +24,7 @@ import {
 import { cn } from '../lib/cn';
 import { loadUnitData, type RootGroup, type WordItem } from '../lib/loadUnitData';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
-import { createStudySession, endStudySession } from '../lib/studyApi';
+import { createStudyRound, endStudyRound } from '../lib/studyApi';
 
 /* ── 卡牌：竖版 2:3，卡背参考图二 ── */
 const CARD_ASPECT = 'aspect-[2/3]';
@@ -385,12 +385,12 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
         setFlipped({});
         const ended = game.completeSession();
         void (async () => {
-          if (!ended.serverSessionId) return;
+          if (!ended.serverRoundId) return;
           const token = await getAccessToken();
           if (!token) return;
-          await endStudySession(
+          await endStudyRound(
             token,
-            ended.serverSessionId,
+            ended.serverRoundId,
             ended.correct,
             ended.wrong
           );
@@ -481,11 +481,11 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       roundRef.current = 0;
       const token = await getAccessToken();
       const server = token
-        ? await createStudySession(token, unitId, MAX_ROUNDS)
+        ? await createStudyRound(token, unitId, MAX_ROUNDS)
         : null;
       game.startSession({
         unitId,
-        serverSessionId: server?.id ?? null,
+        serverRoundId: server?.id ?? null,
       });
       setRunning(true);
       nextRound(null);

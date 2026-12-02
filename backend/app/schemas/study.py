@@ -6,17 +6,17 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 
-class SessionCreate(BaseModel):
+class RoundCreate(BaseModel):
     unit_id: int = Field(ge=1)
     max_rounds: int = Field(default=5, ge=1, le=50)
 
 
-class SessionEnd(BaseModel):
+class RoundEnd(BaseModel):
     correct_count: int = Field(ge=0)
     wrong_count: int = Field(ge=0)
 
 
-class SessionOut(BaseModel):
+class RoundOut(BaseModel):
     id: UUID
     unit_id: int
     max_rounds: int
@@ -24,16 +24,26 @@ class SessionOut(BaseModel):
     wrong_count: int
     started_at: datetime
     ended_at: datetime | None
+    answer_count: int = 0
 
     model_config = {"from_attributes": True}
 
 
+class RoundListOut(BaseModel):
+    items: list[RoundOut]
+    total: int
+    limit: int
+    offset: int
+
+
 class AnswerCreate(BaseModel):
-    session_id: UUID
+    round_id: UUID
     unit_id: int = Field(ge=1)
     round_no: int = Field(ge=1)
     word: str = Field(min_length=1, max_length=128)
+    definition: str = ""
     root: str = Field(min_length=1, max_length=128)
+    root_meaning: str = ""
     user_explanation: str = Field(min_length=1)
     verdict: str = Field(min_length=1, max_length=16)
     feedback: str = ""
@@ -41,11 +51,14 @@ class AnswerCreate(BaseModel):
 
 class AnswerOut(BaseModel):
     id: UUID
-    session_id: UUID
+    round_id: UUID
     unit_id: int
     round_no: int
     word: str
+    definition: str
     root: str
+    root_meaning: str
+    user_explanation: str
     verdict: str
     feedback: str
     created_at: datetime
@@ -53,10 +66,15 @@ class AnswerOut(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class AnswerListOut(BaseModel):
+    items: list[AnswerOut]
+    total: int
+
+
 class StatsSummary(BaseModel):
     total_answers: int
     correct_answers: int
     wrong_answers: int
     accuracy: float
-    sessions_completed: int
-    recent_sessions: list[SessionOut]
+    rounds_completed: int
+    recent_rounds: list[RoundOut]

@@ -8,42 +8,57 @@ from sqlalchemy.orm import Session
 from app.repositories import study_repo
 from app.schemas.study import (
     AnswerCreate,
+    AnswerListOut,
     AnswerOut,
-    SessionCreate,
-    SessionEnd,
-    SessionOut,
+    RoundCreate,
+    RoundEnd,
+    RoundListOut,
+    RoundOut,
     StatsSummary,
 )
 
 
-def start_session(db: Session, *, user_id: UUID, body: SessionCreate) -> SessionOut:
-    row = study_repo.create_session(
+def _round_out(row, answer_count: int = 0) -> RoundOut:
+    return RoundOut(
+        id=row.id,
+        unit_id=row.unit_id,
+        max_rounds=row.max_rounds,
+        correct_count=row.correct_count,
+        wrong_count=row.wrong_count,
+        started_at=row.started_at,
+        ended_at=row.ended_at,
+        answer_count=answer_count,
+    )
+
+
+def start_round(db: Session, *, user_id: UUID, body: RoundCreate) -> RoundOut:
+    row = study_repo.create_round(
         db, user_id=user_id, unit_id=body.unit_id, max_rounds=body.max_rounds
     )
-    return SessionOut.model_validate(row)
+    return _round_out(row, answer_count=0)
 
 
-def finish_session(
-    db: Session, *, user_id: UUID, session_id: UUID, body: SessionEnd
-) -> SessionOut:
-    row = study_repo.get_session_for_user(db, session_id=session_id, user_id=user_id)
+def finish_round(
+    db: Session, *, user_id: UUID, round_id: UUID, body: RoundEnd
+) -> RoundOut:
+    row = study_repo.get_round_for_user(db, round_id=round_id, user_id=user_id)
     if row is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found")
-    row = study_repo.end_session(
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Round not found")
+    row = study_repo.end_round(
         db,
-        session=row,
+        round_=row,
         correct_count=body.correct_count,
         wrong_count=body.wrong_count,
     )
-    return SessionOut.model_validate(row)
+    return _round_out(row)
 
 
 def record_answer(db: Session, *, user_id: UUID, body: AnswerCreate) -> AnswerOut:
-    session = study_repo.get_session_for_user(
-        db, session_id=body.session_id, user_id=user_id
+    round_ = study_repo.get_round_for_user(
+        db, round_id=body.round_id, user_id=user_id
     )
-    if session is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found")
+    if round_ is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Round not found")
     verdict = body.verdict.strip()
     if "正确" in verdict and "错误" not in verdict:
         verdict = "正确"
@@ -57,16 +72,48 @@ def record_answer(db: Session, *, user_id: UUID, body: AnswerCreate) -> AnswerOu
     row = study_repo.create_answer(
         db,
         user_id=user_id,
-        session_id=body.session_id,
+        round_id=body.round_id,
         unit_id=body.unit_id,
         round_no=body.round_no,
         word=body.word.strip(),
+        definition=body.definition.strip(),
         root=body.root.strip(),
+        root_meaning=body.root_meaning.strip(),
         user_explanation=body.user_explanation.strip(),
         verdict=verdict,
         feedback=body.feedback.strip(),
     )
     return AnswerOut.model_validate(row)
+
+
+def list_rounds(
+    db: Session, *, user_id: UUID, limit: int = 50, offset: int = 0
+) -> RoundListOut:
+    limit = max(1, min(limit, 100))
+    offset = max(0, offset)
+    rows, total = study_repo.list_rounds_for_user(
+        db, user_id=user_id, limit=limit, offset=offset
+    )
+    return RoundListOut(
+        items=[_round_out(r, answer_count=count) for r, count in rows],
+        total=total,
+        limit=limit,
+        offset=offset,
+    )
+
+
+def list_round_answers(
+    db: Session, *, user_id: UUID, round_id: UUID
+) -> AnswerListOut:
+    rows = study_repo.list_answers_for_round(
+        db, user_id=user_id, round_id=round_id
+    )
+    if rows is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Round not found")
+    return AnswerListOut(
+        items=[AnswerOut.model_validate(r) for r in rows],
+        total=len(rows),
+    )
 
 
 def summary(db: Session, *, user_id: UUID) -> StatsSummary:
@@ -76,8 +123,6 @@ def summary(db: Session, *, user_id: UUID) -> StatsSummary:
         correct_answers=data["correct_answers"],
         wrong_answers=data["wrong_answers"],
         accuracy=data["accuracy"],
-        sessions_completed=data["sessions_completed"],
-        recent_sessions=[
-            SessionOut.model_validate(s) for s in data["recent_sessions"]
-        ],
+        rounds_completed=data["rounds_completed"],
+        recent_rounds=[_round_out(s) for s in data["recent_rounds"]],
     )

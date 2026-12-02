@@ -7,69 +7,73 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models.answer_record import AnswerRecord
-from app.models.study_session import StudySession
+from app.models.study_round import StudyRound
 
 
-def create_session(
+def create_round(
     db: Session,
     *,
     user_id: UUID,
     unit_id: int,
     max_rounds: int,
-) -> StudySession:
-    row = StudySession(user_id=user_id, unit_id=unit_id, max_rounds=max_rounds)
+) -> StudyRound:
+    row = StudyRound(user_id=user_id, unit_id=unit_id, max_rounds=max_rounds)
     db.add(row)
     db.commit()
     db.refresh(row)
     return row
 
 
-def get_session_for_user(
-    db: Session, *, session_id: UUID, user_id: UUID
-) -> StudySession | None:
+def get_round_for_user(
+    db: Session, *, round_id: UUID, user_id: UUID
+) -> StudyRound | None:
     return db.scalar(
-        select(StudySession).where(
-            StudySession.id == session_id, StudySession.user_id == user_id
+        select(StudyRound).where(
+            StudyRound.id == round_id, StudyRound.user_id == user_id
         )
     )
 
 
-def end_session(
+def end_round(
     db: Session,
     *,
-    session: StudySession,
+    round_: StudyRound,
     correct_count: int,
     wrong_count: int,
-) -> StudySession:
-    session.correct_count = correct_count
-    session.wrong_count = wrong_count
-    session.ended_at = datetime.now(timezone.utc)
-    db.add(session)
+) -> StudyRound:
+    round_.correct_count = correct_count
+    round_.wrong_count = wrong_count
+    round_.ended_at = datetime.now(timezone.utc)
+    db.add(round_)
     db.commit()
-    db.refresh(session)
-    return session
+    db.refresh(round_)
+    return round_
 
 
 def create_answer(
     db: Session,
     *,
     user_id: UUID,
-    session_id: UUID,
+    round_id: UUID,
     unit_id: int,
     round_no: int,
     word: str,
+    definition: str,
     root: str,
+    root_meaning: str,
     user_explanation: str,
     verdict: str,
     feedback: str,
 ) -> AnswerRecord:
     row = AnswerRecord(
         user_id=user_id,
-        session_id=session_id,
+        round_id=round_id,
         unit_id=unit_id,
         round_no=round_no,
         word=word,
+        definition=definition,
         root=root,
+        root_meaning=root_meaning,
         user_explanation=user_explanation,
         verdict=verdict,
         feedback=feedback,
@@ -78,6 +82,65 @@ def create_answer(
     db.commit()
     db.refresh(row)
     return row
+
+
+def list_rounds_for_user(
+    db: Session,
+    *,
+    user_id: UUID,
+    limit: int = 50,
+    offset: int = 0,
+) -> tuple[list[tuple[StudyRound, int]], int]:
+    total = (
+        db.scalar(
+            select(func.count())
+            .select_from(StudyRound)
+            .where(StudyRound.user_id == user_id)
+        )
+        or 0
+    )
+    answer_count_sq = (
+        select(
+            AnswerRecord.round_id.label("round_id"),
+            func.count().label("answer_count"),
+        )
+        .group_by(AnswerRecord.round_id)
+        .subquery()
+    )
+    rows = list(
+        db.execute(
+            select(StudyRound, func.coalesce(answer_count_sq.c.answer_count, 0))
+            .outerjoin(
+                answer_count_sq, StudyRound.id == answer_count_sq.c.round_id
+            )
+            .where(StudyRound.user_id == user_id)
+            .order_by(StudyRound.started_at.desc())
+            .offset(offset)
+            .limit(limit)
+        ).all()
+    )
+    return [(row[0], int(row[1] or 0)) for row in rows], total
+
+
+def list_answers_for_round(
+    db: Session,
+    *,
+    user_id: UUID,
+    round_id: UUID,
+) -> list[AnswerRecord] | None:
+    round_ = get_round_for_user(db, round_id=round_id, user_id=user_id)
+    if round_ is None:
+        return None
+    return list(
+        db.scalars(
+            select(AnswerRecord)
+            .where(
+                AnswerRecord.round_id == round_id,
+                AnswerRecord.user_id == user_id,
+            )
+            .order_by(AnswerRecord.round_no.asc(), AnswerRecord.created_at.asc())
+        ).all()
+    )
 
 
 def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict:
@@ -92,18 +155,16 @@ def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict
         .where(AnswerRecord.user_id == user_id, AnswerRecord.verdict == "正确")
     ) or 0
     wrong = total - correct
-    sessions_completed = db.scalar(
+    rounds_completed = db.scalar(
         select(func.count())
-        .select_from(StudySession)
-        .where(
-            StudySession.user_id == user_id, StudySession.ended_at.is_not(None)
-        )
+        .select_from(StudyRound)
+        .where(StudyRound.user_id == user_id, StudyRound.ended_at.is_not(None))
     ) or 0
     recent = list(
         db.scalars(
-            select(StudySession)
-            .where(StudySession.user_id == user_id)
-            .order_by(StudySession.started_at.desc())
+            select(StudyRound)
+            .where(StudyRound.user_id == user_id)
+            .order_by(StudyRound.started_at.desc())
             .limit(recent_limit)
         ).all()
     )
@@ -113,6 +174,6 @@ def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict
         "correct_answers": correct,
         "wrong_answers": wrong,
         "accuracy": round(accuracy, 4),
-        "sessions_completed": sessions_completed,
-        "recent_sessions": recent,
+        "rounds_completed": rounds_completed,
+        "recent_rounds": recent,
     }

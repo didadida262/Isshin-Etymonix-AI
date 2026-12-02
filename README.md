@@ -83,7 +83,9 @@ Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
 | POST | `/api/judge` | Sync grading |
 | POST | `/api/judge/stream` | SSE grading |
 | GET | `/api/models` | Proxy upstream model list |
-| POST | `/api/sessions` | Start study session |
-| PATCH | `/api/sessions/{id}` | End session + scores |
-| POST | `/api/answers` | Persist one answer |
-| GET | `/api/stats/summary` | Accuracy / recent sessions |
+| POST | `/api/rounds` | Start a study round |
+| GET | `/api/rounds` | List rounds for current user (`limit`/`offset`) |
+| PATCH | `/api/rounds/{id}` | End round + scores |
+| GET | `/api/rounds/{id}/answers` | Answers in a round (ordered by `round_no`) |
+| POST | `/api/answers` | Persist one answer (`round_id` + word/root/explanation/verdict/feedback) |
+| GET | `/api/stats/summary` | Accuracy / recent rounds |

@@ -1,0 +1,426 @@
+import {
+  faChevronLeft,
+  faChevronRight,
+  faClockRotateLeft,
+  faSpinner,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useAppLanguage } from '../context/AppLanguageContext';
+import { useAuth } from '../context/AuthContext';
+import { cn } from '../lib/cn';
+import {
+  fetchRoundAnswers,
+  fetchRounds,
+  type AnswerLogDto,
+  type StudyRoundDto,
+} from '../lib/studyApi';
+
+interface StudyLogModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+const COPY = {
+  zh: {
+    title: '作答日志',
+    detailTitle: '本轮详情',
+    empty: '还没有练习轮次。开始一轮轰炸测试后会出现在这里。',
+    emptyAnswers: '这一轮还没有答词记录。',
+    loadFailed: '加载失败，请稍后重试。',
+    loading: '加载中…',
+    unit: (n: number) => `Unit ${n}`,
+    roundNo: (n: number) => `第 ${n} 题`,
+    answers: (n: number) => `${n} 题`,
+    score: (c: number, w: number) => `${c} 对 / ${w} 错`,
+    inProgress: '进行中',
+    finished: '已结束',
+    word: '单词',
+    root: '词根',
+    yourAnswer: '你的回答',
+    feedback: '评语',
+    definition: '标准释义',
+    correct: '正确',
+    wrong: '错误',
+    close: '关闭',
+    back: '返回列表',
+    loadMore: '加载更多',
+  },
+  en: {
+    title: 'Answer log',
+    detailTitle: 'Round detail',
+    empty: 'No practice rounds yet. They appear after a bombard round.',
+    emptyAnswers: 'No answers in this round yet.',
+    loadFailed: 'Failed to load. Please try again.',
+    loading: 'Loading…',
+    unit: (n: number) => `Unit ${n}`,
+    roundNo: (n: number) => `Q${n}`,
+    answers: (n: number) => `${n} answers`,
+    score: (c: number, w: number) => `${c} correct / ${w} wrong`,
+    inProgress: 'In progress',
+    finished: 'Finished',
+    word: 'Word',
+    root: 'Root',
+    yourAnswer: 'Your answer',
+    feedback: 'Feedback',
+    definition: 'Definition',
+    correct: 'Correct',
+    wrong: 'Wrong',
+    close: 'Close',
+    back: 'Back',
+    loadMore: 'Load more',
+  },
+} as const;
+
+function formatTime(iso: string, lang: 'zh' | 'en'): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+function RoundRow({
+  item,
+  lang,
+  onOpen,
+}: {
+  item: StudyRoundDto;
+  lang: 'zh' | 'en';
+  onOpen: () => void;
+}) {
+  const t = COPY[lang];
+  const done = !!item.ended_at;
+  const answerCount = item.answer_count ?? 0;
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-left transition-colors hover:border-cyan-500/25 hover:bg-white/[0.05]"
+    >
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+          <span>{formatTime(item.started_at, lang)}</span>
+          <span>·</span>
+          <span>{t.unit(item.unit_id)}</span>
+          <span
+            className={cn(
+              'rounded-md border px-1.5 py-0.5 text-[10px] font-medium',
+              done
+                ? 'border-white/10 bg-white/[0.04] text-zinc-400'
+                : 'border-amber-500/35 bg-amber-500/10 text-amber-300'
+            )}
+          >
+            {done ? t.finished : t.inProgress}
+          </span>
+        </div>
+        <p className="mt-1.5 text-sm text-zinc-200">
+          {t.score(item.correct_count, item.wrong_count)}
+          <span className="mx-1.5 text-zinc-600">·</span>
+          <span className="text-zinc-400">{t.answers(answerCount)}</span>
+        </p>
+      </div>
+      <FontAwesomeIcon
+        icon={faChevronRight}
+        className="h-3.5 w-3.5 shrink-0 text-zinc-500"
+      />
+    </button>
+  );
+}
+
+function AnswerCard({ item, lang }: { item: AnswerLogDto; lang: 'zh' | 'en' }) {
+  const t = COPY[lang];
+  const ok = item.verdict.includes('正确');
+
+  return (
+    <article className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+      <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+        <span>{t.roundNo(item.round_no)}</span>
+        <span>·</span>
+        <span>{formatTime(item.created_at, lang)}</span>
+        <span
+          className={cn(
+            'ml-auto rounded-md border px-1.5 py-0.5 text-[10px] font-medium',
+            ok
+              ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
+              : 'border-red-500/35 bg-red-500/10 text-red-300'
+          )}
+        >
+          {ok ? t.correct : t.wrong}
+        </span>
+      </div>
+
+      <h3 className="mt-2 font-display text-base font-semibold text-cyan-50">
+        {item.word}
+      </h3>
+      <p className="mt-0.5 text-xs text-zinc-400">
+        {t.root}: <span className="text-cyan-300/90">{item.root}</span>
+        {item.root_meaning ? ` · ${item.root_meaning}` : ''}
+      </p>
+      {item.definition ? (
+        <p className="mt-2 text-xs leading-relaxed text-zinc-500">
+          <span className="text-zinc-600">{t.definition}: </span>
+          {item.definition}
+        </p>
+      ) : null}
+
+      <div className="mt-3 space-y-2 border-t border-white/[0.06] pt-3">
+        <div>
+          <p className="text-[10px] uppercase tracking-wide text-zinc-600">
+            {t.yourAnswer}
+          </p>
+          <p className="mt-0.5 whitespace-pre-wrap text-sm text-zinc-200">
+            {item.user_explanation}
+          </p>
+        </div>
+        {item.feedback ? (
+          <div>
+            <p className="text-[10px] uppercase tracking-wide text-zinc-600">
+              {t.feedback}
+            </p>
+            <p className="mt-0.5 whitespace-pre-wrap text-sm text-zinc-300">
+              {item.feedback}
+            </p>
+          </div>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
+  const { lang } = useAppLanguage();
+  const t = COPY[lang];
+  const { getAccessToken } = useAuth();
+  const [rounds, setRounds] = useState<StudyRoundDto[]>([]);
+  const [total, setTotal] = useState(0);
+  const [selected, setSelected] = useState<StudyRoundDto | null>(null);
+  const [answers, setAnswers] = useState<AnswerLogDto[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadingDetail, setLoadingDetail] = useState(false);
+  const [error, setError] = useState('');
+
+  const loadRounds = useCallback(
+    async (offset: number, append: boolean) => {
+      if (append) setLoadingMore(true);
+      else setLoading(true);
+      setError('');
+      try {
+        const token = await getAccessToken();
+        if (!token) {
+          setError(t.loadFailed);
+          return;
+        }
+        const data = await fetchRounds(token, { limit: 20, offset });
+        if (!data) {
+          setError(t.loadFailed);
+          return;
+        }
+        setTotal(data.total);
+        setRounds((prev) => (append ? [...prev, ...data.items] : data.items));
+      } finally {
+        setLoading(false);
+        setLoadingMore(false);
+      }
+    },
+    [getAccessToken, t.loadFailed]
+  );
+
+  const openRound = useCallback(
+    async (round: StudyRoundDto) => {
+      setSelected(round);
+      setAnswers([]);
+      setLoadingDetail(true);
+      setError('');
+      try {
+        const token = await getAccessToken();
+        if (!token) {
+          setError(t.loadFailed);
+          return;
+        }
+        const data = await fetchRoundAnswers(token, round.id);
+        if (!data) {
+          setError(t.loadFailed);
+          return;
+        }
+        setAnswers(data.items);
+      } finally {
+        setLoadingDetail(false);
+      }
+    },
+    [getAccessToken, t.loadFailed]
+  );
+
+  const backToList = useCallback(() => {
+    setSelected(null);
+    setAnswers([]);
+    setError('');
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    setSelected(null);
+    setAnswers([]);
+    void loadRounds(0, false);
+  }, [open, loadRounds]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (selected) backToList();
+      else onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose, selected, backToList]);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
+  const hasMore = rounds.length < total;
+  const inDetail = !!selected;
+
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] sm:p-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal
+            aria-label={inDetail ? t.detailTitle : t.title}
+            className="flex max-h-[min(88vh,800px)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl shadow-black/50"
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.18 }}
+          >
+            <header className="flex items-center gap-2 border-b border-white/[0.08] px-4 py-3">
+              {inDetail ? (
+                <button
+                  type="button"
+                  onClick={backToList}
+                  aria-label={t.back}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200"
+                >
+                  <FontAwesomeIcon icon={faChevronLeft} className="h-3.5 w-3.5" />
+                </button>
+              ) : (
+                <FontAwesomeIcon
+                  icon={faClockRotateLeft}
+                  className="h-4 w-4 text-cyan-400"
+                />
+              )}
+              <h2 className="flex-1 font-display text-sm font-semibold text-white">
+                {inDetail ? t.detailTitle : t.title}
+                {!inDetail && total > 0 ? (
+                  <span className="ml-2 text-xs font-normal text-zinc-500">
+                    ({total})
+                  </span>
+                ) : null}
+                {inDetail && selected ? (
+                  <span className="ml-2 text-xs font-normal text-zinc-500">
+                    {t.unit(selected.unit_id)} ·{' '}
+                    {t.score(selected.correct_count, selected.wrong_count)}
+                  </span>
+                ) : null}
+              </h2>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t.close}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200"
+              >
+                <FontAwesomeIcon icon={faXmark} className="h-3.5 w-3.5" />
+              </button>
+            </header>
+
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+              {inDetail ? (
+                loadingDetail ? (
+                  <div className="flex items-center justify-center gap-2 py-16 text-sm text-zinc-400">
+                    <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4" />
+                    {t.loading}
+                  </div>
+                ) : error ? (
+                  <p className="py-12 text-center text-sm text-red-300/90">{error}</p>
+                ) : answers.length === 0 ? (
+                  <p className="py-12 text-center text-sm text-zinc-500">
+                    {t.emptyAnswers}
+                  </p>
+                ) : (
+                  <div className="space-y-3">
+                    {answers.map((item) => (
+                      <AnswerCard key={item.id} item={item} lang={lang} />
+                    ))}
+                  </div>
+                )
+              ) : loading ? (
+                <div className="flex items-center justify-center gap-2 py-16 text-sm text-zinc-400">
+                  <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4" />
+                  {t.loading}
+                </div>
+              ) : error ? (
+                <p className="py-12 text-center text-sm text-red-300/90">{error}</p>
+              ) : rounds.length === 0 ? (
+                <p className="py-12 text-center text-sm text-zinc-500">{t.empty}</p>
+              ) : (
+                <div className="space-y-3">
+                  {rounds.map((item) => (
+                    <RoundRow
+                      key={item.id}
+                      item={item}
+                      lang={lang}
+                      onOpen={() => void openRound(item)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {!inDetail && hasMore && !loading && !error ? (
+              <div className="border-t border-white/[0.08] p-3">
+                <button
+                  type="button"
+                  disabled={loadingMore}
+                  onClick={() => void loadRounds(rounds.length, true)}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-white/[0.07] disabled:opacity-60"
+                >
+                  {loadingMore ? (
+                    <FontAwesomeIcon icon={faSpinner} spin className="h-3.5 w-3.5" />
+                  ) : null}
+                  {t.loadMore}
+                </button>
+              </div>
+            ) : null}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+}

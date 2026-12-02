@@ -10,8 +10,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 
 
-class StudySession(Base):
-    __tablename__ = "study_sessions"
+class StudyRound(Base):
+    __tablename__ = "study_rounds"
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
@@ -34,5 +34,5 @@ class StudySession(Base):
     )
 
     answers = relationship(
-        "AnswerRecord", back_populates="session", cascade="all, delete-orphan"
+        "AnswerRecord", back_populates="round", cascade="all, delete-orphan"
     )

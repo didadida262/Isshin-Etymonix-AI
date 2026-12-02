@@ -355,13 +355,15 @@ export function ChatPanel() {
               });
             }
           );
-          if (game.serverSessionId && game.unitId != null) {
+          if (game.serverRoundId && game.unitId != null) {
             void recordAnswer(accessToken, {
-              sessionId: game.serverSessionId,
+              roundId: game.serverRoundId,
               unitId: game.unitId,
               roundNo: game.round || 1,
               word: card.word,
+              definition: card.definition,
               root: card.root,
+              rootMeaning: card.rootMeaning,
               userExplanation: text,
               verdict: result.verdict,
               feedback: result.feedback,

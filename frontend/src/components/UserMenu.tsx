@@ -1,4 +1,5 @@
 import {
+  faClockRotateLeft,
   faRightFromBracket,
   faSpinner,
   faUser,
@@ -9,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/cn';
+import { StudyLogModal } from './StudyLogModal';
 
 interface UserMenuProps {
   className?: string;
@@ -21,6 +23,7 @@ const TRANSLATIONS = {
     registered: '注册时间',
     lastLogin: '上次登录',
     signOut: '退出登录',
+    studyLog: '作答日志',
     menuLabel: '用户菜单',
   },
   en: {
@@ -29,6 +32,7 @@ const TRANSLATIONS = {
     registered: 'Registered',
     lastLogin: 'Last sign-in',
     signOut: 'Sign out',
+    studyLog: 'Answer log',
     menuLabel: 'User menu',
   },
 } as const;
@@ -85,6 +89,7 @@ export function UserMenu({ className = '' }: UserMenuProps) {
   const { lang } = useAppLanguage();
   const t = TRANSLATIONS[lang];
   const [open, setOpen] = useState(false);
+  const [logOpen, setLogOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -177,9 +182,21 @@ export function UserMenu({ className = '' }: UserMenuProps) {
 
             <button
               type="button"
+              onClick={() => {
+                setLogOpen(true);
+                setOpen(false);
+              }}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-500/25 bg-cyan-500/10 px-3 py-2 text-sm text-cyan-200 transition-colors hover:border-cyan-500/40 hover:bg-cyan-500/15"
+            >
+              <FontAwesomeIcon icon={faClockRotateLeft} className="h-3.5 w-3.5" />
+              {t.studyLog}
+            </button>
+
+            <button
+              type="button"
               onClick={() => void handleSignOut()}
               disabled={signingOut}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-sm text-red-300 transition-colors hover:border-red-500/40 hover:bg-red-500/15 disabled:opacity-60"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-sm text-red-300 transition-colors hover:border-red-500/40 hover:bg-red-500/15 disabled:opacity-60"
             >
               <FontAwesomeIcon
                 icon={signingOut ? faSpinner : faRightFromBracket}
@@ -191,6 +208,8 @@ export function UserMenu({ className = '' }: UserMenuProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <StudyLogModal open={logOpen} onClose={() => setLogOpen(false)} />
     </div>
   );
 }

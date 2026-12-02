@@ -22,16 +22,18 @@ class AnswerRecord(Base):
         nullable=False,
         index=True,
     )
-    session_id: Mapped[uuid.UUID] = mapped_column(
+    round_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("study_sessions.id", ondelete="CASCADE"),
+        ForeignKey("study_rounds.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
     unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
     round_no: Mapped[int] = mapped_column(Integer, nullable=False)
     word: Mapped[str] = mapped_column(String(128), nullable=False)
+    definition: Mapped[str] = mapped_column(Text, nullable=False, default="")
     root: Mapped[str] = mapped_column(String(128), nullable=False)
+    root_meaning: Mapped[str] = mapped_column(Text, nullable=False, default="")
     user_explanation: Mapped[str] = mapped_column(Text, nullable=False)
     verdict: Mapped[str] = mapped_column(String(16), nullable=False)
     feedback: Mapped[str] = mapped_column(Text, nullable=False, default="")
@@ -39,4 +41,4 @@ class AnswerRecord(Base):
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
 
-    session = relationship("StudySession", back_populates="answers")
+    round = relationship("StudyRound", back_populates="answers")
