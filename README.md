@@ -35,6 +35,24 @@ yarn dev
 
 Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
 
+### 词库草稿 → JSON
+
+手写稿在 `docs/resources/UniteN.txt`。脚本**只生成 JSON**（不写库）：
+
+```bash
+cd backend && source .venv/bin/activate
+python scripts/import_units_from_txt.py --dry-run   # 只解析
+python scripts/import_units_from_txt.py             # 写出 JSON
+```
+
+| 路径 | 说明 |
+|------|------|
+| `docs/resources/UniteN.txt` | 手写草稿（输入） |
+| `docs/unit-json/uniteN.json` | 生成的 JSON |
+| `backend/app/seed/uniteN.json` | seed 同步副本（随 deploy 上服务器） |
+
+部署时 `./deploy/sync-to-server.sh api` / `all` 会在服务器上按 seed **force-reseed** 词库；跳过：`SKIP_UNIT_SEED=1 ./deploy/sync-to-server.sh all`。
+
 ### Deploy (Aliyun)
 
 **当前（推荐）**：本机一键同步源码（自动排除 `node_modules` / `.venv` / `dist`），服务器 Docker 再 build：
