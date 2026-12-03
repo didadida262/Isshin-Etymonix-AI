@@ -5,8 +5,9 @@ import { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react
 import React from 'react';
 import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { SettingsButton } from '../components/SettingsButton';
-import { UserMenu } from '../components/UserMenu';
 import { SiteBrand } from '../components/SiteBrand';
+import { UnitsGridLoading } from '../components/UnitsGridLoading';
+import { UserMenu } from '../components/UserMenu';
 import { useSettingsModal } from '../context/SettingsModalContext';
 import { useAuth } from '../context/AuthContext';
 import { getAvailableRootUnits } from '../data/rootUnits';
@@ -16,11 +17,6 @@ import { cn } from '../lib/cn';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
 
 const GRID_COLS = 4;
-
-// 传递 unitId 给 BombardPage
-interface RootBombardPageProps {
-  onStartBombard: (unitId: number) => void;
-}
 
 /** 未测量前用估算值，避免首帧错位过大 */
 const FALLBACK_CELL = { w: 156, h: 134 };
@@ -85,25 +81,31 @@ export function RootBombardPage({ onStartBombard }: RootBombardPageProps) {
   
   // 动态加载可用单元（解锁状态来自后端词库）
   const [availableUnits, setAvailableUnits] = useState<RootUnit[]>([]);
+  const [unitsLoading, setUnitsLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
     void (async () => {
-      const token = await getAccessToken();
-      if (!token || !mounted) {
-        if (mounted) {
-          setAvailableUnits(
-            Array.from({ length: 30 }, (_, i) => ({
-              id: i + 1,
-              label: `Unit ${i + 1}`,
-              locked: true,
-            }))
-          );
+      setUnitsLoading(true);
+      try {
+        const token = await getAccessToken();
+        if (!token || !mounted) {
+          if (mounted) {
+            setAvailableUnits(
+              Array.from({ length: 30 }, (_, i) => ({
+                id: i + 1,
+                label: `Unit ${i + 1}`,
+                locked: true,
+              }))
+            );
+          }
+          return;
         }
-        return;
+        const units = await getAvailableRootUnits(token);
+        if (mounted) setAvailableUnits(units);
+      } finally {
+        if (mounted) setUnitsLoading(false);
       }
-      const units = await getAvailableRootUnits(token);
-      if (mounted) setAvailableUnits(units);
     })();
     return () => {
       mounted = false;
@@ -148,97 +150,121 @@ export function RootBombardPage({ onStartBombard }: RootBombardPageProps) {
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
       <AmbientBackdrop />
 
-      <header className="relative z-20 flex shrink-0 items-center justify-between border-b border-white/[0.08] bg-zinc-950/20 px-4 py-3 md:px-6 md:py-4 backdrop-blur-md">
+      <header className="relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 px-4 py-3 backdrop-blur-md md:px-6 md:py-4">
         <SiteBrand title={t.title} logoClassName="h-11 w-auto md:h-12" />
-
-        <div className="flex items-center gap-2">
-          <UserMenu />
-          <SettingsButton onClick={openSettings} />
-          <button
-            type="button"
-            onClick={toggleLang}
-            title={lang === 'zh' ? 'Switch to English' : '切换到中文'}
-            aria-label={lang === 'zh' ? `Switch to English (${t.lang})` : `切换到中文 (${t.lang})`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300"
-          >
-            <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
-          </button>
-        </div>
       </header>
 
-        <main className="relative z-10 flex min-h-0 flex-1 flex-col">
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-4 sm:py-5 md:px-6">
-          <ul
-            ref={gridRef}
-            className={cn(
-              'mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4',
-              transitionPhase === 'whiteout' && 'pointer-events-none'
-            )}
-          >
-            {availableUnits.map((unit: RootUnit, index: number) => (
-              <UnitCard
-                key={unit.id}
-                index={index}
-                cell={cellMetrics ?? FALLBACK_CELL}
-                gridCols={GRID_COLS}
-                gridRows={gridRows}
-                reduceMotion={!!reduceMotion}
-                unit={unit}
-                translations={t}
-                selected={selectedId === unit.id}
-                isTransitioning={isTransitioning}
-                transitionPhase={transitionPhase}
-                onSelect={() => {
-                  if (!unit.locked && !isTransitioning) {
-                    setSelectedId((prev) => (prev === unit.id ? null : unit.id));
-                  }
-                }}
-              />
-            ))}
-          </ul>
-        </div>
+      <div className="relative z-10 flex min-h-0 min-w-0 flex-1">
+        <aside
+          className="relative z-30 flex w-14 shrink-0 flex-col items-center border-r border-white/[0.08] bg-zinc-950/40 py-4 backdrop-blur-md md:w-16"
+          aria-label="toolbar"
+        >
+          <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
+            <UserMenu menuPlacement="right-end" />
+            <SettingsButton onClick={openSettings} />
+            <button
+              type="button"
+              onClick={toggleLang}
+              title={lang === 'zh' ? 'Switch to English' : '切换到中文'}
+              aria-label={
+                lang === 'zh'
+                  ? `Switch to English (${t.lang})`
+                  : `切换到中文 (${t.lang})`
+              }
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300"
+            >
+              <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
+            </button>
+          </div>
+        </aside>
 
-        <footer className="relative z-10 flex h-20 shrink-0 items-center justify-center border-t border-white/[0.08] bg-zinc-950/40 px-4 backdrop-blur-xl md:h-24">
-          <motion.button
-            type="button"
-            disabled={!canStart || isTransitioning}
-            onClick={handleStart}
-            whileHover={canStart && !isTransitioning ? { scale: 1.02 } : undefined}
-            whileTap={canStart && !isTransitioning ? { scale: 0.98 } : undefined}
-            className={cn(
-              'relative flex items-center justify-center gap-2 rounded-xl px-8 py-3 text-sm font-semibold tracking-wide transition-all duration-300 md:px-10 md:py-3.5',
-              canStart
-                ? 'group border border-zinc-600/90 bg-gradient-to-b from-zinc-700/95 via-zinc-900 to-black text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_24px_-12px_rgba(0,0,0,0.5)] hover:border-cyan-500/25 hover:text-cyan-50 hover:animate-lightning-rim'
-                : 'cursor-not-allowed border border-zinc-800/90 bg-zinc-900/90 text-zinc-500 shadow-none',
-              isTransitioning && 'opacity-80'
+        <main className="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-4 sm:py-5 md:px-6">
+            {unitsLoading ? (
+              <UnitsGridLoading />
+            ) : (
+              <ul
+                ref={gridRef}
+                className={cn(
+                  'mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4',
+                  transitionPhase === 'whiteout' && 'pointer-events-none'
+                )}
+              >
+                {availableUnits.map((unit: RootUnit, index: number) => (
+                  <UnitCard
+                    key={unit.id}
+                    index={index}
+                    cell={cellMetrics ?? FALLBACK_CELL}
+                    gridCols={GRID_COLS}
+                    gridRows={gridRows}
+                    reduceMotion={!!reduceMotion}
+                    unit={unit}
+                    translations={t}
+                    selected={selectedId === unit.id}
+                    isTransitioning={isTransitioning}
+                    transitionPhase={transitionPhase}
+                    onSelect={() => {
+                      if (!unit.locked && !isTransitioning) {
+                        setSelectedId((prev) =>
+                          prev === unit.id ? null : unit.id
+                        );
+                      }
+                    }}
+                  />
+                ))}
+              </ul>
             )}
-          >
-            <AnimatePresence mode="wait">
-              {isTransitioning ? (
-                <motion.div
-                  key="loading"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 10 }}
-                  className="flex items-center gap-2"
-                >
-                  <FontAwesomeIcon icon={faSpinner} className="animate-spin text-cyan-400" />
-                  <span>Loading...</span>
-                </motion.div>
-              ) : (
-                <motion.span
-                  key="text"
-                  initial={{ opacity: 0, x: 10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                >
-                  {t.startBtn}
-                </motion.span>
+          </div>
+
+          <footer className="relative z-10 flex h-20 shrink-0 items-center justify-center border-t border-white/[0.08] bg-zinc-950/40 px-4 backdrop-blur-xl md:h-24">
+            <motion.button
+              type="button"
+              disabled={!canStart || isTransitioning}
+              onClick={handleStart}
+              whileHover={
+                canStart && !isTransitioning ? { scale: 1.02 } : undefined
+              }
+              whileTap={
+                canStart && !isTransitioning ? { scale: 0.98 } : undefined
+              }
+              className={cn(
+                'relative flex items-center justify-center gap-2 rounded-xl px-8 py-3 text-sm font-semibold tracking-wide transition-all duration-300 md:px-10 md:py-3.5',
+                canStart
+                  ? 'group border border-zinc-600/90 bg-gradient-to-b from-zinc-700/95 via-zinc-900 to-black text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_24px_-12px_rgba(0,0,0,0.5)] hover:border-cyan-500/25 hover:text-cyan-50 hover:animate-lightning-rim'
+                  : 'cursor-not-allowed border border-zinc-800/90 bg-zinc-900/90 text-zinc-500 shadow-none',
+                isTransitioning && 'opacity-80'
               )}
-            </AnimatePresence>
-          </motion.button>
-        </footer>
-      </main>
+            >
+              <AnimatePresence mode="wait">
+                {isTransitioning ? (
+                  <motion.div
+                    key="loading"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 10 }}
+                    className="flex items-center gap-2"
+                  >
+                    <FontAwesomeIcon
+                      icon={faSpinner}
+                      className="animate-spin text-cyan-400"
+                    />
+                    <span>Loading...</span>
+                  </motion.div>
+                ) : (
+                  <motion.span
+                    key="text"
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                  >
+                    {t.startBtn}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
+          </footer>
+        </main>
+      </div>
 
       <AnimatePresence>
         {(transitionPhase === 'moving' || transitionPhase === 'whiteout') && (

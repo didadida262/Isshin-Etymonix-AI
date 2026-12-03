@@ -14,6 +14,8 @@ import { StudyLogModal } from './StudyLogModal';
 
 interface UserMenuProps {
   className?: string;
+  /** 下拉相对触发按钮的展开方向；侧栏底部用 right-end */
+  menuPlacement?: 'bottom-end' | 'right-start' | 'right-end';
 }
 
 const TRANSLATIONS = {
@@ -84,7 +86,10 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function UserMenu({ className = '' }: UserMenuProps) {
+export function UserMenu({
+  className = '',
+  menuPlacement = 'bottom-end',
+}: UserMenuProps) {
   const { user, signOut } = useAuth();
   const { lang } = useAppLanguage();
   const t = TRANSLATIONS[lang];
@@ -92,6 +97,12 @@ export function UserMenu({ className = '' }: UserMenuProps) {
   const [logOpen, setLogOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuPositionClass =
+    menuPlacement === 'right-end'
+      ? 'left-[calc(100%+0.5rem)] bottom-0'
+      : menuPlacement === 'right-start'
+        ? 'left-[calc(100%+0.5rem)] top-0'
+        : 'right-0 top-[calc(100%+0.5rem)]';
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -152,10 +163,21 @@ export function UserMenu({ className = '' }: UserMenuProps) {
           <motion.div
             role="dialog"
             aria-label={t.account}
-            className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-[min(100vw-2rem,280px)] rounded-2xl border border-white/10 bg-zinc-900/95 p-4 shadow-2xl shadow-black/40 backdrop-blur-md"
-            initial={{ opacity: 0, y: -6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            className={cn(
+              'absolute z-50 w-[min(100vw-2rem,280px)] rounded-2xl border border-white/10 bg-zinc-900/95 p-4 shadow-2xl shadow-black/40 backdrop-blur-md',
+              menuPositionClass
+            )}
+            initial={{
+              opacity: 0,
+              scale: 0.97,
+              ...(menuPlacement.startsWith('right') ? { x: -6 } : { y: -6 }),
+            }}
+            animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+            exit={{
+              opacity: 0,
+              scale: 0.97,
+              ...(menuPlacement.startsWith('right') ? { x: -6 } : { y: -6 }),
+            }}
             transition={{ duration: 0.15 }}
           >
             <div className="flex items-center gap-3 border-b border-white/[0.08] pb-3">

@@ -1,9 +1,16 @@
-import { faGear, faGlobe, faPlay, faRightFromBracket, faStop } from '@fortawesome/free-solid-svg-icons';
+import {
+  faArrowLeft,
+  faEye,
+  faEyeSlash,
+  faGlobe,
+  faPlay,
+  faStop,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { BombardBackdrop } from '../components/BombardBackdrop';
 import { FinaleOverlay } from '../components/FinaleOverlay';
-import { MobileLogoMenu } from '../components/MobileLogoMenu';
 import { SettingsButton } from '../components/SettingsButton';
+import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
 import { useAuth } from '../context/AuthContext';
 import brainLogoUrl from '../assets/brain.png';
@@ -193,7 +200,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
   const reduceMotion = useReducedMotion();
   const { openSettings } = useSettingsModal();
   const { lang, toggleLang } = useAppLanguage();
-  const { signOut, getAccessToken } = useAuth();
+  const { getAccessToken } = useAuth();
   const ui = BOMBARD_UI[lang];
   const game = useGameSession();
   const roundRef = useRef(0);
@@ -587,235 +594,194 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
   const countdownUrgency = countdownWarning ? 11 - countdown : 0;
   const showFocusBackdrop = running && !!current && !!activeCardTransform;
 
-  const mobileMenuItems = useMemo(
-    () => [
-      {
-        id: 'reveal',
-        label: testRevealAll ? ui.restore : ui.revealAll,
-        onClick: toggleTestRevealAll,
-        disabled: loading || cardsCount === 0,
-      },
-      {
-        id: 'lang',
-        label: ui.language,
-        icon: faGlobe,
-        onClick: toggleLang,
-      },
-      {
-        id: 'settings',
-        label: ui.settings,
-        icon: faGear,
-        onClick: openSettings,
-      },
-      {
-        id: 'back',
-        label: ui.back,
-        onClick: onBack,
-      },
-      {
-        id: 'signout',
-        label: ui.signOut,
-        icon: faRightFromBracket,
-        onClick: () => void signOut(),
-        variant: 'danger' as const,
-      },
-    ],
-    [
-      cardsCount,
-      loading,
-      onBack,
-      openSettings,
-      signOut,
-      testRevealAll,
-      toggleLang,
-      toggleTestRevealAll,
-      ui.back,
-      ui.language,
-      ui.revealAll,
-      ui.restore,
-      ui.settings,
-      ui.signOut,
-    ]
-  );
+  const sidebarBtnClass =
+    'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300 disabled:cursor-not-allowed disabled:opacity-50';
 
   return (
-    <div className="relative min-h-screen bg-[#020508] text-zinc-100">
+    <div className="relative flex min-h-screen flex-col bg-[#020508] text-zinc-100">
       <BombardBackdrop />
-
-      {/* ── 顶栏 ── */}
       <FinaleOverlay />
 
       <header
         className={cn(
-          'sticky top-0 flex min-h-[3.5rem] items-center border-b border-white/[0.08] bg-zinc-950/70 px-3 py-3 backdrop-blur-xl md:grid md:min-h-[4rem] md:grid-cols-[1fr_auto_1fr] md:px-6 md:py-3.5',
-          // 聚焦卡在 main 内放大时需盖过顶栏，故聚焦中降低顶栏层级
+          'sticky top-0 flex w-full min-h-[3.5rem] shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/70 px-3 py-3 backdrop-blur-xl md:min-h-[4rem] md:px-6 md:py-3.5',
           showFocusBackdrop ? 'z-20' : 'relative z-40'
         )}
       >
-          {/* 移动端：左侧 Logo + 标题 */}
-          <div className="flex min-w-0 shrink-0 items-center gap-2 md:hidden">
-            <img
-              src={logoUrl}
-              alt=""
-              className="h-10 w-10 shrink-0 rounded-lg border border-white/15 bg-white object-contain shadow-sm shadow-black/20"
-            />
-            <h1 className="truncate font-display text-sm font-semibold tracking-tight text-white">
-              Unit {unitId}
-            </h1>
-          </div>
-
-          {/* 桌面端：品牌 + 标题 */}
-          <div className="hidden min-w-0 items-center justify-self-start gap-2.5 md:col-start-1 md:flex md:gap-3">
-            <img src={logoUrl} alt="" className="h-12 shrink-0 rounded-lg border border-white/15 bg-white object-contain shadow-sm shadow-black/20" />
-            <h1 className="min-w-0 font-display text-lg font-semibold tracking-tight text-white">
+        <div className="flex min-w-0 items-center gap-2 md:gap-3">
+          <img
+            src={logoUrl}
+            alt=""
+            className="h-10 w-10 shrink-0 rounded-lg border border-white/15 bg-white object-contain shadow-sm shadow-black/20 md:h-12 md:w-auto"
+          />
+          <h1 className="min-w-0 truncate font-display text-sm font-semibold tracking-tight text-white md:text-lg">
+            <span className="md:hidden">Unit {unitId}</span>
+            <span className="hidden md:inline">
               Unit {unitId} · {ui.titleSuffix}
-            </h1>
-          </div>
+            </span>
+          </h1>
+        </div>
 
-          {/* 开始按钮：移动端绝对居中，桌面端网格居中 */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 md:pointer-events-auto md:static md:translate-x-0 md:translate-y-0 md:col-start-2 md:justify-self-center md:gap-3">
-            <div
-              className={cn(
-                'relative flex h-11 shrink-0 items-center justify-center overflow-visible transition-[width] duration-200 md:h-12',
-                running
-                  ? countdownWarning
-                    ? 'w-[4.75rem] md:w-[5.25rem]'
-                    : 'w-[4.25rem] md:w-[4.75rem]'
-                  : 'w-0 overflow-hidden'
-              )}
-              aria-hidden={!running}
-            >
-              <AnimatePresence mode="wait">
-                {running && countdown > 0 ? (
-                  <motion.span
-                    key={countdownWarning ? `warn-${countdown}` : 'cd'}
-                    initial={
-                      countdownWarning
-                        ? { opacity: 0.7, scale: 1.14 }
-                        : { opacity: 0, scale: 0.92 }
-                    }
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.92 }}
-                    transition={
-                      countdownWarning
-                        ? { type: 'spring', stiffness: 520, damping: 22 }
-                        : { duration: 0.2 }
-                    }
-                    className={cn(
-                      'relative inline-flex h-11 w-full items-center justify-center rounded-xl border font-mono font-bold tabular-nums tracking-wide md:h-12',
-                      countdownWarning
-                        ? cn(
-                            'animate-countdown-warning-tick',
-                            'border-red-400/60 bg-gradient-to-b from-red-800/90 to-red-950/95 text-red-50',
-                            'shadow-[0_0_32px_-4px_rgba(248,113,113,0.65)]',
-                            countdownUrgency >= 7 && 'text-2xl md:text-3xl',
-                            countdownUrgency >= 4 &&
-                              countdownUrgency < 7 &&
-                              'text-xl md:text-2xl',
-                            countdownUrgency < 4 && 'text-lg md:text-xl'
-                          )
-                        : cn(
-                            'border-cyan-400/50 bg-gradient-to-b from-cyan-800/70 to-cyan-950/95 text-cyan-50',
-                            'text-lg shadow-[0_0_28px_-6px_rgba(34,211,238,0.55)] md:text-xl'
-                          )
-                    )}
-                  >
-                    {countdownWarning && (
-                      <span
-                        className="pointer-events-none absolute inset-0 rounded-xl bg-red-500/20 animate-countdown-warning-glow"
-                        aria-hidden
-                      />
-                    )}
-                    <span className="relative">{countdown}s</span>
-                  </motion.span>
-                ) : null}
-              </AnimatePresence>
-            </div>
-            <button
-              type="button"
-              onClick={toggleRunning}
-              disabled={loading || cardsCount === 0}
-              className={cn(
-                'pointer-events-auto inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3.5',
-                'text-sm font-semibold tracking-wide transition-all md:h-12 md:min-w-[7.5rem] md:gap-2 md:px-6 md:text-base',
-                running ? STOP_BTN_CLASSES : 'border-emerald-400/50 bg-gradient-to-b from-emerald-800/70 to-emerald-950/90 text-emerald-50 shadow-[0_0_28px_-6px_rgba(52,211,153,0.5)] hover:from-emerald-700/75 hover:to-emerald-900/90',
-                !running && 'min-w-[6rem] md:min-w-[9.5rem]',
-                running && 'min-w-[5.5rem] md:min-w-[7.5rem]',
-                (loading || cardsCount === 0) && 'cursor-not-allowed opacity-50'
-              )}
-            >
-              <FontAwesomeIcon
-                icon={running ? faStop : faPlay}
-                className="h-3.5 w-3.5 md:h-4 md:w-4"
-              />
-              <span className="hidden sm:inline md:inline">
-                {loading ? ui.loading : running ? ui.stop : ui.start}
-              </span>
-              <span className="inline sm:hidden md:hidden">
-                {loading ? ui.loadingShort : running ? ui.stopShort : ui.startShort}
-              </span>
-            </button>
-          </div>
-
-          {/* 移动端：最右侧操作菜单 */}
-          <div className="relative z-10 ml-auto shrink-0 md:hidden">
-            {!running && (
-              <MobileLogoMenu menuLabel={ui.menuLabel} items={mobileMenuItems} />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 md:gap-3">
+          <div
+            className={cn(
+              'relative flex h-11 shrink-0 items-center justify-center overflow-visible transition-[width] duration-200 md:h-12',
+              running
+                ? countdownWarning
+                  ? 'w-[4.75rem] md:w-[5.25rem]'
+                  : 'w-[4.25rem] md:w-[4.75rem]'
+                : 'w-0 overflow-hidden'
             )}
+            aria-hidden={!running}
+          >
+            <AnimatePresence mode="wait">
+              {running && countdown > 0 ? (
+                <motion.span
+                  key={countdownWarning ? `warn-${countdown}` : 'cd'}
+                  initial={
+                    countdownWarning
+                      ? { opacity: 0.7, scale: 1.14 }
+                      : { opacity: 0, scale: 0.92 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  transition={
+                    countdownWarning
+                      ? { type: 'spring', stiffness: 520, damping: 22 }
+                      : { duration: 0.2 }
+                  }
+                  className={cn(
+                    'relative inline-flex h-11 w-full items-center justify-center rounded-xl border font-mono font-bold tabular-nums tracking-wide md:h-12',
+                    countdownWarning
+                      ? cn(
+                          'animate-countdown-warning-tick',
+                          'border-red-400/60 bg-gradient-to-b from-red-800/90 to-red-950/95 text-red-50',
+                          'shadow-[0_0_32px_-4px_rgba(248,113,113,0.65)]',
+                          countdownUrgency >= 7 && 'text-2xl md:text-3xl',
+                          countdownUrgency >= 4 &&
+                            countdownUrgency < 7 &&
+                            'text-xl md:text-2xl',
+                          countdownUrgency < 4 && 'text-lg md:text-xl'
+                        )
+                      : cn(
+                          'border-cyan-400/50 bg-gradient-to-b from-cyan-800/70 to-cyan-950/95 text-cyan-50',
+                          'text-lg shadow-[0_0_28px_-6px_rgba(34,211,238,0.55)] md:text-xl'
+                        )
+                  )}
+                >
+                  {countdownWarning && (
+                    <span
+                      className="pointer-events-none absolute inset-0 rounded-xl bg-red-500/20 animate-countdown-warning-glow"
+                      aria-hidden
+                    />
+                  )}
+                  <span className="relative">{countdown}s</span>
+                </motion.span>
+              ) : null}
+            </AnimatePresence>
           </div>
-
-          {/* 桌面端：右侧操作区 */}
-          <div className="hidden min-w-0 items-center justify-self-end gap-2.5 md:col-start-3 md:flex md:gap-3.5">
-          {!running && (
-          <>
-            <button
-              type="button"
-              onClick={toggleTestRevealAll}
-              disabled={loading || cardsCount === 0}
-              title={testRevealAll ? '恢复所有卡片为背面' : '临时测试：翻开全部单词牌'}
-              className={cn(
-                'inline-flex h-10 min-w-[3rem] items-center justify-center rounded-lg border px-3 text-xs font-medium transition-colors md:h-11 md:px-3.5 md:text-sm',
-                testRevealAll
-                  ? 'border-amber-500/40 bg-amber-950/50 text-amber-300 hover:bg-amber-900/40'
-                  : 'border-white/10 bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-zinc-200',
-                (loading || cardsCount === 0) && 'cursor-not-allowed opacity-50'
-              )}
-            >
-              {testRevealAll ? ui.restore : ui.revealAll}
-            </button>
-            <button
-              type="button"
-              onClick={toggleLang}
-              title={lang === 'zh' ? 'Switch to English' : '切换到中文'}
-              aria-label={lang === 'zh' ? 'Switch to English (EN)' : '切换到中文 (中)'}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300 md:h-11 md:w-11"
-            >
-              <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
-            </button>
-            <SettingsButton onClick={openSettings} className="h-10 w-10 md:h-11 md:w-11" />
-            <UserMenu />
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/10 hover:text-zinc-200 md:h-11 md:px-4 md:text-sm"
-            >
-              <span className="hidden sm:inline">{ui.back}</span>
-              <span className="sm:hidden">{ui.backShort}</span>
-            </button>
-          </>
-          )}
-          </div>
+          <button
+            type="button"
+            onClick={toggleRunning}
+            disabled={loading || cardsCount === 0}
+            className={cn(
+              'pointer-events-auto inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3.5',
+              'text-sm font-semibold tracking-wide transition-all md:h-12 md:min-w-[7.5rem] md:gap-2 md:px-6 md:text-base',
+              running
+                ? STOP_BTN_CLASSES
+                : 'border-emerald-400/50 bg-gradient-to-b from-emerald-800/70 to-emerald-950/90 text-emerald-50 shadow-[0_0_28px_-6px_rgba(52,211,153,0.5)] hover:from-emerald-700/75 hover:to-emerald-900/90',
+              !running && 'min-w-[6rem] md:min-w-[9.5rem]',
+              running && 'min-w-[5.5rem] md:min-w-[7.5rem]',
+              (loading || cardsCount === 0) && 'cursor-not-allowed opacity-50'
+            )}
+          >
+            <FontAwesomeIcon
+              icon={running ? faStop : faPlay}
+              className="h-3.5 w-3.5 md:h-4 md:w-4"
+            />
+            <span className="hidden sm:inline">
+              {loading ? ui.loading : running ? ui.stop : ui.start}
+            </span>
+            <span className="inline sm:hidden">
+              {loading
+                ? ui.loadingShort
+                : running
+                  ? ui.stopShort
+                  : ui.startShort}
+            </span>
+          </button>
+        </div>
       </header>
 
-      {/* ── 主体内容 ── */}
-      <main
-        className={cn(
-          'relative mx-auto max-w-6xl px-3 py-4 pb-8 sm:px-4 sm:py-6 sm:pb-10 md:px-6 md:py-8 md:pb-12',
-          // 聚焦时抬到顶栏之上、判官面板（z-50）之下，避免放大卡被 sticky header 挡住
-          showFocusBackdrop ? 'z-[45]' : 'z-10'
-        )}
-      >
-        <div className="relative z-10 flex flex-col gap-6 sm:gap-8 md:gap-10">
+      <div className="relative flex min-h-0 min-w-0 flex-1">
+        <aside
+          className={cn(
+            'sticky top-[3.5rem] z-30 flex h-[calc(100dvh-3.5rem)] w-14 shrink-0 flex-col items-center border-r border-white/[0.08] bg-zinc-950/40 py-4 backdrop-blur-md md:top-16 md:h-[calc(100dvh-4rem)] md:w-16',
+            showFocusBackdrop && 'z-20'
+          )}
+          aria-label="toolbar"
+        >
+          {!running ? (
+            <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
+              <button
+                type="button"
+                onClick={toggleTestRevealAll}
+                disabled={loading || cardsCount === 0}
+                title={
+                  testRevealAll
+                    ? '恢复所有卡片为背面'
+                    : '临时测试：翻开全部单词牌'
+                }
+                aria-label={testRevealAll ? ui.restore : ui.revealAll}
+                className={cn(
+                  sidebarBtnClass,
+                  testRevealAll &&
+                    'border-amber-500/40 bg-amber-950/50 text-amber-300 hover:border-amber-500/50 hover:bg-amber-900/40 hover:text-amber-200'
+                )}
+              >
+                <FontAwesomeIcon
+                  icon={testRevealAll ? faEyeSlash : faEye}
+                  className="h-4 w-4"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={toggleLang}
+                title={lang === 'zh' ? 'Switch to English' : '切换到中文'}
+                aria-label={
+                  lang === 'zh' ? 'Switch to English (EN)' : '切换到中文 (中)'
+                }
+                className={sidebarBtnClass}
+              >
+                <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
+              </button>
+              <SettingsButton onClick={openSettings} />
+              <UserMenu menuPlacement="right-end" />
+              <button
+                type="button"
+                onClick={onBack}
+                title={ui.back}
+                aria-label={ui.back}
+                className={sidebarBtnClass}
+              >
+                <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
+              </button>
+            </div>
+          ) : null}
+        </aside>
+
+        <main
+          className={cn(
+            'relative flex min-h-0 min-w-0 flex-1 flex-col px-3 py-4 pb-8 sm:px-4 sm:py-6 sm:pb-10 md:px-6 md:py-8 md:pb-12',
+            showFocusBackdrop ? 'z-[45]' : 'z-10'
+          )}
+        >
+          <div
+            className={cn(
+              'relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 sm:gap-8 md:gap-10',
+              (loading || error || cardsCount === 0) && 'min-h-0'
+            )}
+          >
         <AnimatePresence>
           {showFocusBackdrop && (
             <motion.div
@@ -831,33 +797,36 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
         </AnimatePresence>
         {/* 加载状态 */}
         {loading && (
-          <div className="flex items-center justify-center py-20">
-            <div className="flex flex-col items-center gap-4">
-              <div className="h-12 w-12 animate-spin rounded-full border-4 border-cyan-500/30 border-t-cyan-500" />
-              <p className="text-zinc-400">正在加载 Unit {unitId} 数据...</p>
-            </div>
-          </div>
+          <UnitsGridLoading
+            className="min-h-0 flex-1"
+            title={lang === 'zh' ? '同步词根' : 'Syncing roots'}
+            hint={
+              lang === 'zh'
+                ? `正在加载 Unit ${unitId} 数据…`
+                : `Loading Unit ${unitId} data…`
+            }
+          />
         )}
 
         {/* 错误状态 */}
         {error && (
-          <div className="flex items-center justify-center py-20">
-            <div className="flex flex-col items-center gap-4 max-w-md text-center">
-              <div className="h-16 w-16 rounded-full bg-red-500/10 flex items-center justify-center">
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
+            <div className="flex max-w-md flex-col items-center gap-4 text-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10">
                 <span className="text-3xl">⚠️</span>
               </div>
               <h3 className="text-lg font-semibold text-red-400">加载失败</h3>
-              <p className="text-zinc-400 text-sm">{error}</p>
+              <p className="text-sm text-zinc-400">{error}</p>
             </div>
           </div>
         )}
 
         {/* 空数据状态 */}
         {!loading && !error && cardsCount === 0 && (
-          <div className="flex items-center justify-center py-20">
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
             <div className="flex flex-col items-center gap-4">
               <p className="text-zinc-400">Unit {unitId} 暂无单词数据</p>
-              <p className="text-zinc-500 text-sm">请运行 `npm run gen` 转换 Pages 文件</p>
+              <p className="text-sm text-zinc-500">请运行 `npm run gen` 转换 Pages 文件</p>
             </div>
           </div>
         )}
@@ -931,8 +900,9 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
             </div>
           ))
         )}
-        </div>
-      </main>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }
