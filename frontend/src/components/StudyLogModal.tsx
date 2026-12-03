@@ -153,11 +153,11 @@ function RoundRow({
           </div>
         </div>
         {accuracyPct != null ? (
-          <div className="hidden min-w-[3.5rem] flex-col items-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 px-2 py-1.5 sm:flex">
-            <span className="font-display text-base font-bold tabular-nums leading-none text-cyan-200">
+          <div className="hidden min-w-[3.25rem] flex-col items-center justify-center gap-0.5 self-stretch rounded-xl border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-1.5 sm:flex sm:min-w-[3.75rem] sm:px-3">
+            <span className="font-display text-lg font-bold tabular-nums leading-none text-cyan-200 sm:text-xl">
               {accuracyPct}%
             </span>
-            <span className="mt-0.5 text-[9px] font-medium text-cyan-400/75">
+            <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-wide text-cyan-400/75">
               {t.accuracy}
             </span>
           </div>
