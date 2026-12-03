@@ -19,6 +19,27 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 Swagger: http://127.0.0.1:8000/docs
 
+## Import unit drafts (txt → JSON)
+
+Hand-written drafts: `docs/resources/UniteN.txt`. Script **only generates JSON** (no DB):
+
+```bash
+cd backend && source .venv/bin/activate
+python scripts/import_units_from_txt.py --dry-run
+python scripts/import_units_from_txt.py
+```
+
+Outputs:
+- `docs/unit-json/uniteN.json`
+- `backend/app/seed/uniteN.json` (synced to server; used for DB reseed)
+
+Deploy reseed (after `api` / `all`):
+
+```bash
+./deploy/sync-to-server.sh all   # rebuild + force-reseed units from seed JSON
+# SKIP_UNIT_SEED=1 ./deploy/sync-to-server.sh api   # skip reseed
+```
+
 ## Aliyun
 
 From `deploy/`:

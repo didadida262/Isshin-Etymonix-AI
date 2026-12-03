@@ -6,7 +6,7 @@
     "words": [
       {
         "word": "kleptomaniac",
-        "definition": "a mental illness in which a person has a strong desire to steal things."
+        "definition": "a mental illness in which a person has a strong desire to steal things. 'klepto' means 'to steal'"
       },
       {
         "word": "dipsomaniac",
@@ -24,12 +24,12 @@
   },
   {
     "root": "PSYCH",
-    "rootMeaning": "breath",
-    "rootNote": "soul, life",
+    "rootMeaning": "breath, soul, life",
+    "rootNote": null,
     "words": [
       {
         "word": "psyche",
-        "definition": "soul, personality, mind."
+        "definition": "soul, personality, mind. nation's psyche"
       },
       {
         "word": "psychedelic",
@@ -37,7 +37,7 @@
       },
       {
         "word": "psychosomatic",
-        "definition": "caused by mental or emotional problems rather than by physical illness"
+        "definition": "caused by mental or emotional problems rather than by physical illness she has psychosomatic problems"
       },
       {
         "word": "psychotherapist",
@@ -93,7 +93,7 @@
   },
   {
     "root": "JECT",
-    "rootMeaning": "throw",
+    "rootMeaning": "throw or hurl",
     "rootNote": null,
     "words": [
       {
@@ -116,7 +116,7 @@
   },
   {
     "root": "TRACT",
-    "rootMeaning": "drag",
+    "rootMeaning": "drag or draw",
     "rootNote": null,
     "words": [
       {
@@ -189,7 +189,7 @@
     "rootNote": null,
     "words": [
       {
-        "word": "apollonian",
+        "word": "Apollonian",
         "definition": "ordered, rational, calm, harmonious, Apollonian style"
       },
       {

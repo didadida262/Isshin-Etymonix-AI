@@ -23,18 +23,27 @@ def _load_json(unit_id: int) -> list[dict] | None:
     return data
 
 
-def seed_unit_from_json(db: Session, unit_id: int, *, force: bool = False) -> bool:
-    """Idempotent seed: skip if unit already has roots unless force=True."""
-    payload = _load_json(unit_id)
-    if payload is None:
-        return False
-
+def seed_unit_payload(
+    db: Session,
+    unit_id: int,
+    payload: list[dict],
+    *,
+    force: bool = False,
+    title: str | None = None,
+) -> bool:
+    """Idempotent seed from an in-memory roots payload."""
     unit = db.get(ContentUnit, unit_id)
     if unit is None:
-        unit = ContentUnit(id=unit_id, title=f"Unit {unit_id}", is_published=True)
+        unit = ContentUnit(
+            id=unit_id,
+            title=title or f"Unit {unit_id}",
+            is_published=True,
+        )
         db.add(unit)
         db.flush()
     else:
+        if title:
+            unit.title = title
         existing = db.scalar(
             select(ContentRoot.id).where(ContentRoot.unit_id == unit_id).limit(1)
         )
@@ -70,6 +79,26 @@ def seed_unit_from_json(db: Session, unit_id: int, *, force: bool = False) -> bo
     return True
 
 
-def seed_default_units(db: Session) -> None:
-    for unit_id in (1, 2):
-        seed_unit_from_json(db, unit_id, force=False)
+def seed_unit_from_json(db: Session, unit_id: int, *, force: bool = False) -> bool:
+    """Idempotent seed: skip if unit already has roots unless force=True."""
+    payload = _load_json(unit_id)
+    if payload is None:
+        return False
+    return seed_unit_payload(db, unit_id, payload, force=force)
+
+
+def discover_seed_unit_ids() -> list[int]:
+    ids: list[int] = []
+    for path in sorted(SEED_DIR.glob("unite*.json")):
+        stem = path.stem  # unite1
+        if not stem.startswith("unite"):
+            continue
+        suffix = stem[len("unite") :]
+        if suffix.isdigit():
+            ids.append(int(suffix))
+    return ids
+
+
+def seed_default_units(db: Session, *, force: bool = False) -> None:
+    for unit_id in discover_seed_unit_ids():
+        seed_unit_from_json(db, unit_id, force=force)
