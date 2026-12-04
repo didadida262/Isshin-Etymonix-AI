@@ -10,15 +10,47 @@ function buildHeaders(accessToken: string): HeadersInit {
   };
 }
 
+function formatApiDetail(detail: unknown): string {
+  if (detail == null || detail === '') return '';
+  if (typeof detail === 'string') return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => {
+        if (typeof item === 'string') return item;
+        if (item && typeof item === 'object') {
+          const row = item as { msg?: string; loc?: unknown[]; type?: string };
+          const where = Array.isArray(row.loc)
+            ? row.loc.filter((x) => x !== 'body').join('.')
+            : '';
+          const msg = row.msg || JSON.stringify(item);
+          return where ? `${where}: ${msg}` : msg;
+        }
+        return String(item);
+      })
+      .filter(Boolean)
+      .join('；');
+  }
+  if (typeof detail === 'object') {
+    try {
+      return JSON.stringify(detail);
+    } catch {
+      return 'Request failed';
+    }
+  }
+  return String(detail);
+}
+
 async function parseErrorResponse(res: Response): Promise<string> {
-  let detail = await res.text().catch(() => '');
+  const raw = await res.text().catch(() => '');
   try {
-    const json = JSON.parse(detail) as { detail?: string };
-    detail = json.detail ?? detail;
+    const json = JSON.parse(raw) as { detail?: unknown; message?: unknown };
+    const formatted =
+      formatApiDetail(json.detail) || formatApiDetail(json.message);
+    if (formatted) return formatted;
   } catch {
     /* use raw text */
   }
-  return detail || `Request failed (${res.status})`;
+  return raw || `Request failed (${res.status})`;
 }
 
 export interface ChatMessagePayload {
@@ -32,6 +64,7 @@ export interface JudgePayload {
   root: string;
   rootMeaning: string;
   userExplanation: string;
+  mode?: 'roots' | 'words';
 }
 
 export interface JudgeResult {
@@ -41,7 +74,7 @@ export interface JudgeResult {
 
 function parseSsePayload(line: string): {
   content?: string;
-  error?: string;
+  error?: unknown;
   verdict?: string;
   feedback?: string;
 } | null {
@@ -120,15 +153,25 @@ export async function sendJudgeStream(
 ): Promise<JudgeResult> {
   const abortSignal = options?.signal ?? AbortSignal.timeout(CHAT_TIMEOUT_MS);
 
+  const mode = payload.mode ?? (payload.root ? 'roots' : 'words');
+  // 单词模式可能无释义/词根；补占位避免旧后端 min_length 校验 422
+  const definition =
+    (payload.definition || '').trim() ||
+    (mode === 'words' ? '（无标准释义，请依据该词常见含义评判）' : '—');
+  const root = (payload.root || '').trim() || (mode === 'words' ? '—' : '—');
+  const rootMeaning =
+    (payload.rootMeaning || '').trim() || (mode === 'words' ? '单词释义' : '—');
+
   const res = await fetch(`${API_BASE}/judge/stream`, {
     method: 'POST',
     headers: buildHeaders(accessToken),
     body: JSON.stringify({
       word: payload.word,
-      definition: payload.definition,
-      root: payload.root,
-      root_meaning: payload.rootMeaning,
+      definition,
+      root,
+      root_meaning: rootMeaning,
       user_explanation: payload.userExplanation,
+      mode,
       base_url: settings.baseUrl,
       api_key: settings.apiKey,
       model: settings.model,
@@ -160,7 +203,7 @@ export async function sendJudgeStream(
     for (const line of lines) {
       const parsed = parseSsePayload(line);
       if (!parsed) continue;
-      if (parsed.error) throw new Error(parsed.error);
+      if (parsed.error) throw new Error(formatApiDetail(parsed.error) || '阅卷失败');
       if (parsed.verdict) {
         const verdict = parsed.verdict.includes('正确') ? '正确' : '错误';
         result = { verdict, feedback: parsed.feedback ?? '' };
@@ -181,15 +224,24 @@ export async function sendJudge(
   settings: LlmSettings,
   accessToken: string
 ): Promise<JudgeResult> {
+  const mode = payload.mode ?? (payload.root ? 'roots' : 'words');
+  const definition =
+    (payload.definition || '').trim() ||
+    (mode === 'words' ? '（无标准释义，请依据该词常见含义评判）' : '—');
+  const root = (payload.root || '').trim() || '—';
+  const rootMeaning =
+    (payload.rootMeaning || '').trim() || (mode === 'words' ? '单词释义' : '—');
+
   const res = await fetch(`${API_BASE}/judge`, {
     method: 'POST',
     headers: buildHeaders(accessToken),
     body: JSON.stringify({
       word: payload.word,
-      definition: payload.definition,
-      root: payload.root,
-      root_meaning: payload.rootMeaning,
+      definition,
+      root,
+      root_meaning: rootMeaning,
       user_explanation: payload.userExplanation,
+      mode,
       base_url: settings.baseUrl,
       api_key: settings.apiKey,
       model: settings.model,

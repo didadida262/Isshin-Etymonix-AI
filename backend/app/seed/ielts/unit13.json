@@ -1,0 +1,550 @@
+{
+  "chapter_no": 13,
+  "title": "建筑场所",
+  "word_count": 134,
+  "roots": [
+    {
+      "root": "_flat",
+      "rootMeaning": "",
+      "rootNote": null,
+      "words": [
+        {
+          "word": "architecture",
+          "definition": ""
+        },
+        {
+          "word": "erection",
+          "definition": ""
+        },
+        {
+          "word": "structure",
+          "definition": ""
+        },
+        {
+          "word": "construct",
+          "definition": ""
+        },
+        {
+          "word": "obstruct",
+          "definition": ""
+        },
+        {
+          "word": "establish",
+          "definition": ""
+        },
+        {
+          "word": "build",
+          "definition": ""
+        },
+        {
+          "word": "found",
+          "definition": ""
+        },
+        {
+          "word": "concrete",
+          "definition": ""
+        },
+        {
+          "word": "steel",
+          "definition": ""
+        },
+        {
+          "word": "stability",
+          "definition": ""
+        },
+        {
+          "word": "site",
+          "definition": ""
+        },
+        {
+          "word": "venue",
+          "definition": ""
+        },
+        {
+          "word": "landmark",
+          "definition": ""
+        },
+        {
+          "word": "situated",
+          "definition": ""
+        },
+        {
+          "word": "locate",
+          "definition": ""
+        },
+        {
+          "word": "reside",
+          "definition": ""
+        },
+        {
+          "word": "inhabit",
+          "definition": ""
+        },
+        {
+          "word": "migrate",
+          "definition": ""
+        },
+        {
+          "word": "settle",
+          "definition": ""
+        },
+        {
+          "word": "dwelling",
+          "definition": ""
+        },
+        {
+          "word": "skyscraper",
+          "definition": ""
+        },
+        {
+          "word": "villa",
+          "definition": ""
+        },
+        {
+          "word": "mansion",
+          "definition": ""
+        },
+        {
+          "word": "apartment",
+          "definition": ""
+        },
+        {
+          "word": "flat",
+          "definition": ""
+        },
+        {
+          "word": "hostel",
+          "definition": ""
+        },
+        {
+          "word": "lodge",
+          "definition": ""
+        },
+        {
+          "word": "hut",
+          "definition": ""
+        },
+        {
+          "word": "cabin",
+          "definition": ""
+        },
+        {
+          "word": "cellar",
+          "definition": ""
+        },
+        {
+          "word": "shed",
+          "definition": ""
+        },
+        {
+          "word": "cottage",
+          "definition": ""
+        },
+        {
+          "word": "nursery",
+          "definition": ""
+        },
+        {
+          "word": "cradle",
+          "definition": ""
+        },
+        {
+          "word": "shelter",
+          "definition": ""
+        },
+        {
+          "word": "block",
+          "definition": ""
+        },
+        {
+          "word": "grid",
+          "definition": ""
+        },
+        {
+          "word": "aisle",
+          "definition": ""
+        },
+        {
+          "word": "porch",
+          "definition": ""
+        },
+        {
+          "word": "corridor",
+          "definition": ""
+        },
+        {
+          "word": "stair",
+          "definition": ""
+        },
+        {
+          "word": "staircase",
+          "definition": ""
+        },
+        {
+          "word": "storey",
+          "definition": ""
+        },
+        {
+          "word": "layer",
+          "definition": ""
+        },
+        {
+          "word": "elevator",
+          "definition": ""
+        },
+        {
+          "word": "escalator",
+          "definition": ""
+        },
+        {
+          "word": "handrail",
+          "definition": ""
+        },
+        {
+          "word": "pillar",
+          "definition": ""
+        },
+        {
+          "word": "column",
+          "definition": ""
+        },
+        {
+          "word": "beam",
+          "definition": ""
+        },
+        {
+          "word": "vault",
+          "definition": ""
+        },
+        {
+          "word": "arch",
+          "definition": ""
+        },
+        {
+          "word": "ceiling",
+          "definition": ""
+        },
+        {
+          "word": "eaves",
+          "definition": ""
+        },
+        {
+          "word": "chimney",
+          "definition": ""
+        },
+        {
+          "word": "reception",
+          "definition": ""
+        },
+        {
+          "word": "lobby",
+          "definition": ""
+        },
+        {
+          "word": "bench",
+          "definition": ""
+        },
+        {
+          "word": "parlour",
+          "definition": ""
+        },
+        {
+          "word": "fireplace",
+          "definition": ""
+        },
+        {
+          "word": "radiator",
+          "definition": ""
+        },
+        {
+          "word": "living room",
+          "definition": ""
+        },
+        {
+          "word": "cabinet",
+          "definition": ""
+        },
+        {
+          "word": "balcony",
+          "definition": ""
+        },
+        {
+          "word": "terrace",
+          "definition": ""
+        },
+        {
+          "word": "kitchen",
+          "definition": ""
+        },
+        {
+          "word": "lavatory",
+          "definition": ""
+        },
+        {
+          "word": "toilet",
+          "definition": ""
+        },
+        {
+          "word": "bath",
+          "definition": ""
+        },
+        {
+          "word": "basin",
+          "definition": ""
+        },
+        {
+          "word": "reserve",
+          "definition": ""
+        },
+        {
+          "word": "store",
+          "definition": ""
+        },
+        {
+          "word": "mall",
+          "definition": ""
+        },
+        {
+          "word": "complex",
+          "definition": ""
+        },
+        {
+          "word": "supermarket",
+          "definition": ""
+        },
+        {
+          "word": "booth",
+          "definition": ""
+        },
+        {
+          "word": "casino",
+          "definition": ""
+        },
+        {
+          "word": "studio",
+          "definition": ""
+        },
+        {
+          "word": "downtown",
+          "definition": ""
+        },
+        {
+          "word": "urban",
+          "definition": ""
+        },
+        {
+          "word": "peripheral",
+          "definition": ""
+        },
+        {
+          "word": "vicinity",
+          "definition": ""
+        },
+        {
+          "word": "room",
+          "definition": ""
+        },
+        {
+          "word": "void",
+          "definition": ""
+        },
+        {
+          "word": "spacious",
+          "definition": ""
+        },
+        {
+          "word": "airtight",
+          "definition": ""
+        },
+        {
+          "word": "expanse",
+          "definition": ""
+        },
+        {
+          "word": "plaza",
+          "definition": ""
+        },
+        {
+          "word": "castle",
+          "definition": ""
+        },
+        {
+          "word": "carpenter",
+          "definition": ""
+        },
+        {
+          "word": "mason",
+          "definition": ""
+        },
+        {
+          "word": "tile",
+          "definition": ""
+        },
+        {
+          "word": "brickwork",
+          "definition": ""
+        },
+        {
+          "word": "suspension",
+          "definition": ""
+        },
+        {
+          "word": "hook",
+          "definition": ""
+        },
+        {
+          "word": "lever",
+          "definition": ""
+        },
+        {
+          "word": "pole",
+          "definition": ""
+        },
+        {
+          "word": "scaffold",
+          "definition": ""
+        },
+        {
+          "word": "infrastructure",
+          "definition": ""
+        },
+        {
+          "word": "apparatus",
+          "definition": ""
+        },
+        {
+          "word": "crane",
+          "definition": ""
+        },
+        {
+          "word": "malfunction",
+          "definition": ""
+        },
+        {
+          "word": "maintain",
+          "definition": ""
+        },
+        {
+          "word": "fix",
+          "definition": ""
+        },
+        {
+          "word": "mend",
+          "definition": ""
+        },
+        {
+          "word": "modify",
+          "definition": ""
+        },
+        {
+          "word": "trim",
+          "definition": ""
+        },
+        {
+          "word": "weld",
+          "definition": ""
+        },
+        {
+          "word": "saw",
+          "definition": ""
+        },
+        {
+          "word": "screw",
+          "definition": ""
+        },
+        {
+          "word": "drill",
+          "definition": ""
+        },
+        {
+          "word": "plumb",
+          "definition": ""
+        },
+        {
+          "word": "viaduct",
+          "definition": ""
+        },
+        {
+          "word": "span",
+          "definition": ""
+        },
+        {
+          "word": "dam",
+          "definition": ""
+        },
+        {
+          "word": "assemble",
+          "definition": ""
+        },
+        {
+          "word": "install",
+          "definition": ""
+        },
+        {
+          "word": "furnish",
+          "definition": ""
+        },
+        {
+          "word": "placement",
+          "definition": ""
+        },
+        {
+          "word": "layout",
+          "definition": ""
+        },
+        {
+          "word": "design",
+          "definition": ""
+        },
+        {
+          "word": "entrance",
+          "definition": ""
+        },
+        {
+          "word": "entry",
+          "definition": ""
+        },
+        {
+          "word": "enter",
+          "definition": ""
+        },
+        {
+          "word": "exit",
+          "definition": ""
+        },
+        {
+          "word": "outside",
+          "definition": ""
+        },
+        {
+          "word": "outward",
+          "definition": ""
+        },
+        {
+          "word": "exterior",
+          "definition": ""
+        },
+        {
+          "word": "external",
+          "definition": ""
+        },
+        {
+          "word": "inner",
+          "definition": ""
+        },
+        {
+          "word": "interior",
+          "definition": ""
+        },
+        {
+          "word": "inward",
+          "definition": ""
+        },
+        {
+          "word": "internal",
+          "definition": ""
+        }
+      ]
+    }
+  ]
+}

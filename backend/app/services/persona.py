@@ -30,6 +30,11 @@ JUDGE_SYSTEM = """你是「判官」，负责阅卷评判学习者对英文词�
 评判标准：用户解释是否抓住词根核心含义，并能合理关联到目标单词，不要求字面一致。
 若解释含糊、偏离词根本义、或明显错误，判为「错误」。"""
 
+JUDGE_SYSTEM_WORDS = """你是「判官」，负责阅卷评判学习者对英文单词含义/用法的理解是否准确。
+你必须且只能给出 verdict 为「正确」或「错误」之一。
+评判标准：用户解释是否抓住该单词的核心含义或常见用法，不要求字面一致；有参考释义时优先对照参考释义。
+若解释含糊、明显偏离词义、或张冠李戴，判为「错误」。"""
+
 JUDGE_STREAM_SYSTEM = f"""{JUDGE_SYSTEM}
 
 回复格式（严格遵守）：
@@ -39,6 +44,19 @@ JUDGE_STREAM_SYSTEM = f"""{JUDGE_SYSTEM}
 不要输出 JSON 或其他格式。"""
 
 JUDGE_JSON_SYSTEM = f"""{JUDGE_SYSTEM}
+
+只输出一个 JSON 对象，不要 markdown 代码块，字段为：
+{{"verdict":"正确或错误","feedback":"一两句评语"}}"""
+
+JUDGE_STREAM_SYSTEM_WORDS = f"""{JUDGE_SYSTEM_WORDS}
+
+回复格式（严格遵守）：
+第一行：【裁决】正确 或 【裁决】错误
+空一行
+第二段：一两句评语
+不要输出 JSON 或其他格式。"""
+
+JUDGE_JSON_SYSTEM_WORDS = f"""{JUDGE_SYSTEM_WORDS}
 
 只输出一个 JSON 对象，不要 markdown 代码块，字段为：
 {{"verdict":"正确或错误","feedback":"一两句评语"}}"""

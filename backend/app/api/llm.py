@@ -111,6 +111,7 @@ async def judge(
             api_key=body.api_key.strip(),
             model=body.model.strip(),
             base_url=body.base_url.strip(),
+            mode=body.mode,
         )
         return JudgeReply(**result)
     except RuntimeError as exc:
@@ -137,6 +138,7 @@ async def judge_stream(
                 api_key=body.api_key.strip(),
                 model=body.model.strip(),
                 base_url=body.base_url.strip(),
+                mode=body.mode,
             ):
                 if delta:
                     accumulated += delta

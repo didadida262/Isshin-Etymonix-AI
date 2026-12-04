@@ -12,7 +12,7 @@ export function cardRefKey(rootIdx: number, wordIdx: number) {
   return `${rootIdx}-${wordIdx}`;
 }
 
-function getFocusSafeArea() {
+export function getFocusSafeArea() {
   const vh = window.innerHeight;
   const vw = window.innerWidth;
   const header = document.querySelector('header');

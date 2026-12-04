@@ -15,6 +15,7 @@ export interface ActiveCard {
   definition: string;
   root: string;
   rootMeaning: string;
+  mode?: 'roots' | 'words';
 }
 
 export type Verdict = '正确' | '错误';
@@ -22,6 +23,7 @@ export type Verdict = '正确' | '错误';
 interface StartSessionOptions {
   unitId?: number;
   serverRoundId?: string | null;
+  library?: 'weixiaolv' | 'ielts';
 }
 
 interface GameSessionContextValue {

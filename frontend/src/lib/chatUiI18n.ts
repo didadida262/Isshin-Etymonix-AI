@@ -22,12 +22,16 @@ export const CHAT_UI = {
     emptyAfterJudge: '本轮已阅卷。可继续问我词根释义、构词规律或相关单词。',
     emptyCanJudge: (word: string) =>
       `看牌后，在下方输入「${word}」的词根解释，发送后由我阅卷裁定。`,
+    emptyCanJudgeWord: (word: string) =>
+      `看牌后，在下方输入「${word}」的释义/用法，发送后由我阅卷裁定。`,
     judging: '阅卷中...',
     thinking: '思考中...',
     generating: '模型生成中...',
     connecting: '连接判官中...',
     judgeInputPrompt: '请在此输入词根解释，Enter 发送阅卷',
+    judgeInputPromptWord: '请在此输入单词释义，Enter 发送阅卷',
     placeholderCanJudge: (word: string) => `解释「${word}」词根含义，发送阅卷`,
+    placeholderCanJudgeWord: (word: string) => `解释「${word}」的含义，发送阅卷`,
     placeholderAfterJudge: '本轮已阅卷，可继续向判官提问',
     placeholderIdle: '输入消息，Enter 发送，Shift+Enter 换行',
     settingsRequired: '请先在顶部设置中配置 BaseUrl、API Key 和模型',
@@ -60,12 +64,17 @@ export const CHAT_UI = {
       'This round is graded. Keep asking about roots, meanings, or related words.',
     emptyCanJudge: (word: string) =>
       `After viewing the card, explain the root of “${word}” below and send for grading.`,
+    emptyCanJudgeWord: (word: string) =>
+      `After viewing the card, explain the meaning of “${word}” below and send for grading.`,
     judging: 'Grading…',
     thinking: 'Thinking…',
     generating: 'Generating…',
     connecting: 'Connecting to Judge…',
     judgeInputPrompt: 'Enter your root explanation here. Press Enter to submit.',
+    judgeInputPromptWord: 'Enter the word meaning here. Press Enter to submit.',
     placeholderCanJudge: (word: string) => `Explain the root of “${word}” and submit`,
+    placeholderCanJudgeWord: (word: string) =>
+      `Explain the meaning of “${word}” and submit`,
     placeholderAfterJudge: 'Round graded — ask the Judge anything',
     placeholderIdle: 'Message… Enter to send, Shift+Enter for newline',
     settingsRequired: 'Configure BaseUrl, API Key, and model in Settings first',

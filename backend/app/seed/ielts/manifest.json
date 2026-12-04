@@ -1,0 +1,115 @@
+{
+  "chapters": [
+    {
+      "chapter_no": 1,
+      "title": "自然地理",
+      "word_count": 233
+    },
+    {
+      "chapter_no": 2,
+      "title": "植物研究",
+      "word_count": 130
+    },
+    {
+      "chapter_no": 3,
+      "title": "动物保护",
+      "word_count": 166
+    },
+    {
+      "chapter_no": 4,
+      "title": "太空探索",
+      "word_count": 75
+    },
+    {
+      "chapter_no": 5,
+      "title": "学校教育",
+      "word_count": 400
+    },
+    {
+      "chapter_no": 6,
+      "title": "科技发明",
+      "word_count": 121
+    },
+    {
+      "chapter_no": 7,
+      "title": "文化历史",
+      "word_count": 79
+    },
+    {
+      "chapter_no": 8,
+      "title": "语言演化",
+      "word_count": 67
+    },
+    {
+      "chapter_no": 9,
+      "title": "娱乐运动",
+      "word_count": 174
+    },
+    {
+      "chapter_no": 10,
+      "title": "物品材料",
+      "word_count": 153
+    },
+    {
+      "chapter_no": 11,
+      "title": "时尚潮流",
+      "word_count": 115
+    },
+    {
+      "chapter_no": 12,
+      "title": "饮食健康",
+      "word_count": 172
+    },
+    {
+      "chapter_no": 13,
+      "title": "建筑场所",
+      "word_count": 134
+    },
+    {
+      "chapter_no": 14,
+      "title": "交通旅行",
+      "word_count": 134
+    },
+    {
+      "chapter_no": 15,
+      "title": "国家政府",
+      "word_count": 149
+    },
+    {
+      "chapter_no": 16,
+      "title": "社会经济",
+      "word_count": 170
+    },
+    {
+      "chapter_no": 17,
+      "title": "法律法规",
+      "word_count": 117
+    },
+    {
+      "chapter_no": 18,
+      "title": "沙场争锋",
+      "word_count": 212
+    },
+    {
+      "chapter_no": 19,
+      "title": "社会角色",
+      "word_count": 121
+    },
+    {
+      "chapter_no": 20,
+      "title": "行为动作",
+      "word_count": 268
+    },
+    {
+      "chapter_no": 21,
+      "title": "身心健康",
+      "word_count": 416
+    },
+    {
+      "chapter_no": 22,
+      "title": "时间日期",
+      "word_count": 51
+    }
+  ],
+  "source": "汇总.docx"
+}

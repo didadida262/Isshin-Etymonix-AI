@@ -1,4 +1,4 @@
-import { faCircleCheck, faGlobe, faLock, faSpinner, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCircleCheck, faGlobe, faLock, faSpinner, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react';
@@ -58,9 +58,10 @@ const TRANSLATIONS = {
 
 interface RootBombardPageProps {
   onStartBombard: (unitId: number) => void;
+  onBack?: () => void;
 }
 
-export function RootBombardPage({ onStartBombard }: RootBombardPageProps) {
+export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps) {
   const { lang, toggleLang } = useAppLanguage();
   const { openSettings } = useSettingsModal();
   const { getAccessToken } = useAuth();
@@ -94,6 +95,7 @@ export function RootBombardPage({ onStartBombard }: RootBombardPageProps) {
             setAvailableUnits(
               Array.from({ length: 30 }, (_, i) => ({
                 id: i + 1,
+                unitNo: i + 1,
                 label: `Unit ${i + 1}`,
                 locked: true,
               }))
@@ -141,10 +143,11 @@ export function RootBombardPage({ onStartBombard }: RootBombardPageProps) {
       setTransitionPhase('whiteout');
     }, 1800);
 
-    setTimeout(() => {
-      onStartBombard(selectedId);
+      setTimeout(() => {
+      const selected = availableUnits.find((u) => u.id === selectedId);
+      onStartBombard(selected?.unitNo ?? selectedId);
     }, 3000);
-  }, [canStart, isTransitioning, onStartBombard, selectedId]);
+  }, [availableUnits, canStart, isTransitioning, onStartBombard, selectedId]);
 
   return (
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
@@ -175,6 +178,17 @@ export function RootBombardPage({ onStartBombard }: RootBombardPageProps) {
             >
               <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
             </button>
+            {onBack ? (
+              <button
+                type="button"
+                onClick={onBack}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300"
+                title={lang === 'zh' ? '返回首页' : 'Back home'}
+                aria-label={lang === 'zh' ? '返回首页' : 'Back home'}
+              >
+                <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
+              </button>
+            ) : null}
           </div>
         </aside>
 

@@ -5,7 +5,12 @@ import re
 from collections.abc import AsyncIterator
 
 from app.services import llm_client
-from app.services.persona import JUDGE_JSON_SYSTEM, JUDGE_STREAM_SYSTEM
+from app.services.persona import (
+    JUDGE_JSON_SYSTEM,
+    JUDGE_JSON_SYSTEM_WORDS,
+    JUDGE_STREAM_SYSTEM,
+    JUDGE_STREAM_SYSTEM_WORDS,
+)
 from app.services.text_sanitize import get_visible_streaming_text, strip_think_content
 
 
@@ -15,7 +20,19 @@ def build_judge_prompt(
     root: str,
     root_meaning: str,
     user_explanation: str,
+    *,
+    mode: str = "roots",
 ) -> str:
+    if mode == "words" or not (root or "").strip():
+        def_line = f"【参考释义】{definition}\n" if (definition or "").strip() else ""
+        return (
+            "请评判以下作答：\n\n"
+            f"【目标单词】{word}\n"
+            f"{def_line}\n"
+            f"【学习者解释】\n{user_explanation}\n\n"
+            "请判断学习者是否正确解释了该单词的核心含义/用法。"
+            "无参考释义时，请依据该词的常见准确含义评判；不要求字面一致。"
+        )
     return (
         "请评判以下作答：\n\n"
         f"【词根】{root}（{root_meaning}）\n"
@@ -80,16 +97,24 @@ async def run_judge(
     api_key: str,
     model: str,
     base_url: str,
+    mode: str = "roots",
 ) -> dict[str, str]:
+    judge_mode = "words" if mode == "words" or not (root or "").strip() else "roots"
     prompt = build_judge_prompt(
-        word, definition, root, root_meaning, user_explanation
+        word,
+        definition,
+        root,
+        root_meaning,
+        user_explanation,
+        mode=judge_mode,
     )
+    system = JUDGE_JSON_SYSTEM_WORDS if judge_mode == "words" else JUDGE_JSON_SYSTEM
     content = await llm_client.chat_completion(
         base_url=base_url,
         api_key=api_key,
         model=model,
         messages=[
-            {"role": "system", "content": JUDGE_JSON_SYSTEM},
+            {"role": "system", "content": system},
             {"role": "user", "content": prompt},
         ],
         temperature=0.2,
@@ -111,9 +136,19 @@ async def stream_judge(
     api_key: str,
     model: str,
     base_url: str,
+    mode: str = "roots",
 ) -> AsyncIterator[str]:
+    judge_mode = "words" if mode == "words" or not (root or "").strip() else "roots"
     prompt = build_judge_prompt(
-        word, definition, root, root_meaning, user_explanation
+        word,
+        definition,
+        root,
+        root_meaning,
+        user_explanation,
+        mode=judge_mode,
+    )
+    system = (
+        JUDGE_STREAM_SYSTEM_WORDS if judge_mode == "words" else JUDGE_STREAM_SYSTEM
     )
     accumulated = ""
     visible_prev = ""
@@ -122,7 +157,7 @@ async def stream_judge(
         api_key=api_key,
         model=model,
         messages=[
-            {"role": "system", "content": JUDGE_STREAM_SYSTEM},
+            {"role": "system", "content": system},
             {"role": "user", "content": prompt},
         ],
         temperature=0.2,

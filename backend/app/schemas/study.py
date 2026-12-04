@@ -42,7 +42,7 @@ class AnswerCreate(BaseModel):
     round_no: int = Field(ge=1)
     word: str = Field(min_length=1, max_length=128)
     definition: str = ""
-    root: str = Field(min_length=1, max_length=128)
+    root: str = Field(default="", max_length=128)
     root_meaning: str = ""
     user_explanation: str = Field(min_length=1)
     verdict: str = Field(min_length=1, max_length=16)

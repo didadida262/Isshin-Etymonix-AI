@@ -1,0 +1,678 @@
+{
+  "chapter_no": 3,
+  "title": "动物保护",
+  "word_count": 166,
+  "roots": [
+    {
+      "root": "_flat",
+      "rootMeaning": "",
+      "rootNote": null,
+      "words": [
+        {
+          "word": "biologist",
+          "definition": ""
+        },
+        {
+          "word": "zoologist",
+          "definition": ""
+        },
+        {
+          "word": "ecologist",
+          "definition": ""
+        },
+        {
+          "word": "botanist",
+          "definition": ""
+        },
+        {
+          "word": "mammal",
+          "definition": ""
+        },
+        {
+          "word": "primate",
+          "definition": ""
+        },
+        {
+          "word": "vertebrate",
+          "definition": ""
+        },
+        {
+          "word": "reptile",
+          "definition": ""
+        },
+        {
+          "word": "amphibian",
+          "definition": ""
+        },
+        {
+          "word": "carnivore",
+          "definition": ""
+        },
+        {
+          "word": "herbivore",
+          "definition": ""
+        },
+        {
+          "word": "creature",
+          "definition": ""
+        },
+        {
+          "word": "wildlife",
+          "definition": ""
+        },
+        {
+          "word": "fauna",
+          "definition": ""
+        },
+        {
+          "word": "flora",
+          "definition": ""
+        },
+        {
+          "word": "species",
+          "definition": ""
+        },
+        {
+          "word": "flock",
+          "definition": ""
+        },
+        {
+          "word": "herd",
+          "definition": ""
+        },
+        {
+          "word": "swarm",
+          "definition": ""
+        },
+        {
+          "word": "throng",
+          "definition": ""
+        },
+        {
+          "word": "crowd",
+          "definition": ""
+        },
+        {
+          "word": "beast",
+          "definition": ""
+        },
+        {
+          "word": "brute",
+          "definition": ""
+        },
+        {
+          "word": "cruel",
+          "definition": ""
+        },
+        {
+          "word": "originate",
+          "definition": ""
+        },
+        {
+          "word": "derive",
+          "definition": ""
+        },
+        {
+          "word": "stem",
+          "definition": ""
+        },
+        {
+          "word": "ancestor",
+          "definition": ""
+        },
+        {
+          "word": "descendant",
+          "definition": ""
+        },
+        {
+          "word": "offspring",
+          "definition": ""
+        },
+        {
+          "word": "subgroup",
+          "definition": ""
+        },
+        {
+          "word": "feed",
+          "definition": ""
+        },
+        {
+          "word": "breed",
+          "definition": ""
+        },
+        {
+          "word": "interbreed",
+          "definition": ""
+        },
+        {
+          "word": "hybridise(英)/hybridize(美)",
+          "definition": ""
+        },
+        {
+          "word": "proliferate",
+          "definition": ""
+        },
+        {
+          "word": "sterility",
+          "definition": ""
+        },
+        {
+          "word": "mate",
+          "definition": ""
+        },
+        {
+          "word": "courtship",
+          "definition": ""
+        },
+        {
+          "word": "lay",
+          "definition": ""
+        },
+        {
+          "word": "hatch",
+          "definition": ""
+        },
+        {
+          "word": "brood",
+          "definition": ""
+        },
+        {
+          "word": "spawn",
+          "definition": ""
+        },
+        {
+          "word": "mature",
+          "definition": ""
+        },
+        {
+          "word": "skin",
+          "definition": ""
+        },
+        {
+          "word": "claw",
+          "definition": ""
+        },
+        {
+          "word": "paw",
+          "definition": ""
+        },
+        {
+          "word": "beak",
+          "definition": ""
+        },
+        {
+          "word": "fin",
+          "definition": ""
+        },
+        {
+          "word": "wing",
+          "definition": ""
+        },
+        {
+          "word": "plume",
+          "definition": ""
+        },
+        {
+          "word": "feather",
+          "definition": ""
+        },
+        {
+          "word": "fur",
+          "definition": ""
+        },
+        {
+          "word": "bristle",
+          "definition": ""
+        },
+        {
+          "word": "curl",
+          "definition": ""
+        },
+        {
+          "word": "insect",
+          "definition": ""
+        },
+        {
+          "word": "worm",
+          "definition": ""
+        },
+        {
+          "word": "pest",
+          "definition": ""
+        },
+        {
+          "word": "parasite",
+          "definition": ""
+        },
+        {
+          "word": "spider",
+          "definition": ""
+        },
+        {
+          "word": "butterfly",
+          "definition": ""
+        },
+        {
+          "word": "mosquito",
+          "definition": ""
+        },
+        {
+          "word": "penguin",
+          "definition": ""
+        },
+        {
+          "word": "seal",
+          "definition": ""
+        },
+        {
+          "word": "tortoise",
+          "definition": ""
+        },
+        {
+          "word": "turtle",
+          "definition": ""
+        },
+        {
+          "word": "whale",
+          "definition": ""
+        },
+        {
+          "word": "kangaroo",
+          "definition": ""
+        },
+        {
+          "word": "camel",
+          "definition": ""
+        },
+        {
+          "word": "panda",
+          "definition": ""
+        },
+        {
+          "word": "elephant",
+          "definition": ""
+        },
+        {
+          "word": "trunk",
+          "definition": ""
+        },
+        {
+          "word": "ivory",
+          "definition": ""
+        },
+        {
+          "word": "horn",
+          "definition": ""
+        },
+        {
+          "word": "wolf",
+          "definition": ""
+        },
+        {
+          "word": "dragon",
+          "definition": ""
+        },
+        {
+          "word": "fox",
+          "definition": ""
+        },
+        {
+          "word": "cub",
+          "definition": ""
+        },
+        {
+          "word": "calf",
+          "definition": ""
+        },
+        {
+          "word": "pup",
+          "definition": ""
+        },
+        {
+          "word": "lamb",
+          "definition": ""
+        },
+        {
+          "word": "cattle",
+          "definition": ""
+        },
+        {
+          "word": "ox",
+          "definition": ""
+        },
+        {
+          "word": "bull",
+          "definition": ""
+        },
+        {
+          "word": "buffalo",
+          "definition": ""
+        },
+        {
+          "word": "horse",
+          "definition": ""
+        },
+        {
+          "word": "zebra",
+          "definition": ""
+        },
+        {
+          "word": "donkey",
+          "definition": ""
+        },
+        {
+          "word": "saddle",
+          "definition": ""
+        },
+        {
+          "word": "harness",
+          "definition": ""
+        },
+        {
+          "word": "falcon",
+          "definition": ""
+        },
+        {
+          "word": "hawk",
+          "definition": ""
+        },
+        {
+          "word": "eagle",
+          "definition": ""
+        },
+        {
+          "word": "owl",
+          "definition": ""
+        },
+        {
+          "word": "swallow",
+          "definition": ""
+        },
+        {
+          "word": "sparrow",
+          "definition": ""
+        },
+        {
+          "word": "pigeon",
+          "definition": ""
+        },
+        {
+          "word": "crow",
+          "definition": ""
+        },
+        {
+          "word": "swan",
+          "definition": ""
+        },
+        {
+          "word": "goose",
+          "definition": ""
+        },
+        {
+          "word": "cock",
+          "definition": ""
+        },
+        {
+          "word": "mouse",
+          "definition": ""
+        },
+        {
+          "word": "rat",
+          "definition": ""
+        },
+        {
+          "word": "squirrel",
+          "definition": ""
+        },
+        {
+          "word": "hare",
+          "definition": ""
+        },
+        {
+          "word": "frog",
+          "definition": ""
+        },
+        {
+          "word": "behaviour",
+          "definition": ""
+        },
+        {
+          "word": "bite",
+          "definition": ""
+        },
+        {
+          "word": "sting",
+          "definition": ""
+        },
+        {
+          "word": "bark",
+          "definition": ""
+        },
+        {
+          "word": "roar",
+          "definition": ""
+        },
+        {
+          "word": "rub",
+          "definition": ""
+        },
+        {
+          "word": "creep",
+          "definition": ""
+        },
+        {
+          "word": "crawl",
+          "definition": ""
+        },
+        {
+          "word": "habitat",
+          "definition": ""
+        },
+        {
+          "word": "nest",
+          "definition": ""
+        },
+        {
+          "word": "hive",
+          "definition": ""
+        },
+        {
+          "word": "cell",
+          "definition": ""
+        },
+        {
+          "word": "cage",
+          "definition": ""
+        },
+        {
+          "word": "stable",
+          "definition": ""
+        },
+        {
+          "word": "barn",
+          "definition": ""
+        },
+        {
+          "word": "hedge",
+          "definition": ""
+        },
+        {
+          "word": "barrier",
+          "definition": ""
+        },
+        {
+          "word": "bar",
+          "definition": ""
+        },
+        {
+          "word": "anatomy",
+          "definition": ""
+        },
+        {
+          "word": "epidemic",
+          "definition": ""
+        },
+        {
+          "word": "gene",
+          "definition": ""
+        },
+        {
+          "word": "germ",
+          "definition": ""
+        },
+        {
+          "word": "bacteria",
+          "definition": ""
+        },
+        {
+          "word": "virus",
+          "definition": ""
+        },
+        {
+          "word": "microbe",
+          "definition": ""
+        },
+        {
+          "word": "metabolism",
+          "definition": ""
+        },
+        {
+          "word": "protein",
+          "definition": ""
+        },
+        {
+          "word": "vitamin",
+          "definition": ""
+        },
+        {
+          "word": "secrete",
+          "definition": ""
+        },
+        {
+          "word": "excrete",
+          "definition": ""
+        },
+        {
+          "word": "devour",
+          "definition": ""
+        },
+        {
+          "word": "instinct",
+          "definition": ""
+        },
+        {
+          "word": "intuitive",
+          "definition": ""
+        },
+        {
+          "word": "potential",
+          "definition": ""
+        },
+        {
+          "word": "intelligence",
+          "definition": ""
+        },
+        {
+          "word": "functional",
+          "definition": ""
+        },
+        {
+          "word": "sensitive",
+          "definition": ""
+        },
+        {
+          "word": "flexible",
+          "definition": ""
+        },
+        {
+          "word": "acoustic",
+          "definition": ""
+        },
+        {
+          "word": "optical",
+          "definition": ""
+        },
+        {
+          "word": "nocturnal",
+          "definition": ""
+        },
+        {
+          "word": "dormant",
+          "definition": ""
+        },
+        {
+          "word": "hibernation",
+          "definition": ""
+        },
+        {
+          "word": "track",
+          "definition": ""
+        },
+        {
+          "word": "trace",
+          "definition": ""
+        },
+        {
+          "word": "alternate",
+          "definition": ""
+        },
+        {
+          "word": "prey",
+          "definition": ""
+        },
+        {
+          "word": "predator",
+          "definition": ""
+        },
+        {
+          "word": "victim",
+          "definition": ""
+        },
+        {
+          "word": "captive",
+          "definition": ""
+        },
+        {
+          "word": "defensive",
+          "definition": ""
+        },
+        {
+          "word": "undergo",
+          "definition": ""
+        },
+        {
+          "word": "suffer",
+          "definition": ""
+        },
+        {
+          "word": "vulnerable",
+          "definition": ""
+        },
+        {
+          "word": "subsistence",
+          "definition": ""
+        },
+        {
+          "word": "exist",
+          "definition": ""
+        },
+        {
+          "word": "exterminate",
+          "definition": ""
+        },
+        {
+          "word": "tame",
+          "definition": ""
+        },
+        {
+          "word": "keeper",
+          "definition": ""
+        },
+        {
+          "word": "shepherd",
+          "definition": ""
+        }
+      ]
+    }
+  ]
+}

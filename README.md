@@ -35,9 +35,9 @@ yarn dev
 
 Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
 
-### 词库草稿 → JSON
+### 词库草稿 → JSON / DB
 
-手写稿在 `docs/resources/UniteN.txt`。脚本**只生成 JSON**（不写库）：
+**韦小绿（词根）** — 手写稿在 `docs/resources/UniteN.txt`。脚本**只生成 JSON**（不写库）：
 
 ```bash
 cd backend && source .venv/bin/activate
@@ -45,13 +45,25 @@ python scripts/import_units_from_txt.py --dry-run   # 只解析
 python scripts/import_units_from_txt.py             # 写出 JSON
 ```
 
+**雅思核心词库** — 从 `docs/resources/汇总.docx`（Chapter 切分）解析并分批写入 DB：
+
+```bash
+cd backend && source .venv/bin/activate
+python scripts/import_ielts_from_docx.py --dry-run  # 只解析
+python scripts/import_ielts_from_docx.py            # JSON + 写库
+```
+
+后端启动（lifespan）与前端 `yarn dev`（`predev`）都会自动跑一遍雅思导入。
+
 | 路径 | 说明 |
 |------|------|
-| `docs/resources/UniteN.txt` | 手写草稿（输入） |
-| `docs/unit-json/uniteN.json` | 生成的 JSON |
-| `backend/app/seed/uniteN.json` | seed 同步副本（随 deploy 上服务器） |
+| `docs/resources/UniteN.txt` | 韦小绿手写草稿 |
+| `docs/resources/汇总.docx` | 雅思核心词库源文档 |
+| `docs/unit-json/uniteN.json` | 韦小绿生成的 JSON |
+| `backend/app/seed/uniteN.json` | 韦小绿 seed（随 deploy） |
+| `backend/app/seed/ielts/unitN.json` | 雅思 seed（随 deploy） |
 
-部署时 `./deploy/sync-to-server.sh api` / `all` 会在服务器上按 seed **force-reseed** 词库；跳过：`SKIP_UNIT_SEED=1 ./deploy/sync-to-server.sh all`。
+部署时 `./deploy/sync-to-server.sh api` / `all` 会在服务器上按 seed **force-reseed** 两套词库；跳过：`SKIP_UNIT_SEED=1 ./deploy/sync-to-server.sh all`。
 
 ### Deploy (Aliyun)
 

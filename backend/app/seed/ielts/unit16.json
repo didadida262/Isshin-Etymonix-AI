@@ -1,0 +1,694 @@
+{
+  "chapter_no": 16,
+  "title": "社会经济",
+  "word_count": 170,
+  "roots": [
+    {
+      "root": "_flat",
+      "rootMeaning": "",
+      "rootNote": null,
+      "words": [
+        {
+          "word": "economy",
+          "definition": ""
+        },
+        {
+          "word": "trade",
+          "definition": ""
+        },
+        {
+          "word": "market",
+          "definition": ""
+        },
+        {
+          "word": "industry",
+          "definition": ""
+        },
+        {
+          "word": "merchant",
+          "definition": ""
+        },
+        {
+          "word": "financial",
+          "definition": ""
+        },
+        {
+          "word": "fund",
+          "definition": ""
+        },
+        {
+          "word": "donate",
+          "definition": ""
+        },
+        {
+          "word": "endow",
+          "definition": ""
+        },
+        {
+          "word": "commercial",
+          "definition": ""
+        },
+        {
+          "word": "advertise",
+          "definition": ""
+        },
+        {
+          "word": "slogan",
+          "definition": ""
+        },
+        {
+          "word": "purchase",
+          "definition": ""
+        },
+        {
+          "word": "lease",
+          "definition": ""
+        },
+        {
+          "word": "afford",
+          "definition": ""
+        },
+        {
+          "word": "retail",
+          "definition": ""
+        },
+        {
+          "word": "chain",
+          "definition": ""
+        },
+        {
+          "word": "grocery",
+          "definition": ""
+        },
+        {
+          "word": "discount",
+          "definition": ""
+        },
+        {
+          "word": "promotion",
+          "definition": ""
+        },
+        {
+          "word": "voucher",
+          "definition": ""
+        },
+        {
+          "word": "coupon",
+          "definition": ""
+        },
+        {
+          "word": "currency",
+          "definition": ""
+        },
+        {
+          "word": "exchange",
+          "definition": ""
+        },
+        {
+          "word": "swap",
+          "definition": ""
+        },
+        {
+          "word": "receipt",
+          "definition": ""
+        },
+        {
+          "word": "invoice",
+          "definition": ""
+        },
+        {
+          "word": "tax",
+          "definition": ""
+        },
+        {
+          "word": "levy",
+          "definition": ""
+        },
+        {
+          "word": "tariff",
+          "definition": ""
+        },
+        {
+          "word": "duty",
+          "definition": ""
+        },
+        {
+          "word": "impose",
+          "definition": ""
+        },
+        {
+          "word": "consume",
+          "definition": ""
+        },
+        {
+          "word": "spend",
+          "definition": ""
+        },
+        {
+          "word": "cost",
+          "definition": ""
+        },
+        {
+          "word": "expense",
+          "definition": ""
+        },
+        {
+          "word": "revenue",
+          "definition": ""
+        },
+        {
+          "word": "gross",
+          "definition": ""
+        },
+        {
+          "word": "recession",
+          "definition": ""
+        },
+        {
+          "word": "depression",
+          "definition": ""
+        },
+        {
+          "word": "crisis",
+          "definition": ""
+        },
+        {
+          "word": "security",
+          "definition": ""
+        },
+        {
+          "word": "bond",
+          "definition": ""
+        },
+        {
+          "word": "debt",
+          "definition": ""
+        },
+        {
+          "word": "deficit",
+          "definition": ""
+        },
+        {
+          "word": "inflation",
+          "definition": ""
+        },
+        {
+          "word": "deflation",
+          "definition": ""
+        },
+        {
+          "word": "dwindle",
+          "definition": ""
+        },
+        {
+          "word": "decrease",
+          "definition": ""
+        },
+        {
+          "word": "decline",
+          "definition": ""
+        },
+        {
+          "word": "diminish",
+          "definition": ""
+        },
+        {
+          "word": "reduce",
+          "definition": ""
+        },
+        {
+          "word": "increase",
+          "definition": ""
+        },
+        {
+          "word": "increment",
+          "definition": ""
+        },
+        {
+          "word": "growth",
+          "definition": ""
+        },
+        {
+          "word": "escalate",
+          "definition": ""
+        },
+        {
+          "word": "expand",
+          "definition": ""
+        },
+        {
+          "word": "influx",
+          "definition": ""
+        },
+        {
+          "word": "affluent",
+          "definition": ""
+        },
+        {
+          "word": "enrich",
+          "definition": ""
+        },
+        {
+          "word": "sufficient",
+          "definition": ""
+        },
+        {
+          "word": "adequate",
+          "definition": ""
+        },
+        {
+          "word": "spare",
+          "definition": ""
+        },
+        {
+          "word": "saving",
+          "definition": ""
+        },
+        {
+          "word": "redundant",
+          "definition": ""
+        },
+        {
+          "word": "lack",
+          "definition": ""
+        },
+        {
+          "word": "company",
+          "definition": ""
+        },
+        {
+          "word": "firm",
+          "definition": ""
+        },
+        {
+          "word": "enterprise",
+          "definition": ""
+        },
+        {
+          "word": "agent",
+          "definition": ""
+        },
+        {
+          "word": "entity",
+          "definition": ""
+        },
+        {
+          "word": "invest",
+          "definition": ""
+        },
+        {
+          "word": "input",
+          "definition": ""
+        },
+        {
+          "word": "product",
+          "definition": ""
+        },
+        {
+          "word": "acquisition",
+          "definition": ""
+        },
+        {
+          "word": "goods",
+          "definition": ""
+        },
+        {
+          "word": "cargo",
+          "definition": ""
+        },
+        {
+          "word": "insure",
+          "definition": ""
+        },
+        {
+          "word": "guarantee",
+          "definition": ""
+        },
+        {
+          "word": "reliable",
+          "definition": ""
+        },
+        {
+          "word": "negotiation",
+          "definition": ""
+        },
+        {
+          "word": "attend",
+          "definition": ""
+        },
+        {
+          "word": "absent",
+          "definition": ""
+        },
+        {
+          "word": "sale",
+          "definition": ""
+        },
+        {
+          "word": "wholesale",
+          "definition": ""
+        },
+        {
+          "word": "auction",
+          "definition": ""
+        },
+        {
+          "word": "bid",
+          "definition": ""
+        },
+        {
+          "word": "deal",
+          "definition": ""
+        },
+        {
+          "word": "transaction",
+          "definition": ""
+        },
+        {
+          "word": "turnover",
+          "definition": ""
+        },
+        {
+          "word": "dump",
+          "definition": ""
+        },
+        {
+          "word": "export",
+          "definition": ""
+        },
+        {
+          "word": "import",
+          "definition": ""
+        },
+        {
+          "word": "quota",
+          "definition": ""
+        },
+        {
+          "word": "share",
+          "definition": ""
+        },
+        {
+          "word": "benefit",
+          "definition": ""
+        },
+        {
+          "word": "interest",
+          "definition": ""
+        },
+        {
+          "word": "divident",
+          "definition": ""
+        },
+        {
+          "word": "stock",
+          "definition": ""
+        },
+        {
+          "word": "account",
+          "definition": ""
+        },
+        {
+          "word": "deposit",
+          "definition": ""
+        },
+        {
+          "word": "instalment",
+          "definition": ""
+        },
+        {
+          "word": "cheque",
+          "definition": ""
+        },
+        {
+          "word": "cash",
+          "definition": ""
+        },
+        {
+          "word": "coin",
+          "definition": ""
+        },
+        {
+          "word": "shiling",
+          "definition": ""
+        },
+        {
+          "word": "copper",
+          "definition": ""
+        },
+        {
+          "word": "treasure",
+          "definition": ""
+        },
+        {
+          "word": "wealth",
+          "definition": ""
+        },
+        {
+          "word": "estate",
+          "definition": ""
+        },
+        {
+          "word": "possess",
+          "definition": ""
+        },
+        {
+          "word": "legacy",
+          "definition": ""
+        },
+        {
+          "word": "descend",
+          "definition": ""
+        },
+        {
+          "word": "worthy",
+          "definition": ""
+        },
+        {
+          "word": "valuable",
+          "definition": ""
+        },
+        {
+          "word": "cheap",
+          "definition": ""
+        },
+        {
+          "word": "incentive",
+          "definition": ""
+        },
+        {
+          "word": "accelerate",
+          "definition": ""
+        },
+        {
+          "word": "prompt",
+          "definition": ""
+        },
+        {
+          "word": "salary",
+          "definition": ""
+        },
+        {
+          "word": "income",
+          "definition": ""
+        },
+        {
+          "word": "wage",
+          "definition": ""
+        },
+        {
+          "word": "payment",
+          "definition": ""
+        },
+        {
+          "word": "refund",
+          "definition": ""
+        },
+        {
+          "word": "reimburse",
+          "definition": ""
+        },
+        {
+          "word": "payroll",
+          "definition": ""
+        },
+        {
+          "word": "remuneration",
+          "definition": ""
+        },
+        {
+          "word": "subsidy",
+          "definition": ""
+        },
+        {
+          "word": "earn",
+          "definition": ""
+        },
+        {
+          "word": "undertaking",
+          "definition": ""
+        },
+        {
+          "word": "career",
+          "definition": ""
+        },
+        {
+          "word": "profession",
+          "definition": ""
+        },
+        {
+          "word": "occupation",
+          "definition": ""
+        },
+        {
+          "word": "job",
+          "definition": ""
+        },
+        {
+          "word": "vocation",
+          "definition": ""
+        },
+        {
+          "word": "labour",
+          "definition": ""
+        },
+        {
+          "word": "workforce",
+          "definition": ""
+        },
+        {
+          "word": "workaholic",
+          "definition": ""
+        },
+        {
+          "word": "personnel",
+          "definition": ""
+        },
+        {
+          "word": "clerk",
+          "definition": ""
+        },
+        {
+          "word": "interview",
+          "definition": ""
+        },
+        {
+          "word": "resume",
+          "definition": ""
+        },
+        {
+          "word": "recommend",
+          "definition": ""
+        },
+        {
+          "word": "employ",
+          "definition": ""
+        },
+        {
+          "word": "hire",
+          "definition": ""
+        },
+        {
+          "word": "fire",
+          "definition": ""
+        },
+        {
+          "word": "lay-off",
+          "definition": ""
+        },
+        {
+          "word": "dismiss",
+          "definition": ""
+        },
+        {
+          "word": "discharge",
+          "definition": ""
+        },
+        {
+          "word": "resign",
+          "definition": ""
+        },
+        {
+          "word": "sack",
+          "definition": ""
+        },
+        {
+          "word": "retire",
+          "definition": ""
+        },
+        {
+          "word": "result",
+          "definition": ""
+        },
+        {
+          "word": "failure",
+          "definition": ""
+        },
+        {
+          "word": "abortion",
+          "definition": ""
+        },
+        {
+          "word": "loss",
+          "definition": ""
+        },
+        {
+          "word": "opportunity",
+          "definition": ""
+        },
+        {
+          "word": "chance",
+          "definition": ""
+        },
+        {
+          "word": "choose",
+          "definition": ""
+        },
+        {
+          "word": "change",
+          "definition": ""
+        },
+        {
+          "word": "solve",
+          "definition": ""
+        },
+        {
+          "word": "develop",
+          "definition": ""
+        },
+        {
+          "word": "sustainable",
+          "definition": ""
+        },
+        {
+          "word": "improve",
+          "definition": ""
+        },
+        {
+          "word": "manage",
+          "definition": ""
+        },
+        {
+          "word": "regulate",
+          "definition": ""
+        },
+        {
+          "word": "sanction",
+          "definition": ""
+        },
+        {
+          "word": "coordinate",
+          "definition": ""
+        },
+        {
+          "word": "cooperate",
+          "definition": ""
+        },
+        {
+          "word": "collaborate",
+          "definition": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "chapter_no": 17,
+  "title": "法律法规",
+  "word_count": 117,
+  "roots": [
+    {
+      "root": "_flat",
+      "rootMeaning": "",
+      "rootNote": null,
+      "words": [
+        {
+          "word": "law",
+          "definition": ""
+        },
+        {
+          "word": "legal",
+          "definition": ""
+        },
+        {
+          "word": "rule",
+          "definition": ""
+        },
+        {
+          "word": "regulation",
+          "definition": ""
+        },
+        {
+          "word": "item",
+          "definition": ""
+        },
+        {
+          "word": "treaty",
+          "definition": ""
+        },
+        {
+          "word": "agreement",
+          "definition": ""
+        },
+        {
+          "word": "charter",
+          "definition": ""
+        },
+        {
+          "word": "protocol",
+          "definition": ""
+        },
+        {
+          "word": "norm",
+          "definition": ""
+        },
+        {
+          "word": "benchmark",
+          "definition": ""
+        },
+        {
+          "word": "criteria",
+          "definition": ""
+        },
+        {
+          "word": "standard",
+          "definition": ""
+        },
+        {
+          "word": "permit",
+          "definition": ""
+        },
+        {
+          "word": "allow",
+          "definition": ""
+        },
+        {
+          "word": "admission",
+          "definition": ""
+        },
+        {
+          "word": "perform",
+          "definition": ""
+        },
+        {
+          "word": "enforce",
+          "definition": ""
+        },
+        {
+          "word": "default",
+          "definition": ""
+        },
+        {
+          "word": "reject",
+          "definition": ""
+        },
+        {
+          "word": "constraint",
+          "definition": ""
+        },
+        {
+          "word": "official",
+          "definition": ""
+        },
+        {
+          "word": "mandatory",
+          "definition": ""
+        },
+        {
+          "word": "potent",
+          "definition": ""
+        },
+        {
+          "word": "bound",
+          "definition": ""
+        },
+        {
+          "word": "obligation",
+          "definition": ""
+        },
+        {
+          "word": "court",
+          "definition": ""
+        },
+        {
+          "word": "supreme",
+          "definition": ""
+        },
+        {
+          "word": "enact",
+          "definition": ""
+        },
+        {
+          "word": "legislate",
+          "definition": ""
+        },
+        {
+          "word": "equity",
+          "definition": ""
+        },
+        {
+          "word": "fair",
+          "definition": ""
+        },
+        {
+          "word": "just",
+          "definition": ""
+        },
+        {
+          "word": "prejudice",
+          "definition": ""
+        },
+        {
+          "word": "discrimination",
+          "definition": ""
+        },
+        {
+          "word": "accuse",
+          "definition": ""
+        },
+        {
+          "word": "sue",
+          "definition": ""
+        },
+        {
+          "word": "prosecute",
+          "definition": ""
+        },
+        {
+          "word": "condemn",
+          "definition": ""
+        },
+        {
+          "word": "complain",
+          "definition": ""
+        },
+        {
+          "word": "boycott",
+          "definition": ""
+        },
+        {
+          "word": "session",
+          "definition": ""
+        },
+        {
+          "word": "mediate",
+          "definition": ""
+        },
+        {
+          "word": "plea",
+          "definition": ""
+        },
+        {
+          "word": "appeal",
+          "definition": ""
+        },
+        {
+          "word": "contradict",
+          "definition": ""
+        },
+        {
+          "word": "persuade",
+          "definition": ""
+        },
+        {
+          "word": "controversy",
+          "definition": ""
+        },
+        {
+          "word": "whisper",
+          "definition": ""
+        },
+        {
+          "word": "mutter",
+          "definition": ""
+        },
+        {
+          "word": "murmur",
+          "definition": ""
+        },
+        {
+          "word": "silent",
+          "definition": ""
+        },
+        {
+          "word": "mute",
+          "definition": ""
+        },
+        {
+          "word": "investigate",
+          "definition": ""
+        },
+        {
+          "word": "witness",
+          "definition": ""
+        },
+        {
+          "word": "justify",
+          "definition": ""
+        },
+        {
+          "word": "reasonable",
+          "definition": ""
+        },
+        {
+          "word": "suitable",
+          "definition": ""
+        },
+        {
+          "word": "judge",
+          "definition": ""
+        },
+        {
+          "word": "jury",
+          "definition": ""
+        },
+        {
+          "word": "trial",
+          "definition": ""
+        },
+        {
+          "word": "suspect",
+          "definition": ""
+        },
+        {
+          "word": "sentence",
+          "definition": ""
+        },
+        {
+          "word": "arrest",
+          "definition": ""
+        },
+        {
+          "word": "jail",
+          "definition": ""
+        },
+        {
+          "word": "prison",
+          "definition": ""
+        },
+        {
+          "word": "confine",
+          "definition": ""
+        },
+        {
+          "word": "oversea",
+          "definition": ""
+        },
+        {
+          "word": "supervise",
+          "definition": ""
+        },
+        {
+          "word": "restrict",
+          "definition": ""
+        },
+        {
+          "word": "restrain",
+          "definition": ""
+        },
+        {
+          "word": "commit",
+          "definition": ""
+        },
+        {
+          "word": "sin",
+          "definition": ""
+        },
+        {
+          "word": "crime",
+          "definition": ""
+        },
+        {
+          "word": "vice",
+          "definition": ""
+        },
+        {
+          "word": "bribe",
+          "definition": ""
+        },
+        {
+          "word": "rob",
+          "definition": ""
+        },
+        {
+          "word": "pirate",
+          "definition": ""
+        },
+        {
+          "word": "steal",
+          "definition": ""
+        },
+        {
+          "word": "thief",
+          "definition": ""
+        },
+        {
+          "word": "murder",
+          "definition": ""
+        },
+        {
+          "word": "suicide",
+          "definition": ""
+        },
+        {
+          "word": "deceive",
+          "definition": ""
+        },
+        {
+          "word": "cheat",
+          "definition": ""
+        },
+        {
+          "word": "fraud",
+          "definition": ""
+        },
+        {
+          "word": "liar",
+          "definition": ""
+        },
+        {
+          "word": "trap",
+          "definition": ""
+        },
+        {
+          "word": "trick",
+          "definition": ""
+        },
+        {
+          "word": "pretend",
+          "definition": ""
+        },
+        {
+          "word": "fool",
+          "definition": ""
+        },
+        {
+          "word": "stigma",
+          "definition": ""
+        },
+        {
+          "word": "confess",
+          "definition": ""
+        },
+        {
+          "word": "conform",
+          "definition": ""
+        },
+        {
+          "word": "reconcile",
+          "definition": ""
+        },
+        {
+          "word": "obey",
+          "definition": ""
+        },
+        {
+          "word": "succumb",
+          "definition": ""
+        },
+        {
+          "word": "penalty",
+          "definition": ""
+        },
+        {
+          "word": "fine",
+          "definition": ""
+        },
+        {
+          "word": "mortgage",
+          "definition": ""
+        },
+        {
+          "word": "ownership",
+          "definition": ""
+        },
+        {
+          "word": "copyright",
+          "definition": ""
+        },
+        {
+          "word": "privilege",
+          "definition": ""
+        },
+        {
+          "word": "accredit",
+          "definition": ""
+        },
+        {
+          "word": "clue",
+          "definition": ""
+        },
+        {
+          "word": "access",
+          "definition": ""
+        },
+        {
+          "word": "anonymous",
+          "definition": ""
+        },
+        {
+          "word": "false",
+          "definition": ""
+        },
+        {
+          "word": "genuine",
+          "definition": ""
+        },
+        {
+          "word": "procedure",
+          "definition": ""
+        },
+        {
+          "word": "routine",
+          "definition": ""
+        },
+        {
+          "word": "consequence",
+          "definition": ""
+        },
+        {
+          "word": "demand",
+          "definition": ""
+        },
+        {
+          "word": "request",
+          "definition": ""
+        },
+        {
+          "word": "require",
+          "definition": ""
+        },
+        {
+          "word": "petition",
+          "definition": ""
+        },
+        {
+          "word": "command",
+          "definition": ""
+        },
+        {
+          "word": "instruct",
+          "definition": ""
+        }
+      ]
+    }
+  ]
+}

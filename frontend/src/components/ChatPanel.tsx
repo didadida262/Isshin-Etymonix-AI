@@ -333,6 +333,7 @@ export function ChatPanel() {
           { id: assistantId, role: 'assistant', content: '' },
         ]);
         try {
+          const judgeMode = card.mode ?? (card.root ? 'roots' : 'words');
           const result = await sendJudgeStream(
             {
               word: card.word,
@@ -340,6 +341,7 @@ export function ChatPanel() {
               root: card.root,
               rootMeaning: card.rootMeaning,
               userExplanation: text,
+              mode: judgeMode,
             },
             settings,
             accessToken,
@@ -362,7 +364,7 @@ export function ChatPanel() {
               roundNo: game.round || 1,
               word: card.word,
               definition: card.definition,
-              root: card.root,
+              root: card.root || (judgeMode === 'words' ? '—' : ''),
               rootMeaning: card.rootMeaning,
               userExplanation: text,
               verdict: result.verdict,
@@ -642,7 +644,9 @@ export function ChatPanel() {
                     <p className="text-sm font-medium text-cyan-200/90">{t.emptyTitle}</p>
                     <p className="mt-2 max-w-[260px] text-xs leading-relaxed text-white/40">
                       {game?.canJudge && game.currentCard
-                        ? t.emptyCanJudge(game.currentCard.word)
+                        ? (game.currentCard.mode === 'words' || !game.currentCard.root
+                            ? t.emptyCanJudgeWord
+                            : t.emptyCanJudge)(game.currentCard.word)
                         : game?.active
                           ? t.emptyAfterJudge
                           : t.emptyIdle}
@@ -701,7 +705,10 @@ export function ChatPanel() {
                 {showJudgeInputPrompt && (
                   <p className="mb-2 flex items-center gap-2 text-xs font-medium text-cyan-300/95">
                     <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-                    {t.judgeInputPrompt}
+                    {game?.currentCard?.mode === 'words' ||
+                    (game?.currentCard && !game.currentCard.root)
+                      ? t.judgeInputPromptWord
+                      : t.judgeInputPrompt}
                   </p>
                 )}
                 <div
@@ -726,7 +733,9 @@ export function ChatPanel() {
                     onKeyDown={handleKeyDown}
                     placeholder={
                       game?.canJudge && game.currentCard
-                        ? t.placeholderCanJudge(game.currentCard.word)
+                        ? (game.currentCard.mode === 'words' || !game.currentCard.root
+                            ? t.placeholderCanJudgeWord
+                            : t.placeholderCanJudge)(game.currentCard.word)
                         : game?.active
                           ? t.placeholderAfterJudge
                           : t.placeholderIdle

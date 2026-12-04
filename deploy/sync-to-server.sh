@@ -52,12 +52,14 @@ remote_reseed_units() {
     done
     docker exec -w /app etymonix-api python -c "
 from app.core.database import SessionLocal
-from app.seed.load_units import discover_seed_unit_ids, seed_default_units
+from app.seed.load_units import discover_seed_unit_ids, import_and_seed_ielts, seed_default_units
 db = SessionLocal()
 try:
     ids = discover_seed_unit_ids()
     seed_default_units(db, force=True)
-    print(\"reseeded units:\", ids)
+    ielts = import_and_seed_ielts(db, force=True)
+    print(\"reseeded weixiaolv:\", ids)
+    print(\"reseeded ielts:\", ielts.get(\"seeded_unit_nos\"), \"docx=\", ielts.get(\"docx\"))
 finally:
     db.close()
 "'

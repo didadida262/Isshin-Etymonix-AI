@@ -2,7 +2,7 @@
  * 单元词库：从后端 API 加载
  */
 
-import { fetchUnitDetail, fetchUnits } from './contentApi';
+import { fetchUnitDetail, fetchUnits, type VocabLibrary } from './contentApi';
 
 export interface WordItem {
   word: string;
@@ -17,19 +17,49 @@ export interface RootGroup {
 }
 
 export async function getAvailableUnitIds(
-  accessToken: string
+  accessToken: string,
+  library: VocabLibrary = 'weixiaolv'
 ): Promise<number[]> {
-  const data = await fetchUnits(accessToken);
+  const data = await fetchUnits(accessToken, library);
   if (!data) return [];
-  return data.items.filter((u) => u.unlocked).map((u) => u.id);
+  return data.items.filter((u) => u.unlocked).map((u) => u.unit_no);
 }
 
 export async function loadUnitData(
-  unitId: number,
-  accessToken: string
+  unitNo: number,
+  accessToken: string,
+  library: VocabLibrary = 'weixiaolv'
 ): Promise<RootGroup[]> {
-  const detail = await fetchUnitDetail(accessToken, unitId);
+  if (library === 'ielts') {
+    const { loadIeltsUnitWords } = await import('../data/loadIeltsUnit');
+    const local = await loadIeltsUnitWords(unitNo);
+    if (!local.words.length) return [];
+    return [
+      {
+        root: '',
+        meaning: '',
+        words: local.words.map((w) => ({
+          word: w.word,
+          definition: w.definition || '',
+        })),
+      },
+    ];
+  }
+
+  const detail = await fetchUnitDetail(accessToken, unitNo, library);
   if (!detail) return [];
+  if (detail.has_roots === false && detail.words?.length) {
+    return [
+      {
+        root: '',
+        meaning: '',
+        words: detail.words.map((w) => ({
+          word: w.word,
+          definition: w.definition || '',
+        })),
+      },
+    ];
+  }
   return detail.roots.map((item) => ({
     root: item.root,
     meaning: item.meaning,

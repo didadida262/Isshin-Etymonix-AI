@@ -10,6 +10,7 @@ import {
 import {
   clearTokens,
   fetchMe,
+  isAccessTokenFresh,
   loadStoredTokens,
   login as apiLogin,
   logout as apiLogout,
@@ -131,27 +132,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [session]);
 
   const getAccessToken = useCallback(async () => {
-    if (session?.access_token) {
-      return session.access_token;
-    }
     const stored = loadStoredTokens();
-    if (!stored) return null;
+    const access = session?.access_token ?? stored?.access_token ?? null;
+    const refreshToken = session?.refresh_token ?? stored?.refresh_token ?? null;
+
+    // 内存里的 access 过期后也要刷新（原先会直接返回过期 token）
+    if (access && isAccessTokenFresh(access)) {
+      return access;
+    }
+
+    if (!refreshToken) {
+      clearTokens();
+      setSession(null);
+      return null;
+    }
 
     try {
-      await fetchMe(stored.access_token);
-      return stored.access_token;
+      const tokens = await apiRefresh(refreshToken);
+      storeTokens(tokens);
+      const next = await sessionFromTokens(tokens.access_token, tokens.refresh_token);
+      setSession(next);
+      return tokens.access_token;
     } catch {
-      try {
-        const tokens = await apiRefresh(stored.refresh_token);
-        storeTokens(tokens);
-        const next = await sessionFromTokens(tokens.access_token, tokens.refresh_token);
-        setSession(next);
-        return tokens.access_token;
-      } catch {
-        clearTokens();
-        setSession(null);
-        return null;
-      }
+      clearTokens();
+      setSession(null);
+      return null;
     }
   }, [session]);
 

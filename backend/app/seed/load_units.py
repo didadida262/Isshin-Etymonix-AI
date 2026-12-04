@@ -7,10 +7,27 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.models.content_root import ContentRoot
-from app.models.content_unit import ContentUnit
+from app.models.content_unit import (
+    IELTS_ID_BASE,
+    LIBRARY_IELTS,
+    LIBRARY_WEIXIAOLV,
+    ContentUnit,
+)
 from app.models.content_word import ContentWord
+from app.seed.ielts_docx_parser import (
+    chapter_to_seed_payload,
+    parse_ielts_docx,
+    resolve_ielts_docx_path,
+)
 
 SEED_DIR = Path(__file__).resolve().parent
+IELTS_SEED_DIR = SEED_DIR / "ielts"
+REPO_ROOT = SEED_DIR.parents[2]
+DEFAULT_IELTS_DOCX_CANDIDATES = (
+    REPO_ROOT / "docs" / "resources" / "汇总.docx",
+    IELTS_SEED_DIR / "汇总.docx",
+)
+IELTS_BATCH_SIZE = 5
 
 
 def _load_json(unit_id: int) -> list[dict] | None:
@@ -30,24 +47,36 @@ def seed_unit_payload(
     *,
     force: bool = False,
     title: str | None = None,
+    library: str = LIBRARY_WEIXIAOLV,
+    unit_no: int | None = None,
+    commit: bool = True,
 ) -> bool:
     """Idempotent seed from an in-memory roots payload."""
+    resolved_unit_no = unit_no if unit_no is not None else unit_id
     unit = db.get(ContentUnit, unit_id)
     if unit is None:
         unit = ContentUnit(
             id=unit_id,
-            title=title or f"Unit {unit_id}",
+            library=library,
+            unit_no=resolved_unit_no,
+            title=title or f"Unit {resolved_unit_no}",
             is_published=True,
         )
         db.add(unit)
         db.flush()
     else:
+        unit.library = library
+        unit.unit_no = resolved_unit_no
         if title:
             unit.title = title
         existing = db.scalar(
             select(ContentRoot.id).where(ContentRoot.unit_id == unit_id).limit(1)
         )
         if existing is not None and not force:
+            if commit:
+                db.commit()
+            else:
+                db.flush()
             return False
         if force:
             db.execute(delete(ContentRoot).where(ContentRoot.unit_id == unit_id))
@@ -75,7 +104,10 @@ def seed_unit_payload(
                     sort_order=j,
                 )
             )
-    db.commit()
+    if commit:
+        db.commit()
+    else:
+        db.flush()
     return True
 
 
@@ -84,7 +116,14 @@ def seed_unit_from_json(db: Session, unit_id: int, *, force: bool = False) -> bo
     payload = _load_json(unit_id)
     if payload is None:
         return False
-    return seed_unit_payload(db, unit_id, payload, force=force)
+    return seed_unit_payload(
+        db,
+        unit_id,
+        payload,
+        force=force,
+        library=LIBRARY_WEIXIAOLV,
+        unit_no=unit_id,
+    )
 
 
 def discover_seed_unit_ids() -> list[int]:
@@ -102,3 +141,159 @@ def discover_seed_unit_ids() -> list[int]:
 def seed_default_units(db: Session, *, force: bool = False) -> None:
     for unit_id in discover_seed_unit_ids():
         seed_unit_from_json(db, unit_id, force=force)
+
+
+def _write_json(path: Path, payload: list[dict] | dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def discover_ielts_seed_unit_nos() -> list[int]:
+    nos: list[int] = []
+    if not IELTS_SEED_DIR.is_dir():
+        return nos
+    for path in IELTS_SEED_DIR.glob("unit*.json"):
+        stem = path.stem
+        if not stem.startswith("unit"):
+            continue
+        suffix = stem[len("unit") :]
+        if suffix.isdigit():
+            nos.append(int(suffix))
+    return sorted(nos)
+
+
+def _load_ielts_json(unit_no: int) -> dict | None:
+    path = IELTS_SEED_DIR / f"unit{unit_no}.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        return None
+    return data
+
+
+def write_ielts_seed_from_docx(docx_path: Path) -> list[dict]:
+    """Parse docx → backend/app/seed/ielts/unitN.json. Returns chapter summaries."""
+    chapters = parse_ielts_docx(docx_path)
+    IELTS_SEED_DIR.mkdir(parents=True, exist_ok=True)
+    # Keep a copy next to seed JSON so Docker / deploy can re-parse without docs/
+    shipped = IELTS_SEED_DIR / "汇总.docx"
+    if docx_path.resolve() != shipped.resolve():
+        shipped.write_bytes(docx_path.read_bytes())
+
+    summaries: list[dict] = []
+    for ch in chapters:
+        payload = chapter_to_seed_payload(ch)
+        meta = {
+            "chapter_no": ch.chapter_no,
+            "title": ch.title,
+            "word_count": len(ch.words),
+            "roots": payload,
+        }
+        _write_json(IELTS_SEED_DIR / f"unit{ch.chapter_no}.json", meta)
+        summaries.append(
+            {
+                "chapter_no": ch.chapter_no,
+                "title": ch.title,
+                "word_count": len(ch.words),
+            }
+        )
+    _write_json(
+        IELTS_SEED_DIR / "manifest.json",
+        {"chapters": summaries, "source": str(docx_path.name)},
+    )
+    return summaries
+
+
+def seed_ielts_unit(
+    db: Session,
+    *,
+    unit_no: int,
+    title: str,
+    payload: list[dict],
+    force: bool = False,
+    commit: bool = True,
+) -> bool:
+    unit_id = IELTS_ID_BASE + unit_no
+    return seed_unit_payload(
+        db,
+        unit_id,
+        payload,
+        force=force,
+        title=title,
+        library=LIBRARY_IELTS,
+        unit_no=unit_no,
+        commit=commit,
+    )
+
+
+def seed_ielts_from_json(
+    db: Session, *, force: bool = False, batch_size: int = IELTS_BATCH_SIZE
+) -> list[int]:
+    """Seed IELTS units from app/seed/ielts/unitN.json in batches."""
+    seeded: list[int] = []
+    nos = discover_ielts_seed_unit_nos()
+    for i, unit_no in enumerate(nos):
+        meta = _load_ielts_json(unit_no)
+        if meta is None:
+            continue
+        title = str(meta.get("title") or f"Unit {unit_no}")
+        payload = meta.get("roots")
+        if not isinstance(payload, list):
+            continue
+        commit = (i + 1) % batch_size == 0 or i == len(nos) - 1
+        changed = seed_ielts_unit(
+            db,
+            unit_no=unit_no,
+            title=title,
+            payload=payload,
+            force=force,
+            commit=commit,
+        )
+        if changed:
+            seeded.append(unit_no)
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    return seeded
+
+
+def import_and_seed_ielts(
+    db: Session,
+    *,
+    docx_path: Path | None = None,
+    force: bool = True,
+    batch_size: int = IELTS_BATCH_SIZE,
+) -> dict:
+    """
+    Parse docx (when available) → JSON → batch-write DB.
+    If docx missing, seed from existing JSON only.
+    """
+    resolved = resolve_ielts_docx_path(
+        *(
+            [docx_path]
+            if docx_path is not None
+            else list(DEFAULT_IELTS_DOCX_CANDIDATES)
+        )
+    )
+    summaries: list[dict] = []
+    if resolved is not None:
+        summaries = write_ielts_seed_from_docx(resolved)
+    seeded = seed_ielts_from_json(db, force=force, batch_size=batch_size)
+    return {
+        "docx": str(resolved) if resolved else None,
+        "chapters": summaries or [
+            {
+                "chapter_no": n,
+                "title": (_load_ielts_json(n) or {}).get("title"),
+                "word_count": (_load_ielts_json(n) or {}).get("word_count"),
+            }
+            for n in discover_ielts_seed_unit_nos()
+        ],
+        "seeded_unit_nos": seeded,
+    }

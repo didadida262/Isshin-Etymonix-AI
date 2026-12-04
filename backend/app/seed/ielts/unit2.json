@@ -1,0 +1,534 @@
+{
+  "chapter_no": 2,
+  "title": "植物研究",
+  "word_count": 130,
+  "roots": [
+    {
+      "root": "_flat",
+      "rootMeaning": "",
+      "rootNote": null,
+      "words": [
+        {
+          "word": "photosynthesis",
+          "definition": ""
+        },
+        {
+          "word": "respire",
+          "definition": ""
+        },
+        {
+          "word": "dioxide",
+          "definition": ""
+        },
+        {
+          "word": "vegetation",
+          "definition": ""
+        },
+        {
+          "word": "herb",
+          "definition": ""
+        },
+        {
+          "word": "perennial",
+          "definition": ""
+        },
+        {
+          "word": "botany",
+          "definition": ""
+        },
+        {
+          "word": "ecology",
+          "definition": ""
+        },
+        {
+          "word": "ecosystem",
+          "definition": ""
+        },
+        {
+          "word": "eco-friendly",
+          "definition": ""
+        },
+        {
+          "word": "horticulture",
+          "definition": ""
+        },
+        {
+          "word": "organism",
+          "definition": ""
+        },
+        {
+          "word": "genetics",
+          "definition": ""
+        },
+        {
+          "word": "mutation",
+          "definition": ""
+        },
+        {
+          "word": "variation",
+          "definition": ""
+        },
+        {
+          "word": "diversity",
+          "definition": ""
+        },
+        {
+          "word": "hybridisation（英）/hybridization（美）",
+          "definition": ""
+        },
+        {
+          "word": "classify",
+          "definition": ""
+        },
+        {
+          "word": "reproduce",
+          "definition": ""
+        },
+        {
+          "word": "evolve",
+          "definition": ""
+        },
+        {
+          "word": "fluctuate",
+          "definition": ""
+        },
+        {
+          "word": "reclaim",
+          "definition": ""
+        },
+        {
+          "word": "cultivate",
+          "definition": ""
+        },
+        {
+          "word": "sow",
+          "definition": ""
+        },
+        {
+          "word": "harvest",
+          "definition": ""
+        },
+        {
+          "word": "pluck",
+          "definition": ""
+        },
+        {
+          "word": "pick",
+          "definition": ""
+        },
+        {
+          "word": "yield",
+          "definition": ""
+        },
+        {
+          "word": "rear",
+          "definition": ""
+        },
+        {
+          "word": "arable",
+          "definition": ""
+        },
+        {
+          "word": "plough",
+          "definition": ""
+        },
+        {
+          "word": "spade",
+          "definition": ""
+        },
+        {
+          "word": "rake",
+          "definition": ""
+        },
+        {
+          "word": "stack",
+          "definition": ""
+        },
+        {
+          "word": "heap",
+          "definition": ""
+        },
+        {
+          "word": "bundle",
+          "definition": ""
+        },
+        {
+          "word": "bunch",
+          "definition": ""
+        },
+        {
+          "word": "vase",
+          "definition": ""
+        },
+        {
+          "word": "sunlight",
+          "definition": ""
+        },
+        {
+          "word": "short-day",
+          "definition": ""
+        },
+        {
+          "word": "shade-tolerant",
+          "definition": ""
+        },
+        {
+          "word": "fungus",
+          "definition": ""
+        },
+        {
+          "word": "mould",
+          "definition": ""
+        },
+        {
+          "word": "pollen",
+          "definition": ""
+        },
+        {
+          "word": "germinate",
+          "definition": ""
+        },
+        {
+          "word": "seed",
+          "definition": ""
+        },
+        {
+          "word": "burgeon",
+          "definition": ""
+        },
+        {
+          "word": "bud",
+          "definition": ""
+        },
+        {
+          "word": "flower",
+          "definition": ""
+        },
+        {
+          "word": "blossom",
+          "definition": ""
+        },
+        {
+          "word": "bloom",
+          "definition": ""
+        },
+        {
+          "word": "scent",
+          "definition": ""
+        },
+        {
+          "word": "aromatic",
+          "definition": ""
+        },
+        {
+          "word": "ripen",
+          "definition": ""
+        },
+        {
+          "word": "wither",
+          "definition": ""
+        },
+        {
+          "word": "fruit",
+          "definition": ""
+        },
+        {
+          "word": "decompose",
+          "definition": ""
+        },
+        {
+          "word": "rot",
+          "definition": ""
+        },
+        {
+          "word": "decay",
+          "definition": ""
+        },
+        {
+          "word": "stale",
+          "definition": ""
+        },
+        {
+          "word": "rainforest",
+          "definition": ""
+        },
+        {
+          "word": "jungle",
+          "definition": ""
+        },
+        {
+          "word": "plantation",
+          "definition": ""
+        },
+        {
+          "word": "field",
+          "definition": ""
+        },
+        {
+          "word": "terrace",
+          "definition": ""
+        },
+        {
+          "word": "timber",
+          "definition": ""
+        },
+        {
+          "word": "charcoal",
+          "definition": ""
+        },
+        {
+          "word": "log",
+          "definition": ""
+        },
+        {
+          "word": "logo",
+          "definition": ""
+        },
+        {
+          "word": "forestry",
+          "definition": ""
+        },
+        {
+          "word": "branch",
+          "definition": ""
+        },
+        {
+          "word": "trunk",
+          "definition": ""
+        },
+        {
+          "word": "bough",
+          "definition": ""
+        },
+        {
+          "word": "root",
+          "definition": ""
+        },
+        {
+          "word": "hay",
+          "definition": ""
+        },
+        {
+          "word": "straw",
+          "definition": ""
+        },
+        {
+          "word": "reed",
+          "definition": ""
+        },
+        {
+          "word": "thorn",
+          "definition": ""
+        },
+        {
+          "word": "weed",
+          "definition": ""
+        },
+        {
+          "word": "grass",
+          "definition": ""
+        },
+        {
+          "word": "meadow",
+          "definition": ""
+        },
+        {
+          "word": "lawn",
+          "definition": ""
+        },
+        {
+          "word": "olive",
+          "definition": ""
+        },
+        {
+          "word": "pine",
+          "definition": ""
+        },
+        {
+          "word": "vine",
+          "definition": ""
+        },
+        {
+          "word": "violet",
+          "definition": ""
+        },
+        {
+          "word": "tulip",
+          "definition": ""
+        },
+        {
+          "word": "mint",
+          "definition": ""
+        },
+        {
+          "word": "reef",
+          "definition": ""
+        },
+        {
+          "word": "alga",
+          "definition": ""
+        },
+        {
+          "word": "enzyme",
+          "definition": ""
+        },
+        {
+          "word": "catalyst",
+          "definition": ""
+        },
+        {
+          "word": "release",
+          "definition": ""
+        },
+        {
+          "word": "emission",
+          "definition": ""
+        },
+        {
+          "word": "absorb",
+          "definition": ""
+        },
+        {
+          "word": "circulation",
+          "definition": ""
+        },
+        {
+          "word": "exceed",
+          "definition": ""
+        },
+        {
+          "word": "uptake",
+          "definition": ""
+        },
+        {
+          "word": "nutrient",
+          "definition": ""
+        },
+        {
+          "word": "energy",
+          "definition": ""
+        },
+        {
+          "word": "surrounding",
+          "definition": ""
+        },
+        {
+          "word": "mechanism",
+          "definition": ""
+        },
+        {
+          "word": "counterbalance",
+          "definition": ""
+        },
+        {
+          "word": "protect",
+          "definition": ""
+        },
+        {
+          "word": "preserve",
+          "definition": ""
+        },
+        {
+          "word": "conservation",
+          "definition": ""
+        },
+        {
+          "word": "bush fire",
+          "definition": ""
+        },
+        {
+          "word": "extinguish",
+          "definition": ""
+        },
+        {
+          "word": "destruct",
+          "definition": ""
+        },
+        {
+          "word": "ruin",
+          "definition": ""
+        },
+        {
+          "word": "perish",
+          "definition": ""
+        },
+        {
+          "word": "demolish",
+          "definition": ""
+        },
+        {
+          "word": "infringe",
+          "definition": ""
+        },
+        {
+          "word": "undermine",
+          "definition": ""
+        },
+        {
+          "word": "extinction",
+          "definition": ""
+        },
+        {
+          "word": "pattern",
+          "definition": ""
+        },
+        {
+          "word": "outcome",
+          "definition": ""
+        },
+        {
+          "word": "impact",
+          "definition": ""
+        },
+        {
+          "word": "seasonal",
+          "definition": ""
+        },
+        {
+          "word": "experimental",
+          "definition": ""
+        },
+        {
+          "word": "favourable(英)/favorable(美)",
+          "definition": ""
+        },
+        {
+          "word": "productive",
+          "definition": ""
+        },
+        {
+          "word": "effective",
+          "definition": ""
+        },
+        {
+          "word": "efficient",
+          "definition": ""
+        },
+        {
+          "word": "considerable",
+          "definition": ""
+        },
+        {
+          "word": "massive",
+          "definition": ""
+        },
+        {
+          "word": "immense",
+          "definition": ""
+        },
+        {
+          "word": "optimal",
+          "definition": ""
+        },
+        {
+          "word": "maximal",
+          "definition": ""
+        },
+        {
+          "word": "minimal",
+          "definition": ""
+        }
+      ]
+    }
+  ]
+}

@@ -54,6 +54,21 @@ export function clearTokens(): void {
   localStorage.removeItem(REFRESH_TOKEN_KEY);
 }
 
+/** access JWT 是否仍可用（提前 60s 视为过期，触发刷新） */
+export function isAccessTokenFresh(accessToken: string, skewSeconds = 60): boolean {
+  try {
+    const parts = accessToken.split('.');
+    if (parts.length < 2) return false;
+    const payload = JSON.parse(
+      atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'))
+    ) as { exp?: number };
+    if (typeof payload.exp !== 'number') return false;
+    return payload.exp * 1000 > Date.now() + skewSeconds * 1000;
+  } catch {
+    return false;
+  }
+}
+
 export async function register(email: string, password: string): Promise<TokenPair> {
   const res = await fetch(`${API_BASE}/auth/register`, {
     method: 'POST',

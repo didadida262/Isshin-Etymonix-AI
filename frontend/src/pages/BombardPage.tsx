@@ -4,6 +4,7 @@ import {
   faEyeSlash,
   faGlobe,
   faPlay,
+  faSpinner,
   faStop,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -19,16 +20,18 @@ import { MAX_ROUNDS, useGameSession } from '../context/GameSessionContext';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useSettingsModal } from '../context/SettingsModalContext';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import React from 'react';
 import {
   CARD_CENTER_MOVE_MS,
   CARD_SCROLL_SETTLE_MS,
   cardRefKey,
   computeCardFocusTransform,
+  getFocusSafeArea,
   type CardFocusTransform,
 } from '../lib/cardFocusLayout';
 import { cn } from '../lib/cn';
+import type { VocabLibrary } from '../lib/contentApi';
 import { loadUnitData, type RootGroup, type WordItem } from '../lib/loadUnitData';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
 import {
@@ -36,6 +39,7 @@ import {
   createStudyRound,
   endStudyRound,
 } from '../lib/studyApi';
+import { ieltsChapterTitle } from '../data/ieltsChapters';
 
 /* ── 卡牌：竖版 2:3，卡背参考图二 ── */
 const CARD_ASPECT = 'aspect-[2/3]';
@@ -156,6 +160,7 @@ function pickRandom(cards: FlatCard[], usedKeys: Set<string>): FlatCard {
 const BOMBARD_UI = {
   zh: {
     titleSuffix: '词根斩',
+    titleSuffixIelts: '雅思核心',
     revealAll: '全开',
     restore: '还原',
     back: '← 返回',
@@ -164,6 +169,8 @@ const BOMBARD_UI = {
     stop: '停止轰炸',
     startShort: '开始',
     stopShort: '停止',
+    starting: '启动中…',
+    startingShort: '…',
     loading: '加载中...',
     loadingShort: '…',
     menuLabel: '菜单',
@@ -173,6 +180,7 @@ const BOMBARD_UI = {
   },
   en: {
     titleSuffix: 'Root Kill',
+    titleSuffixIelts: 'IELTS Core',
     revealAll: 'Reveal all',
     restore: 'Restore',
     back: '← Back',
@@ -181,6 +189,8 @@ const BOMBARD_UI = {
     stop: 'Stop Bombard',
     startShort: 'Start',
     stopShort: 'Stop',
+    starting: 'Starting…',
+    startingShort: '…',
     loading: 'Loading…',
     loadingShort: '…',
     menuLabel: 'Menu',
@@ -196,13 +206,27 @@ const STOP_BTN_CLASSES =
 /* ════════════════════════════════════════
    页面主体
    ════════════════════════════════════════ */
-export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: number }) {
+export function BombardPage({
+  onBack,
+  unitId,
+  library = 'weixiaolv',
+}: {
+  onBack: () => void;
+  unitId: number;
+  library?: VocabLibrary;
+}) {
   const reduceMotion = useReducedMotion();
   const { openSettings } = useSettingsModal();
   const { lang, toggleLang } = useAppLanguage();
   const { getAccessToken } = useAuth();
   const ui = BOMBARD_UI[lang];
   const game = useGameSession();
+  const isIelts = library === 'ielts';
+  const studyUnitId = isIelts ? 1000 + unitId : unitId;
+  const unitTitle = isIelts
+    ? ieltsChapterTitle(unitId)
+    : `Unit ${unitId}`;
+  const titleSuffix = isIelts ? ui.titleSuffixIelts : ui.titleSuffix;
   const roundRef = useRef(0);
   const currentRef = useRef<FlatCard | null>(null);
   /** 本轮轰炸已抽过的卡，避免同轮重复词 */
@@ -226,24 +250,28 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       
       try {
         const token = await getAccessToken();
-        if (!token) {
+        if (!token && !isIelts) {
           if (mounted) {
             setUnitData([]);
             setError('请先登录后再加载词库');
           }
           return;
         }
-        const data = await loadUnitData(unitId, token);
+        const data = await loadUnitData(unitId, token || '', library);
         if (mounted) {
           setUnitData(data);
           
           if (data.length === 0) {
-            setError(`Unit ${unitId} 在服务器词库中暂无数据`);
+            setError(
+              isIelts
+                ? `${unitTitle} 暂无单词数据`
+                : `Unit ${unitId} 在服务器词库中暂无数据`
+            );
           }
         }
       } catch (err) {
         if (mounted) {
-          setError(`加载 Unit ${unitId} 数据失败：${err instanceof Error ? err.message : '未知错误'}`);
+          setError(`加载数据失败：${err instanceof Error ? err.message : '未知错误'}`);
         }
       } finally {
         if (mounted) {
@@ -257,7 +285,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
     return () => {
       mounted = false;
     };
-  }, [unitId, getAccessToken]);
+  }, [unitId, getAccessToken, library, isIelts, unitTitle]);
 
   /* 翻转状态：rootIdx → wordIdx → true=正面 / false=背面 */
   const [flipped, setFlipped] = useState<Record<number, Record<number, boolean>>>({});
@@ -266,6 +294,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
 
   /* 轰炸循环 */
   const [running, setRunning] = useState(false);
+  const [starting, setStarting] = useState(false);
   const [current, setCurrent] = useState<FlatCard | null>(null);
   const [countdown, setCountdown] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
@@ -336,10 +365,11 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       new Promise<void>((resolve) => {
         const el = cardRefs.current.get(cardRefKey(card.rootIdx, card.wordIdx));
         if (el) {
+          // center：雅思大量背景卡时保证当前牌进入可视区（nearest 容易不滚）
           el.scrollIntoView({
             behavior: reduceMotion ? 'auto' : 'smooth',
-            block: 'nearest',
-            inline: 'nearest',
+            block: 'center',
+            inline: 'center',
           });
           setTimeout(resolve, reduceMotion ? 60 : CARD_SCROLL_SETTLE_MS);
           return;
@@ -431,9 +461,10 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
         game.beginRound(
           {
             word: card.word.word,
-            definition: card.word.definition,
-            root: card.root.root,
-            rootMeaning: card.root.meaning,
+            definition: card.word.definition || '',
+            root: isIelts ? '' : card.root.root,
+            rootMeaning: isIelts ? '' : card.root.meaning,
+            mode: isIelts ? 'words' : 'roots',
           },
           nextRoundNum
         );
@@ -442,22 +473,27 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
           requestAnimationFrame(() => requestAnimationFrame(() => r()));
         });
 
-        await scrollToCard(card);
-        await settleAfterScroll();
-        await centerCardInView(card);
+        // 雅思：中央固定舞台亮牌（不依赖网格 transform，避免被 overflow/判官面板裁掉）
+        // 韦小绿：沿用网格内滚动 + 居中放大
+        if (!isIelts) {
+          await scrollToCard(card);
+          await settleAfterScroll();
+          await centerCardInView(card);
+        } else {
+          setActiveCardTransform(null);
+        }
         flipOpen(card);
 
-        // 开始倒计时 - 优化：使用 requestAnimationFrame 减少重渲染
         let sec = REVEAL_SECONDS;
         setCountdown(sec);
-        
+
         clearInterval(timerRef.current);
         const startTime = Date.now();
-        
+
         timerRef.current = setInterval(() => {
           const elapsed = Math.floor((Date.now() - startTime) / 1000);
           const remaining = REVEAL_SECONDS - elapsed;
-          
+
           if (remaining <= 0) {
             clearInterval(timerRef.current);
             setCountdown(0);
@@ -466,7 +502,6 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
           }
         }, 1000);
 
-        // REVEAL_SECONDS 后进入下一轮
         clearTimeout(timeoutRef.current);
         timeoutRef.current = setTimeout(() => {
           nextRound(card);
@@ -483,6 +518,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
       flipOpen,
       game,
       getAccessToken,
+      isIelts,
       scrollToCard,
       settleAfterScroll,
     ],
@@ -490,8 +526,10 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
 
   /* ── 开始 / 停止 ── */
   const toggleRunning = useCallback(() => {
+    if (starting) return;
     if (running) {
       clearTimers();
+      setStarting(false);
       setRunning(false);
       setCurrent(null);
       setActiveCardTransform(null);
@@ -513,20 +551,39 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
     }
 
     void (async () => {
-      roundRef.current = 0;
-      usedCardKeysRef.current.clear();
-      const token = await getAccessToken();
-      const server = token
-        ? await createStudyRound(token, unitId, MAX_ROUNDS)
-        : null;
-      game.startSession({
-        unitId,
-        serverRoundId: server?.id ?? null,
-      });
-      setRunning(true);
-      nextRound(null);
+      setStarting(true);
+      try {
+        roundRef.current = 0;
+        usedCardKeysRef.current.clear();
+        const token = await getAccessToken();
+        const server = token
+          ? await createStudyRound(token, studyUnitId, MAX_ROUNDS)
+          : null;
+        game.startSession({
+          unitId: studyUnitId,
+          serverRoundId: server?.id ?? null,
+          library,
+        });
+        setRunning(true);
+        void nextRound(null);
+      } catch (err) {
+        console.error('Failed to start bombard:', err);
+        game.stopSession();
+        setRunning(false);
+      } finally {
+        setStarting(false);
+      }
     })();
-  }, [clearTimers, game, getAccessToken, nextRound, running, unitId]);
+  }, [
+    clearTimers,
+    game,
+    getAccessToken,
+    library,
+    nextRound,
+    running,
+    starting,
+    studyUnitId,
+  ]);
   
   /* 性能优化：缓存 allCards 长度 */
   const cardsCount = allCards.length;
@@ -592,7 +649,48 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
 
   const countdownWarning = running && countdown > 0 && countdown <= 10;
   const countdownUrgency = countdownWarning ? 11 - countdown : 0;
-  const showFocusBackdrop = running && !!current && !!activeCardTransform;
+  const showIeltsStage = isIelts && running && !!current;
+  const showFocusBackdrop =
+    running && !!current && (!!activeCardTransform || showIeltsStage);
+
+  /* 雅思中央牌：按顶栏与判官之间的安全区缩放，避免顶被裁、牌过大 */
+  const [ieltsStageBox, setIeltsStageBox] = useState({
+    top: 72,
+    bottom: 280,
+    scale: 1.2,
+  });
+  useLayoutEffect(() => {
+    if (!showIeltsStage) return;
+    const update = () => {
+      const { safeTop, safeBottom, vw } = getFocusSafeArea();
+      const pad = 12;
+      const availH = Math.max(140, safeBottom - safeTop - pad * 2);
+      const availW = Math.max(120, vw - 32);
+      // 与 CARD_WRAPPER lg 基准接近：11.25rem × 2/3 高
+      const baseW = 180;
+      const baseH = 270;
+      const scale = Math.min(availW / baseW, availH / baseH, 1.55);
+      setIeltsStageBox({
+        top: safeTop,
+        bottom: Math.max(0, window.innerHeight - safeBottom),
+        scale: Math.max(0.85, scale),
+      });
+    };
+    update();
+    const t = window.setTimeout(update, 80);
+    window.addEventListener('resize', update);
+    const chatEl = document.getElementById('judge-chat-panel');
+    const ro =
+      chatEl && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(update)
+        : null;
+    if (chatEl && ro) ro.observe(chatEl);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('resize', update);
+      ro?.disconnect();
+    };
+  }, [showIeltsStage, current]);
 
   const sidebarBtnClass =
     'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300 disabled:cursor-not-allowed disabled:opacity-50';
@@ -604,8 +702,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
 
       <header
         className={cn(
-          'sticky top-0 flex w-full min-h-[3.5rem] shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/70 px-3 py-3 backdrop-blur-xl md:min-h-[4rem] md:px-6 md:py-3.5',
-          showFocusBackdrop ? 'z-20' : 'relative z-40'
+          'sticky top-0 z-50 flex w-full min-h-[3.5rem] shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/90 px-3 py-3 backdrop-blur-xl md:min-h-[4rem] md:px-6 md:py-3.5'
         )}
       >
         <div className="flex min-w-0 items-center gap-2 md:gap-3">
@@ -615,9 +712,9 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
             className="h-10 w-10 shrink-0 rounded-lg border border-white/15 bg-white object-contain shadow-sm shadow-black/20 md:h-12 md:w-auto"
           />
           <h1 className="min-w-0 truncate font-display text-sm font-semibold tracking-tight text-white md:text-lg">
-            <span className="md:hidden">Unit {unitId}</span>
+            <span className="md:hidden">{unitTitle}</span>
             <span className="hidden md:inline">
-              Unit {unitId} · {ui.titleSuffix}
+              {unitTitle} · {titleSuffix}
             </span>
           </h1>
         </div>
@@ -683,31 +780,47 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
           <button
             type="button"
             onClick={toggleRunning}
-            disabled={loading || cardsCount === 0}
+            disabled={loading || starting || (!running && cardsCount === 0)}
+            aria-busy={starting || undefined}
             className={cn(
               'pointer-events-auto inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3.5',
               'text-sm font-semibold tracking-wide transition-all md:h-12 md:min-w-[7.5rem] md:gap-2 md:px-6 md:text-base',
               running
                 ? STOP_BTN_CLASSES
-                : 'border-emerald-400/50 bg-gradient-to-b from-emerald-800/70 to-emerald-950/90 text-emerald-50 shadow-[0_0_28px_-6px_rgba(52,211,153,0.5)] hover:from-emerald-700/75 hover:to-emerald-900/90',
+                : starting
+                  ? 'border-emerald-400/40 bg-gradient-to-b from-emerald-800/55 to-emerald-950/80 text-emerald-100/90 shadow-[0_0_22px_-6px_rgba(52,211,153,0.35)]'
+                  : 'border-emerald-400/50 bg-gradient-to-b from-emerald-800/70 to-emerald-950/90 text-emerald-50 shadow-[0_0_28px_-6px_rgba(52,211,153,0.5)] hover:from-emerald-700/75 hover:to-emerald-900/90',
               !running && 'min-w-[6rem] md:min-w-[9.5rem]',
               running && 'min-w-[5.5rem] md:min-w-[7.5rem]',
-              (loading || cardsCount === 0) && 'cursor-not-allowed opacity-50'
+              (loading || (!running && cardsCount === 0)) &&
+                'cursor-not-allowed opacity-50',
+              starting && 'cursor-wait'
             )}
           >
             <FontAwesomeIcon
-              icon={running ? faStop : faPlay}
-              className="h-3.5 w-3.5 md:h-4 md:w-4"
+              icon={starting ? faSpinner : running ? faStop : faPlay}
+              className={cn(
+                'h-3.5 w-3.5 md:h-4 md:w-4',
+                starting && 'animate-spin'
+              )}
             />
             <span className="hidden sm:inline">
-              {loading ? ui.loading : running ? ui.stop : ui.start}
+              {loading
+                ? ui.loading
+                : starting
+                  ? ui.starting
+                  : running
+                    ? ui.stop
+                    : ui.start}
             </span>
             <span className="inline sm:hidden">
               {loading
                 ? ui.loadingShort
-                : running
-                  ? ui.stopShort
-                  : ui.startShort}
+                : starting
+                  ? ui.startingShort
+                  : running
+                    ? ui.stopShort
+                    : ui.startShort}
             </span>
           </button>
         </div>
@@ -773,6 +886,9 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
         <main
           className={cn(
             'relative flex min-h-0 min-w-0 flex-1 flex-col px-3 py-4 pb-8 sm:px-4 sm:py-6 sm:pb-10 md:px-6 md:py-8 md:pb-12',
+            // 轰炸聚焦时勿 overflow 裁切放大牌；浏览时允许滚动
+            running ? 'overflow-visible' : 'overflow-y-auto',
+            running && 'pb-[min(42vh,360px)] sm:pb-[min(44vh,400px)]',
             showFocusBackdrop ? 'z-[45]' : 'z-10'
           )}
         >
@@ -786,7 +902,7 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
           {showFocusBackdrop && (
             <motion.div
               key="card-focus-backdrop"
-              className="pointer-events-auto fixed inset-0 z-[15] bg-zinc-950/60 backdrop-blur-[2px]"
+              className="pointer-events-none fixed inset-x-0 bottom-0 z-[40] bg-zinc-950/55 backdrop-blur-[2px] top-14 md:top-16"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -795,15 +911,54 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
             />
           )}
         </AnimatePresence>
+
+        {/* 雅思轰炸：固定中央舞台（按安全区缩放，背景网格仍在下层） */}
+        <AnimatePresence>
+          {showIeltsStage && current && (
+            <motion.div
+              key={`ielts-stage-${cardKey(current)}`}
+              className="pointer-events-none fixed inset-x-0 z-[45] flex items-center justify-center overflow-hidden px-4"
+              style={{
+                top: ieltsStageBox.top,
+                bottom: ieltsStageBox.bottom,
+              }}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 6 }}
+              transition={{ type: 'spring', stiffness: 340, damping: 26 }}
+            >
+              <div
+                className="pointer-events-auto origin-center will-change-transform"
+                style={{ transform: `scale(${ieltsStageBox.scale})` }}
+              >
+                <FlipCard
+                  word={current.word}
+                  flipped
+                  highlighted
+                  reduceMotion={!!reduceMotion}
+                  immediateDefinition={false}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         {/* 加载状态 */}
         {loading && (
           <UnitsGridLoading
             className="min-h-0 flex-1"
-            title={lang === 'zh' ? '同步词根' : 'Syncing roots'}
+            title={
+              lang === 'zh'
+                ? isIelts
+                  ? '加载词库'
+                  : '同步词根'
+                : isIelts
+                  ? 'Loading words'
+                  : 'Syncing roots'
+            }
             hint={
               lang === 'zh'
-                ? `正在加载 Unit ${unitId} 数据…`
-                : `Loading Unit ${unitId} data…`
+                ? `正在加载 ${unitTitle}…`
+                : `Loading ${unitTitle}…`
             }
           />
         )}
@@ -831,39 +986,32 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
           </div>
         )}
 
-        {/* 词根列表 */}
+        {/* 词根 / 单词卡牌列表（轰炸时保留背景卡，当前牌翻开并居中放大） */}
         {!loading && !error && cardsCount > 0 && (
           unitData.map((root, ri) => (
             <div
-              key={root.root}
+              key={isIelts ? `ielts-${ri}` : root.root || `root-${ri}`}
               ref={(el) => {
                 sectionRefs.current[ri] = el;
               }}
               className="scroll-mt-32 overflow-visible md:scroll-mt-36"
             >
               <div className="mx-auto flex w-fit max-w-full flex-col gap-1.5 overflow-visible sm:gap-2">
-              {/* 词根标题 — 紧贴本行卡牌左缘 */}
+              {!isIelts && root.root ? (
               <div className="group relative flex items-center gap-2 sm:gap-3">
-                {/* 词根 - 突出显示 */}
                 <span className="relative flex items-center">
-                  {/* 发光背景 */}
                   <span className="absolute -inset-1.5 rounded-md bg-gradient-to-r from-cyan-500/20 to-violet-500/20 blur-sm transition-opacity opacity-50 group-hover:opacity-100" />
-                  {/* 词根文字 */}
                   <span className="relative font-display text-sm font-bold tracking-widest bg-gradient-to-r from-cyan-300 to-violet-300 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(6,182,212,0.4)] sm:text-base">
                     {root.root}
                   </span>
                 </span>
-                
-                {/* 分隔线 */}
                 <div className="h-4 w-px bg-gradient-to-b from-transparent via-cyan-500/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                
-                {/* 释义 - hover 时显示 / 移动端始终显示（空间允许时） */}
                 <span className="text-xs text-zinc-500 opacity-100 transition-opacity sm:text-sm sm:opacity-0 sm:group-hover:opacity-100">
                   {root.meaning}
                 </span>
               </div>
+              ) : null}
 
-              {/* 卡牌行：固定每行最多 4 张，避免 8 张词根（如 MYTHOLOGY）在宽屏下排成 5+3 */}
               <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-5 overflow-visible sm:grid-cols-3 sm:gap-x-7 sm:gap-y-6 md:grid-cols-4 md:gap-x-9 lg:gap-x-11">
                 {root.words.map((word, wi) => {
                   const isFlipped = testRevealAll || !!flipped[ri]?.[wi];
@@ -889,9 +1037,10 @@ export function BombardPage({ onBack, unitId }: { onBack: () => void; unitId: nu
                       word={word}
                       flipped={isFlipped}
                       highlighted={isCurrent}
-                      focusOffset={focusOffset}
+                      focusOffset={isIelts ? undefined : focusOffset}
                       reduceMotion={!!reduceMotion}
                       immediateDefinition={testRevealAll}
+                      dimmed={running && !!current && !isCurrent}
                     />
                   );
                 })}
@@ -919,6 +1068,8 @@ interface FlipCardProps {
   reduceMotion: boolean;
   /** 全开测试时立即显示释义，不等待 20s */
   immediateDefinition?: boolean;
+  /** 轰炸中非当前牌：压暗作背景 */
+  dimmed?: boolean;
 }
 
 const FlipCard = React.memo(
@@ -930,6 +1081,7 @@ const FlipCard = React.memo(
       focusOffset,
       reduceMotion,
       immediateDefinition = false,
+      dimmed = false,
     },
     ref
   ) {
@@ -964,9 +1116,10 @@ const FlipCard = React.memo(
     <motion.div
       ref={ref}
       className={cn(
-        'perspective-[800px] cursor-pointer group/card',
+        'perspective-[800px] cursor-pointer group/card transition-opacity duration-300',
         CARD_WRAPPER,
-        isFocused ? 'z-[45]' : flipped ? 'z-20' : 'z-0'
+        isFocused ? 'z-[45]' : flipped ? 'z-20' : 'z-0',
+        dimmed && !isFocused && 'opacity-70'
       )}
       style={{ perspective: '800px', transformOrigin: 'center center' }}
       animate={{
@@ -975,7 +1128,7 @@ const FlipCard = React.memo(
         scale: focusOffset?.scale ?? 1,
       }}
       transition={centerTransition}
-      whileHover={isFocused ? undefined : { scale: hoverScale }}
+      whileHover={isFocused || dimmed ? undefined : { scale: hoverScale }}
     >
       {/* 注意：preserve-3d 节点不能加 overflow:hidden，否则 3D 翻面会被拍扁失效 */}
       <motion.div
@@ -1016,6 +1169,19 @@ const FlipCard = React.memo(
           style={{ WebkitBackfaceVisibility: 'hidden' }}
         >
           <CardFrame face="front" highlighted={highlighted} fill className="h-full w-full">
+            {/* 正面水印：同背面 logo，清晰但压暗 */}
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 top-[18%] z-[1] flex items-center justify-center overflow-hidden"
+              aria-hidden
+            >
+              <img
+                src={brainLogoUrl}
+                alt=""
+                decoding="async"
+                className="h-[78%] w-[78%] max-h-[11rem] object-contain opacity-[0.16] brightness-[0.4] contrast-75 saturate-50"
+                draggable={false}
+              />
+            </div>
             <div className="relative z-10 flex h-full min-h-0 flex-col px-3.5 pb-3.5 pt-3.5 sm:px-4 sm:pb-4 sm:pt-4">
               <div className="shrink-0 text-left">
                 <span className="font-display text-sm font-semibold leading-snug break-words text-cyan-50 sm:text-base">
@@ -1038,7 +1204,7 @@ const FlipCard = React.memo(
                   )}
                   title={word.definition}
                 >
-                  <p className="text-left text-[11px] leading-[1.55] break-words text-zinc-400 sm:text-xs">
+                  <p className="relative text-left text-[11px] leading-[1.55] break-words text-zinc-300 sm:text-xs">
                     {word.definition}
                   </p>
                 </div>

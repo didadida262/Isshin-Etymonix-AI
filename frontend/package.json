@@ -4,10 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "bash ../scripts/run-ielts-import.sh",
+    "prebuild": "bash ../scripts/run-ielts-import.sh --json-only",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:check": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "import:ielts": "bash ../scripts/run-ielts-import.sh"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",

@@ -23,10 +23,12 @@ class ChatRequest(LlmCredentials):
 
 class JudgeRequest(LlmCredentials):
     word: str = Field(min_length=1)
-    definition: str = Field(min_length=1)
-    root: str = Field(min_length=1)
-    root_meaning: str = Field(min_length=1)
+    definition: str = ""
+    root: str = ""
+    root_meaning: str = ""
     user_explanation: str = Field(min_length=1)
+    # roots = 词根斩；words = 雅思等无词根词库
+    mode: Literal["roots", "words"] = "roots"
 
 
 class TestRequest(LlmCredentials):
