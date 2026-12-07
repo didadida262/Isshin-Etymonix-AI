@@ -78,3 +78,10 @@ class StatsSummary(BaseModel):
     accuracy: float
     rounds_completed: int
     recent_rounds: list[RoundOut]
+
+
+class TodayCompletedUnitsOut(BaseModel):
+    """当天有练习且正确率 100% 的单元（study unit_id，雅思为 1000+unitNo）"""
+
+    unit_ids: list[int]
+    local_date: str

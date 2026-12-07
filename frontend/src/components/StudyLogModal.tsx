@@ -153,11 +153,38 @@ function RoundRow({
           </div>
         </div>
         {accuracyPct != null ? (
-          <div className="hidden min-w-[3.25rem] flex-col items-center justify-center gap-0.5 self-stretch rounded-xl border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-1.5 sm:flex sm:min-w-[3.75rem] sm:px-3">
-            <span className="font-display text-lg font-bold tabular-nums leading-none text-cyan-200 sm:text-xl">
+          <div
+            className={cn(
+              'hidden min-w-[3.25rem] flex-col items-center justify-center gap-0.5 self-stretch rounded-xl px-2.5 py-1.5 sm:flex sm:min-w-[3.75rem] sm:px-3',
+              accuracyPct >= 100
+                ? 'border border-amber-400/55 bg-gradient-to-b from-amber-400/25 to-amber-600/15 shadow-[0_0_16px_-4px_rgba(251,191,36,0.55)]'
+                : accuracyPct < 60
+                  ? 'border border-rose-400/55 bg-gradient-to-b from-rose-500/25 to-rose-700/15 shadow-[0_0_16px_-4px_rgba(244,63,94,0.5)]'
+                  : 'border border-emerald-400/45 bg-emerald-500/15'
+            )}
+          >
+            <span
+              className={cn(
+                'font-display text-lg font-bold tabular-nums leading-none sm:text-xl',
+                accuracyPct >= 100
+                  ? 'text-amber-200'
+                  : accuracyPct < 60
+                    ? 'text-rose-200'
+                    : 'text-emerald-300'
+              )}
+            >
               {accuracyPct}%
             </span>
-            <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-wide text-cyan-400/75">
+            <span
+              className={cn(
+                'whitespace-nowrap text-[10px] font-medium uppercase tracking-wide',
+                accuracyPct >= 100
+                  ? 'text-amber-300/90'
+                  : accuracyPct < 60
+                    ? 'text-rose-300/90'
+                    : 'text-emerald-400/90'
+              )}
+            >
               {t.accuracy}
             </span>
           </div>

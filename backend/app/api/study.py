@@ -17,6 +17,7 @@ from app.schemas.study import (
     RoundListOut,
     RoundOut,
     StatsSummary,
+    TodayCompletedUnitsOut,
 )
 from app.services import study_service
 
@@ -92,3 +93,19 @@ def stats_summary(
     user: User = Depends(get_current_user),
 ) -> StatsSummary:
     return study_service.summary(db, user_id=user.id)
+
+
+@router.get("/stats/today-completed-units", response_model=TodayCompletedUnitsOut)
+def today_completed_units(
+    tz_offset_minutes: int = Query(
+        default=0,
+        ge=-840,
+        le=840,
+        description="客户端本地时区相对 UTC 的分钟偏移（东八区为 480）",
+    ),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> TodayCompletedUnitsOut:
+    return study_service.today_completed_units(
+        db, user_id=user.id, tz_offset_minutes=tz_offset_minutes
+    )

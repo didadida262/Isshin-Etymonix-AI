@@ -171,3 +171,26 @@ export async function fetchRoundAnswers(
     return null;
   }
 }
+
+export interface TodayCompletedUnitsDto {
+  unit_ids: number[];
+  local_date: string;
+}
+
+/** 当天已完成且正确率 100% 的 study unit_id 列表 */
+export async function fetchTodayCompletedUnits(
+  accessToken: string
+): Promise<TodayCompletedUnitsDto | null> {
+  // JS getTimezoneOffset 为 UTC-local（分钟），后端要 local-UTC，取负
+  const tzOffsetMinutes = -new Date().getTimezoneOffset();
+  try {
+    const res = await fetch(
+      `${API_BASE}/stats/today-completed-units?tz_offset_minutes=${tzOffsetMinutes}`,
+      { headers: authHeaders(accessToken) }
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as TodayCompletedUnitsDto;
+  } catch {
+    return null;
+  }
+}

@@ -223,8 +223,9 @@ export function BombardPage({
   const game = useGameSession();
   const isIelts = library === 'ielts';
   const studyUnitId = isIelts ? 1000 + unitId : unitId;
+  const chapterTitle = isIelts ? ieltsChapterTitle(unitId) : null;
   const unitTitle = isIelts
-    ? ieltsChapterTitle(unitId)
+    ? `${lang === 'zh' ? '单元' : 'Unit'} ${unitId} · ${chapterTitle}`
     : `Unit ${unitId}`;
   const titleSuffix = isIelts ? ui.titleSuffixIelts : ui.titleSuffix;
   const roundRef = useRef(0);
@@ -243,11 +244,14 @@ export function BombardPage({
 
   useEffect(() => {
     let mounted = true;
-    
+    const startedAt = performance.now();
+    /** 本地词库过快时也保留短暂 loading，避免进单元时闪一下空白 */
+    const MIN_LOADING_MS = 420;
+
     const loadData = async () => {
       setLoading(true);
       setError(null);
-      
+
       try {
         const token = await getAccessToken();
         if (!token && !isIelts) {
@@ -260,7 +264,7 @@ export function BombardPage({
         const data = await loadUnitData(unitId, token || '', library);
         if (mounted) {
           setUnitData(data);
-          
+
           if (data.length === 0) {
             setError(
               isIelts
@@ -274,14 +278,18 @@ export function BombardPage({
           setError(`加载数据失败：${err instanceof Error ? err.message : '未知错误'}`);
         }
       } finally {
+        const wait = Math.max(0, MIN_LOADING_MS - (performance.now() - startedAt));
+        if (wait > 0) {
+          await new Promise((r) => window.setTimeout(r, wait));
+        }
         if (mounted) {
           setLoading(false);
         }
       }
     };
-    
+
     void loadData();
-    
+
     return () => {
       mounted = false;
     };
@@ -653,26 +661,28 @@ export function BombardPage({
   const showFocusBackdrop =
     running && !!current && (!!activeCardTransform || showIeltsStage);
 
-  /* 雅思中央牌：按顶栏与判官之间的安全区缩放，避免顶被裁、牌过大 */
+  /* 雅思左侧牌区：按顶栏与右侧判官之间的安全区缩放 */
   const [ieltsStageBox, setIeltsStageBox] = useState({
     top: 72,
-    bottom: 280,
+    bottom: 16,
+    right: 360,
     scale: 1.2,
   });
   useLayoutEffect(() => {
     if (!showIeltsStage) return;
     const update = () => {
-      const { safeTop, safeBottom, vw } = getFocusSafeArea();
+      const { safeTop, safeBottom, safeLeft, safeRight, vw, vh } = getFocusSafeArea();
       const pad = 12;
       const availH = Math.max(140, safeBottom - safeTop - pad * 2);
-      const availW = Math.max(120, vw - 32);
+      const availW = Math.max(120, safeRight - safeLeft - pad * 2);
       // 与 CARD_WRAPPER lg 基准接近：11.25rem × 2/3 高
       const baseW = 180;
       const baseH = 270;
       const scale = Math.min(availW / baseW, availH / baseH, 1.55);
       setIeltsStageBox({
         top: safeTop,
-        bottom: Math.max(0, window.innerHeight - safeBottom),
+        bottom: Math.max(0, vh - safeBottom),
+        right: Math.max(0, vw - safeRight),
         scale: Math.max(0.85, scale),
       });
     };
@@ -712,10 +722,7 @@ export function BombardPage({
             className="h-10 w-10 shrink-0 rounded-lg border border-white/15 bg-white object-contain shadow-sm shadow-black/20 md:h-12 md:w-auto"
           />
           <h1 className="min-w-0 truncate font-display text-sm font-semibold tracking-tight text-white md:text-lg">
-            <span className="md:hidden">{unitTitle}</span>
-            <span className="hidden md:inline">
-              {unitTitle} · {titleSuffix}
-            </span>
+            {titleSuffix} · {unitTitle}
           </h1>
         </div>
 
@@ -888,7 +895,8 @@ export function BombardPage({
             'relative flex min-h-0 min-w-0 flex-1 flex-col px-3 py-4 pb-8 sm:px-4 sm:py-6 sm:pb-10 md:px-6 md:py-8 md:pb-12',
             // 轰炸聚焦时勿 overflow 裁切放大牌；浏览时允许滚动
             running ? 'overflow-visible' : 'overflow-y-auto',
-            running && 'pb-[min(42vh,360px)] sm:pb-[min(44vh,400px)]',
+            // 右侧留给判官面板
+            running && 'pr-[min(42vw,460px)] sm:pr-[min(40vw,460px)]',
             showFocusBackdrop ? 'z-[45]' : 'z-10'
           )}
         >
@@ -902,7 +910,12 @@ export function BombardPage({
           {showFocusBackdrop && (
             <motion.div
               key="card-focus-backdrop"
-              className="pointer-events-none fixed inset-x-0 bottom-0 z-[40] bg-zinc-950/55 backdrop-blur-[2px] top-14 md:top-16"
+              className="pointer-events-none fixed bottom-0 left-0 z-[40] bg-zinc-950/55 backdrop-blur-[2px] top-14 md:top-16"
+              style={{
+                right: showIeltsStage
+                  ? ieltsStageBox.right
+                  : undefined,
+              }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -917,10 +930,11 @@ export function BombardPage({
           {showIeltsStage && current && (
             <motion.div
               key={`ielts-stage-${cardKey(current)}`}
-              className="pointer-events-none fixed inset-x-0 z-[45] flex items-center justify-center overflow-hidden px-4"
+              className="pointer-events-none fixed left-0 z-[45] flex items-center justify-center overflow-hidden px-4"
               style={{
                 top: ieltsStageBox.top,
                 bottom: ieltsStageBox.bottom,
+                right: ieltsStageBox.right,
               }}
               initial={reduceMotion ? false : { opacity: 0, scale: 0.92, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}

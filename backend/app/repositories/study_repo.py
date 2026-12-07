@@ -160,6 +160,31 @@ def list_answers_for_round(
     )
 
 
+def list_perfect_unit_ids_in_range(
+    db: Session,
+    *,
+    user_id: UUID,
+    range_start: datetime,
+    range_end: datetime,
+) -> list[int]:
+    """已结束回合：时间窗内、wrong_count==0 且 correct_count>0 的 distinct unit_id。"""
+    rows = list(
+        db.scalars(
+            select(StudyRound.unit_id)
+            .where(
+                StudyRound.user_id == user_id,
+                StudyRound.ended_at.is_not(None),
+                StudyRound.ended_at >= range_start,
+                StudyRound.ended_at < range_end,
+                StudyRound.wrong_count == 0,
+                StudyRound.correct_count > 0,
+            )
+            .distinct()
+        ).all()
+    )
+    return [int(uid) for uid in rows]
+
+
 def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict:
     total = db.scalar(
         select(func.count()).select_from(AnswerRecord).where(

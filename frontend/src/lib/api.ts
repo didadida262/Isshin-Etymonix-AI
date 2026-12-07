@@ -137,7 +137,9 @@ export async function sendChatStream(
     for (const line of lines) {
       const parsed = parseSsePayload(line);
       if (!parsed) continue;
-      if (parsed.error) throw new Error(parsed.error);
+      if (parsed.error) {
+        throw new Error(formatApiDetail(parsed.error) || '请求失败');
+      }
       if (parsed.content) onDelta(parsed.content);
     }
   }

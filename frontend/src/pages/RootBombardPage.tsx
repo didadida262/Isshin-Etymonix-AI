@@ -15,6 +15,7 @@ import type { RootUnit } from '../types/rootUnit';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { cn } from '../lib/cn';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
+import { fetchTodayCompletedUnits } from '../lib/studyApi';
 
 const GRID_COLS = 4;
 
@@ -43,6 +44,7 @@ const TRANSLATIONS = {
     startBtn: '开始轰炸',
     locked: '锁定',
     unlocked: '未解锁',
+    completed: '已完成',
     toast: 'Unit 1 轰炸流程即将接入，当前为占位反馈。',
     lang: 'EN',
   },
@@ -51,6 +53,7 @@ const TRANSLATIONS = {
     startBtn: 'Start Bombard',
     locked: 'LOCKED',
     unlocked: 'Not Unlocked',
+    completed: 'Done',
     toast: 'Unit 1 bombarding process is coming soon.',
     lang: '中',
   },
@@ -83,6 +86,7 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
   // 动态加载可用单元（解锁状态来自后端词库）
   const [availableUnits, setAvailableUnits] = useState<RootUnit[]>([]);
   const [unitsLoading, setUnitsLoading] = useState(true);
+  const [completedIds, setCompletedIds] = useState<Set<number>>(() => new Set());
 
   useEffect(() => {
     let mounted = true;
@@ -100,11 +104,17 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
                 locked: true,
               }))
             );
+            setCompletedIds(new Set());
           }
           return;
         }
-        const units = await getAvailableRootUnits(token);
-        if (mounted) setAvailableUnits(units);
+        const [units, completed] = await Promise.all([
+          getAvailableRootUnits(token),
+          fetchTodayCompletedUnits(token),
+        ]);
+        if (!mounted) return;
+        setAvailableUnits(units);
+        setCompletedIds(new Set(completed?.unit_ids ?? []));
       } finally {
         if (mounted) setUnitsLoading(false);
       }
@@ -215,6 +225,9 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
                     unit={unit}
                     translations={t}
                     selected={selectedId === unit.id}
+                    completed={
+                      completedIds.has(unit.unitNo) || completedIds.has(unit.id)
+                    }
                     isTransitioning={isTransitioning}
                     transitionPhase={transitionPhase}
                     onSelect={() => {
@@ -362,6 +375,7 @@ interface UnitCardProps {
   unit: RootUnit;
   translations: (typeof TRANSLATIONS)['zh' | 'en'];
   selected: boolean;
+  completed: boolean;
   isTransitioning: boolean;
   transitionPhase: 'idle' | 'disappearing' | 'moving' | 'whiteout';
   onSelect: () => void;
@@ -376,6 +390,7 @@ const UnitCard = React.memo(({
   unit,
   translations,
   selected,
+  completed,
   isTransitioning,
   transitionPhase,
   onSelect,
@@ -482,16 +497,25 @@ const UnitCard = React.memo(({
             CARD_MIN_H,
             selected
               ? 'border-cyan-400/60 shadow-[0_0_25px_-5px_rgba(34,211,238,0.4),inset_0_1px_0_rgba(255,255,255,0.15)] scale-[1.02]'
-              : 'border-white/20 bg-white/[0.02] hover:border-cyan-400/40 hover:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+              : completed
+                ? 'border-emerald-400/55 bg-emerald-950/20 shadow-[0_0_28px_-8px_rgba(52,211,153,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-emerald-300/70'
+                : 'border-white/20 bg-white/[0.02] hover:border-cyan-400/40 hover:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
           )}
         >
           <AnimatePresence>
-            {selected && (
+            {(selected || completed) && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.5, rotate: -45 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 exit={{ opacity: 0, scale: 0.5, rotate: -45 }}
-                className="absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full bg-cyan-500 text-[10px] text-white shadow-lg shadow-cyan-500/30"
+                className={cn(
+                  'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[10px] text-white shadow-lg',
+                  selected
+                    ? 'bg-cyan-500 shadow-cyan-500/30'
+                    : 'bg-emerald-500 shadow-emerald-500/35'
+                )}
+                title={selected ? undefined : translations.completed}
+                aria-label={selected ? undefined : translations.completed}
               >
                 <FontAwesomeIcon icon={faCircleCheck} />
               </motion.div>
@@ -507,7 +531,9 @@ const UnitCard = React.memo(({
                 'absolute inset-0 bg-gradient-to-br transition-all duration-700',
                 selected
                   ? 'from-violet-800/40 via-zinc-900/90 to-cyan-900/40 opacity-100'
-                  : 'from-violet-600/15 via-zinc-900/80 to-cyan-600/15 opacity-80 group-hover:opacity-100',
+                  : completed
+                    ? 'from-emerald-600/25 via-zinc-900/80 to-cyan-600/20 opacity-80 group-hover:opacity-100'
+                    : 'from-violet-600/15 via-zinc-900/80 to-cyan-600/15 opacity-80 group-hover:opacity-100',
               )}
             />
             {/* 斜向高光层 */}
@@ -523,7 +549,11 @@ const UnitCard = React.memo(({
             <div
               className={cn(
                 'absolute -right-8 -top-10 h-28 w-28 rounded-full blur-2xl transition-opacity duration-500',
-                selected ? 'bg-cyan-400/45 opacity-100' : 'bg-cyan-500/22 opacity-60',
+                selected
+                  ? 'bg-cyan-400/45 opacity-100'
+                  : completed
+                    ? 'bg-emerald-400/30 opacity-60 group-hover:opacity-100'
+                    : 'bg-cyan-500/22 opacity-60',
               )}
             />
             <div
@@ -533,7 +563,14 @@ const UnitCard = React.memo(({
               )}
             />
             {/* 径向氛围 */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(139,92,246,0.28),transparent_58%)]" />
+            <div
+              className={cn(
+                'absolute inset-0',
+                completed && !selected
+                  ? 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(52,211,153,0.28),transparent_58%)]'
+                  : 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(139,92,246,0.28),transparent_58%)]'
+              )}
+            />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_75%_85%,rgba(34,211,238,0.18),transparent_52%)]" />
             {/* 微网格 */}
             <div
@@ -550,7 +587,9 @@ const UnitCard = React.memo(({
                 'absolute inset-x-3 bottom-0 h-px bg-gradient-to-r from-transparent to-transparent',
                 selected
                   ? 'via-cyan-400/55'
-                  : 'via-violet-400/40 group-hover:via-cyan-400/45',
+                  : completed
+                    ? 'via-emerald-400/55 group-hover:via-emerald-300/65'
+                    : 'via-violet-400/40 group-hover:via-cyan-400/45',
               )}
             />
             {/* hover 扫光（一次） */}
@@ -564,26 +603,39 @@ const UnitCard = React.memo(({
             transition={{ type: 'spring', stiffness: 400, damping: 18 }}
           >
             <FontAwesomeIcon
-              icon={faWandMagicSparkles}
+              icon={completed && !selected ? faCircleCheck : faWandMagicSparkles}
               className={cn(
                 'h-5 w-5 transition-colors duration-300',
-                selected ? 'text-cyan-300' : 'text-zinc-300 group-hover:text-cyan-200',
+                selected
+                  ? 'text-cyan-300'
+                  : completed
+                    ? 'text-emerald-300'
+                    : 'text-zinc-300 group-hover:text-cyan-200',
               )}
             />
           </motion.span>
           <span
             className={cn(
               'relative z-10 font-display text-sm font-semibold transition-colors duration-300',
-              selected ? 'text-white' : 'text-zinc-200 group-hover:text-white',
+              selected
+                ? 'text-white'
+                : completed
+                  ? 'text-emerald-50 group-hover:text-white'
+                  : 'text-zinc-200 group-hover:text-white',
             )}
           >
             {unit.label}
           </span>
           <span
-            className="relative z-10 pointer-events-none flex h-4 items-center justify-center text-[10px] font-medium uppercase tracking-wider text-transparent select-none"
-            aria-hidden
+            className={cn(
+              'relative z-10 flex h-4 items-center justify-center text-[10px] font-medium uppercase tracking-wider',
+              completed && !selected
+                ? 'text-emerald-400/90'
+                : 'pointer-events-none text-transparent select-none'
+            )}
+            aria-hidden={!(completed && !selected)}
           >
-            {translations.locked}
+            {completed && !selected ? translations.completed : translations.locked}
           </span>
         </motion.button>
       )}

@@ -11,7 +11,7 @@ import { recordAnswer } from '../lib/studyApi';
 import {
   DOCKED_COLLAPSED_HEIGHT,
   DOCKED_INSET,
-  DOCKED_MAX_WIDTH,
+  DOCKED_TOP_OFFSET,
   getDockedExpandedHeight,
   getDockedWidth,
 } from '../lib/chatDockLayout';
@@ -180,7 +180,7 @@ export function ChatPanel() {
     });
   }, [collapsed, clampPositionForCollapsed, isMobile, position]);
 
-  /** 开始答题后：底部贴边、全宽（有上限），并自动展开 */
+  /** 开始答题后：右侧贴边、近全高，并自动展开 */
   useEffect(() => {
     if (game?.active) {
       setCollapsed(false);
@@ -442,7 +442,13 @@ export function ChatPanel() {
   const positioned = !isDocked && position !== null;
   const canSend = input.trim().length > 0 && !loading;
   const dockedWidth = getDockedWidth(viewportSize.width);
-  const dockedExpandedHeight = getDockedExpandedHeight(viewportSize.height);
+  const dockedTop = (() => {
+    if (!isDocked) return DOCKED_TOP_OFFSET;
+    const header = document.querySelector('header');
+    const headerBottom = header?.getBoundingClientRect().bottom ?? DOCKED_TOP_OFFSET;
+    return Math.round(headerBottom + DOCKED_INSET);
+  })();
+  const dockedExpandedHeight = getDockedExpandedHeight(viewportSize.height, dockedTop);
 
   const panelWidth = isDocked
     ? dockedWidth
@@ -481,19 +487,32 @@ export function ChatPanel() {
         !collapsed && game?.canJudge && 'border-cyan-400/50'
       )}
       style={{
-        left: isDocked ? DOCKED_INSET : positioned ? position.x : undefined,
-        top: isDocked ? undefined : positioned ? position.y : isMobile ? undefined : DEFAULT_COLLAPSED_TOP,
-        right: isDocked ? DOCKED_INSET : positioned ? 'auto' : isMobile ? MOBILE_INSET : VIEWPORT_MARGIN,
+        left: isDocked ? undefined : positioned ? position.x : undefined,
+        top: isDocked
+          ? collapsed
+            ? undefined
+            : dockedTop
+          : positioned
+            ? position.y
+            : isMobile
+              ? undefined
+              : DEFAULT_COLLAPSED_TOP,
+        right: isDocked
+          ? DOCKED_INSET
+          : positioned
+            ? 'auto'
+            : isMobile
+              ? MOBILE_INSET
+              : VIEWPORT_MARGIN,
         bottom: isDocked
-          ? `max(${DOCKED_INSET}px, env(safe-area-inset-bottom, 0px))`
+          ? collapsed
+            ? `max(${DOCKED_INSET}px, env(safe-area-inset-bottom, 0px))`
+            : undefined
           : positioned
             ? 'auto'
             : isMobile
               ? MOBILE_INSET
               : undefined,
-        maxWidth: isDocked ? DOCKED_MAX_WIDTH : undefined,
-        marginLeft: isDocked ? 'auto' : undefined,
-        marginRight: isDocked ? 'auto' : undefined,
         borderRadius: panelRadius,
         transition: isDragging ? 'none' : undefined,
         boxShadow: collapsedLogo

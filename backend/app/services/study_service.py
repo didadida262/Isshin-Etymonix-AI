@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import HTTPException, status
@@ -15,6 +16,7 @@ from app.schemas.study import (
     RoundListOut,
     RoundOut,
     StatsSummary,
+    TodayCompletedUnitsOut,
 )
 
 
@@ -137,4 +139,26 @@ def summary(db: Session, *, user_id: UUID) -> StatsSummary:
         accuracy=data["accuracy"],
         rounds_completed=data["rounds_completed"],
         recent_rounds=[_round_out(s) for s in data["recent_rounds"]],
+    )
+
+
+def today_completed_units(
+    db: Session, *, user_id: UUID, tz_offset_minutes: int = 0
+) -> TodayCompletedUnitsOut:
+    """按客户端时区「当天」：已完成且满分（正确率 100%）的单元。"""
+    # 与 Date.getTimezoneOffset() 相反：东八区传 +480
+    offset = max(-14 * 60, min(14 * 60, int(tz_offset_minutes)))
+    tz = timezone(timedelta(minutes=offset))
+    now_local = datetime.now(tz)
+    day_start_local = now_local.replace(hour=0, minute=0, second=0, microsecond=0)
+    day_end_local = day_start_local + timedelta(days=1)
+    unit_ids = study_repo.list_perfect_unit_ids_in_range(
+        db,
+        user_id=user_id,
+        range_start=day_start_local.astimezone(timezone.utc),
+        range_end=day_end_local.astimezone(timezone.utc),
+    )
+    return TodayCompletedUnitsOut(
+        unit_ids=unit_ids,
+        local_date=day_start_local.date().isoformat(),
     )
