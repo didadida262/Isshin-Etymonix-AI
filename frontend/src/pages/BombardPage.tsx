@@ -242,11 +242,20 @@ export function BombardPage({
     preloadBrainLogo();
   }, []);
 
+  /** 同一 loading 屏内文案依次切换：进入单元 → 加载词库 */
+  const [loadCopyPhase, setLoadCopyPhase] = useState<'opening' | 'words'>('opening');
+
   useEffect(() => {
     let mounted = true;
     const startedAt = performance.now();
-    /** 本地词库过快时也保留短暂 loading，避免进单元时闪一下空白 */
-    const MIN_LOADING_MS = 420;
+    /** 至少撑过两段文案切换，避免本地词库过快闪一下 */
+    const MIN_LOADING_MS = 780;
+    const COPY_PHASE_MS = 420;
+
+    setLoadCopyPhase('opening');
+    const phaseTimer = window.setTimeout(() => {
+      if (mounted) setLoadCopyPhase('words');
+    }, COPY_PHASE_MS);
 
     const loadData = async () => {
       setLoading(true);
@@ -292,6 +301,7 @@ export function BombardPage({
 
     return () => {
       mounted = false;
+      window.clearTimeout(phaseTimer);
     };
   }, [unitId, getAccessToken, library, isIelts, unitTitle]);
 
@@ -812,22 +822,18 @@ export function BombardPage({
               )}
             />
             <span className="hidden sm:inline">
-              {loading
-                ? ui.loading
-                : starting
-                  ? ui.starting
-                  : running
-                    ? ui.stop
-                    : ui.start}
+              {starting
+                ? ui.starting
+                : running
+                  ? ui.stop
+                  : ui.start}
             </span>
             <span className="inline sm:hidden">
-              {loading
-                ? ui.loadingShort
-                : starting
-                  ? ui.startingShort
-                  : running
-                    ? ui.stopShort
-                    : ui.startShort}
+              {starting
+                ? ui.startingShort
+                : running
+                  ? ui.stopShort
+                  : ui.startShort}
             </span>
           </button>
         </div>
@@ -956,23 +962,31 @@ export function BombardPage({
             </motion.div>
           )}
         </AnimatePresence>
-        {/* 加载状态 */}
+        {/* 加载状态：单屏，文案依次「进入 → 加载」 */}
         {loading && (
           <UnitsGridLoading
             className="min-h-0 flex-1"
             title={
-              lang === 'zh'
-                ? isIelts
-                  ? '加载词库'
-                  : '同步词根'
-                : isIelts
-                  ? 'Loading words'
-                  : 'Syncing roots'
+              loadCopyPhase === 'opening'
+                ? lang === 'zh'
+                  ? '进入单元'
+                  : 'Opening unit'
+                : lang === 'zh'
+                  ? isIelts
+                    ? '加载词库'
+                    : '同步词根'
+                  : isIelts
+                    ? 'Loading words'
+                    : 'Syncing roots'
             }
             hint={
-              lang === 'zh'
-                ? `正在加载 ${unitTitle}…`
-                : `Loading ${unitTitle}…`
+              loadCopyPhase === 'opening'
+                ? lang === 'zh'
+                  ? `正在打开 ${chapterTitle ?? unitTitle}…`
+                  : `Opening ${chapterTitle ?? unitTitle}…`
+                : lang === 'zh'
+                  ? `正在加载 ${unitTitle}…`
+                  : `Loading ${unitTitle}…`
             }
           />
         )}

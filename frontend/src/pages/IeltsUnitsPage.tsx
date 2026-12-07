@@ -6,11 +6,10 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion, useReducedMotion } from 'framer-motion';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { SettingsButton } from '../components/SettingsButton';
 import { SiteBrand } from '../components/SiteBrand';
-import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -49,8 +48,6 @@ const TRANSLATIONS = {
     completed: '已完成',
     back: '返回首页',
     lang: 'EN',
-    enteringTitle: '进入单元',
-    enteringHint: (label: string) => `正在打开 ${label}…`,
   },
   en: {
     title: 'IELTS Core',
@@ -59,13 +56,8 @@ const TRANSLATIONS = {
     completed: 'Done',
     back: 'Back home',
     lang: '中',
-    enteringTitle: 'Opening unit',
-    enteringHint: (label: string) => `Opening ${label}…`,
   },
 } as const;
-
-/** 让 loading 先上屏，再跳转，避免瞬时切页看不到反馈 */
-const ENTER_NAV_DELAY_MS = 320;
 
 interface IeltsUnitsPageProps {
   onBack: () => void;
@@ -81,17 +73,6 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
 
   const [units] = useState<RootUnit[]>(() => buildIeltsUnits());
   const [completedIds, setCompletedIds] = useState<Set<number>>(() => new Set());
-  const [entering, setEntering] = useState<{ unitNo: number; label: string } | null>(
-    null
-  );
-  const navTimerRef = useRef<number | null>(null);
-
-  useEffect(
-    () => () => {
-      if (navTimerRef.current !== null) window.clearTimeout(navTimerRef.current);
-    },
-    []
-  );
 
   useEffect(() => {
     let mounted = true;
@@ -108,12 +89,8 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
   }, [getAccessToken]);
 
   const openUnit = (unit: RootUnit) => {
-    if (unit.locked || entering) return;
-    setEntering({ unitNo: unit.unitNo, label: unit.label });
-    const delay = reduceMotion ? 0 : ENTER_NAV_DELAY_MS;
-    navTimerRef.current = window.setTimeout(() => {
-      onOpenUnit(unit.unitNo);
-    }, delay);
+    if (unit.locked) return;
+    onOpenUnit(unit.unitNo);
   };
 
   return (
@@ -135,16 +112,14 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
             <button
               type="button"
               onClick={toggleLang}
-              disabled={!!entering}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300"
             >
               <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
             </button>
             <button
               type="button"
               onClick={onBack}
-              disabled={!!entering}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300"
               title={t.back}
               aria-label={t.back}
             >
@@ -155,29 +130,21 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
 
         <main className="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-4 sm:py-5 md:px-6">
-            {entering ? (
-              <UnitsGridLoading
-                className="min-h-[60vh]"
-                title={t.enteringTitle}
-                hint={t.enteringHint(entering.label)}
-              />
-            ) : (
-              <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
-                {units.map((unit, index) => (
-                  <UnitCard
-                    key={unit.id}
-                    unit={unit}
-                    index={index}
-                    lockedLabel={t.locked}
-                    wordsLabel={t.words}
-                    completedLabel={t.completed}
-                    completed={completedIds.has(unit.id)}
-                    reduceMotion={!!reduceMotion}
-                    onOpen={() => openUnit(unit)}
-                  />
-                ))}
-              </ul>
-            )}
+            <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+              {units.map((unit, index) => (
+                <UnitCard
+                  key={unit.id}
+                  unit={unit}
+                  index={index}
+                  lockedLabel={t.locked}
+                  wordsLabel={t.words}
+                  completedLabel={t.completed}
+                  completed={completedIds.has(unit.id)}
+                  reduceMotion={!!reduceMotion}
+                  onOpen={() => openUnit(unit)}
+                />
+              ))}
+            </ul>
           </div>
         </main>
       </div>
