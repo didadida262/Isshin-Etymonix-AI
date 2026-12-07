@@ -38,6 +38,8 @@ export const CHAT_UI = {
     noReply: '（无回复内容）',
     errorPrefix: '错误：',
     requestFailed: '请求失败',
+    timeoutHint:
+      '大模型响应超时（可能上游卡住），请重试或在设置里换模型/测连通',
     verdictHeading: '【裁决】',
     verdictCorrect: '正确',
     verdictWrong: '错误',
@@ -81,6 +83,8 @@ export const CHAT_UI = {
     noReply: '(No response)',
     errorPrefix: 'Error: ',
     requestFailed: 'Request failed',
+    timeoutHint:
+      'LLM timed out (upstream may be stuck). Retry or switch model in Settings.',
     verdictHeading: '[Verdict]',
     verdictCorrect: 'Correct',
     verdictWrong: 'Incorrect',

@@ -7,6 +7,13 @@ from typing import Any
 import httpx
 
 LLM_TIMEOUT_S = 90.0
+# 流式：连接/写入可短，读超时按「相邻 chunk 空闲」计，避免上游卡死拖死客户端
+LLM_STREAM_TIMEOUT = httpx.Timeout(
+    connect=15.0,
+    read=LLM_TIMEOUT_S,
+    write=30.0,
+    pool=15.0,
+)
 
 
 def normalize_llm_base_url(url: str) -> str:
@@ -81,8 +88,12 @@ def _extract_delta_content(data: dict[str, Any]) -> str:
         return ""
     delta = choices[0].get("delta") or {}
     content = delta.get("content")
-    if isinstance(content, str):
+    if isinstance(content, str) and content:
         return content
+    # 少数兼容实现把正文放在 text
+    text = delta.get("text")
+    if isinstance(text, str) and text:
+        return text
     return ""
 
 
@@ -144,7 +155,7 @@ async def stream_chat_completion(
         payload.update(extras)
 
     try:
-        async with httpx.AsyncClient(timeout=LLM_TIMEOUT_S) as client:
+        async with httpx.AsyncClient(timeout=LLM_STREAM_TIMEOUT) as client:
             async with client.stream(
                 "POST",
                 url,

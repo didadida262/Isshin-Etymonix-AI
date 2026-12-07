@@ -20,6 +20,9 @@ export default defineConfig(({ mode }) => {
         '/api': {
           target: apiTarget,
           changeOrigin: true,
+          // 阅卷 SSE：避免代理过早掐断；上游空闲由前后端超时兜底
+          timeout: 120_000,
+          proxyTimeout: 120_000,
         },
       },
     },

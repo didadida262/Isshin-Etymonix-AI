@@ -415,7 +415,11 @@ export function ChatPanel() {
         });
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : t.requestFailed;
+      const raw = err instanceof Error ? err.message : t.requestFailed;
+      const timedOut =
+        (err instanceof Error && err.name === 'TimeoutError') ||
+        /aborted|timeout|timed out|信号被中止/i.test(raw);
+      const msg = timedOut ? t.timeoutHint : raw;
       setError(msg);
       if (/api\s*key|认证|连接|网络|401|403|fetch/i.test(msg)) {
         setLlmConnected(false);
