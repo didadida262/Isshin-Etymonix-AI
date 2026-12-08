@@ -99,6 +99,68 @@ export async function refresh(refreshToken: string): Promise<TokenPair> {
   return (await res.json()) as TokenPair;
 }
 
+/** 进行中的 refresh；并发调用共用这一次，避免轮换把 R1 用两次 */
+let refreshInFlight: Promise<TokenPair> | null = null;
+
+/**
+ * 单飞换票：同一时刻只打一次 /auth/refresh，其余 await 同一 Promise。
+ * 成功会写入 localStorage；失败不在这里 clear（由调用方按「是否仍是旧 refresh」决定）。
+ */
+export function refreshSessionSingleFlight(refreshToken: string): Promise<TokenPair> {
+  if (refreshInFlight) return refreshInFlight;
+
+  const requested = refreshToken;
+  refreshInFlight = (async () => {
+    try {
+      const latest = loadStoredTokens();
+      // 已有更新后的 token（上一轮单飞刚写完），直接复用
+      if (
+        latest &&
+        latest.refresh_token !== requested &&
+        isAccessTokenFresh(latest.access_token)
+      ) {
+        return {
+          access_token: latest.access_token,
+          refresh_token: latest.refresh_token,
+          token_type: 'bearer',
+        };
+      }
+
+      const tokenToUse = latest?.refresh_token || requested;
+      const tokens = await refresh(tokenToUse);
+      storeTokens(tokens);
+      return tokens;
+    } catch (err) {
+      // 并发里别人已换到新票并写入；本请求带着旧 R 失败时，读最新存储兜底
+      const latest = loadStoredTokens();
+      if (
+        latest &&
+        latest.refresh_token !== requested &&
+        isAccessTokenFresh(latest.access_token)
+      ) {
+        return {
+          access_token: latest.access_token,
+          refresh_token: latest.refresh_token,
+          token_type: 'bearer',
+        };
+      }
+      throw err;
+    } finally {
+      refreshInFlight = null;
+    }
+  })();
+
+  return refreshInFlight;
+}
+
+/** 仅当 localStorage 里仍是这次失败用的 refresh 时才清空，避免误删刚写入的新票 */
+export function clearTokensIfRefreshMatches(refreshToken: string): void {
+  const latest = loadStoredTokens();
+  if (!latest || latest.refresh_token === refreshToken) {
+    clearTokens();
+  }
+}
+
 export async function logout(refreshToken: string | null): Promise<void> {
   if (!refreshToken) return;
   await fetch(`${API_BASE}/auth/logout`, {

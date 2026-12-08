@@ -4,17 +4,19 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
 import {
   clearTokens,
+  clearTokensIfRefreshMatches,
   fetchMe,
   isAccessTokenFresh,
   loadStoredTokens,
   login as apiLogin,
   logout as apiLogout,
-  refresh as apiRefresh,
+  refreshSessionSingleFlight,
   register as apiRegister,
   storeTokens,
   type AuthSession,
@@ -63,6 +65,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [loading, setLoading] = useState(true);
   const configured = true;
+  const sessionRef = useRef<AuthSession | null>(null);
+  sessionRef.current = session;
+
+  /** 换票并写入 session；失败时仅在仍是旧 refresh 时清登录态 */
+  const refreshAndEstablish = useCallback(async (refreshToken: string) => {
+    try {
+      const tokens = await refreshSessionSingleFlight(refreshToken);
+      const next = await sessionFromTokens(tokens.access_token, tokens.refresh_token);
+      setSession(next);
+      return next;
+    } catch {
+      clearTokensIfRefreshMatches(refreshToken);
+      const latest = loadStoredTokens();
+      if (latest && isAccessTokenFresh(latest.access_token)) {
+        try {
+          const next = await sessionFromTokens(latest.access_token, latest.refresh_token);
+          setSession(next);
+          return next;
+        } catch {
+          /* fall through */
+        }
+      }
+      if (!loadStoredTokens()) {
+        setSession(null);
+      }
+      return null;
+    }
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -75,17 +105,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       try {
-        const next = await sessionFromTokens(stored.access_token, stored.refresh_token);
-        if (mounted) setSession(next);
-      } catch {
-        try {
-          const tokens = await apiRefresh(stored.refresh_token);
-          storeTokens(tokens);
-          const next = await sessionFromTokens(tokens.access_token, tokens.refresh_token);
+        if (isAccessTokenFresh(stored.access_token)) {
+          const next = await sessionFromTokens(
+            stored.access_token,
+            stored.refresh_token
+          );
           if (mounted) setSession(next);
-        } catch {
-          clearTokens();
-          if (mounted) setSession(null);
+        } else {
+          const next = await refreshAndEstablish(stored.refresh_token);
+          if (mounted && !next && !loadStoredTokens()) {
+            setSession(null);
+          }
+        }
+      } catch {
+        const next = await refreshAndEstablish(stored.refresh_token);
+        if (mounted && !next && !loadStoredTokens()) {
+          setSession(null);
         }
       } finally {
         if (mounted) setLoading(false);
@@ -95,7 +130,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [refreshAndEstablish]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     try {
@@ -125,18 +160,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    const refreshToken = session?.refresh_token ?? loadStoredTokens()?.refresh_token ?? null;
+    const refreshToken =
+      sessionRef.current?.refresh_token ?? loadStoredTokens()?.refresh_token ?? null;
     await apiLogout(refreshToken);
     clearTokens();
     setSession(null);
-  }, [session]);
+  }, []);
 
   const getAccessToken = useCallback(async () => {
     const stored = loadStoredTokens();
-    const access = session?.access_token ?? stored?.access_token ?? null;
-    const refreshToken = session?.refresh_token ?? stored?.refresh_token ?? null;
+    const access = sessionRef.current?.access_token ?? stored?.access_token ?? null;
+    const refreshToken =
+      sessionRef.current?.refresh_token ?? stored?.refresh_token ?? null;
 
-    // 内存里的 access 过期后也要刷新（原先会直接返回过期 token）
     if (access && isAccessTokenFresh(access)) {
       return access;
     }
@@ -147,18 +183,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return null;
     }
 
-    try {
-      const tokens = await apiRefresh(refreshToken);
-      storeTokens(tokens);
-      const next = await sessionFromTokens(tokens.access_token, tokens.refresh_token);
-      setSession(next);
-      return tokens.access_token;
-    } catch {
-      clearTokens();
-      setSession(null);
-      return null;
-    }
-  }, [session]);
+    const next = await refreshAndEstablish(refreshToken);
+    return next?.access_token ?? null;
+  }, [refreshAndEstablish]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
