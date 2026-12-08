@@ -542,6 +542,35 @@ export function BombardPage({
     ],
   );
 
+  /* ── 开始轰炸（本单元） ── */
+  const startBombard = useCallback(() => {
+    if (starting) return;
+    void (async () => {
+      setStarting(true);
+      try {
+        roundRef.current = 0;
+        usedCardKeysRef.current.clear();
+        const token = await getAccessToken();
+        const server = token
+          ? await createStudyRound(token, studyUnitId, MAX_ROUNDS)
+          : null;
+        game.startSession({
+          unitId: studyUnitId,
+          serverRoundId: server?.id ?? null,
+          library,
+        });
+        setRunning(true);
+        void nextRound(null);
+      } catch (err) {
+        console.error('Failed to start bombard:', err);
+        game.stopSession();
+        setRunning(false);
+      } finally {
+        setStarting(false);
+      }
+    })();
+  }, [game, getAccessToken, library, nextRound, starting, studyUnitId]);
+
   /* ── 开始 / 停止 ── */
   const toggleRunning = useCallback(() => {
     if (starting) return;
@@ -567,41 +596,35 @@ export function BombardPage({
       }
       return;
     }
-
-    void (async () => {
-      setStarting(true);
-      try {
-        roundRef.current = 0;
-        usedCardKeysRef.current.clear();
-        const token = await getAccessToken();
-        const server = token
-          ? await createStudyRound(token, studyUnitId, MAX_ROUNDS)
-          : null;
-        game.startSession({
-          unitId: studyUnitId,
-          serverRoundId: server?.id ?? null,
-          library,
-        });
-        setRunning(true);
-        void nextRound(null);
-      } catch (err) {
-        console.error('Failed to start bombard:', err);
-        game.stopSession();
-        setRunning(false);
-      } finally {
-        setStarting(false);
-      }
-    })();
+    startBombard();
   }, [
     clearTimers,
     game,
     getAccessToken,
-    library,
-    nextRound,
     running,
+    startBombard,
     starting,
-    studyUnitId,
   ]);
+
+  /** 终局：本单元重新斩词 */
+  const handleFinaleRestart = useCallback(() => {
+    game.dismissFinale();
+    clearTimers();
+    setRunning(false);
+    setCurrent(null);
+    setActiveCardTransform(null);
+    setCountdown(0);
+    setFlipped({});
+    roundRef.current = 0;
+    usedCardKeysRef.current.clear();
+    startBombard();
+  }, [clearTimers, game, startBombard]);
+
+  /** 终局：回到单元选择 */
+  const handleFinaleExitToUnits = useCallback(() => {
+    game.dismissFinale();
+    onBack();
+  }, [game, onBack]);
   
   /* 性能优化：缓存 allCards 长度 */
   const cardsCount = allCards.length;
@@ -718,7 +741,10 @@ export function BombardPage({
   return (
     <div className="relative flex min-h-screen flex-col bg-[#020508] text-zinc-100">
       <BombardBackdrop />
-      <FinaleOverlay />
+      <FinaleOverlay
+        onRestart={handleFinaleRestart}
+        onExitToUnits={handleFinaleExitToUnits}
+      />
 
       <header
         className={cn(

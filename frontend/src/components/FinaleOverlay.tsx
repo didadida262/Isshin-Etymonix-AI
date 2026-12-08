@@ -1,4 +1,7 @@
+import { faXmark } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion } from 'framer-motion';
+import { useAppLanguage } from '../context/AppLanguageContext';
 import { useGameSession, MAX_ROUNDS } from '../context/GameSessionContext';
 import { getScoreGrade } from '../lib/scoreGrade';
 import { cn } from '../lib/cn';
@@ -9,8 +12,37 @@ const SPARKS = Array.from({ length: 24 }, (_, i) => ({
   delay: i * 0.04,
 }));
 
-export function FinaleOverlay() {
-  const { showFinale, correct, wrong, dismissFinale } = useGameSession();
+const COPY = {
+  zh: {
+    title: '五轮斩词 · 终局裁定',
+    scoreRate: '得分率',
+    correct: '正确',
+    wrong: '错误',
+    restart: '重新斩词',
+    close: '返回单元选择',
+  },
+  en: {
+    title: '5 Rounds · Final Verdict',
+    scoreRate: 'Score',
+    correct: 'Correct',
+    wrong: 'Wrong',
+    restart: 'Restart',
+    close: 'Back to units',
+  },
+} as const;
+
+export function FinaleOverlay({
+  onRestart,
+  onExitToUnits,
+}: {
+  /** 本单元重新开始轰炸 */
+  onRestart: () => void;
+  /** 回到单元选择页 */
+  onExitToUnits: () => void;
+}) {
+  const { lang } = useAppLanguage();
+  const t = COPY[lang];
+  const { showFinale, correct, wrong } = useGameSession();
 
   if (!showFinale) return null;
 
@@ -33,7 +65,20 @@ export function FinaleOverlay() {
           'bg-gradient-to-br',
           grade.glow
         )}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.title}
       >
+        <button
+          type="button"
+          onClick={onExitToUnits}
+          className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/25 text-white/70 transition-colors hover:border-white/30 hover:bg-black/40 hover:text-white"
+          title={t.close}
+          aria-label={t.close}
+        >
+          <FontAwesomeIcon icon={faXmark} className="h-4 w-4" />
+        </button>
+
         {SPARKS.map((s) => (
           <motion.span
             key={s.id}
@@ -55,7 +100,7 @@ export function FinaleOverlay() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          五轮斩词 · 终局裁定
+          {t.title}
         </motion.p>
 
         <motion.div
@@ -95,7 +140,7 @@ export function FinaleOverlay() {
             >
               {grade.score}
             </motion.span>
-            <span className="block text-xs text-white/50">得分率</span>
+            <span className="block text-xs text-white/50">{t.scoreRate}</span>
           </div>
         </motion.div>
 
@@ -123,17 +168,17 @@ export function FinaleOverlay() {
           transition={{ delay: 0.75 }}
         >
           <span className="text-emerald-300">
-            正确 <strong className="text-lg">{correct}</strong>
+            {t.correct} <strong className="text-lg">{correct}</strong>
           </span>
           <span className="text-white/20">|</span>
           <span className="text-rose-300">
-            错误 <strong className="text-lg">{wrong}</strong>
+            {t.wrong} <strong className="text-lg">{wrong}</strong>
           </span>
         </motion.div>
 
         <motion.button
           type="button"
-          onClick={dismissFinale}
+          onClick={onRestart}
           className="mt-8 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-8 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:opacity-90"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -141,7 +186,7 @@ export function FinaleOverlay() {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
         >
-          继续斩词
+          {t.restart}
         </motion.button>
       </motion.div>
     </motion.div>
