@@ -13,6 +13,9 @@ from app.services.persona import (
 )
 from app.services.text_sanitize import get_visible_streaming_text, strip_think_content
 
+# 阅卷输出上限：压短释义与判定，避免长文
+JUDGE_MAX_TOKENS = 220
+
 
 def build_judge_prompt(
     word: str,
@@ -30,8 +33,8 @@ def build_judge_prompt(
             f"【目标单词】{word}\n"
             f"{def_line}\n"
             f"【学习者解释】\n{user_explanation}\n\n"
-            "请判断学习者是否正确解释了该单词的核心含义/用法。"
-            "无参考释义时，请依据该词的常见准确含义评判；不要求字面一致。"
+            "请严格按系统要求的三段结构作答：先裁决，再写标准主流释义，最后点评学习者作答。"
+            "无参考释义时，请依据该词的常见准确含义评判；不要求字面一致。务必简短。"
         )
     return (
         "请评判以下作答：\n\n"
@@ -39,7 +42,7 @@ def build_judge_prompt(
         f"【目标单词】{word}\n"
         f"【标准释义】{definition}\n\n"
         f"【学习者解释】\n{user_explanation}\n\n"
-        "请判断学习者解释是否符合词根与单词含义。"
+        "请严格按系统要求的三段结构作答：先裁决，再写标准主流释义，最后点评学习者作答。务必简短。"
     )
 
 
@@ -119,6 +122,7 @@ async def run_judge(
         ],
         temperature=0.2,
         response_format={"type": "json_object"},
+        max_tokens=JUDGE_MAX_TOKENS,
     )
     parsed = _parse_json_judge(content)
     if parsed:
@@ -161,6 +165,7 @@ async def stream_judge(
             {"role": "user", "content": prompt},
         ],
         temperature=0.2,
+        max_tokens=JUDGE_MAX_TOKENS,
     ):
         accumulated += delta
         visible = get_visible_streaming_text(accumulated)

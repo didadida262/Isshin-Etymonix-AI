@@ -105,6 +105,7 @@ async def chat_completion(
     messages: list[dict[str, str]],
     temperature: float = 0.3,
     response_format: dict[str, Any] | None = None,
+    max_tokens: int | None = None,
 ) -> str:
     url = f"{normalize_llm_base_url(base_url)}/chat/completions"
     payload: dict[str, Any] = {
@@ -118,6 +119,8 @@ async def chat_completion(
         payload.update(extras)
     if response_format:
         payload["response_format"] = response_format
+    if max_tokens is not None:
+        payload["max_tokens"] = max_tokens
 
     try:
         async with httpx.AsyncClient(timeout=LLM_TIMEOUT_S) as client:
@@ -142,6 +145,7 @@ async def stream_chat_completion(
     model: str,
     messages: list[dict[str, str]],
     temperature: float = 0.3,
+    max_tokens: int | None = None,
 ) -> AsyncIterator[str]:
     url = f"{normalize_llm_base_url(base_url)}/chat/completions"
     payload: dict[str, Any] = {
@@ -153,6 +157,8 @@ async def stream_chat_completion(
     extras = _model_extras(model)
     if extras:
         payload.update(extras)
+    if max_tokens is not None:
+        payload["max_tokens"] = max_tokens
 
     try:
         async with httpx.AsyncClient(timeout=LLM_STREAM_TIMEOUT) as client:
