@@ -10,32 +10,16 @@ import React, { useEffect, useState } from 'react';
 import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { SettingsButton } from '../components/SettingsButton';
 import { SiteBrand } from '../components/SiteBrand';
+import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useSettingsModal } from '../context/SettingsModalContext';
-import { IELTS_CHAPTERS } from '../data/ieltsChapters';
 import { ieltsUnitIcon } from '../data/ieltsUnitIcons';
-import ieltsIndex from '../data/ielts/index.json';
+import { getAvailableRootUnits } from '../data/rootUnits';
 import { fetchTodayCompletedUnits } from '../lib/studyApi';
 import type { RootUnit } from '../types/rootUnit';
 import { cn } from '../lib/cn';
-
-function buildIeltsUnits(): RootUnit[] {
-  const counts = new Map(
-    (ieltsIndex as Array<{ unitNo: number; wordCount: number }>).map((u) => [
-      u.unitNo,
-      u.wordCount,
-    ])
-  );
-  return IELTS_CHAPTERS.map((ch) => ({
-    id: 1000 + ch.unitNo,
-    unitNo: ch.unitNo,
-    label: ch.title,
-    locked: false,
-    wordCount: counts.get(ch.unitNo),
-  }));
-}
 
 /** 略增高以容纳更大标题字号 */
 const CARD_MIN_H = 'min-h-[104px] sm:min-h-[118px] md:min-h-[128px] lg:min-h-[136px]';
@@ -71,17 +55,30 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
   const t = TRANSLATIONS[lang];
   const reduceMotion = useReducedMotion();
 
-  const [units] = useState<RootUnit[]>(() => buildIeltsUnits());
+  const [units, setUnits] = useState<RootUnit[]>([]);
+  const [unitsLoading, setUnitsLoading] = useState(true);
   const [completedIds, setCompletedIds] = useState<Set<number>>(() => new Set());
 
   useEffect(() => {
     let mounted = true;
     void (async () => {
-      const token = await getAccessToken();
-      if (!token || !mounted) return;
-      const data = await fetchTodayCompletedUnits(token);
-      if (!mounted || !data) return;
-      setCompletedIds(new Set(data.unit_ids));
+      setUnitsLoading(true);
+      try {
+        const token = await getAccessToken();
+        if (!token || !mounted) {
+          if (mounted) setUnits([]);
+          return;
+        }
+        const [list, completed] = await Promise.all([
+          getAvailableRootUnits(token, 'ielts'),
+          fetchTodayCompletedUnits(token),
+        ]);
+        if (!mounted) return;
+        setUnits(list);
+        if (completed) setCompletedIds(new Set(completed.unit_ids));
+      } finally {
+        if (mounted) setUnitsLoading(false);
+      }
     })();
     return () => {
       mounted = false;
@@ -130,21 +127,25 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
 
         <main className="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-4 sm:py-5 md:px-6">
-            <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
-              {units.map((unit, index) => (
-                <UnitCard
-                  key={unit.id}
-                  unit={unit}
-                  index={index}
-                  lockedLabel={t.locked}
-                  wordsLabel={t.words}
-                  completedLabel={t.completed}
-                  completed={completedIds.has(unit.id)}
-                  reduceMotion={!!reduceMotion}
-                  onOpen={() => openUnit(unit)}
-                />
-              ))}
-            </ul>
+            {unitsLoading ? (
+              <UnitsGridLoading />
+            ) : (
+              <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+                {units.map((unit, index) => (
+                  <UnitCard
+                    key={unit.id}
+                    unit={unit}
+                    index={index}
+                    lockedLabel={t.locked}
+                    wordsLabel={t.words}
+                    completedLabel={t.completed}
+                    completed={completedIds.has(unit.id)}
+                    reduceMotion={!!reduceMotion}
+                    onOpen={() => openUnit(unit)}
+                  />
+                ))}
+              </ul>
+            )}
           </div>
         </main>
       </div>

@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "predev": "bash ../scripts/run-ielts-import.sh",
-    "prebuild": "bash ../scripts/run-ielts-import.sh --json-only",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:check": "tsc --noEmit",

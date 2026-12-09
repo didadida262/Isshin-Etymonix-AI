@@ -15,15 +15,23 @@ settings = get_settings()
 
 
 def _run_startup_seed() -> None:
-    """Parse IELTS docx (if present) and seed both libraries into Postgres."""
-    from app.seed.load_units import import_and_seed_ielts, seed_default_units
+    """Fill empty units from seed JSON; refresh IELTS only when docs/汇总.docx is present."""
+    from app.seed.ielts_docx_parser import resolve_ielts_docx_path
+    from app.seed.load_units import (
+        DEFAULT_IELTS_DOCX_CANDIDATES,
+        import_and_seed_ielts,
+        seed_default_units,
+    )
 
+    has_docs_docx = resolve_ielts_docx_path(*DEFAULT_IELTS_DOCX_CANDIDATES) is not None
     db = SessionLocal()
     try:
         seed_default_units(db, force=False)
-        result = import_and_seed_ielts(db, force=True)
+        # Local (docs present): re-parse 汇总.docx. Server image: fill-if-empty from JSON only.
+        result = import_and_seed_ielts(db, force=has_docs_docx)
         logger.info(
-            "startup seed: weixiaolv ok; ielts chapters=%s seeded=%s docx=%s",
+            "startup seed: weixiaolv ok; ielts force=%s chapters=%s seeded=%s docx=%s",
+            has_docs_docx,
             len(result.get("chapters") or []),
             result.get("seeded_unit_nos"),
             result.get("docx"),

@@ -45,25 +45,32 @@ python scripts/import_units_from_txt.py --dry-run   # 只解析
 python scripts/import_units_from_txt.py             # 写出 JSON
 ```
 
-**雅思核心词库** — 从 `docs/resources/汇总.docx`（Chapter 切分）解析并分批写入 DB：
+**雅思核心词库** — 源文件只在 `docs/resources/汇总.docx`（不进 `backend/`）。本地解析 / 写库：
 
 ```bash
 cd backend && source .venv/bin/activate
 python scripts/import_ielts_from_docx.py --dry-run  # 只解析
-python scripts/import_ielts_from_docx.py            # JSON + 写库
+python scripts/import_ielts_from_docx.py            # JSON + 本地 DB
 ```
 
-后端启动（lifespan）与前端 `yarn dev`（`predev`）都会自动跑一遍雅思导入。
+本机有 `docs/resources/汇总.docx` 时，后端启动（lifespan）/ 前端 `yarn predev` 会自动刷新雅思词库；服务器镜像里没有 docs，启动只做「空库补种」JSON。
 
 | 路径 | 说明 |
 |------|------|
 | `docs/resources/UniteN.txt` | 韦小绿手写草稿 |
-| `docs/resources/汇总.docx` | 雅思核心词库源文档 |
+| `docs/resources/汇总.docx` | 雅思核心词库源文档（唯一 docx 源） |
 | `docs/unit-json/uniteN.json` | 韦小绿生成的 JSON |
-| `backend/app/seed/uniteN.json` | 韦小绿 seed（随 deploy） |
-| `backend/app/seed/ielts/unitN.json` | 雅思 seed（随 deploy） |
+| `backend/app/seed/uniteN.json` | 韦小绿 seed（随代码 deploy） |
+| `backend/app/seed/ielts/unitN.json` | 雅思 seed JSON（随代码 deploy；不含 docx） |
 
-部署时 `./deploy/sync-to-server.sh api` / `all` 会在服务器上按 seed **force-reseed** 两套词库；跳过：`SKIP_UNIT_SEED=1 ./deploy/sync-to-server.sh all`。
+**远程更新雅思词库**（与发版解耦；前端通过 `/api/units` 读库，无需 rebuild web）：
+
+```bash
+./deploy/sync-ielts-data.sh           # docs → 远程 DB
+./deploy/sync-ielts-data.sh --dry-run # 只本机解析写 seed JSON
+```
+
+代码发版默认**不再** force-reseed。紧急从 seed JSON 重种：`UNIT_SEED=1 ./deploy/sync-to-server.sh api`。
 
 ### Deploy (Aliyun)
 
@@ -76,8 +83,11 @@ python scripts/import_ielts_from_docx.py            # JSON + 写库
 # 改完前端
 ./deploy/sync-to-server.sh web
 
-# 前后端都改
+# 前后端都改（不同步词库数据）
 ./deploy/sync-to-server.sh all
+
+# 改了 docs/resources/汇总.docx 后单独刷远程词库
+./deploy/sync-ielts-data.sh
 ```
 
 首次或只同步不重建：`./deploy/sync-to-server.sh sync`，再 SSH 到服务器 `docker compose up -d --build`。

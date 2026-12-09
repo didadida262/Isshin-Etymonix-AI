@@ -8,10 +8,10 @@ import { SiteBrand } from '../components/SiteBrand';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
 import { useAppLanguage } from '../context/AppLanguageContext';
+import { useAuth } from '../context/AuthContext';
 import { useSettingsModal } from '../context/SettingsModalContext';
 import { ieltsChapterTitle } from '../data/ieltsChapters';
-import { loadIeltsUnitWords } from '../data/loadIeltsUnit';
-import type { ContentWordDto } from '../lib/contentApi';
+import { fetchUnitDetail, type ContentWordDto } from '../lib/contentApi';
 import { cn } from '../lib/cn';
 
 const TRANSLATIONS = {
@@ -35,6 +35,7 @@ interface IeltsWordsPageProps {
 export function IeltsWordsPage({ unitNo, onBack }: IeltsWordsPageProps) {
   const { lang, toggleLang } = useAppLanguage();
   const { openSettings } = useSettingsModal();
+  const { getAccessToken } = useAuth();
   const t = TRANSLATIONS[lang];
   const reduceMotion = useReducedMotion();
 
@@ -49,11 +50,20 @@ export function IeltsWordsPage({ unitNo, onBack }: IeltsWordsPageProps) {
     void (async () => {
       setLoading(true);
       try {
-        // 只用汇总.docx 解析出的雅思词表，绝不回退到韦小绿 roots
-        const local = await loadIeltsUnitWords(unitNo);
+        const token = await getAccessToken();
+        if (!token || !mounted) return;
+        const detail = await fetchUnitDetail(token, unitNo, 'ielts');
         if (!mounted) return;
-        setTitle(local.title);
-        setWords(local.words);
+        if (!detail) {
+          setWords([]);
+          return;
+        }
+        setTitle(detail.title || ieltsChapterTitle(unitNo));
+        setWords(
+          detail.has_roots === false
+            ? detail.words
+            : detail.roots.flatMap((r) => r.words)
+        );
       } finally {
         if (mounted) setLoading(false);
       }
@@ -61,7 +71,7 @@ export function IeltsWordsPage({ unitNo, onBack }: IeltsWordsPageProps) {
     return () => {
       mounted = false;
     };
-  }, [unitNo]);
+  }, [unitNo, getAccessToken]);
 
   return (
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">

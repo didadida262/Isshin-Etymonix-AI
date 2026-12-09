@@ -41,7 +41,7 @@ def main() -> int:
         "--docx",
         type=Path,
         default=None,
-        help="Path to 汇总.docx (default: docs/resources or app/seed/ielts)",
+        help="Path to 汇总.docx (default: docs/resources/汇总.docx)",
     )
     parser.add_argument(
         "--dry-run",

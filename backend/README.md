@@ -33,11 +33,12 @@ Outputs:
 - `docs/unit-json/uniteN.json`
 - `backend/app/seed/uniteN.json` (synced to server; used for DB reseed)
 
-Deploy reseed (after `api` / `all`):
+Deploy code vs content:
 
 ```bash
-./deploy/sync-to-server.sh all   # rebuild + force-reseed units from seed JSON
-# SKIP_UNIT_SEED=1 ./deploy/sync-to-server.sh api   # skip reseed
+./deploy/sync-to-server.sh all     # rebuild only (no docx reseed)
+./deploy/sync-ielts-data.sh        # docs/resources/汇总.docx → remote DB
+# UNIT_SEED=1 ./deploy/sync-to-server.sh api   # optional: force-reseed from seed JSON
 ```
 
 ## Aliyun

@@ -23,9 +23,9 @@ from app.seed.ielts_docx_parser import (
 SEED_DIR = Path(__file__).resolve().parent
 IELTS_SEED_DIR = SEED_DIR / "ielts"
 REPO_ROOT = SEED_DIR.parents[2]
+# Source of truth is always docs/ — never ship a copy under backend/app/seed.
 DEFAULT_IELTS_DOCX_CANDIDATES = (
     REPO_ROOT / "docs" / "resources" / "汇总.docx",
-    IELTS_SEED_DIR / "汇总.docx",
 )
 IELTS_BATCH_SIZE = 5
 
@@ -176,13 +176,13 @@ def _load_ielts_json(unit_no: int) -> dict | None:
 
 
 def write_ielts_seed_from_docx(docx_path: Path) -> list[dict]:
-    """Parse docx → backend/app/seed/ielts/unitN.json. Returns chapter summaries."""
+    """Parse docx → backend/app/seed/ielts/unitN.json. Returns chapter summaries.
+
+    Does not copy the docx into seed/; source stays under docs/resources/.
+    Frontend reads units via /api/units, not these JSON files.
+    """
     chapters = parse_ielts_docx(docx_path)
     IELTS_SEED_DIR.mkdir(parents=True, exist_ok=True)
-    # Keep a copy next to seed JSON so Docker / deploy can re-parse without docs/
-    shipped = IELTS_SEED_DIR / "汇总.docx"
-    if docx_path.resolve() != shipped.resolve():
-        shipped.write_bytes(docx_path.read_bytes())
 
     summaries: list[dict] = []
     for ch in chapters:
@@ -272,7 +272,7 @@ def import_and_seed_ielts(
 ) -> dict:
     """
     Parse docx (when available) → JSON → batch-write DB.
-    If docx missing, seed from existing JSON only.
+    If docx missing, seed from existing unitN.json only.
     """
     resolved = resolve_ielts_docx_path(
         *(

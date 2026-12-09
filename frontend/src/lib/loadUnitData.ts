@@ -30,22 +30,6 @@ export async function loadUnitData(
   accessToken: string,
   library: VocabLibrary = 'weixiaolv'
 ): Promise<RootGroup[]> {
-  if (library === 'ielts') {
-    const { loadIeltsUnitWords } = await import('../data/loadIeltsUnit');
-    const local = await loadIeltsUnitWords(unitNo);
-    if (!local.words.length) return [];
-    return [
-      {
-        root: '',
-        meaning: '',
-        words: local.words.map((w) => ({
-          word: w.word,
-          definition: w.definition || '',
-        })),
-      },
-    ];
-  }
-
   const detail = await fetchUnitDetail(accessToken, unitNo, library);
   if (!detail) return [];
   if (detail.has_roots === false && detail.words?.length) {
