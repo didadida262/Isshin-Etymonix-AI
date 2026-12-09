@@ -5,8 +5,8 @@ import {
   faLock,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { motion, useReducedMotion } from 'framer-motion';
-import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import React, { useCallback, useEffect, useState } from 'react';
 import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { SettingsButton } from '../components/SettingsButton';
 import { SiteBrand } from '../components/SiteBrand';
@@ -23,6 +23,8 @@ import { cn } from '../lib/cn';
 
 /** 略增高以容纳更大标题字号 */
 const CARD_MIN_H = 'min-h-[104px] sm:min-h-[118px] md:min-h-[128px] lg:min-h-[136px]';
+
+type TransitionPhase = 'idle' | 'disappearing' | 'moving' | 'whiteout';
 
 const TRANSLATIONS = {
   zh: {
@@ -58,6 +60,10 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
   const [units, setUnits] = useState<RootUnit[]>([]);
   const [unitsLoading, setUnitsLoading] = useState(true);
   const [completedIds, setCompletedIds] = useState<Set<number>>(() => new Set());
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [transitionPhase, setTransitionPhase] =
+    useState<TransitionPhase>('idle');
 
   useEffect(() => {
     let mounted = true;
@@ -85,10 +91,32 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
     };
   }, [getAccessToken]);
 
-  const openUnit = (unit: RootUnit) => {
-    if (unit.locked) return;
-    onOpenUnit(unit.unitNo);
-  };
+  const openUnit = useCallback(
+    (unit: RootUnit) => {
+      if (unit.locked || isTransitioning) return;
+      setSelectedId(unit.id);
+      setIsTransitioning(true);
+      setTransitionPhase('disappearing');
+
+      window.setTimeout(() => {
+        setTransitionPhase('moving');
+      }, 800);
+
+      window.setTimeout(() => {
+        setTransitionPhase('whiteout');
+      }, 1800);
+
+      window.setTimeout(() => {
+        onOpenUnit(unit.unitNo);
+      }, 3000);
+    },
+    [isTransitioning, onOpenUnit]
+  );
+
+  const selectedUnit =
+    selectedId === null
+      ? undefined
+      : units.find((u) => u.id === selectedId);
 
   return (
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
@@ -130,7 +158,12 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
             {unitsLoading ? (
               <UnitsGridLoading />
             ) : (
-              <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+              <ul
+                className={cn(
+                  'mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4',
+                  transitionPhase === 'whiteout' && 'pointer-events-none'
+                )}
+              >
                 {units.map((unit, index) => (
                   <UnitCard
                     key={unit.id}
@@ -141,6 +174,8 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
                     completedLabel={t.completed}
                     completed={completedIds.has(unit.id)}
                     reduceMotion={!!reduceMotion}
+                    isTransitioning={isTransitioning}
+                    transitionPhase={transitionPhase}
                     onOpen={() => openUnit(unit)}
                   />
                 ))}
@@ -149,7 +184,77 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
           </div>
         </main>
       </div>
+
+      <AnimatePresence>
+        {(transitionPhase === 'moving' || transitionPhase === 'whiteout') &&
+          selectedUnit && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="absolute inset-0 z-50 flex items-center justify-center bg-zinc-950/80 backdrop-blur-sm"
+            >
+              <SelectedCardCenter
+                unit={selectedUnit}
+                isWhiteout={transitionPhase === 'whiteout'}
+                reduceMotion={!!reduceMotion}
+              />
+            </motion.div>
+          )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {transitionPhase === 'whiteout' && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2 }}
+            className="absolute inset-0 z-[60] bg-white"
+          />
+        )}
+      </AnimatePresence>
     </div>
+  );
+}
+
+function SelectedCardCenter({
+  unit,
+  isWhiteout,
+  reduceMotion,
+}: {
+  unit: RootUnit;
+  isWhiteout: boolean;
+  reduceMotion: boolean;
+}) {
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { scale: 0.8, opacity: 0 }}
+      animate={{ scale: 1.2, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 200, damping: 20, duration: 1 }}
+      className="relative flex h-44 w-44 flex-col items-center justify-center gap-2 rounded-2xl border border-cyan-400/60 bg-gradient-to-br from-violet-900/60 via-zinc-900/90 to-cyan-900/60 px-4 shadow-[0_0_60px_-10px_rgba(34,211,238,0.5),0_0_100px_-20px_rgba(139,92,246,0.4)]"
+    >
+      <FontAwesomeIcon
+        icon={ieltsUnitIcon(unit.unitNo)}
+        className="h-8 w-8 text-cyan-300"
+      />
+      <motion.span
+        className="text-center text-lg font-bold leading-snug text-white md:text-xl"
+        animate={
+          !isWhiteout
+            ? {
+                textShadow: [
+                  '0 0 20px rgba(34,211,238,0.5)',
+                  '0 0 40px rgba(139,92,246,0.6)',
+                  '0 0 20px rgba(34,211,238,0.5)',
+                ],
+              }
+            : { textShadow: '0 0 100px rgba(255,255,255,1)' }
+        }
+        transition={{ duration: 1.5, repeat: Infinity }}
+      >
+        {unit.label}
+      </motion.span>
+    </motion.div>
   );
 }
 
@@ -161,6 +266,8 @@ const UnitCard = React.memo(function UnitCard({
   completedLabel,
   completed,
   reduceMotion,
+  isTransitioning,
+  transitionPhase,
   onOpen,
 }: {
   unit: RootUnit;
@@ -170,13 +277,31 @@ const UnitCard = React.memo(function UnitCard({
   completedLabel: string;
   completed: boolean;
   reduceMotion: boolean;
+  isTransitioning: boolean;
+  transitionPhase: TransitionPhase;
   onOpen: () => void;
 }) {
   const locked = unit.locked;
 
+  const gridOpacity = (() => {
+    if (!isTransitioning) return 1;
+    if (
+      transitionPhase === 'disappearing' ||
+      transitionPhase === 'moving' ||
+      transitionPhase === 'whiteout'
+    ) {
+      return 0;
+    }
+    return 1;
+  })();
+
   if (locked) {
     return (
-      <li className="min-w-0">
+      <motion.li
+        className="min-w-0"
+        animate={{ opacity: gridOpacity }}
+        transition={{ opacity: { duration: 0.8 } }}
+      >
         <button
           type="button"
           disabled
@@ -196,39 +321,46 @@ const UnitCard = React.memo(function UnitCard({
             {lockedLabel}
           </span>
         </button>
-      </li>
+      </motion.li>
     );
   }
 
   return (
     <motion.li
       initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.92 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      animate={{ opacity: gridOpacity, y: 0, scale: 1 }}
       transition={{
         type: 'spring',
         stiffness: 520,
         damping: 20,
         mass: 0.52,
-        delay: reduceMotion ? 0 : index * 0.012,
+        delay: reduceMotion || isTransitioning ? 0 : index * 0.012,
+        opacity: { duration: isTransitioning ? 0.8 : 0.35 },
       }}
       className="min-w-0"
     >
       <motion.button
         type="button"
         onClick={onOpen}
-        whileHover={{
-          y: -4,
-          scale: 1.04,
-          transition: { type: 'spring', stiffness: 420, damping: 22 },
-        }}
-        whileTap={{ scale: 0.97 }}
+        disabled={isTransitioning}
+        whileHover={
+          isTransitioning
+            ? undefined
+            : {
+                y: -4,
+                scale: 1.04,
+                transition: { type: 'spring', stiffness: 420, damping: 22 },
+              }
+        }
+        whileTap={isTransitioning ? undefined : { scale: 0.97 }}
         className={cn(
           'group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border px-3 py-4 text-center md:py-4',
           'outline-none transition-all duration-500',
           CARD_MIN_H,
           completed
             ? 'border-emerald-400/55 bg-emerald-950/20 shadow-[0_0_28px_-8px_rgba(52,211,153,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-emerald-300/70'
-            : 'border-white/20 bg-white/[0.02] hover:border-cyan-400/40 hover:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+            : 'border-white/20 bg-white/[0.02] hover:border-cyan-400/40 hover:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+          isTransitioning && 'pointer-events-none'
         )}
       >
         {completed ? (

@@ -1,4 +1,4 @@
-import { faArrowLeft, faCircleCheck, faGlobe, faLock, faSpinner, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCircleCheck, faGlobe, faLock, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react';
@@ -41,7 +41,6 @@ function spreadOffset(
 const TRANSLATIONS = {
   zh: {
     title: 'Isshin 英文词根斩',
-    startBtn: '开始轰炸',
     locked: '锁定',
     unlocked: '未解锁',
     completed: '已完成',
@@ -50,7 +49,6 @@ const TRANSLATIONS = {
   },
   en: {
     title: 'Isshin English Root Kill',
-    startBtn: 'Start Bombard',
     locked: 'LOCKED',
     unlocked: 'Not Unlocked',
     completed: 'Done',
@@ -126,8 +124,6 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
 
   const unitCount = availableUnits.length;
   const gridRows = Math.ceil(unitCount / GRID_COLS);
-  
-  const canStart = selectedId !== null && !availableUnits.find(u => u.id === selectedId)?.locked;
 
   useLayoutEffect(() => {
     const ul = gridRef.current;
@@ -140,24 +136,27 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
     setCellMetrics({ w: r.width + gap, h: r.height + gap });
   }, [availableUnits]);
 
-  const handleStart = useCallback(() => {
-    if (!canStart || isTransitioning || !selectedId) return;
-    setIsTransitioning(true);
-    setTransitionPhase('disappearing');
+  const handleOpenUnit = useCallback(
+    (unit: RootUnit) => {
+      if (unit.locked || isTransitioning) return;
+      setSelectedId(unit.id);
+      setIsTransitioning(true);
+      setTransitionPhase('disappearing');
 
-    setTimeout(() => {
-      setTransitionPhase('moving');
-    }, 800);
+      window.setTimeout(() => {
+        setTransitionPhase('moving');
+      }, 800);
 
-    setTimeout(() => {
-      setTransitionPhase('whiteout');
-    }, 1800);
+      window.setTimeout(() => {
+        setTransitionPhase('whiteout');
+      }, 1800);
 
-      setTimeout(() => {
-      const selected = availableUnits.find((u) => u.id === selectedId);
-      onStartBombard(selected?.unitNo ?? selectedId);
-    }, 3000);
-  }, [availableUnits, canStart, isTransitioning, onStartBombard, selectedId]);
+      window.setTimeout(() => {
+        onStartBombard(unit.unitNo);
+      }, 3000);
+    },
+    [isTransitioning, onStartBombard]
+  );
 
   return (
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
@@ -230,66 +229,12 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
                     }
                     isTransitioning={isTransitioning}
                     transitionPhase={transitionPhase}
-                    onSelect={() => {
-                      if (!unit.locked && !isTransitioning) {
-                        setSelectedId((prev) =>
-                          prev === unit.id ? null : unit.id
-                        );
-                      }
-                    }}
+                    onSelect={() => handleOpenUnit(unit)}
                   />
                 ))}
               </ul>
             )}
           </div>
-
-          <footer className="relative z-10 flex h-20 shrink-0 items-center justify-center border-t border-white/[0.08] bg-zinc-950/40 px-4 backdrop-blur-xl md:h-24">
-            <motion.button
-              type="button"
-              disabled={!canStart || isTransitioning}
-              onClick={handleStart}
-              whileHover={
-                canStart && !isTransitioning ? { scale: 1.02 } : undefined
-              }
-              whileTap={
-                canStart && !isTransitioning ? { scale: 0.98 } : undefined
-              }
-              className={cn(
-                'relative flex items-center justify-center gap-2 rounded-xl px-8 py-3 text-sm font-semibold tracking-wide transition-all duration-300 md:px-10 md:py-3.5',
-                canStart
-                  ? 'group border border-zinc-600/90 bg-gradient-to-b from-zinc-700/95 via-zinc-900 to-black text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_24px_-12px_rgba(0,0,0,0.5)] hover:border-cyan-500/25 hover:text-cyan-50 hover:animate-lightning-rim'
-                  : 'cursor-not-allowed border border-zinc-800/90 bg-zinc-900/90 text-zinc-500 shadow-none',
-                isTransitioning && 'opacity-80'
-              )}
-            >
-              <AnimatePresence mode="wait">
-                {isTransitioning ? (
-                  <motion.div
-                    key="loading"
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 10 }}
-                    className="flex items-center gap-2"
-                  >
-                    <FontAwesomeIcon
-                      icon={faSpinner}
-                      className="animate-spin text-cyan-400"
-                    />
-                    <span>Loading...</span>
-                  </motion.div>
-                ) : (
-                  <motion.span
-                    key="text"
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                  >
-                    {t.startBtn}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
-          </footer>
         </main>
       </div>
 
