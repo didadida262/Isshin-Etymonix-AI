@@ -1,5 +1,6 @@
 import logoUrl from '../assets/logo_Isshin-Etymonix-AI.png';
 import { cn } from '../lib/cn';
+import { TiltLogo } from './TiltLogo';
 
 interface SiteBrandProps {
   title: string;
@@ -24,17 +25,11 @@ export function SiteBrand({
 
   return (
     <div className={cn('flex min-w-0 items-center gap-2 sm:gap-3', className)}>
-      <img
+      <TiltLogo
         src={logoUrl}
         alt="Isshin Etymonix AI"
-        className={cn(
-          'shrink-0 rounded-lg object-contain',
-          logoClassName,
-          light
-            ? 'border border-zinc-200/90 bg-white/80 p-1 shadow-sm'
-            : 'border border-white/15 bg-white shadow-sm shadow-black/25'
-        )}
-        style={logoClassName ? undefined : { height: logoSize, width: 'auto' }}
+        className={logoClassName}
+        size={logoSize}
       />
       <h1
         className={cn(

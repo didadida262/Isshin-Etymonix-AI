@@ -2,11 +2,11 @@ import {
   faClockRotateLeft,
   faRightFromBracket,
   faSpinner,
-  faUser,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import userAvatarUrl from '../assets/user-avatar.svg';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/cn';
@@ -60,18 +60,18 @@ function UserAvatar({
   className?: string;
 }) {
   const dim = size === 'lg' ? 'h-14 w-14' : 'h-9 w-9';
-  const icon = size === 'lg' ? 'h-6 w-6' : 'h-4 w-4';
 
   return (
-    <div
+    <img
+      src={userAvatarUrl}
+      alt=""
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full border border-cyan-500/25 bg-gradient-to-br from-cyan-500/20 via-violet-500/15 to-indigo-600/20 text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.12)]',
+        'shrink-0 rounded-full border border-cyan-500/25 object-cover shadow-[0_0_12px_rgba(34,211,238,0.12)]',
         dim,
         className
       )}
-    >
-      <FontAwesomeIcon icon={faUser} className={icon} />
-    </div>
+      draggable={false}
+    />
   );
 }
 
