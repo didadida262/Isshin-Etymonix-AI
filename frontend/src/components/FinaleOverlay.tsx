@@ -2,7 +2,7 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion } from 'framer-motion';
 import { useAppLanguage } from '../context/AppLanguageContext';
-import { useGameSession, MAX_ROUNDS } from '../context/GameSessionContext';
+import { useGameSession } from '../context/GameSessionContext';
 import { getScoreGrade } from '../lib/scoreGrade';
 import { cn } from '../lib/cn';
 
@@ -14,7 +14,8 @@ const SPARKS = Array.from({ length: 24 }, (_, i) => ({
 
 const COPY = {
   zh: {
-    title: '五轮斩词 · 终局裁定',
+    titleSprint: '五轮斩词 · 终局裁定',
+    titleFull: '全量练习 · 终局裁定',
     scoreRate: '得分率',
     correct: '正确',
     wrong: '错误',
@@ -22,7 +23,8 @@ const COPY = {
     close: '返回单元选择',
   },
   en: {
-    title: '5 Rounds · Final Verdict',
+    titleSprint: '5 Rounds · Final Verdict',
+    titleFull: 'Full Practice · Final Verdict',
     scoreRate: 'Score',
     correct: 'Correct',
     wrong: 'Wrong',
@@ -42,12 +44,14 @@ export function FinaleOverlay({
 }) {
   const { lang } = useAppLanguage();
   const t = COPY[lang];
-  const { showFinale, correct, wrong } = useGameSession();
+  const { showFinale, correct, wrong, maxRounds, practiceMode } =
+    useGameSession();
 
   if (!showFinale) return null;
 
-  const total = MAX_ROUNDS;
+  const total = maxRounds;
   const grade = getScoreGrade(correct, total);
+  const title = practiceMode === 'full' ? t.titleFull : t.titleSprint;
 
   return (
     <motion.div
@@ -67,7 +71,7 @@ export function FinaleOverlay({
         )}
         role="dialog"
         aria-modal="true"
-        aria-label={t.title}
+        aria-label={title}
       >
         <button
           type="button"
@@ -100,7 +104,7 @@ export function FinaleOverlay({
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          {t.title}
+          {title}
         </motion.p>
 
         <motion.div

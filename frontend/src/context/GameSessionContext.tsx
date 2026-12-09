@@ -8,7 +8,10 @@ import {
   type ReactNode,
 } from 'react';
 
+/** 默认「五词冲刺」模式轮数 */
 export const MAX_ROUNDS = 5;
+
+export type PracticeMode = 'sprint' | 'full';
 
 export interface ActiveCard {
   word: string;
@@ -24,12 +27,16 @@ interface StartSessionOptions {
   unitId?: number;
   serverRoundId?: string | null;
   library?: 'weixiaolv' | 'ielts';
+  /** 本局目标轮数；默认 MAX_ROUNDS */
+  maxRounds?: number;
+  practiceMode?: PracticeMode;
 }
 
 interface GameSessionContextValue {
   active: boolean;
   round: number;
   maxRounds: number;
+  practiceMode: PracticeMode;
   correct: number;
   wrong: number;
   judgedThisRound: boolean;
@@ -58,6 +65,8 @@ const GameSessionContext = createContext<GameSessionContextValue | null>(null);
 export function GameSessionProvider({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(false);
   const [round, setRound] = useState(0);
+  const [maxRounds, setMaxRounds] = useState(MAX_ROUNDS);
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>('sprint');
   const [correct, setCorrect] = useState(0);
   const [wrong, setWrong] = useState(0);
   const [judgedThisRound, setJudgedThisRound] = useState(false);
@@ -79,6 +88,10 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
     serverRoundIdRef.current = rid;
     setServerRoundId(rid);
     setUnitId(opts?.unitId ?? null);
+    setMaxRounds(
+      opts?.maxRounds && opts.maxRounds > 0 ? opts.maxRounds : MAX_ROUNDS
+    );
+    setPracticeMode(opts?.practiceMode ?? 'sprint');
     setActive(true);
     setRound(0);
     setCorrect(0);
@@ -96,6 +109,8 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
     setUnitId(null);
     setActive(false);
     setRound(0);
+    setMaxRounds(MAX_ROUNDS);
+    setPracticeMode('sprint');
     setJudgedThisRound(false);
     setIsJudging(false);
     setCurrentCard(null);
@@ -166,7 +181,8 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
     () => ({
       active,
       round,
-      maxRounds: MAX_ROUNDS,
+      maxRounds,
+      practiceMode,
       correct,
       wrong,
       judgedThisRound,
@@ -190,6 +206,8 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
     [
       active,
       round,
+      maxRounds,
+      practiceMode,
       correct,
       wrong,
       judgedThisRound,

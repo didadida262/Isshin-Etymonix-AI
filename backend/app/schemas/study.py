@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 class RoundCreate(BaseModel):
     unit_id: int = Field(ge=1)
-    max_rounds: int = Field(default=5, ge=1, le=50)
+    max_rounds: int = Field(default=5, ge=1, le=500)
 
 
 class RoundEnd(BaseModel):

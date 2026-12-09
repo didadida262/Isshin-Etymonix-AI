@@ -1,8 +1,10 @@
 import {
   faArrowLeft,
+  faBolt,
   faEye,
   faEyeSlash,
   faGlobe,
+  faListOl,
   faPlay,
   faSpinner,
   faStop,
@@ -16,7 +18,11 @@ import { UserMenu } from '../components/UserMenu';
 import { useAuth } from '../context/AuthContext';
 import brainLogoUrl from '../assets/brain.png';
 import logoUrl from '../assets/logo_Isshin-Etymonix-AI.png';
-import { MAX_ROUNDS, useGameSession } from '../context/GameSessionContext';
+import {
+  MAX_ROUNDS,
+  useGameSession,
+  type PracticeMode,
+} from '../context/GameSessionContext';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useSettingsModal } from '../context/SettingsModalContext';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -156,6 +162,26 @@ function pickRandom(cards: FlatCard[], usedKeys: Set<string>): FlatCard {
   return source[Math.floor(Math.random() * source.length)];
 }
 
+const PRACTICE_MODE_STORAGE_KEY = 'etymonix-practice-mode';
+
+function loadPracticeMode(): PracticeMode {
+  try {
+    const saved = localStorage.getItem(PRACTICE_MODE_STORAGE_KEY);
+    if (saved === 'full' || saved === 'sprint') return saved;
+  } catch {
+    /* ignore */
+  }
+  return 'sprint';
+}
+
+function persistPracticeMode(mode: PracticeMode) {
+  try {
+    localStorage.setItem(PRACTICE_MODE_STORAGE_KEY, mode);
+  } catch {
+    /* ignore */
+  }
+}
+
 const BOMBARD_UI = {
   zh: {
     titleSuffix: '词根斩',
@@ -176,6 +202,12 @@ const BOMBARD_UI = {
     settings: '设置',
     language: '切换语言',
     signOut: '退出登录',
+    modeSprint: '五词',
+    modeFull: '全量',
+    modeSprintTitle: '五词冲刺：每轮随机 5 个词',
+    modeFullTitle: '全量练习：按顺序练完本单元全部词',
+    modeFullCount: (n: number) => `全量 · ${n}`,
+    modeSwitchHint: '练习中不可切换模式',
   },
   en: {
     titleSuffix: 'Root Kill',
@@ -196,6 +228,12 @@ const BOMBARD_UI = {
     settings: 'Settings',
     language: 'Language',
     signOut: 'Sign out',
+    modeSprint: '5-word',
+    modeFull: 'Full',
+    modeSprintTitle: 'Sprint: 5 random words per run',
+    modeFullTitle: 'Full: practice every word in order',
+    modeFullCount: (n: number) => `Full · ${n}`,
+    modeSwitchHint: 'Cannot switch mode while running',
   },
 } as const;
 
@@ -227,12 +265,20 @@ export function BombardPage({
   const currentRef = useRef<FlatCard | null>(null);
   /** 本轮轰炸已抽过的卡，避免同轮重复词 */
   const usedCardKeysRef = useRef<Set<string>>(new Set());
+  /** 本局目标轮数 / 模式（避免 nextRound 闭包读到旧值） */
+  const maxRoundsRef = useRef(MAX_ROUNDS);
+  const practiceModeRef = useRef<PracticeMode>('sprint');
 
   // 动态加载单元数据（标题来自 /api/units）
   const [unitData, setUnitData] = useState<RootGroup[]>([]);
   const [apiTitle, setApiTitle] = useState(`Unit ${unitId}`);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>(loadPracticeMode);
+
+  useEffect(() => {
+    practiceModeRef.current = practiceMode;
+  }, [practiceMode]);
 
   const chapterTitle = isIelts ? apiTitle : null;
   const unitTitle = isIelts
@@ -453,7 +499,8 @@ export function BombardPage({
       await new Promise<void>((r) => setTimeout(r, FLIP_CLOSE_MS + 80));
 
       const nextRoundNum = roundRef.current + 1;
-      if (nextRoundNum > MAX_ROUNDS) {
+      const sessionMaxRounds = maxRoundsRef.current;
+      if (nextRoundNum > sessionMaxRounds) {
         clearTimers();
         setRunning(false);
         setCountdown(0);
@@ -477,7 +524,32 @@ export function BombardPage({
       }
 
       try {
-        const card = pickRandom(allCards, usedCardKeysRef.current);
+        const card =
+          practiceModeRef.current === 'full'
+            ? allCards[nextRoundNum - 1]
+            : pickRandom(allCards, usedCardKeysRef.current);
+        if (!card) {
+          clearTimers();
+          setRunning(false);
+          setCountdown(0);
+          setCurrent(null);
+          setActiveCardTransform(null);
+          setFlipped({});
+          usedCardKeysRef.current.clear();
+          const ended = game.completeSession();
+          void (async () => {
+            if (!ended.serverRoundId) return;
+            const token = await getAccessToken();
+            if (!token) return;
+            await endStudyRound(
+              token,
+              ended.serverRoundId,
+              ended.correct,
+              ended.wrong
+            );
+          })();
+          return;
+        }
         usedCardKeysRef.current.add(cardKey(card));
         roundRef.current = nextRoundNum;
         setCurrent(card);
@@ -548,6 +620,15 @@ export function BombardPage({
     ],
   );
 
+  const togglePracticeMode = useCallback(() => {
+    if (running || starting) return;
+    setPracticeMode((prev) => {
+      const next: PracticeMode = prev === 'sprint' ? 'full' : 'sprint';
+      persistPracticeMode(next);
+      return next;
+    });
+  }, [running, starting]);
+
   /* ── 开始轰炸（本单元） ── */
   const startBombard = useCallback(() => {
     if (starting) return;
@@ -556,14 +637,22 @@ export function BombardPage({
       try {
         roundRef.current = 0;
         usedCardKeysRef.current.clear();
+        const mode = practiceModeRef.current;
+        const sessionMaxRounds =
+          mode === 'full'
+            ? Math.max(1, allCards.length)
+            : MAX_ROUNDS;
+        maxRoundsRef.current = sessionMaxRounds;
         const token = await getAccessToken();
         const server = token
-          ? await createStudyRound(token, studyUnitId, MAX_ROUNDS)
+          ? await createStudyRound(token, studyUnitId, sessionMaxRounds)
           : null;
         game.startSession({
           unitId: studyUnitId,
           serverRoundId: server?.id ?? null,
           library,
+          maxRounds: sessionMaxRounds,
+          practiceMode: mode,
         });
         setRunning(true);
         void nextRound(null);
@@ -575,7 +664,15 @@ export function BombardPage({
         setStarting(false);
       }
     })();
-  }, [game, getAccessToken, library, nextRound, starting, studyUnitId]);
+  }, [
+    allCards.length,
+    game,
+    getAccessToken,
+    library,
+    nextRound,
+    starting,
+    studyUnitId,
+  ]);
 
   /* ── 开始 / 停止 ── */
   const toggleRunning = useCallback(() => {
@@ -880,7 +977,87 @@ export function BombardPage({
           aria-label="toolbar"
         >
           {!running ? (
-            <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
+            <>
+              <div className="flex flex-col items-center gap-2 pt-1">
+                <motion.button
+                  type="button"
+                  onClick={togglePracticeMode}
+                  disabled={starting || loading || cardsCount === 0}
+                  title={
+                    starting
+                      ? ui.modeSwitchHint
+                      : practiceMode === 'full'
+                        ? `${ui.modeFullTitle}（${cardsCount}）`
+                        : ui.modeSprintTitle
+                  }
+                  aria-label={
+                    practiceMode === 'full'
+                      ? `${ui.modeFullTitle}（${cardsCount}）`
+                      : ui.modeSprintTitle
+                  }
+                  aria-pressed={practiceMode === 'full'}
+                  whileTap={
+                    starting || loading || cardsCount === 0
+                      ? undefined
+                      : { scale: 0.92 }
+                  }
+                  className={cn(
+                    'relative inline-flex h-11 w-11 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-lg border text-[9px] font-semibold tabular-nums transition-colors md:h-12 md:w-12 md:text-[10px]',
+                    practiceMode === 'full'
+                      ? 'border-violet-400/45 bg-violet-950/50 text-violet-200 shadow-[0_0_14px_rgba(167,139,250,0.2)] hover:border-violet-400/60 hover:bg-violet-900/45 hover:text-violet-100'
+                      : 'border-cyan-400/35 bg-cyan-950/40 text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.16)] hover:border-cyan-400/50 hover:bg-cyan-900/40 hover:text-cyan-100',
+                    (starting || loading || cardsCount === 0) &&
+                      'cursor-not-allowed opacity-50'
+                  )}
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={practiceMode}
+                      initial={
+                        reduceMotion
+                          ? { opacity: 0 }
+                          : {
+                              opacity: 0,
+                              y: 6,
+                              scale: 0.86,
+                              filter: 'blur(3px)',
+                            }
+                      }
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        filter: 'blur(0px)',
+                      }}
+                      exit={
+                        reduceMotion
+                          ? { opacity: 0 }
+                          : {
+                              opacity: 0,
+                              y: -6,
+                              scale: 0.86,
+                              filter: 'blur(3px)',
+                            }
+                      }
+                      transition={{
+                        duration: 0.2,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-flex flex-col items-center gap-0.5"
+                    >
+                      <FontAwesomeIcon
+                        icon={practiceMode === 'full' ? faListOl : faBolt}
+                        className="h-3.5 w-3.5 md:h-4 md:w-4"
+                      />
+                      <span>
+                        {practiceMode === 'full' ? cardsCount : '5'}
+                      </span>
+                    </motion.span>
+                  </AnimatePresence>
+                </motion.button>
+              </div>
+
+              <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
               <button
                 type="button"
                 onClick={toggleTestRevealAll}
@@ -924,7 +1101,8 @@ export function BombardPage({
               >
                 <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
               </button>
-            </div>
+              </div>
+            </>
           ) : null}
         </aside>
 
