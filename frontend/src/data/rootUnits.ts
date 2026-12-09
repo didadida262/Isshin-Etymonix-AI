@@ -1,11 +1,10 @@
 import type { RootUnit } from '../types/rootUnit';
 import { fetchUnits, type VocabLibrary } from '../lib/contentApi';
-import { ieltsChapterTitle } from './ieltsChapters';
 
 const TOTAL_WEIXIAOLV = 30;
 
 /**
- * 单元列表：解锁状态由后端词库决定
+ * 单元列表：标题 / 解锁 / 词数均来自后端
  */
 export async function getAvailableRootUnits(
   accessToken: string,
@@ -29,15 +28,10 @@ export async function getAvailableRootUnits(
         : library === 'ielts' && u.id > 1000
           ? u.id - 1000
           : u.id;
-    // 雅思：文档 Chapter 标题（自然地理…）；忽略接口里的 Unit N
-    const label =
-      library === 'ielts'
-        ? ieltsChapterTitle(unitNo)
-        : u.title || `Unit ${unitNo}`;
     return {
       id: u.id,
       unitNo,
-      label,
+      label: u.title?.trim() || `Unit ${unitNo}`,
       // 雅思核心词库：全部单元开放
       locked: library === 'ielts' ? false : !u.unlocked,
       wordCount: u.word_count,

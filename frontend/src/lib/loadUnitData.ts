@@ -16,6 +16,11 @@ export interface RootGroup {
   words: WordItem[];
 }
 
+export interface UnitPayload {
+  title: string;
+  roots: RootGroup[];
+}
+
 export async function getAvailableUnitIds(
   accessToken: string,
   library: VocabLibrary = 'weixiaolv'
@@ -29,30 +34,42 @@ export async function loadUnitData(
   unitNo: number,
   accessToken: string,
   library: VocabLibrary = 'weixiaolv'
-): Promise<RootGroup[]> {
+): Promise<UnitPayload> {
   const detail = await fetchUnitDetail(accessToken, unitNo, library);
-  if (!detail) return [];
-  if (detail.has_roots === false && detail.words?.length) {
-    return [
-      {
-        root: '',
-        meaning: '',
-        words: detail.words.map((w) => ({
-          word: w.word,
-          definition: w.definition || '',
-        })),
-      },
-    ];
+  if (!detail) {
+    return { title: `Unit ${unitNo}`, roots: [] };
   }
-  return detail.roots.map((item) => ({
-    root: item.root,
-    meaning: item.meaning,
-    words: item.words.map((w) => ({
-      word: w.word,
-      definition: w.definition,
+
+  const title = detail.title?.trim() || `Unit ${unitNo}`;
+
+  if (detail.has_roots === false && detail.words?.length) {
+    return {
+      title,
+      roots: [
+        {
+          root: '',
+          meaning: '',
+          words: detail.words.map((w) => ({
+            word: w.word,
+            definition: w.definition || '',
+          })),
+        },
+      ],
+    };
+  }
+
+  return {
+    title,
+    roots: detail.roots.map((item) => ({
       root: item.root,
+      meaning: item.meaning,
+      words: item.words.map((w) => ({
+        word: w.word,
+        definition: w.definition,
+        root: item.root,
+      })),
     })),
-  }));
+  };
 }
 
 export function groupWordsByRoot(words: WordItem[]): RootGroup[] {

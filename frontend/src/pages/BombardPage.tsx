@@ -39,7 +39,6 @@ import {
   createStudyRound,
   endStudyRound,
 } from '../lib/studyApi';
-import { ieltsChapterTitle } from '../data/ieltsChapters';
 
 /* ── 卡牌：竖版 2:3，卡背参考图二 ── */
 const CARD_ASPECT = 'aspect-[2/3]';
@@ -223,20 +222,22 @@ export function BombardPage({
   const game = useGameSession();
   const isIelts = library === 'ielts';
   const studyUnitId = isIelts ? 1000 + unitId : unitId;
-  const chapterTitle = isIelts ? ieltsChapterTitle(unitId) : null;
-  const unitTitle = isIelts
-    ? `${lang === 'zh' ? '单元' : 'Unit'} ${unitId} · ${chapterTitle}`
-    : `Unit ${unitId}`;
   const titleSuffix = isIelts ? ui.titleSuffixIelts : ui.titleSuffix;
   const roundRef = useRef(0);
   const currentRef = useRef<FlatCard | null>(null);
   /** 本轮轰炸已抽过的卡，避免同轮重复词 */
   const usedCardKeysRef = useRef<Set<string>>(new Set());
-  
-  // 动态加载单元数据
+
+  // 动态加载单元数据（标题来自 /api/units）
   const [unitData, setUnitData] = useState<RootGroup[]>([]);
+  const [apiTitle, setApiTitle] = useState(`Unit ${unitId}`);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const chapterTitle = isIelts ? apiTitle : null;
+  const unitTitle = isIelts
+    ? `${lang === 'zh' ? '单元' : 'Unit'} ${unitId} · ${apiTitle}`
+    : apiTitle || `Unit ${unitId}`;
 
   useEffect(() => {
     preloadBrainLogo();
@@ -263,21 +264,26 @@ export function BombardPage({
 
       try {
         const token = await getAccessToken();
-        if (!token && !isIelts) {
+        if (!token) {
           if (mounted) {
             setUnitData([]);
+            setApiTitle(`Unit ${unitId}`);
             setError('请先登录后再加载词库');
           }
           return;
         }
-        const data = await loadUnitData(unitId, token || '', library);
+        const payload = await loadUnitData(unitId, token, library);
         if (mounted) {
-          setUnitData(data);
+          setApiTitle(payload.title);
+          setUnitData(payload.roots);
 
-          if (data.length === 0) {
+          if (payload.roots.length === 0) {
+            const label = isIelts
+              ? `${lang === 'zh' ? '单元' : 'Unit'} ${unitId} · ${payload.title}`
+              : payload.title;
             setError(
               isIelts
-                ? `${unitTitle} 暂无单词数据`
+                ? `${label} 暂无单词数据`
                 : `Unit ${unitId} 在服务器词库中暂无数据`
             );
           }
@@ -303,7 +309,7 @@ export function BombardPage({
       mounted = false;
       window.clearTimeout(phaseTimer);
     };
-  }, [unitId, getAccessToken, library, isIelts, unitTitle]);
+  }, [unitId, getAccessToken, library, isIelts, lang]);
 
   /* 翻转状态：rootIdx → wordIdx → true=正面 / false=背面 */
   const [flipped, setFlipped] = useState<Record<number, Record<number, boolean>>>({});
