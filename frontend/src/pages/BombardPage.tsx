@@ -635,6 +635,20 @@ export function BombardPage({
     void (async () => {
       setStarting(true);
       try {
+        // 若当前有翻开的牌（全开测试或个别正面），先统一翻回背面再开局
+        const hadRevealed =
+          testRevealAll ||
+          Object.values(flipped).some((row) =>
+            Object.values(row ?? {}).some(Boolean)
+          );
+        if (hadRevealed) {
+          setTestRevealAll(false);
+          setFlipped({});
+          await new Promise<void>((r) =>
+            setTimeout(r, reduceMotion ? 60 : FLIP_CLOSE_MS + 80)
+          );
+        }
+
         roundRef.current = 0;
         usedCardKeysRef.current.clear();
         const mode = practiceModeRef.current;
@@ -666,12 +680,15 @@ export function BombardPage({
     })();
   }, [
     allCards.length,
+    flipped,
     game,
     getAccessToken,
     library,
     nextRound,
+    reduceMotion,
     starting,
     studyUnitId,
+    testRevealAll,
   ]);
 
   /* ── 开始 / 停止 ── */
