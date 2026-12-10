@@ -98,6 +98,8 @@ export function ChatPanel() {
   const dragRafRef = useRef(0);
   const dragCleanupRef = useRef<(() => void) | null>(null);
   const resizeCleanupRef = useRef<(() => void) | null>(null);
+  const positionRef = useRef(position);
+  positionRef.current = position;
   const DRAG_THRESHOLD_PX = 4;
 
   const clampPosition = useCallback(
@@ -167,8 +169,13 @@ export function ChatPanel() {
   }, [messages, loading]);
 
   useEffect(() => {
-    const raf = requestAnimationFrame(() => initPosition());
+    const raf = requestAnimationFrame(() => {
+      // 拖拽中禁止 initPosition，否则会闪回 localStorage/默认坐标
+      if (isDraggingRef.current || isResizingRef.current) return;
+      initPosition();
+    });
     const onResize = () => {
+      if (isDraggingRef.current || isResizingRef.current) return;
       const mobile = window.innerWidth <= MOBILE_BREAKPOINT;
       setIsMobile(mobile);
       setViewportSize({ width: window.innerWidth, height: window.innerHeight });
@@ -179,7 +186,7 @@ export function ChatPanel() {
         )
       );
       setExpandedHeight((h) => {
-        const top = position?.y ?? DEFAULT_COLLAPSED_TOP;
+        const top = positionRef.current?.y ?? DEFAULT_COLLAPSED_TOP;
         const margin = mobile ? MOBILE_INSET : VIEWPORT_MARGIN;
         const maxH = Math.max(
           PANEL_MIN_HEIGHT,
@@ -194,7 +201,7 @@ export function ChatPanel() {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
     };
-  }, [game?.active, initPosition, clampPosition, position?.y]);
+  }, [game?.active, initPosition, clampPosition]);
 
   /** 仅在收起/展开切换时校正位置；拖拽/拉高时不要反复 clamp（否则会闪） */
   useEffect(() => {
@@ -386,21 +393,30 @@ export function ChatPanel() {
     e.preventDefault();
     e.stopPropagation();
 
+    const panelEl = cardRef.current;
     const fallbackPos = (() => {
       if (position) return position;
-      const rect = cardRef.current?.getBoundingClientRect();
+      const rect = panelEl?.getBoundingClientRect();
       if (!rect) return { x: MOBILE_INSET, y: DEFAULT_COLLAPSED_TOP };
       return clampPosition(rect.left, rect.top);
     })();
 
+    // 若当前还在用 right 锚定，先切到 left/top，避免首帧坐标跳变
+    if (!position) {
+      setPosition(fallbackPos);
+      positionRef.current = fallbackPos;
+    }
+
     dragOffsetRef.current = { x: e.clientX - fallbackPos.x, y: e.clientY - fallbackPos.y };
     pointerStartRef.current = { x: e.clientX, y: e.clientY };
+    const latestPointerRef = { current: { x: e.clientX, y: e.clientY } };
     dragActiveRef.current = false;
     isDraggingRef.current = true;
 
     const onMove = (ev: PointerEvent) => {
       if (!isDraggingRef.current) return;
       if (ev.cancelable) ev.preventDefault();
+      latestPointerRef.current = { x: ev.clientX, y: ev.clientY };
 
       if (!dragActiveRef.current) {
         const dx = ev.clientX - pointerStartRef.current.x;
@@ -414,9 +430,13 @@ export function ChatPanel() {
 
       cancelAnimationFrame(dragRafRef.current);
       dragRafRef.current = requestAnimationFrame(() => {
-        setPosition(
-          clampPosition(ev.clientX - dragOffsetRef.current.x, ev.clientY - dragOffsetRef.current.y)
+        const { x: cx, y: cy } = latestPointerRef.current;
+        const next = clampPosition(
+          cx - dragOffsetRef.current.x,
+          cy - dragOffsetRef.current.y
         );
+        positionRef.current = next;
+        setPosition(next);
       });
     };
 
