@@ -47,7 +47,11 @@ function loadExpandedHeight(): number {
   return PANEL_HEIGHT;
 }
 
-const panelTransition = { type: 'spring' as const, stiffness: 360, damping: 30 };
+const panelTransition = { type: 'spring' as const, stiffness: 380, damping: 32 };
+/** 圆形 FAB ↔ 面板外壳形变 */
+const SHELL_MORPH_MS = 420;
+const shellMorphCss = `${SHELL_MORPH_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+const contentEase = [0.22, 1, 0.36, 1] as const;
 
 interface ChatMessage {
   id: number;
@@ -67,6 +71,10 @@ export function ChatPanel() {
     () => window.innerWidth <= MOBILE_BREAKPOINT
   );
   const [collapsed, setCollapsed] = useState(true);
+  /** FAB↔面板形变中：圆角保持矩形，避免 9999 半径拉出长胶囊 */
+  const [shellMorphing, setShellMorphing] = useState(false);
+  const shellMorphTimerRef = useRef<number | null>(null);
+  const shellMorphMountedRef = useRef(false);
   const [llmConnected, setLlmConnected] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -240,9 +248,32 @@ export function ChatPanel() {
     () => () => {
       dragCleanupRef.current?.();
       resizeCleanupRef.current?.();
+      if (shellMorphTimerRef.current != null) {
+        window.clearTimeout(shellMorphTimerRef.current);
+      }
     },
     []
   );
+
+  /** 展开/收起时进入形变态：尺寸动画期间不用全圆角 */
+  useEffect(() => {
+    if (!shellMorphMountedRef.current) {
+      shellMorphMountedRef.current = true;
+      return;
+    }
+    if (game?.active) {
+      setShellMorphing(false);
+      return;
+    }
+    setShellMorphing(true);
+    if (shellMorphTimerRef.current != null) {
+      window.clearTimeout(shellMorphTimerRef.current);
+    }
+    shellMorphTimerRef.current = window.setTimeout(() => {
+      setShellMorphing(false);
+      shellMorphTimerRef.current = null;
+    }, SHELL_MORPH_MS + 48);
+  }, [collapsed, game?.active]);
 
   const maxFloatingHeight = useCallback(
     (top: number) => {
@@ -379,7 +410,11 @@ export function ChatPanel() {
         localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(next));
       } else if (shouldExpandOnTap) {
         setCollapsed(false);
-        setPosition((p) => (p ? clampPositionForCollapsed(p.x, p.y, false, false) : p));
+        if (!game?.active) {
+          setPosition((p) =>
+            p ? clampPositionForCollapsed(p.x, p.y, false, false) : p
+          );
+        }
       }
 
       dragCleanupRef.current?.();
@@ -622,22 +657,32 @@ export function ChatPanel() {
       : isMobile
         ? mobileExpandedHeight
         : expandedHeight;
+  // 形变中强制矩形圆角，避免 9999→12 插值变成长胶囊
   const panelRadius = isDocked
     ? collapsed
       ? 8
       : PANEL_RADIUS
-    : collapsedLogo
-      ? 9999
+    : collapsedLogo && !shellMorphing
+      ? COLLAPSED_LOGO_SIZE / 2
       : PANEL_RADIUS;
   const showHeightResize = !collapsed && !collapsedLogo && !isDocked;
   const layoutLocked = isDragging || isResizing;
+
+  const expandFromFab = () => {
+    setCollapsed(false);
+    if (!isDocked) {
+      setPosition((p) =>
+        p ? clampPositionForCollapsed(p.x, p.y, false, false) : p
+      );
+    }
+  };
 
   return (
     <motion.div
       id="judge-chat-panel"
       ref={cardRef}
       className={cn(
-        'fixed z-50 flex flex-col overflow-hidden select-none',
+        'fixed z-50 flex flex-col overflow-hidden',
         'border border-white/[0.14]',
         collapsedLogo
           ? 'border-cyan-500/35 bg-zinc-900/95'
@@ -675,16 +720,25 @@ export function ChatPanel() {
         width: panelWidth,
         height: panelHeight,
         borderRadius: panelRadius,
+        transformOrigin: 'top left',
         transition: layoutLocked
           ? 'none'
-          : 'height 0.22s ease, width 0.22s ease, border-radius 0.22s ease',
+          : [
+              `width ${shellMorphCss}`,
+              `height ${shellMorphCss}`,
+              // 圆角不跟尺寸长时插值，形变中保持 PANEL_RADIUS，结束再吸附成圆
+              `border-radius ${shellMorphing ? '0ms' : '160ms'} ease`,
+              `box-shadow ${shellMorphCss}`,
+              `border-color ${shellMorphCss}`,
+              `background ${shellMorphCss}`,
+            ].join(', '),
         boxShadow: collapsedLogo
           ? '0 12px 32px -10px rgba(0,0,0,0.65), 0 0 0 1px rgba(34,211,238,0.28), 0 0 20px -6px rgba(34,211,238,0.35)'
           : game?.canJudge
             ? '0 24px 56px -16px rgba(0,0,0,0.72), 0 0 0 1px rgba(34,211,238,0.4), 0 0 32px -10px rgba(34,211,238,0.35)'
             : '0 24px 56px -16px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06)',
       }}
-      initial={{ opacity: 0, scale: 0.94 }}
+      initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={layoutLocked ? { duration: 0 } : panelTransition}
       onAnimationComplete={() => {
@@ -699,47 +753,75 @@ export function ChatPanel() {
         setPosition((p) => (p ? clampPosition(p.x, p.y) : p));
       }}
     >
-      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden">
-        {collapsedLogo ? (
-          <div
-            className="relative flex h-full w-full items-center justify-center"
-            style={{
-              cursor: loading ? 'default' : isDragging ? 'grabbing' : 'grab',
-              touchAction: 'none',
-            }}
-            onPointerDown={handleDragStart}
-            title={`${t.judgeName} — ${t.expand}`}
-            role="button"
-            aria-label={t.expandJudge}
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setCollapsed(false);
-                setPosition((p) => (p ? clampPositionForCollapsed(p.x, p.y, false, false) : p));
-              }
-            }}
-          >
-            <div
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-indigo-400/35 bg-gradient-to-br from-indigo-600/45 via-violet-600/35 to-cyan-700/30 shadow-[0_0_14px_rgba(99,102,241,0.38)]"
-              aria-hidden
+      <div className="relative h-full min-h-0 w-full overflow-hidden">
+        <AnimatePresence initial={false} mode="sync">
+          {collapsedLogo ? (
+            <motion.div
+              key="fab-face"
+              className="absolute inset-0 z-10 flex select-none items-center justify-center"
+              style={{
+                cursor: loading ? 'default' : isDragging ? 'grabbing' : 'grab',
+                touchAction: 'none',
+              }}
+              initial={false}
+              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+              exit={{
+                opacity: 0,
+                scale: 0.84,
+                transition: { duration: 0.16, ease: contentEase },
+              }}
+              onPointerDown={handleDragStart}
+              title={`${t.judgeName} — ${t.expand}`}
+              role="button"
+              aria-label={t.expandJudge}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  expandFromFab();
+                }
+              }}
             >
-              <FontAwesomeIcon icon={faScaleBalanced} className="h-4 w-4 text-cyan-100" />
-            </div>
-            <span
-              className={cn(
-                'absolute right-1.5 top-1.5 h-2 w-2 rounded-full border border-zinc-900',
-                llmConnected ? 'bg-emerald-400 animate-breathe-dot' : 'bg-zinc-500'
-              )}
-              title={llmConnected ? t.llmConnected : t.llmDisconnected}
-              aria-hidden
-            />
-          </div>
-        ) : (
-          <>
+              <motion.div
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-indigo-400/35 bg-gradient-to-br from-indigo-600/45 via-violet-600/35 to-cyan-700/30 shadow-[0_0_14px_rgba(99,102,241,0.38)]"
+                aria-hidden
+                layout={false}
+              >
+                <FontAwesomeIcon
+                  icon={faScaleBalanced}
+                  className="h-4 w-4 text-cyan-100"
+                />
+              </motion.div>
+              <span
+                className={cn(
+                  'absolute right-1.5 top-1.5 h-2 w-2 rounded-full border border-zinc-900',
+                  llmConnected
+                    ? 'bg-emerald-400 animate-breathe-dot'
+                    : 'bg-zinc-500'
+                )}
+                title={llmConnected ? t.llmConnected : t.llmDisconnected}
+                aria-hidden
+              />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="panel-face"
+              className="absolute inset-0 z-0 flex min-h-0 w-full flex-col overflow-hidden"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{
+                opacity: 0,
+                transition: { duration: 0.12, ease: contentEase },
+              }}
+              transition={{
+                duration: 0.28,
+                delay: 0.14,
+                ease: contentEase,
+              }}
+            >
         <div
           className={cn(
-            'flex h-10 shrink-0 items-center gap-2 px-2.5',
+            'flex h-10 shrink-0 select-none items-center gap-2 px-2.5',
             !collapsed && 'border-b border-white/[0.1] bg-white/[0.03]'
           )}
           style={{
@@ -809,14 +891,14 @@ export function ChatPanel() {
             <motion.div
               key="body"
               className="flex min-h-0 flex-1 flex-col overflow-hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.28, delay: 0.06, ease: contentEase }}
             >
               <div
                 ref={scrollRef}
-                className="scrollbar-chat min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3"
+                className="scrollbar-chat min-h-0 flex-1 select-text space-y-3 overflow-y-auto px-3 py-3"
               >
                 {messages.length === 0 && !loading && (
                   <div
@@ -961,7 +1043,7 @@ export function ChatPanel() {
                   title={t.resizeHeight}
                   onPointerDown={handleResizeStart}
                   className={cn(
-                    'group flex h-3 shrink-0 cursor-ns-resize items-center justify-center border-t border-white/[0.06]',
+                    'group flex h-3 shrink-0 cursor-ns-resize select-none items-center justify-center border-t border-white/[0.06]',
                     'bg-white/[0.02] transition-colors hover:bg-cyan-500/10',
                     isResizing && 'bg-cyan-500/15'
                   )}
@@ -979,8 +1061,9 @@ export function ChatPanel() {
             </motion.div>
           )}
         </AnimatePresence>
-          </>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
