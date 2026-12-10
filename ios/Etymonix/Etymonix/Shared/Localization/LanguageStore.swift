@@ -1,0 +1,125 @@
+import Foundation
+import Observation
+
+enum AppLanguage: String, CaseIterable {
+    case zh
+    case en
+}
+
+@Observable
+final class LanguageStore {
+    var lang: AppLanguage {
+        didSet { UserDefaults.standard.set(lang.rawValue, forKey: "app-language") }
+    }
+
+    init() {
+        if let raw = UserDefaults.standard.string(forKey: "app-language"),
+           let value = AppLanguage(rawValue: raw) {
+            lang = value
+        } else {
+            lang = .en
+        }
+    }
+
+    func toggle() {
+        lang = lang == .zh ? .en : .zh
+    }
+
+    func t(_ key: String) -> String {
+        L10n.string(key, lang: lang)
+    }
+}
+
+enum L10n {
+    static func string(_ key: String, lang: AppLanguage) -> String {
+        table[key]?[lang] ?? key
+    }
+
+    private static let table: [String: [AppLanguage: String]] = [
+        // Home — match frontend HomePage.tsx
+        "app.title": [.zh: "Isshin 词库", .en: "Isshin Libraries"],
+        "home.weixiaolv": [.zh: "韦小绿", .en: "Wei Xiao Lu"],
+        "home.weixiaolv.desc": [.zh: "词根体系 · 轰炸记忆", .en: "Root system · Bombard drills"],
+        "home.ielts": [.zh: "雅思核心词库", .en: "IELTS Core"],
+        "home.ielts.desc": [.zh: "主题单元 · 单词轰炸", .en: "Topic units · Word bombard"],
+        "home.enter": [.zh: "进入", .en: "Enter"],
+
+        // Units list headers — match RootBombardPage / IeltsUnitsPage
+        "units.weixiaolv": [.zh: "Isshin 英文词根斩", .en: "Isshin English Root Kill"],
+        "units.ielts": [.zh: "雅思核心词库", .en: "IELTS Core"],
+        "units.back": [.zh: "返回", .en: "Back"],
+        "units.locked": [.zh: "锁定", .en: "LOCKED"],
+        "units.completed": [.zh: "已完成", .en: "Done"],
+        "units.words": [.zh: "词", .en: "words"],
+        "units.loading": [.zh: "加载中…", .en: "Loading…"],
+        "units.empty": [.zh: "暂无单元", .en: "No units"],
+
+        // Bombard — match BombardPage BOMBARD_UI + chatUiI18n
+        "bombard.start": [.zh: "开始轰炸", .en: "Start Bombard"],
+        "bombard.starting": [.zh: "启动中…", .en: "Starting…"],
+        "bombard.stop": [.zh: "停止轰炸", .en: "Stop Bombard"],
+        "bombard.sprint": [.zh: "五词冲刺", .en: "Sprint"],
+        "bombard.full": [.zh: "全量练习", .en: "Full"],
+        "bombard.mode.sprint": [.zh: "五词冲刺：每轮随机 5 个词", .en: "Sprint: 5 random words per run"],
+        "bombard.mode.full": [.zh: "全量练习：按顺序练完本单元全部词", .en: "Full: practice every word in order"],
+        "bombard.suffix": [.zh: "词根斩", .en: "Root Kill"],
+        "bombard.suffix.ielts": [.zh: "雅思核心", .en: "IELTS Core"],
+        "bombard.submit": [.zh: "发送阅卷", .en: "Submit"],
+        "bombard.placeholder": [.zh: "请在此输入词根解释，发送后阅卷", .en: "Enter your root explanation and submit"],
+        "bombard.placeholder.word": [.zh: "请在此输入单词释义，发送后阅卷", .en: "Enter the word meaning and submit"],
+        "bombard.correct": [.zh: "正确", .en: "Correct"],
+        "bombard.wrong": [.zh: "错误", .en: "Incorrect"],
+        "bombard.verdict": [.zh: "【裁决】", .en: "[Verdict]"],
+        "bombard.again": [.zh: "再来一局", .en: "Play again"],
+        "bombard.done": [.zh: "返回单元", .en: "Back to units"],
+        "bombard.reveal": [.zh: "全开", .en: "Reveal all"],
+        "bombard.restore": [.zh: "还原", .en: "Restore"],
+
+        // Judge chat — match chatUiI18n
+        "chat.title": [.zh: "判官", .en: "Judge"],
+        "chat.placeholder": [.zh: "输入消息，Enter 发送", .en: "Message…"],
+        "chat.placeholder.afterJudge": [.zh: "本轮已阅卷，可继续向判官提问", .en: "Round graded — ask the Judge anything"],
+        "chat.send": [.zh: "发送", .en: "Send"],
+
+        "auth.login": [.zh: "登录", .en: "Sign in"],
+        "auth.register": [.zh: "注册", .en: "Register"],
+        "auth.email": [.zh: "邮箱", .en: "Email"],
+        "auth.password": [.zh: "密码", .en: "Password"],
+        "auth.switch.register": [.zh: "没有账号？注册", .en: "Need an account? Register"],
+        "auth.switch.login": [.zh: "已有账号？登录", .en: "Have an account? Sign in"],
+
+        "settings.title": [.zh: "设置", .en: "Settings"],
+        "settings.baseUrl": [.zh: "Base URL", .en: "Base URL"],
+        "settings.model": [.zh: "模型", .en: "Model"],
+        "settings.apiKey": [.zh: "API Key（内置）", .en: "API Key (built-in)"],
+        "settings.test": [.zh: "测试连通性", .en: "Test connection"],
+        "settings.save": [.zh: "保存", .en: "Save"],
+        "settings.test.ok": [.zh: "连接成功，模型已正常响应", .en: "Connected — model responded"],
+        "settings.test.ok.preview": [.zh: "连接成功，模型回复：%@", .en: "Connected — reply: %@"],
+        "settings.test.fail": [.zh: "连接失败", .en: "Connection failed"],
+
+        // Study log — match StudyLogModal COPY
+        "studyLog.title": [.zh: "作答日志", .en: "Answer log"],
+        "studyLog.empty": [.zh: "还没有练习轮次。开始一轮轰炸测试后会出现在这里。", .en: "No practice rounds yet. They appear after a bombard round."],
+        "studyLog.emptyAnswers": [.zh: "这一轮还没有答词记录。", .en: "No answers in this round yet."],
+        "studyLog.finished": [.zh: "已结束", .en: "Finished"],
+        "studyLog.inProgress": [.zh: "进行中", .en: "In progress"],
+        "studyLog.answers": [.zh: "题", .en: "answers"],
+        "studyLog.hit": [.zh: "对", .en: "OK"],
+        "studyLog.miss": [.zh: "错", .en: "NG"],
+        "studyLog.accuracy": [.zh: "正确率", .en: "Accuracy"],
+        "studyLog.root": [.zh: "词根", .en: "Root"],
+        "studyLog.definition": [.zh: "标准释义", .en: "Definition"],
+        "studyLog.yourAnswer": [.zh: "你的回答", .en: "Your answer"],
+        "studyLog.feedback": [.zh: "评语", .en: "Feedback"],
+        "studyLog.correct": [.zh: "正确", .en: "Correct"],
+        "studyLog.wrong": [.zh: "错误", .en: "Wrong"],
+        "studyLog.detail": [.zh: "本轮详情", .en: "Round detail"],
+
+        "user.signOut": [.zh: "退出登录", .en: "Sign out"],
+        "user.account": [.zh: "账户", .en: "Account"],
+        "common.error": [.zh: "出错了", .en: "Something went wrong"],
+        "common.retry": [.zh: "重试", .en: "Retry"],
+        "common.close": [.zh: "关闭", .en: "Close"],
+    ]
+}

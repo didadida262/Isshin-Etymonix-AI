@@ -1,0 +1,596 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		099E96F78838DA98DCED3FAC /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 545362D67A08797C2168A893 /* logo.png */; };
+		13B16EE520221C6B54ABAF3A /* GameSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20BC9D19458A1EB7AEE4D098 /* GameSessionStore.swift */; };
+		23DBE20E4F45CFB11AA86122 /* JudgeScaleIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC77261DD3CFD1A3FEB92155 /* JudgeScaleIcon.swift */; };
+		2B89C658BF359363524A5181 /* StudyAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCE5EFEBC28A33BF4E852A17 /* StudyAPI.swift */; };
+		2CABA5BBA2955DE5AA0D38AE /* AppModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6998C3E969D6B66448451ADA /* AppModal.swift */; };
+		3764EC27C76EEC388674836A /* TokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F0B47F8D127EC56CAC6B70 /* TokenStore.swift */; };
+		3949EEC74AF718C99CB4B282 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71048DA0A702D697DB4B42FB /* KeychainStore.swift */; };
+		3FC5846DD7A2A8CA480D907F /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 169323B69669F1F514376776 /* AppModel.swift */; };
+		4591C15C5547D106C0903225 /* LlmAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8FA6718CE28C1847ECD89C8 /* LlmAPI.swift */; };
+		483159F3A52F75454C5ED95D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF7F37FE99EF4F0060AC5C9 /* HomeView.swift */; };
+		4A58903E2C5A9D96A760B053 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3CBCDA2547B125CE71273CA /* AuthView.swift */; };
+		4CA78E2E70C812F2A03E4198 /* StudyLogSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FAC49B2850F94754EA32BD /* StudyLogSheet.swift */; };
+		5BD90AAA1E11C1834A92E2E3 /* SSEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF007B471D70FB201D67DCE /* SSEClient.swift */; };
+		5D7E3A555A5E38B84960A29C /* GlassCardChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */; };
+		60BB3702356E952162F016D6 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EB6996F22844DF00889173A /* APIError.swift */; };
+		637E4E862F73A8AD8D8A22FA /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21A9FE9C7E163DB062256AD /* APIClient.swift */; };
+		6768DC834392393CD3C5C0BC /* ChatOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */; };
+		695D095B3071B1552396A5EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AEA2050A48FC17D48325536A /* Assets.xcassets */; };
+		6B09723764372C42C93B7ABB /* ScoreGrade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D871B61730572505E34C8B9 /* ScoreGrade.swift */; };
+		784844F442F5F46C4E145126 /* AppToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 202D5559CFEB1F9F166FB49D /* AppToast.swift */; };
+		7A8914B4A6C3E00AEB6BA8C9 /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947A74CF61B25E3165D4EA83 /* AuthStore.swift */; };
+		81341536363C7D6089438DD7 /* logo_Isshin-Etymonix-AI.png in Resources */ = {isa = PBXBuildFile; fileRef = 17C962FEABA0944EC75FB65E /* logo_Isshin-Etymonix-AI.png */; };
+		9D07BE3370C9472D7CC94676 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD145926B6FE74BC976BD878 /* AppConfig.swift */; };
+		9F1895A04415D8AFC05D7C1F /* IeltsUnitIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */; };
+		A575E8E73A523820D9FFD0FC /* UserMenuSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2ADA723CF0FA4353B1ABB2D /* UserMenuSheet.swift */; };
+		A6206FD8812E52D7271B373E /* MainShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BC2F0BE937BEA044CEBBF74 /* MainShellView.swift */; };
+		A7A09756B5586FC358567E9D /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A5191B7544B7C6A8BB39BB /* AppTheme.swift */; };
+		A9243FF1A2F818900DCB9326 /* EtymonixApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1BA8FF916CB9DBC6D8842C /* EtymonixApp.swift */; };
+		AA5180A25489FF4228F91EAA /* AuthAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67EB2477CF32397C0C002594 /* AuthAPI.swift */; };
+		AF142B0C6CB4BBBEFFC74F1C /* ToolbarChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CF0EEAEE144901D8162FB6 /* ToolbarChrome.swift */; };
+		B3F826ECE655D47045D7D69D /* LlmSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A37821C9A33AB961F44331E /* LlmSettingsStore.swift */; };
+		B889687C87ADCAB977A6F650 /* SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6151F6EE6A678FE49DDBEB2 /* SettingsSheet.swift */; };
+		BB8B767DF24EA80B0D019A46 /* UnitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA885BECAD0ECB3F683EF23 /* UnitsView.swift */; };
+		BEC4AC121779597C0C8EE9B6 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E33C30B01C2EB11ABA0ACB /* RootView.swift */; };
+		CBDE59708F9E562E72ED73A0 /* LanguageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853939233A5701A0830EDED3 /* LanguageStore.swift */; };
+		CCD8AB3A01F3D65CFE3954B7 /* BombardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB16740F105AD2E74416D1A3 /* BombardView.swift */; };
+		E237403CB774DBEE34A43DCB /* ContentAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 260F83B935992DFA17F1906E /* ContentAPI.swift */; };
+		E72E9A139E93FB02017BECF0 /* NeonCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 158E5513695CF0A1AD9BB7A2 /* NeonCard.swift */; };
+		ECAA42EAEE21B731CAC0DE5B /* brain.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F9435298EE06EED4241570F /* brain.png */; };
+		F7F2B3557FD846B1D2938A38 /* DraggableJudgeFab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 391B09350C99B3093683E365 /* DraggableJudgeFab.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0A37821C9A33AB961F44331E /* LlmSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LlmSettingsStore.swift; sourceTree = "<group>"; };
+		158E5513695CF0A1AD9BB7A2 /* NeonCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeonCard.swift; sourceTree = "<group>"; };
+		169323B69669F1F514376776 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		17C962FEABA0944EC75FB65E /* logo_Isshin-Etymonix-AI.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "logo_Isshin-Etymonix-AI.png"; sourceTree = "<group>"; };
+		1F9435298EE06EED4241570F /* brain.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = brain.png; sourceTree = "<group>"; };
+		202D5559CFEB1F9F166FB49D /* AppToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppToast.swift; sourceTree = "<group>"; };
+		20BC9D19458A1EB7AEE4D098 /* GameSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSessionStore.swift; sourceTree = "<group>"; };
+		260F83B935992DFA17F1906E /* ContentAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentAPI.swift; sourceTree = "<group>"; };
+		391B09350C99B3093683E365 /* DraggableJudgeFab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraggableJudgeFab.swift; sourceTree = "<group>"; };
+		4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCardChrome.swift; sourceTree = "<group>"; };
+		51E33C30B01C2EB11ABA0ACB /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		545362D67A08797C2168A893 /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
+		67EB2477CF32397C0C002594 /* AuthAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthAPI.swift; sourceTree = "<group>"; };
+		6998C3E969D6B66448451ADA /* AppModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModal.swift; sourceTree = "<group>"; };
+		6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Etymonix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		71048DA0A702D697DB4B42FB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		75A5191B7544B7C6A8BB39BB /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitIcon.swift; sourceTree = "<group>"; };
+		7BC2F0BE937BEA044CEBBF74 /* MainShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainShellView.swift; sourceTree = "<group>"; };
+		83FAC49B2850F94754EA32BD /* StudyLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyLogSheet.swift; sourceTree = "<group>"; };
+		853939233A5701A0830EDED3 /* LanguageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageStore.swift; sourceTree = "<group>"; };
+		8D871B61730572505E34C8B9 /* ScoreGrade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreGrade.swift; sourceTree = "<group>"; };
+		8EB6996F22844DF00889173A /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		947A74CF61B25E3165D4EA83 /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
+		97F0B47F8D127EC56CAC6B70 /* TokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenStore.swift; sourceTree = "<group>"; };
+		A2ADA723CF0FA4353B1ABB2D /* UserMenuSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserMenuSheet.swift; sourceTree = "<group>"; };
+		AEA2050A48FC17D48325536A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatOverlay.swift; sourceTree = "<group>"; };
+		BFF007B471D70FB201D67DCE /* SSEClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEClient.swift; sourceTree = "<group>"; };
+		CC1BA8FF916CB9DBC6D8842C /* EtymonixApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EtymonixApp.swift; sourceTree = "<group>"; };
+		CCE5EFEBC28A33BF4E852A17 /* StudyAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyAPI.swift; sourceTree = "<group>"; };
+		DB16740F105AD2E74416D1A3 /* BombardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BombardView.swift; sourceTree = "<group>"; };
+		DC77261DD3CFD1A3FEB92155 /* JudgeScaleIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JudgeScaleIcon.swift; sourceTree = "<group>"; };
+		DD145926B6FE74BC976BD878 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		DEF7F37FE99EF4F0060AC5C9 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F21A9FE9C7E163DB062256AD /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		F3CBCDA2547B125CE71273CA /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		F5CF0EEAEE144901D8162FB6 /* ToolbarChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarChrome.swift; sourceTree = "<group>"; };
+		F6151F6EE6A678FE49DDBEB2 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
+		F8FA6718CE28C1847ECD89C8 /* LlmAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LlmAPI.swift; sourceTree = "<group>"; };
+		FFA885BECAD0ECB3F683EF23 /* UnitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		07364ED875B120E2B040AC72 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				DEF7F37FE99EF4F0060AC5C9 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		1678AFD4302B9BD7728CB604 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				BD488FF6B9959DF83086628B /* Components */,
+				596102E98881B2E26D98C160 /* Localization */,
+				265DA99E2E541C16395EF0F0 /* Theme */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		1E488873856CFFC8DE25662C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				169323B69669F1F514376776 /* AppModel.swift */,
+				947A74CF61B25E3165D4EA83 /* AuthStore.swift */,
+				CC1BA8FF916CB9DBC6D8842C /* EtymonixApp.swift */,
+				20BC9D19458A1EB7AEE4D098 /* GameSessionStore.swift */,
+				0A37821C9A33AB961F44331E /* LlmSettingsStore.swift */,
+				7BC2F0BE937BEA044CEBBF74 /* MainShellView.swift */,
+				51E33C30B01C2EB11ABA0ACB /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1E90231C7D8B268729461A2F /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				F6151F6EE6A678FE49DDBEB2 /* SettingsSheet.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		265DA99E2E541C16395EF0F0 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				75A5191B7544B7C6A8BB39BB /* AppTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		2EE8332B3D60407CC87822C8 /* Etymonix */ = {
+			isa = PBXGroup;
+			children = (
+				1E488873856CFFC8DE25662C /* App */,
+				6F891145740074EB83B87B4C /* Core */,
+				E39C451116D2256FE50E3F33 /* Features */,
+				BBBBAF01D8A257CC982A72BD /* Resources */,
+				1678AFD4302B9BD7728CB604 /* Shared */,
+			);
+			path = Etymonix;
+			sourceTree = "<group>";
+		};
+		48E9F3C6AE6650E88D52171D /* Units */ = {
+			isa = PBXGroup;
+			children = (
+				FFA885BECAD0ECB3F683EF23 /* UnitsView.swift */,
+			);
+			path = Units;
+			sourceTree = "<group>";
+		};
+		596102E98881B2E26D98C160 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				853939233A5701A0830EDED3 /* LanguageStore.swift */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		6F891145740074EB83B87B4C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				DD145926B6FE74BC976BD878 /* AppConfig.swift */,
+				88E1319D4059948103CEFA35 /* Networking */,
+				CFB39F95EC498AA5E0044D1F /* Storage */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		7033B128FF91364D653F3965 = {
+			isa = PBXGroup;
+			children = (
+				2EE8332B3D60407CC87822C8 /* Etymonix */,
+				C1E99F37E29232B4F5B002BD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		88E1319D4059948103CEFA35 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				F21A9FE9C7E163DB062256AD /* APIClient.swift */,
+				8EB6996F22844DF00889173A /* APIError.swift */,
+				67EB2477CF32397C0C002594 /* AuthAPI.swift */,
+				260F83B935992DFA17F1906E /* ContentAPI.swift */,
+				F8FA6718CE28C1847ECD89C8 /* LlmAPI.swift */,
+				BFF007B471D70FB201D67DCE /* SSEClient.swift */,
+				CCE5EFEBC28A33BF4E852A17 /* StudyAPI.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		A97968C7A34563B4FA2A1EC0 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				F3CBCDA2547B125CE71273CA /* AuthView.swift */,
+				A2ADA723CF0FA4353B1ABB2D /* UserMenuSheet.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		B6D64F2195F151FA00988AAC /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		BBBBAF01D8A257CC982A72BD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AEA2050A48FC17D48325536A /* Assets.xcassets */,
+				1F9435298EE06EED4241570F /* brain.png */,
+				17C962FEABA0944EC75FB65E /* logo_Isshin-Etymonix-AI.png */,
+				545362D67A08797C2168A893 /* logo.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		BD488FF6B9959DF83086628B /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				6998C3E969D6B66448451ADA /* AppModal.swift */,
+				202D5559CFEB1F9F166FB49D /* AppToast.swift */,
+				391B09350C99B3093683E365 /* DraggableJudgeFab.swift */,
+				4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */,
+				798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */,
+				DC77261DD3CFD1A3FEB92155 /* JudgeScaleIcon.swift */,
+				158E5513695CF0A1AD9BB7A2 /* NeonCard.swift */,
+				8D871B61730572505E34C8B9 /* ScoreGrade.swift */,
+				F5CF0EEAEE144901D8162FB6 /* ToolbarChrome.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		C1E99F37E29232B4F5B002BD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CA5A63361CD8F3AFE2039634 /* StudyLog */ = {
+			isa = PBXGroup;
+			children = (
+				83FAC49B2850F94754EA32BD /* StudyLogSheet.swift */,
+			);
+			path = StudyLog;
+			sourceTree = "<group>";
+		};
+		CFB39F95EC498AA5E0044D1F /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				71048DA0A702D697DB4B42FB /* KeychainStore.swift */,
+				97F0B47F8D127EC56CAC6B70 /* TokenStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		E39C451116D2256FE50E3F33 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				A97968C7A34563B4FA2A1EC0 /* Auth */,
+				F071631E5D37C8616833CD87 /* Bombard */,
+				B6D64F2195F151FA00988AAC /* Chat */,
+				07364ED875B120E2B040AC72 /* Home */,
+				1E90231C7D8B268729461A2F /* Settings */,
+				CA5A63361CD8F3AFE2039634 /* StudyLog */,
+				48E9F3C6AE6650E88D52171D /* Units */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		F071631E5D37C8616833CD87 /* Bombard */ = {
+			isa = PBXGroup;
+			children = (
+				DB16740F105AD2E74416D1A3 /* BombardView.swift */,
+			);
+			path = Bombard;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4D0591CE14120A835E28CE9A /* Etymonix */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D1F7802AA87D06F4F422877 /* Build configuration list for PBXNativeTarget "Etymonix" */;
+			buildPhases = (
+				63CA1978BE6711B9F42345A2 /* Sources */,
+				CFA2634377590D62E749C388 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Etymonix;
+			packageProductDependencies = (
+			);
+			productName = Etymonix;
+			productReference = 6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		165A8408DD7A03ACC9ABF564 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4D0591CE14120A835E28CE9A = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 64E955B96D8AE92BE7971F54 /* Build configuration list for PBXProject "Etymonix" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7033B128FF91364D653F3965;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C1E99F37E29232B4F5B002BD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4D0591CE14120A835E28CE9A /* Etymonix */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CFA2634377590D62E749C388 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				695D095B3071B1552396A5EE /* Assets.xcassets in Resources */,
+				ECAA42EAEE21B731CAC0DE5B /* brain.png in Resources */,
+				099E96F78838DA98DCED3FAC /* logo.png in Resources */,
+				81341536363C7D6089438DD7 /* logo_Isshin-Etymonix-AI.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		63CA1978BE6711B9F42345A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				637E4E862F73A8AD8D8A22FA /* APIClient.swift in Sources */,
+				60BB3702356E952162F016D6 /* APIError.swift in Sources */,
+				9D07BE3370C9472D7CC94676 /* AppConfig.swift in Sources */,
+				2CABA5BBA2955DE5AA0D38AE /* AppModal.swift in Sources */,
+				3FC5846DD7A2A8CA480D907F /* AppModel.swift in Sources */,
+				A7A09756B5586FC358567E9D /* AppTheme.swift in Sources */,
+				784844F442F5F46C4E145126 /* AppToast.swift in Sources */,
+				AA5180A25489FF4228F91EAA /* AuthAPI.swift in Sources */,
+				7A8914B4A6C3E00AEB6BA8C9 /* AuthStore.swift in Sources */,
+				4A58903E2C5A9D96A760B053 /* AuthView.swift in Sources */,
+				CCD8AB3A01F3D65CFE3954B7 /* BombardView.swift in Sources */,
+				6768DC834392393CD3C5C0BC /* ChatOverlay.swift in Sources */,
+				E237403CB774DBEE34A43DCB /* ContentAPI.swift in Sources */,
+				F7F2B3557FD846B1D2938A38 /* DraggableJudgeFab.swift in Sources */,
+				A9243FF1A2F818900DCB9326 /* EtymonixApp.swift in Sources */,
+				13B16EE520221C6B54ABAF3A /* GameSessionStore.swift in Sources */,
+				5D7E3A555A5E38B84960A29C /* GlassCardChrome.swift in Sources */,
+				483159F3A52F75454C5ED95D /* HomeView.swift in Sources */,
+				9F1895A04415D8AFC05D7C1F /* IeltsUnitIcon.swift in Sources */,
+				23DBE20E4F45CFB11AA86122 /* JudgeScaleIcon.swift in Sources */,
+				3949EEC74AF718C99CB4B282 /* KeychainStore.swift in Sources */,
+				CBDE59708F9E562E72ED73A0 /* LanguageStore.swift in Sources */,
+				4591C15C5547D106C0903225 /* LlmAPI.swift in Sources */,
+				B3F826ECE655D47045D7D69D /* LlmSettingsStore.swift in Sources */,
+				A6206FD8812E52D7271B373E /* MainShellView.swift in Sources */,
+				E72E9A139E93FB02017BECF0 /* NeonCard.swift in Sources */,
+				BEC4AC121779597C0C8EE9B6 /* RootView.swift in Sources */,
+				5BD90AAA1E11C1834A92E2E3 /* SSEClient.swift in Sources */,
+				6B09723764372C42C93B7ABB /* ScoreGrade.swift in Sources */,
+				B889687C87ADCAB977A6F650 /* SettingsSheet.swift in Sources */,
+				2B89C658BF359363524A5181 /* StudyAPI.swift in Sources */,
+				4CA78E2E70C812F2A03E4198 /* StudyLogSheet.swift in Sources */,
+				3764EC27C76EEC388674836A /* TokenStore.swift in Sources */,
+				AF142B0C6CB4BBBEFFC74F1C /* ToolbarChrome.swift in Sources */,
+				BB8B767DF24EA80B0D019A46 /* UnitsView.swift in Sources */,
+				A575E8E73A523820D9FFD0FC /* UserMenuSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		45C6F2F2C9D12B492B68F1DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Etymonix/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.isshin.etymonix;
+				PRODUCT_NAME = Etymonix;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		46893EAA3434F7F4435E9616 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		77F4596513F1ABF7E96A9163 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B2473799B64FDADD74ED97E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Etymonix/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.isshin.etymonix;
+				PRODUCT_NAME = Etymonix;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D1F7802AA87D06F4F422877 /* Build configuration list for PBXNativeTarget "Etymonix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45C6F2F2C9D12B492B68F1DF /* Debug */,
+				B2473799B64FDADD74ED97E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		64E955B96D8AE92BE7971F54 /* Build configuration list for PBXProject "Etymonix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77F4596513F1ABF7E96A9163 /* Debug */,
+				46893EAA3434F7F4435E9616 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 165A8408DD7A03ACC9ABF564 /* Project object */;
+}

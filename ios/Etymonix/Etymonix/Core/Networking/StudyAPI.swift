@@ -1,0 +1,227 @@
+import Foundation
+
+struct StudyRound: Codable, Identifiable, Hashable {
+    let id: String
+    let unitId: Int
+    let maxRounds: Int
+    let correctCount: Int
+    let wrongCount: Int
+    let startedAt: String
+    let endedAt: String?
+    let answerCount: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case unitId = "unit_id"
+        case maxRounds = "max_rounds"
+        case correctCount = "correct_count"
+        case wrongCount = "wrong_count"
+        case startedAt = "started_at"
+        case endedAt = "ended_at"
+        case answerCount = "answer_count"
+    }
+}
+
+struct RoundList: Codable {
+    let items: [StudyRound]
+    let total: Int
+    let limit: Int
+    let offset: Int
+}
+
+struct AnswerLog: Codable, Identifiable, Hashable {
+    let id: String
+    let roundId: String
+    let unitId: Int
+    let roundNo: Int
+    let word: String
+    let definition: String
+    let root: String
+    let rootMeaning: String
+    let userExplanation: String
+    let verdict: String
+    let feedback: String
+    let createdAt: String
+
+    enum CodingKeys: String, CodingKey {
+        case id, word, definition, root, verdict, feedback
+        case roundId = "round_id"
+        case unitId = "unit_id"
+        case roundNo = "round_no"
+        case rootMeaning = "root_meaning"
+        case userExplanation = "user_explanation"
+        case createdAt = "created_at"
+    }
+}
+
+struct AnswerList: Codable {
+    let items: [AnswerLog]
+    let total: Int
+}
+
+struct TodayCompletedUnits: Codable {
+    let unitIds: [Int]
+    let localDate: String
+
+    enum CodingKeys: String, CodingKey {
+        case unitIds = "unit_ids"
+        case localDate = "local_date"
+    }
+}
+
+enum StudyAPI {
+    private struct CreateBody: Encodable {
+        let unitId: Int
+        let maxRounds: Int
+        enum CodingKeys: String, CodingKey {
+            case unitId = "unit_id"
+            case maxRounds = "max_rounds"
+        }
+    }
+
+    private struct EndBody: Encodable {
+        let correctCount: Int
+        let wrongCount: Int
+        enum CodingKeys: String, CodingKey {
+            case correctCount = "correct_count"
+            case wrongCount = "wrong_count"
+        }
+    }
+
+    private struct AnswerBody: Encodable {
+        let roundId: String
+        let unitId: Int
+        let roundNo: Int
+        let word: String
+        let definition: String
+        let root: String
+        let rootMeaning: String
+        let userExplanation: String
+        let verdict: String
+        let feedback: String
+
+        enum CodingKeys: String, CodingKey {
+            case word, definition, root, verdict, feedback
+            case roundId = "round_id"
+            case unitId = "unit_id"
+            case roundNo = "round_no"
+            case rootMeaning = "root_meaning"
+            case userExplanation = "user_explanation"
+        }
+    }
+
+    static func createRound(
+        accessToken: String,
+        unitId: Int,
+        maxRounds: Int = AppConfig.maxSprintRounds
+    ) async -> StudyRound? {
+        try? await APIClient.shared.request(
+            "POST",
+            path: "rounds",
+            body: CreateBody(unitId: unitId, maxRounds: maxRounds),
+            accessToken: accessToken
+        )
+    }
+
+    static func endRound(
+        accessToken: String,
+        roundId: String,
+        correctCount: Int,
+        wrongCount: Int
+    ) async -> StudyRound? {
+        try? await APIClient.shared.request(
+            "PATCH",
+            path: "rounds/\(roundId)",
+            body: EndBody(correctCount: correctCount, wrongCount: wrongCount),
+            accessToken: accessToken
+        )
+    }
+
+    static func abandonRound(accessToken: String, roundId: String) async -> Bool {
+        do {
+            _ = try await APIClient.shared.requestData(
+                "DELETE",
+                path: "rounds/\(roundId)",
+                accessToken: accessToken
+            )
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    static func recordAnswer(
+        accessToken: String,
+        roundId: String,
+        unitId: Int,
+        roundNo: Int,
+        word: String,
+        definition: String,
+        root: String,
+        rootMeaning: String,
+        userExplanation: String,
+        verdict: String,
+        feedback: String
+    ) async -> Bool {
+        do {
+            _ = try await APIClient.shared.requestData(
+                "POST",
+                path: "answers",
+                body: AnswerBody(
+                    roundId: roundId,
+                    unitId: unitId,
+                    roundNo: roundNo,
+                    word: word,
+                    definition: definition,
+                    root: root,
+                    rootMeaning: rootMeaning,
+                    userExplanation: userExplanation,
+                    verdict: verdict,
+                    feedback: feedback
+                ),
+                accessToken: accessToken
+            )
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    static func fetchRounds(
+        accessToken: String,
+        limit: Int = 50,
+        offset: Int = 0
+    ) async -> RoundList? {
+        try? await APIClient.shared.request(
+            "GET",
+            path: "rounds",
+            accessToken: accessToken,
+            query: [
+                URLQueryItem(name: "limit", value: String(limit)),
+                URLQueryItem(name: "offset", value: String(offset)),
+            ]
+        )
+    }
+
+    static func fetchRoundAnswers(accessToken: String, roundId: String) async -> AnswerList? {
+        try? await APIClient.shared.request(
+            "GET",
+            path: "rounds/\(roundId)/answers",
+            accessToken: accessToken
+        )
+    }
+
+    static func fetchTodayCompletedUnits(accessToken: String) async -> TodayCompletedUnits? {
+        // Match web: -Date.getTimezoneOffset() → east-of-UTC is positive (CST = +480).
+        // TimeZone.secondsFromGMT is already local−UTC minutes when divided by 60.
+        let tzOffsetMinutes = TimeZone.current.secondsFromGMT() / 60
+        return try? await APIClient.shared.request(
+            "GET",
+            path: "stats/today-completed-units",
+            accessToken: accessToken,
+            query: [
+                URLQueryItem(name: "tz_offset_minutes", value: String(tzOffsetMinutes)),
+            ]
+        )
+    }
+}

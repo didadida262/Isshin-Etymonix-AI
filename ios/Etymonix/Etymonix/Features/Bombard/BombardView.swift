@@ -1,0 +1,862 @@
+import SwiftUI
+
+private struct FlatCard: Hashable {
+    let rootIdx: Int
+    let wordIdx: Int
+    let root: RootGroup
+    let word: WordItem
+
+    var key: String { "\(rootIdx)-\(wordIdx)" }
+}
+
+struct BombardView: View {
+    @Environment(AppModel.self) private var model
+    let unitNo: Int
+    let library: VocabLibrary
+
+    @State private var payload: UnitPayload?
+    @State private var loading = true
+    @State private var error: String?
+    @State private var practiceMode: PracticeMode = {
+        if let raw = UserDefaults.standard.string(forKey: "etymonix-practice-mode"),
+           let mode = PracticeMode(rawValue: raw) {
+            return mode
+        }
+        return .sprint
+    }()
+    @State private var starting = false
+    @State private var secondsLeft = AppConfig.revealSeconds
+    @State private var timerTask: Task<Void, Never>?
+    @State private var usedKeys = Set<String>()
+    @State private var deck: [FlatCard] = []
+    @State private var flipped = false
+    @State private var showDefinition = false
+    @State private var previewFlipped: Set<String> = []
+    @State private var toastMessage: String?
+
+    private var game: GameSessionStore { model.game }
+
+    var body: some View {
+        ZStack {
+            AmbientBackground()
+            VStack(spacing: 0) {
+                header
+                if loading {
+                    Spacer()
+                    ProgressView().tint(AppTheme.cyan)
+                    Spacer()
+                } else if let error {
+                    Spacer()
+                    Text(error).foregroundStyle(AppTheme.danger).padding()
+                    Spacer()
+                } else {
+                    mainContent
+                }
+            }
+
+            if game.showFinale {
+                FinaleView(
+                    correct: game.correct,
+                    wrong: game.wrong,
+                    onAgain: { restartSession() },
+                    onDone: {
+                        game.dismissFinale()
+                        model.path.removeLast()
+                    }
+                )
+            }
+        }
+        .navigationBarHidden(true)
+        .appToast($toastMessage)
+        .task { await loadUnit() }
+        .onChange(of: game.lastVerdict) { _, verdict in
+            guard verdict != nil, game.active else { return }
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 900_000_000)
+                advanceOrFinish()
+            }
+        }
+        .onDisappear {
+            timerTask?.cancel()
+            if game.active, let rid = game.serverRoundId {
+                Task {
+                    if let token = try? await model.auth.getAccessToken() {
+                        _ = await StudyAPI.abandonRound(accessToken: token, roundId: rid)
+                    }
+                }
+                game.stopSession()
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 8) {
+            Button {
+                stopIfNeeded()
+                model.path.removeLast()
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(AppTheme.cyan)
+                    .frame(width: 28, height: 32)
+            }
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(payload?.title ?? "Unit \(unitNo)")
+                    .font(.headline)
+                    .foregroundStyle(AppTheme.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                if game.active {
+                    Text("\(game.correct) ✓  \(game.wrong) ✗  ·  \(game.round)/\(game.maxRounds)")
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.textSecondary)
+                        .lineLimit(1)
+                }
+            }
+
+            if !game.active {
+                modeToggleButton
+                revealAllButton
+            }
+
+            Spacer(minLength: 8)
+
+            ChromeMenu()
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(Color.black.opacity(0.22))
+        .overlay(alignment: .bottom) {
+            HeaderBottomRule()
+        }
+    }
+
+    /// Mode icon only (30×30, match ChromeMenu) — toast announces switch.
+    private var modeToggleButton: some View {
+        let isFull = practiceMode == .full
+        return Button {
+            let next: PracticeMode = isFull ? .sprint : .full
+            withAnimation(.easeInOut(duration: 0.2)) {
+                practiceMode = next
+                UserDefaults.standard.set(next.rawValue, forKey: "etymonix-practice-mode")
+            }
+            let key = next == .full ? "bombard.mode.full" : "bombard.mode.sprint"
+            ToastPresenter.show(model.language.t(key), into: $toastMessage)
+        } label: {
+            Image(systemName: isFull ? "list.number" : "bolt.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(isFull ? Color(red: 0.88, green: 0.82, blue: 1.0) : Color(red: 0.70, green: 0.94, blue: 1.0))
+                .frame(width: 30, height: 30)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(isFull ? AppTheme.violet.opacity(0.22) : AppTheme.cyan.opacity(0.16))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(
+                            isFull ? AppTheme.violet.opacity(0.45) : AppTheme.cyan.opacity(0.35),
+                            lineWidth: 1
+                        )
+                )
+        }
+        .buttonStyle(.plain)
+        .disabled(starting || deck.isEmpty)
+        .opacity(starting || deck.isEmpty ? 0.5 : 1)
+        .accessibilityLabel(isFull ? model.language.t("bombard.full") : model.language.t("bombard.sprint"))
+    }
+
+    /// Eye / eye-slash — same 30×30 chrome as right-side icons.
+    private var revealAllButton: some View {
+        let allOpen = !deck.isEmpty && previewFlipped.count == deck.count
+        return Button {
+            withAnimation(WordFlipCard.flipAnimation(opening: !allOpen)) {
+                if allOpen {
+                    previewFlipped.removeAll()
+                } else {
+                    previewFlipped = Set(deck.map(\.key))
+                }
+            }
+        } label: {
+            Image(systemName: allOpen ? "eye.slash.fill" : "eye.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(allOpen ? Color(red: 1.0, green: 0.78, blue: 0.35) : AppTheme.textSecondary)
+                .frame(width: 30, height: 30)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(allOpen ? Color(red: 0.45, green: 0.28, blue: 0.05).opacity(0.45) : Color.white.opacity(0.05))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(
+                            allOpen ? Color(red: 0.96, green: 0.62, blue: 0.15).opacity(0.45) : Color.white.opacity(0.10),
+                            lineWidth: 1
+                        )
+                )
+        }
+        .buttonStyle(.plain)
+        .disabled(deck.isEmpty)
+        .opacity(deck.isEmpty ? 0.5 : 1)
+        .accessibilityLabel(allOpen ? model.language.t("bombard.restore") : model.language.t("bombard.reveal"))
+    }
+
+    private var mainContent: some View {
+        ZStack(alignment: .bottom) {
+            // Middle: card area (scrolls independently)
+            ScrollView {
+                VStack(spacing: 16) {
+                    if !game.active {
+                        previewCardGrid
+                    } else {
+                        // Active: timer + card only. Answers go through docked Judge panel.
+                        timerBar
+                        cardFace
+                        Spacer(minLength: 0)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, game.active ? 200 : 160)
+            }
+
+            // Fixed bottom dock — out of document flow
+            if !game.active {
+                bottomDock
+            }
+        }
+    }
+
+    private var bottomDock: some View {
+        startButton
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 12)
+            .frame(maxWidth: .infinity)
+            .background {
+                ZStack {
+                    Rectangle()
+                        .fill(Color.black.opacity(0.78))
+                    Rectangle()
+                        .fill(.ultraThinMaterial)
+                        .opacity(0.45)
+                }
+                .ignoresSafeArea(edges: .bottom)
+                .overlay(alignment: .top) {
+                    Rectangle()
+                        .fill(Color.white.opacity(0.08))
+                        .frame(height: 1)
+                }
+            }
+    }
+
+    private var startButton: some View {
+        Button {
+            Task { await startBombard() }
+        } label: {
+            HStack(spacing: 8) {
+                if starting {
+                    ProgressView()
+                        .tint(Color(red: 0.85, green: 0.98, blue: 0.92))
+                } else {
+                    Image(systemName: "play.fill")
+                        .font(.system(size: 14, weight: .semibold))
+                }
+                Text(starting ? model.language.t("bombard.starting") : model.language.t("bombard.start"))
+                    .font(.subheadline.weight(.semibold))
+                    .tracking(0.4)
+            }
+            .foregroundStyle(Color(red: 0.92, green: 0.99, blue: 0.95))
+            .frame(maxWidth: .infinity)
+            .frame(height: 48)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: starting
+                                ? [
+                                    Color(red: 0.02, green: 0.35, blue: 0.25).opacity(0.55),
+                                    Color(red: 0.01, green: 0.18, blue: 0.14).opacity(0.80),
+                                ]
+                                : [
+                                    Color(red: 0.02, green: 0.42, blue: 0.30).opacity(0.70),
+                                    Color(red: 0.01, green: 0.16, blue: 0.14).opacity(0.90),
+                                ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(AppTheme.success.opacity(starting ? 0.40 : 0.50), lineWidth: 1)
+            )
+            .shadow(color: AppTheme.success.opacity(starting ? 0.28 : 0.42), radius: 14, y: 2)
+        }
+        .buttonStyle(.plain)
+        .disabled(starting || deck.isEmpty)
+        .opacity(deck.isEmpty ? 0.5 : 1)
+    }
+
+    @ViewBuilder
+    private var previewCardGrid: some View {
+        if let payload {
+            LazyVStack(alignment: .leading, spacing: 18) {
+                ForEach(Array(payload.roots.enumerated()), id: \.offset) { ri, root in
+                    VStack(alignment: .leading, spacing: 10) {
+                        if library != .ielts, !root.root.isEmpty {
+                            HStack(spacing: 8) {
+                                Text(root.root)
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(AppTheme.cyan)
+                                if !root.meaning.isEmpty {
+                                    Text(root.meaning)
+                                        .font(.caption)
+                                        .foregroundStyle(AppTheme.textSecondary)
+                                        .lineLimit(1)
+                                }
+                            }
+                        }
+
+                        LazyVGrid(
+                            columns: [
+                                GridItem(.flexible(), spacing: 12),
+                                GridItem(.flexible(), spacing: 12),
+                                GridItem(.flexible(), spacing: 12),
+                            ],
+                            spacing: 12
+                        ) {
+                            ForEach(Array(root.words.enumerated()), id: \.offset) { wi, word in
+                                let key = "\(ri)-\(wi)"
+                                WordFlipCard(
+                                    word: word.word,
+                                    definition: word.definition,
+                                    flipped: previewFlipped.contains(key),
+                                    compact: true
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private var timerBar: some View {
+        HStack(spacing: 12) {
+            Text("\(secondsLeft)s")
+                .font(.system(.title2, design: .monospaced).bold())
+                .foregroundStyle(secondsLeft <= 10 ? AppTheme.danger : AppTheme.cyan)
+                .frame(minWidth: 64)
+                .padding(.vertical, 10)
+                .padding(.horizontal, 12)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(
+                            secondsLeft <= 10
+                                ? LinearGradient(
+                                    colors: [
+                                        Color(red: 0.55, green: 0.12, blue: 0.12).opacity(0.90),
+                                        Color(red: 0.25, green: 0.05, blue: 0.05).opacity(0.95),
+                                    ],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                                : LinearGradient(
+                                    colors: [
+                                        Color(red: 0.02, green: 0.35, blue: 0.42).opacity(0.70),
+                                        Color(red: 0.01, green: 0.12, blue: 0.18).opacity(0.95),
+                                    ],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                        )
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(
+                            secondsLeft <= 10 ? AppTheme.danger.opacity(0.55) : AppTheme.cyan.opacity(0.45),
+                            lineWidth: 1
+                        )
+                )
+
+            Spacer(minLength: 0)
+
+            // PC amber stop button
+            Button {
+                stopIfNeeded()
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "stop.fill")
+                        .font(.system(size: 12, weight: .semibold))
+                    Text(model.language.t("bombard.stop"))
+                        .font(.subheadline.weight(.semibold))
+                }
+                .foregroundStyle(Color(red: 1.0, green: 0.96, blue: 0.88))
+                .padding(.horizontal, 16)
+                .frame(height: 44)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Color(red: 0.45, green: 0.28, blue: 0.04).opacity(0.75),
+                                    Color(red: 0.22, green: 0.12, blue: 0.02).opacity(0.90),
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(Color(red: 0.96, green: 0.72, blue: 0.20).opacity(0.50), lineWidth: 1)
+                )
+                .shadow(color: Color(red: 0.98, green: 0.75, blue: 0.15).opacity(0.35), radius: 12, y: 2)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var cardFace: some View {
+        Group {
+            if let card = game.currentCard {
+                WordFlipCard(
+                    word: card.word,
+                    definition: showDefinition ? card.definition : "···",
+                    root: card.root,
+                    rootMeaning: showDefinition ? card.rootMeaning : "",
+                    flipped: flipped,
+                    compact: false
+                )
+                .frame(maxWidth: .infinity)
+                .frame(height: 220)
+            }
+        }
+    }
+
+    @MainActor
+    private func loadUnit() async {
+        loading = true
+        defer { loading = false }
+        do {
+            let token = try await model.auth.getAccessToken()
+            let data = try await UnitLoader.load(unitNo: unitNo, accessToken: token, library: library)
+            payload = data
+            var flat: [FlatCard] = []
+            for (ri, root) in data.roots.enumerated() {
+                for (wi, word) in root.words.enumerated() {
+                    flat.append(FlatCard(rootIdx: ri, wordIdx: wi, root: root, word: word))
+                }
+            }
+            deck = flat
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func startBombard() async {
+        starting = true
+        defer { starting = false }
+        usedKeys.removeAll()
+        previewFlipped.removeAll()
+
+        let maxRounds = practiceMode == .sprint
+            ? min(AppConfig.maxSprintRounds, max(deck.count, 1))
+            : max(deck.count, 1)
+
+        var serverId: String?
+        if let token = try? await model.auth.getAccessToken() {
+            serverId = await StudyAPI.createRound(
+                accessToken: token,
+                unitId: unitNo,
+                maxRounds: maxRounds
+            )?.id
+        }
+
+        game.startSession(
+            unitId: unitNo,
+            serverRoundId: serverId,
+            library: library,
+            maxRounds: maxRounds,
+            practiceMode: practiceMode
+        )
+        // Open docked Judge panel at bottom (PC ChatPanel dock behavior)
+        model.chatExpanded = true
+        dealNext(round: 1)
+    }
+
+    @MainActor
+    private func dealNext(round: Int) {
+        guard !deck.isEmpty else { return }
+        let card = pickRandom()
+        usedKeys.insert(card.key)
+        let mode = library == .ielts || card.root.root.isEmpty ? "words" : "roots"
+        let active = ActiveCard(
+            word: card.word.word,
+            definition: card.word.definition,
+            root: card.root.root,
+            rootMeaning: card.root.meaning,
+            mode: mode
+        )
+        game.beginRound(card: active, round: round)
+        flipped = false
+        showDefinition = false
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+            withAnimation(WordFlipCard.flipAnimation(opening: true)) {
+                flipped = true
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+            if game.active, game.round == round {
+                showDefinition = true
+            }
+        }
+        startTimer()
+    }
+
+    private func pickRandom() -> FlatCard {
+        let pool = deck.filter { !usedKeys.contains($0.key) }
+        let source = pool.isEmpty ? deck : pool
+        if pool.isEmpty { usedKeys.removeAll() }
+        return source.randomElement()!
+    }
+
+    private func startTimer() {
+        timerTask?.cancel()
+        secondsLeft = AppConfig.revealSeconds
+        timerTask = Task { @MainActor in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                if Task.isCancelled { break }
+                if game.isJudging { continue }
+                if !game.active || game.judgedThisRound { break }
+                if secondsLeft <= 1 {
+                    secondsLeft = 0
+                    showDefinition = true
+                    break
+                }
+                secondsLeft -= 1
+            }
+        }
+    }
+
+    @MainActor
+    private func advanceOrFinish() {
+        if game.round >= game.maxRounds {
+            finishSession()
+        } else {
+            dealNext(round: game.round + 1)
+        }
+    }
+
+    @MainActor
+    private func finishSession() {
+        timerTask?.cancel()
+        let snapshot = game.completeSession()
+        if let rid = snapshot.serverRoundId {
+            Task {
+                if let token = try? await model.auth.getAccessToken() {
+                    _ = await StudyAPI.endRound(
+                        accessToken: token,
+                        roundId: rid,
+                        correctCount: snapshot.correct,
+                        wrongCount: snapshot.wrong
+                    )
+                }
+            }
+        }
+    }
+
+    @MainActor
+    private func stopIfNeeded() {
+        timerTask?.cancel()
+        if game.active {
+            if let rid = game.serverRoundId {
+                Task {
+                    if let token = try? await model.auth.getAccessToken() {
+                        _ = await StudyAPI.abandonRound(accessToken: token, roundId: rid)
+                    }
+                }
+            }
+            game.stopSession()
+        }
+    }
+
+    @MainActor
+    private func restartSession() {
+        game.dismissFinale()
+        Task { await startBombard() }
+    }
+}
+
+struct WordFlipCard: View {
+    let word: String
+    let definition: String
+    var root: String = ""
+    var rootMeaning: String = ""
+    var flipped: Bool
+    var compact: Bool
+    var highlighted: Bool = false
+
+    /// Match web FLIP_OPEN_MS / FLIP_CLOSE_MS + ease [0.4, 0, 0.2, 1]
+    static func flipAnimation(opening: Bool) -> Animation {
+        .timingCurve(0.4, 0, 0.2, 1, duration: opening ? 0.48 : 0.38)
+    }
+
+    private var radius: CGFloat { compact ? 12 : 16 }
+    private var cardBg: Color { Color(red: 0.02, green: 0.04, blue: 0.06) } // #050a0f
+
+    var body: some View {
+        // No overflow clip on the rotating parent (same constraint as web preserve-3d).
+        ZStack {
+            faceChrome(borderOpacity: highlighted ? 0.60 : 0.35) {
+                backFaceContent
+            }
+            .modifier(CardFlipSide(angle: flipped ? 180 : 0))
+
+            faceChrome(borderOpacity: highlighted ? 0.60 : 0.30) {
+                frontFaceContent
+            }
+            .modifier(CardFlipSide(angle: flipped ? 0 : -180))
+        }
+        .aspectRatio(2 / 3, contentMode: .fit)
+        .shadow(
+            color: Color(red: 0, green: 0.95, blue: 1).opacity(highlighted ? 0.38 : 0.12),
+            radius: highlighted ? 14 : (compact ? 8 : 12)
+        )
+    }
+
+    private func faceChrome<Content: View>(
+        borderOpacity: Double,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return content()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(cardBg)
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(AppTheme.cyan.opacity(borderOpacity), lineWidth: 1))
+    }
+
+    private var backFaceContent: some View {
+        ZStack {
+            CardDotGrid()
+                .opacity(0.9)
+
+            CardCornerMarks(inset: compact ? 10 : 12, arm: compact ? 10 : 12)
+
+            Image("BrainLogo")
+                .resizable()
+                .scaledToFit()
+                .padding(compact ? 14 : 22)
+                .shadow(color: AppTheme.cyan.opacity(0.35), radius: 12)
+        }
+    }
+
+    private var frontFaceContent: some View {
+        ZStack {
+            RadialGradient(
+                colors: [AppTheme.cyan.opacity(0.07), .clear],
+                center: .top,
+                startRadius: 0,
+                endRadius: 120
+            )
+
+            Image("BrainLogo")
+                .resizable()
+                .scaledToFit()
+                .opacity(0.14)
+                .brightness(-0.25)
+                .saturation(0.5)
+                .padding(compact ? 18 : 28)
+                .offset(y: compact ? 8 : 14)
+                .allowsHitTesting(false)
+
+            VStack(alignment: .leading, spacing: compact ? 6 : 10) {
+                if !root.isEmpty {
+                    Text(root)
+                        .font(compact ? .system(size: 9, weight: .bold) : .caption.bold())
+                        .foregroundStyle(AppTheme.cyan.opacity(0.85))
+                        .lineLimit(1)
+                }
+
+                Text(word)
+                    .font(
+                        compact
+                            ? .system(size: 13, weight: .semibold, design: .rounded)
+                            : .system(size: 28, weight: .semibold, design: .rounded)
+                    )
+                    .foregroundStyle(Color(red: 0.90, green: 0.98, blue: 1.0))
+                    .multilineTextAlignment(.leading)
+                    .minimumScaleFactor(0.65)
+                    .lineLimit(compact ? 3 : 4)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                Rectangle()
+                    .fill(AppTheme.cyan.opacity(0.20))
+                    .frame(height: 1)
+
+                if !definition.isEmpty {
+                    Text(definition)
+                        .font(compact ? .system(size: 10) : .subheadline)
+                        .foregroundStyle(Color(red: 0.82, green: 0.82, blue: 0.85))
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(compact ? 5 : 10)
+                        .minimumScaleFactor(0.75)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
+                if !rootMeaning.isEmpty {
+                    Text(rootMeaning)
+                        .font(compact ? .system(size: 8) : .footnote)
+                        .foregroundStyle(AppTheme.cyan.opacity(0.75))
+                        .lineLimit(2)
+                }
+
+                Spacer(minLength: 0)
+            }
+            .padding(compact ? 10 : 16)
+        }
+    }
+}
+
+/// 3D Y-flip side with mid-flip backface hide — mirrors web rotateY + backface-visibility.
+private struct CardFlipSide: ViewModifier, Animatable {
+    var angle: Double
+
+    var animatableData: Double {
+        get { angle }
+        set { angle = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .rotation3DEffect(
+                .degrees(angle),
+                axis: (x: 0, y: 1, z: 0),
+                perspective: 0.55
+            )
+            .opacity(isFacingCamera ? 1 : 0)
+    }
+
+    private var isFacingCamera: Bool {
+        let n = ((angle.truncatingRemainder(dividingBy: 360)) + 360).truncatingRemainder(dividingBy: 360)
+        return n <= 90 || n >= 270
+    }
+}
+
+/// Radial 1px dot grid matching web bombard cards.
+private struct CardDotGrid: View {
+    var body: some View {
+        Canvas { context, size in
+            let step: CGFloat = 18
+            let color = Color(red: 0.10, green: 0.23, blue: 0.32).opacity(0.9)
+            var y: CGFloat = step / 2
+            while y < size.height {
+                var x: CGFloat = step / 2
+                while x < size.width {
+                    let r = CGRect(x: x - 0.5, y: y - 0.5, width: 1, height: 1)
+                    context.fill(Path(ellipseIn: r), with: .color(color))
+                    x += step
+                }
+                y += step
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+/// Cyan L-corner marks matching web CARD_CORNER.
+private struct CardCornerMarks: View {
+    var inset: CGFloat
+    var arm: CGFloat
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            let c = AppTheme.cyan.opacity(0.70)
+
+            // Top-left
+            Path { p in
+                p.move(to: CGPoint(x: inset, y: inset + arm))
+                p.addLine(to: CGPoint(x: inset, y: inset))
+                p.addLine(to: CGPoint(x: inset + arm, y: inset))
+            }.stroke(c, lineWidth: 1)
+
+            // Top-right
+            Path { p in
+                p.move(to: CGPoint(x: w - inset - arm, y: inset))
+                p.addLine(to: CGPoint(x: w - inset, y: inset))
+                p.addLine(to: CGPoint(x: w - inset, y: inset + arm))
+            }.stroke(c, lineWidth: 1)
+
+            // Bottom-left
+            Path { p in
+                p.move(to: CGPoint(x: inset, y: h - inset - arm))
+                p.addLine(to: CGPoint(x: inset, y: h - inset))
+                p.addLine(to: CGPoint(x: inset + arm, y: h - inset))
+            }.stroke(c, lineWidth: 1)
+
+            // Bottom-right
+            Path { p in
+                p.move(to: CGPoint(x: w - inset - arm, y: h - inset))
+                p.addLine(to: CGPoint(x: w - inset, y: h - inset))
+                p.addLine(to: CGPoint(x: w - inset, y: h - inset - arm))
+            }.stroke(c, lineWidth: 1)
+        }
+        .allowsHitTesting(false)
+        .shadow(color: AppTheme.cyan.opacity(0.45), radius: 3)
+    }
+}
+
+struct FinaleView: View {
+    @Environment(AppModel.self) private var model
+    let correct: Int
+    let wrong: Int
+    let onAgain: () -> Void
+    let onDone: () -> Void
+
+    private var grade: ScoreGrade {
+        ScoreGrade.calc(correct: correct, total: correct + wrong)
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.72).ignoresSafeArea()
+            VStack(spacing: 16) {
+                Text(grade.label)
+                    .font(.largeTitle.bold())
+                    .foregroundStyle(grade.color)
+                Text("\(grade.score)%")
+                    .font(.system(size: 48, weight: .bold, design: .rounded))
+                    .foregroundStyle(AppTheme.textPrimary)
+                Text(grade.subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(AppTheme.textSecondary)
+                    .multilineTextAlignment(.center)
+                Text("\(correct) ✓ · \(wrong) ✗")
+                    .foregroundStyle(AppTheme.textSecondary)
+
+                HStack(spacing: 12) {
+                    Button(model.language.t("bombard.again"), action: onAgain)
+                        .buttonStyle(.borderedProminent)
+                        .tint(AppTheme.cyan)
+                    Button(model.language.t("bombard.done"), action: onDone)
+                        .buttonStyle(.bordered)
+                }
+                .padding(.top, 8)
+            }
+            .padding(28)
+            .background(AppTheme.bg)
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(grade.color.opacity(0.5), lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .padding(24)
+        }
+    }
+}
