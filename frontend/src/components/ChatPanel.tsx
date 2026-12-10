@@ -20,6 +20,7 @@ import { Scoreboard } from './Scoreboard';
 import { cn } from '../lib/cn';
 
 const POS_STORAGE_KEY = 'chat-panel-position';
+const HEIGHT_STORAGE_KEY = 'chat-panel-height';
 const VIEWPORT_MARGIN = 20;
 const MOBILE_INSET = 8;
 const MOBILE_BREAKPOINT = 768;
@@ -30,9 +31,21 @@ const MOBILE_EXPANDED_MAX_HEIGHT = 320;
 const DEFAULT_COLLAPSED_TOP = 72;
 const PANEL_WIDTH = 380;
 const PANEL_HEIGHT = 480;
+const PANEL_MIN_HEIGHT = 280;
 /** 浮窗收起：圆形 logo 按钮 */
 const COLLAPSED_LOGO_SIZE = 52;
 const PANEL_RADIUS = 12;
+
+function loadExpandedHeight(): number {
+  try {
+    const raw = localStorage.getItem(HEIGHT_STORAGE_KEY);
+    const n = raw ? Number(raw) : PANEL_HEIGHT;
+    if (Number.isFinite(n) && n >= PANEL_MIN_HEIGHT) return Math.round(n);
+  } catch {
+    /* ignore */
+  }
+  return PANEL_HEIGHT;
+}
 
 const panelTransition = { type: 'spring' as const, stiffness: 360, damping: 30 };
 
@@ -61,6 +74,9 @@ export function ChatPanel() {
   const [error, setError] = useState('');
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
+  const [expandedHeight, setExpandedHeight] = useState(loadExpandedHeight);
+  const isResizingRef = useRef(false);
   const [mobileExpandedHeight, setMobileExpandedHeight] = useState(() =>
     Math.max(
       MOBILE_EXPANDED_MIN_HEIGHT,
@@ -81,6 +97,7 @@ export function ChatPanel() {
   const pointerStartRef = useRef({ x: 0, y: 0 });
   const dragRafRef = useRef(0);
   const dragCleanupRef = useRef<(() => void) | null>(null);
+  const resizeCleanupRef = useRef<(() => void) | null>(null);
   const DRAG_THRESHOLD_PX = 4;
 
   const clampPosition = useCallback(
@@ -112,10 +129,10 @@ export function ChatPanel() {
           : COLLAPSED_LOGO_SIZE
         : isMobile
           ? mobileExpandedHeight
-          : PANEL_HEIGHT;
+          : expandedHeight;
       return clampPosition(x, y, { width, height });
     },
-    [clampPosition, isMobile, mobileExpandedHeight]
+    [clampPosition, expandedHeight, isMobile, mobileExpandedHeight]
   );
 
   const initPosition = useCallback(() => {
@@ -161,6 +178,15 @@ export function ChatPanel() {
           Math.min(Math.round(window.innerHeight * 0.42), MOBILE_EXPANDED_MAX_HEIGHT)
         )
       );
+      setExpandedHeight((h) => {
+        const top = position?.y ?? DEFAULT_COLLAPSED_TOP;
+        const margin = mobile ? MOBILE_INSET : VIEWPORT_MARGIN;
+        const maxH = Math.max(
+          PANEL_MIN_HEIGHT,
+          Math.round(window.innerHeight - top - margin)
+        );
+        return Math.min(h, maxH);
+      });
       setPosition((p) => (p && !game?.active ? clampPosition(p.x, p.y) : p));
     };
     window.addEventListener('resize', onResize);
@@ -168,17 +194,20 @@ export function ChatPanel() {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
     };
-  }, [game?.active, initPosition, clampPosition]);
+  }, [game?.active, initPosition, clampPosition, position?.y]);
 
+  /** 仅在收起/展开切换时校正位置；拖拽/拉高时不要反复 clamp（否则会闪） */
   useEffect(() => {
     if (isMobile || game?.active) return;
-    if (isDraggingRef.current || !position) return;
+    if (isDraggingRef.current || isResizingRef.current || !position) return;
     setPosition((p) => {
       if (!p) return p;
       const next = clampPositionForCollapsed(p.x, p.y, collapsed, false);
       return next.x === p.x && next.y === p.y ? p : next;
     });
-  }, [collapsed, clampPositionForCollapsed, isMobile, position]);
+    // 故意不把 position / expandedHeight 放进 deps，避免拖拽中循环 setState
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only reclamp on collapse toggle
+  }, [collapsed, isMobile, game?.active]);
 
   /** 开始答题后：右侧贴边、近全高，并自动展开；结束挑战不强制收起，保留对话 */
   useEffect(() => {
@@ -200,7 +229,109 @@ export function ChatPanel() {
     return () => window.clearTimeout(t);
   }, [showJudgeInputPrompt, loading, game?.currentCard?.word]);
 
-  useEffect(() => () => dragCleanupRef.current?.(), []);
+  useEffect(
+    () => () => {
+      dragCleanupRef.current?.();
+      resizeCleanupRef.current?.();
+    },
+    []
+  );
+
+  const maxFloatingHeight = useCallback(
+    (top: number) => {
+      const margin = isMobile ? MOBILE_INSET : VIEWPORT_MARGIN;
+      return Math.max(
+        PANEL_MIN_HEIGHT,
+        Math.round(window.innerHeight - top - margin)
+      );
+    },
+    [isMobile]
+  );
+
+  /** 浮窗展开态：底部拖拽拉高/压低（直接改 DOM + rAF，避免 motion/clamp 打架闪烁） */
+  const handleResizeStart = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (collapsed || game?.active) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const startY = e.clientY;
+      const startH = isMobile ? mobileExpandedHeight : expandedHeight;
+      const liveHRef = { current: startH };
+      const top =
+        position?.y ??
+        cardRef.current?.getBoundingClientRect().top ??
+        DEFAULT_COLLAPSED_TOP;
+      const panelEl = cardRef.current;
+
+      isResizingRef.current = true;
+      setIsResizing(true);
+      document.body.style.userSelect = 'none';
+      document.body.style.cursor = 'ns-resize';
+
+      const onMove = (ev: PointerEvent) => {
+        const maxH = maxFloatingHeight(top);
+        const minH = isMobile ? MOBILE_EXPANDED_MIN_HEIGHT : PANEL_MIN_HEIGHT;
+        const next = Math.max(
+          minH,
+          Math.min(maxH, Math.round(startH + (ev.clientY - startY)))
+        );
+        if (next === liveHRef.current) return;
+        liveHRef.current = next;
+        // 拖拽过程只改 DOM，不每帧 setState，避免 Framer / React 重绘闪烁
+        if (panelEl) panelEl.style.height = `${next}px`;
+      };
+
+      const onUp = () => {
+        cancelAnimationFrame(dragRafRef.current);
+        isResizingRef.current = false;
+        setIsResizing(false);
+        document.body.style.userSelect = '';
+        document.body.style.cursor = '';
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        resizeCleanupRef.current = null;
+
+        const finalH = liveHRef.current;
+        if (isMobile) setMobileExpandedHeight(finalH);
+        else {
+          setExpandedHeight(finalH);
+          try {
+            localStorage.setItem(HEIGHT_STORAGE_KEY, String(finalH));
+          } catch {
+            /* ignore */
+          }
+        }
+        setPosition((p) =>
+          p ? clampPositionForCollapsed(p.x, p.y, false, false) : p
+        );
+      };
+
+      resizeCleanupRef.current = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        document.body.style.userSelect = '';
+        document.body.style.cursor = '';
+        isResizingRef.current = false;
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    },
+    [
+      clampPositionForCollapsed,
+      collapsed,
+      expandedHeight,
+      game?.active,
+      isMobile,
+      maxFloatingHeight,
+      mobileExpandedHeight,
+      position?.y,
+    ]
+  );
 
   const resizeTextarea = useCallback(() => {
     const el = textareaRef.current;
@@ -470,7 +601,7 @@ export function ChatPanel() {
       ? COLLAPSED_LOGO_SIZE
       : isMobile
         ? mobileExpandedHeight
-        : PANEL_HEIGHT;
+        : expandedHeight;
   const panelRadius = isDocked
     ? collapsed
       ? 8
@@ -478,6 +609,8 @@ export function ChatPanel() {
     : collapsedLogo
       ? 9999
       : PANEL_RADIUS;
+  const showHeightResize = !collapsed && !collapsedLogo && !isDocked;
+  const layoutLocked = isDragging || isResizing;
 
   return (
     <motion.div
@@ -518,8 +651,13 @@ export function ChatPanel() {
             : isMobile
               ? MOBILE_INSET
               : undefined,
+        // 宽高走 style，避免 Framer 每帧 spring 插值 height 导致拖拽闪烁
+        width: panelWidth,
+        height: panelHeight,
         borderRadius: panelRadius,
-        transition: isDragging ? 'none' : undefined,
+        transition: layoutLocked
+          ? 'none'
+          : 'height 0.22s ease, width 0.22s ease, border-radius 0.22s ease',
         boxShadow: collapsedLogo
           ? '0 12px 32px -10px rgba(0,0,0,0.65), 0 0 0 1px rgba(34,211,238,0.28), 0 0 20px -6px rgba(34,211,238,0.35)'
           : game?.canJudge
@@ -527,15 +665,17 @@ export function ChatPanel() {
             : '0 24px 56px -16px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06)',
       }}
       initial={{ opacity: 0, scale: 0.94 }}
-      animate={{
-        opacity: 1,
-        scale: 1,
-        width: panelWidth,
-        height: panelHeight,
-      }}
-      transition={isDragging ? { duration: 0 } : panelTransition}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={layoutLocked ? { duration: 0 } : panelTransition}
       onAnimationComplete={() => {
-        if (isDocked || isDraggingRef.current || !position) return;
+        if (
+          isDocked ||
+          isDraggingRef.current ||
+          isResizingRef.current ||
+          !position
+        ) {
+          return;
+        }
         setPosition((p) => (p ? clampPosition(p.x, p.y) : p));
       }}
     >
@@ -792,6 +932,30 @@ export function ChatPanel() {
                   </button>
                 </div>
               </div>
+
+              {showHeightResize ? (
+                <div
+                  role="separator"
+                  aria-orientation="horizontal"
+                  aria-label={t.resizeHeight}
+                  title={t.resizeHeight}
+                  onPointerDown={handleResizeStart}
+                  className={cn(
+                    'group flex h-3 shrink-0 cursor-ns-resize items-center justify-center border-t border-white/[0.06]',
+                    'bg-white/[0.02] transition-colors hover:bg-cyan-500/10',
+                    isResizing && 'bg-cyan-500/15'
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'h-0.5 w-8 rounded-full bg-white/25 transition-colors',
+                      'group-hover:bg-cyan-300/70',
+                      isResizing && 'bg-cyan-300'
+                    )}
+                    aria-hidden
+                  />
+                </div>
+              ) : null}
             </motion.div>
           )}
         </AnimatePresence>

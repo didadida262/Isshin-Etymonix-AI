@@ -4,6 +4,7 @@ export const CHAT_UI = {
   zh: {
     judgeName: '判官',
     dragTitle: '拖动移动',
+    resizeHeight: '拖动调整高度',
     panelTitle: '判官面板',
     expand: '展开',
     collapse: '收起',
@@ -47,6 +48,7 @@ export const CHAT_UI = {
   en: {
     judgeName: 'Judge',
     dragTitle: 'Drag to move',
+    resizeHeight: 'Drag to resize height',
     panelTitle: 'Judge panel',
     expand: 'Expand',
     collapse: 'Collapse',
