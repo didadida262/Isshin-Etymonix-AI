@@ -268,6 +268,8 @@ export function BombardPage({
   /** 本局目标轮数 / 模式（避免 nextRound 闭包读到旧值） */
   const maxRoundsRef = useRef(MAX_ROUNDS);
   const practiceModeRef = useRef<PracticeMode>('sprint');
+  const gameRef = useRef(game);
+  gameRef.current = game;
 
   // 动态加载单元数据（标题来自 /api/units）
   const [unitData, setUnitData] = useState<RootGroup[]>([]);
@@ -279,6 +281,13 @@ export function BombardPage({
   useEffect(() => {
     practiceModeRef.current = practiceMode;
   }, [practiceMode]);
+
+  /** 离开轰炸页时结束会话；判官面板常驻，不在此清空对话 */
+  useEffect(() => {
+    return () => {
+      gameRef.current.stopSession();
+    };
+  }, []);
 
   const chapterTitle = isIelts ? apiTitle : null;
   const unitTitle = isIelts

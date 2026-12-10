@@ -180,14 +180,15 @@ export function ChatPanel() {
     });
   }, [collapsed, clampPositionForCollapsed, isMobile, position]);
 
-  /** 开始答题后：右侧贴边、近全高，并自动展开 */
+  /** 开始答题后：右侧贴边、近全高，并自动展开；结束挑战不强制收起，保留对话 */
   useEffect(() => {
     if (game?.active) {
       setCollapsed(false);
       setPosition(null);
-    } else {
-      requestAnimationFrame(() => initPosition());
+      return;
     }
+    // 仅从贴边模式回到浮窗位置，不改 collapsed / messages
+    requestAnimationFrame(() => initPosition());
   }, [game?.active, initPosition]);
 
   const showJudgeInputPrompt = !collapsed && !!game?.canJudge;

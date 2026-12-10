@@ -88,8 +88,9 @@ export default function App() {
   return (
     <LlmSettingsProvider>
       <SettingsModalProvider>
-        {page === 'bombard' ? (
-          <GameSessionProvider>
+        {/* 判官面板跨页面常驻，避免挑战结束后重建导致收起/清空对话 */}
+        <GameSessionProvider>
+          {page === 'bombard' ? (
             <BombardPage
               onBack={() =>
                 navigateTo(library === 'ielts' ? 'ielts' : 'weixiaolv')
@@ -97,10 +98,7 @@ export default function App() {
               unitId={unitId}
               library={library}
             />
-            <ChatPanel />
-          </GameSessionProvider>
-        ) : page === 'weixiaolv' ? (
-          <>
+          ) : page === 'weixiaolv' ? (
             <RootBombardPage
               onBack={() => navigateTo('home')}
               onStartBombard={(id) => {
@@ -109,10 +107,7 @@ export default function App() {
                 navigateTo('bombard', id, 'weixiaolv');
               }}
             />
-            <ChatPanel />
-          </>
-        ) : page === 'ielts' ? (
-          <>
+          ) : page === 'ielts' ? (
             <IeltsUnitsPage
               onBack={() => navigateTo('home')}
               onOpenUnit={(no) => {
@@ -121,17 +116,14 @@ export default function App() {
                 navigateTo('bombard', no, 'ielts');
               }}
             />
-            <ChatPanel />
-          </>
-        ) : (
-          <>
+          ) : (
             <HomePage
               onOpenWeixiaolv={() => navigateTo('weixiaolv')}
               onOpenIelts={() => navigateTo('ielts')}
             />
-            <ChatPanel />
-          </>
-        )}
+          )}
+          <ChatPanel />
+        </GameSessionProvider>
       </SettingsModalProvider>
     </LlmSettingsProvider>
   );
