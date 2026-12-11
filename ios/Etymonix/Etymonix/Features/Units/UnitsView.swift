@@ -87,8 +87,12 @@ struct UnitsView: View {
     }
 
     private func unitCard(_ unit: UnitSummary) -> some View {
-        // Match web RootBombardPage: accept either study unit id or unit_no.
-        let done = completedIds.contains(unit.id) || completedIds.contains(unit.unitNo)
+        // Study ids: IELTS = 1000+unitNo (= unit.id); 韦小绿 = unit_no.
+        // Also accept bare unitNo so older iOS rounds still highlight on this device.
+        let studyId = StudyUnitID.resolve(unitNo: unit.unitNo, library: library, contentId: unit.id)
+        let done = completedIds.contains(unit.id)
+            || completedIds.contains(studyId)
+            || completedIds.contains(unit.unitNo)
         let locked = !unit.unlocked
         let minH: CGFloat = library == .ielts ? 118 : 108
 

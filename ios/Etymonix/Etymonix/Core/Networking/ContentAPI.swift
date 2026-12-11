@@ -114,8 +114,21 @@ struct RootGroup: Hashable {
 }
 
 struct UnitPayload {
+    /// Content / study unit id (IELTS = 1000 + unitNo). Must match PC `studyUnitId`.
+    let id: Int
+    let unitNo: Int
     let title: String
     let roots: [RootGroup]
+}
+
+enum StudyUnitID {
+    /// Same encoding as web BombardPage: IELTS uses 1000 + unitNo.
+    static let ieltsBase = 1000
+
+    static func resolve(unitNo: Int, library: VocabLibrary, contentId: Int? = nil) -> Int {
+        if let contentId { return contentId }
+        return library == .ielts ? ieltsBase + unitNo : unitNo
+    }
 }
 
 enum UnitLoader {
@@ -135,6 +148,8 @@ enum UnitLoader {
 
         if detail.usesWordMode {
             return UnitPayload(
+                id: detail.id,
+                unitNo: detail.unitNo,
                 title: title,
                 roots: [
                     RootGroup(
@@ -147,6 +162,8 @@ enum UnitLoader {
         }
 
         return UnitPayload(
+            id: detail.id,
+            unitNo: detail.unitNo,
             title: title,
             roots: detail.roots.map { root in
                 RootGroup(

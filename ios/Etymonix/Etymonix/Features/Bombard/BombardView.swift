@@ -36,6 +36,11 @@ struct BombardView: View {
 
     private var game: GameSessionStore { model.game }
 
+    /// Study API unit_id — must match PC (`1000 + unitNo` for IELTS).
+    private var studyUnitId: Int {
+        StudyUnitID.resolve(unitNo: unitNo, library: library, contentId: payload?.id)
+    }
+
     var body: some View {
         ZStack {
             AmbientBackground()
@@ -466,17 +471,18 @@ struct BombardView: View {
             ? min(AppConfig.maxSprintRounds, max(deck.count, 1))
             : max(deck.count, 1)
 
+        let studyId = studyUnitId
         var serverId: String?
         if let token = try? await model.auth.getAccessToken() {
             serverId = await StudyAPI.createRound(
                 accessToken: token,
-                unitId: unitNo,
+                unitId: studyId,
                 maxRounds: maxRounds
             )?.id
         }
 
         game.startSession(
-            unitId: unitNo,
+            unitId: studyId,
             serverRoundId: serverId,
             library: library,
             maxRounds: maxRounds,

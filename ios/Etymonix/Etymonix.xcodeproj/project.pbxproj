@@ -64,7 +64,7 @@
 		545362D67A08797C2168A893 /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
 		67EB2477CF32397C0C002594 /* AuthAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthAPI.swift; sourceTree = "<group>"; };
 		6998C3E969D6B66448451ADA /* AppModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModal.swift; sourceTree = "<group>"; };
-		6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Etymonix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Etymonix.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		71048DA0A702D697DB4B42FB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		75A5191B7544B7C6A8BB39BB /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitIcon.swift; sourceTree = "<group>"; };
@@ -415,6 +415,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7A8K96L6JL;
 				INFOPLIST_FILE = Etymonix/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -556,6 +557,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7A8K96L6JL;
 				INFOPLIST_FILE = Etymonix/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
