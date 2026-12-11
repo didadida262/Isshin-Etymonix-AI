@@ -16,7 +16,6 @@ import {
   getDockedWidth,
 } from '../lib/chatDockLayout';
 import { getChatUi } from '../lib/chatUiI18n';
-import { Scoreboard } from './Scoreboard';
 import { cn } from '../lib/cn';
 
 const POS_STORAGE_KEY = 'chat-panel-position';
@@ -224,16 +223,22 @@ export function ChatPanel() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only reclamp on collapse toggle
   }, [collapsed, isMobile, game?.active]);
 
-  /** 开始答题后：右侧贴边、近全高，并自动展开；结束挑战不强制收起，保留对话 */
+  /** 开始答题后：右侧贴边、近全高，并自动展开；结束挑战不强制收起 */
   useEffect(() => {
     if (game?.active) {
       setCollapsed(false);
       setPosition(null);
       return;
     }
-    // 仅从贴边模式回到浮窗位置，不改 collapsed / messages
+    // 仅从贴边模式回到浮窗位置，不改 collapsed
     requestAnimationFrame(() => initPosition());
   }, [game?.active, initPosition]);
+
+  /** 判官面板只保留本轮对话：换词 / 新开一局时清空历史 */
+  useEffect(() => {
+    setMessages([]);
+    setError('');
+  }, [game?.round, game?.serverRoundId]);
 
   const showJudgeInputPrompt = !collapsed && !!game?.canJudge;
 
@@ -858,7 +863,6 @@ export function ChatPanel() {
             {t.judgeName}
           </span>
           <div className="ml-auto flex min-w-0 shrink items-center gap-1.5">
-            <Scoreboard embedded />
             <button
               type="button"
               aria-label={collapsed ? t.expandJudge : t.collapseJudge}
@@ -907,13 +911,15 @@ export function ChatPanel() {
                   >
                     <p className="text-sm font-medium text-cyan-200/90">{t.emptyTitle}</p>
                     <p className="mt-2 max-w-[260px] text-xs leading-relaxed text-white/40">
-                      {game?.canJudge && game.currentCard
-                        ? (game.currentCard.mode === 'words' || !game.currentCard.root
-                            ? t.emptyCanJudgeWord
-                            : t.emptyCanJudge)(game.currentCard.word)
-                        : game?.active
-                          ? t.emptyAfterJudge
-                          : t.emptyIdle}
+                      {game?.paused && game.active
+                        ? t.emptyPaused
+                        : game?.canJudge && game.currentCard
+                          ? (game.currentCard.mode === 'words' || !game.currentCard.root
+                              ? t.emptyCanJudgeWord
+                              : t.emptyCanJudge)(game.currentCard.word)
+                          : game?.active
+                            ? t.emptyAfterJudge
+                            : t.emptyIdle}
                     </p>
                   </div>
                 )}
@@ -996,15 +1002,17 @@ export function ChatPanel() {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder={
-                      game?.canJudge && game.currentCard
-                        ? (game.currentCard.mode === 'words' || !game.currentCard.root
-                            ? t.placeholderCanJudgeWord
-                            : t.placeholderCanJudge)(game.currentCard.word)
-                        : game?.active
-                          ? t.placeholderAfterJudge
-                          : t.placeholderIdle
+                      game?.paused && game.active
+                        ? t.placeholderPaused
+                        : game?.canJudge && game.currentCard
+                          ? (game.currentCard.mode === 'words' || !game.currentCard.root
+                              ? t.placeholderCanJudgeWord
+                              : t.placeholderCanJudge)(game.currentCard.word)
+                          : game?.active
+                            ? t.placeholderAfterJudge
+                            : t.placeholderIdle
                     }
-                    disabled={loading}
+                    disabled={loading || (!!game?.paused && !!game.active && !game.judgedThisRound)}
                     className={cn(
                       'max-h-[120px] min-h-[24px] min-w-0 flex-1 resize-none bg-transparent px-1 py-1 text-sm outline-none disabled:opacity-50',
                       showJudgeInputPrompt

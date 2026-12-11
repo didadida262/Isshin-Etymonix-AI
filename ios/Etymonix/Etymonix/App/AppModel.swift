@@ -23,7 +23,7 @@ final class AppModel {
     var bombardSessionLoading = false
     var bombardSessionLoadingTitle: String?
 
-    /// Chat messages persist across navigation
+    /// Judge chat — cleared each bombard round / new session (see ChatOverlay)
     var chatMessages: [ChatMessagePayload] = []
     var chatBusy = false
 

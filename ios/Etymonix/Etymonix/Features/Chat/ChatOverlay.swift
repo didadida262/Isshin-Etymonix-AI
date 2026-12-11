@@ -57,12 +57,18 @@ struct ChatOverlay: View {
             }
         }
         .onChange(of: game.round) { _, _ in
+            // Judge keeps only the current round's messages
+            model.chatMessages = []
+            error = nil
             if isDocked {
                 dockHasText = false
                 dockClearToken += 1
-                error = nil
                 // Keep keyboard — do not resign between cards.
             }
+        }
+        .onChange(of: game.serverRoundId) { _, _ in
+            model.chatMessages = []
+            error = nil
         }
         .onChange(of: game.lastVerdict) { _, verdict in
             guard isDocked, let verdict else { return }

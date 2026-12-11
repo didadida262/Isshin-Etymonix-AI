@@ -21,6 +21,7 @@ export const CHAT_UI = {
     emptyTitle: '判官在岗',
     emptyIdle: '问我词根含义、单词结构，或任何英文构词相关的问题。',
     emptyAfterJudge: '本轮已阅卷。可继续问我词根释义、构词规律或相关单词。',
+    emptyPaused: '已暂停。点击顶栏「继续」后恢复倒计时与阅卷。',
     emptyCanJudge: (word: string) =>
       `看牌后，在下方输入「${word}」的词根解释，发送后由我阅卷裁定。`,
     emptyCanJudgeWord: (word: string) =>
@@ -34,6 +35,7 @@ export const CHAT_UI = {
     placeholderCanJudge: (word: string) => `解释「${word}」词根含义，发送阅卷`,
     placeholderCanJudgeWord: (word: string) => `解释「${word}」的含义，发送阅卷`,
     placeholderAfterJudge: '本轮已阅卷，可继续向判官提问',
+    placeholderPaused: '已暂停，继续后再作答',
     placeholderIdle: '输入消息，Enter 发送，Shift+Enter 换行',
     settingsRequired: '请先在顶部设置中配置 BaseUrl、API Key 和模型',
     noReply: '（无回复内容）',
@@ -66,6 +68,7 @@ export const CHAT_UI = {
     emptyIdle: 'Ask about roots, word structure, or any English morphology question.',
     emptyAfterJudge:
       'This round is graded. Keep asking about roots, meanings, or related words.',
+    emptyPaused: 'Paused. Tap Resume in the header to continue the timer and grading.',
     emptyCanJudge: (word: string) =>
       `After viewing the card, explain the root of “${word}” below and send for grading.`,
     emptyCanJudgeWord: (word: string) =>
@@ -80,6 +83,7 @@ export const CHAT_UI = {
     placeholderCanJudgeWord: (word: string) =>
       `Explain the meaning of “${word}” and submit`,
     placeholderAfterJudge: 'Round graded — ask the Judge anything',
+    placeholderPaused: 'Paused — resume to answer',
     placeholderIdle: 'Message… Enter to send, Shift+Enter for newline',
     settingsRequired: 'Configure BaseUrl, API Key, and model in Settings first',
     noReply: '(No response)',
