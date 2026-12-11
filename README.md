@@ -7,6 +7,7 @@ Drill English word roots with **bombard sessions** and **AI grading**.
 ```text
 frontend/   React + Vite + TypeScript
 backend/    FastAPI + PostgreSQL + JWT
+ios/        SwiftUI iPhone app (same /api)
 deploy/     Docker Compose (Aliyun / local)
 docs/       Local notes (gitignored)
 ```
@@ -34,6 +35,16 @@ yarn dev
 ```
 
 Open http://localhost:5173 — Vite proxies `/api` to `http://127.0.0.1:8000`.
+
+### iOS
+
+```bash
+cd ios/Etymonix
+xcodegen generate   # once / after project.yml changes
+open Etymonix.xcodeproj
+```
+
+Default API: `http://47.98.156.56/api` (override in Settings for local backend). Details in [`ios/README.md`](ios/README.md).
 
 ### 词库草稿 → JSON / DB
 

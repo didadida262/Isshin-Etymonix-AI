@@ -244,14 +244,11 @@ struct ChatOverlay: View {
             }
 
             let mark = result.verdict == "正确" ? "✅" : "❌"
-            let label = result.verdict == "正确"
-                ? model.language.t("bombard.correct")
-                : model.language.t("bombard.wrong")
             let feedback = result.feedback.isEmpty
                 ? model.chatMessages[assistantIndex].content
                 : result.feedback
             model.chatMessages[assistantIndex].content =
-                "\(mark) \(model.language.t("bombard.verdict"))\(label)\n\n\(feedback)"
+                "\(mark) \(card.word)\n\n\(feedback)"
 
             if let rid = game.serverRoundId, let unitId = game.unitId {
                 _ = await StudyAPI.recordAnswer(

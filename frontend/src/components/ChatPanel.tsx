@@ -560,9 +560,7 @@ export function ChatPanel() {
           }
           game.recordVerdict(result.verdict);
           const verdictColor = result.verdict === '正确' ? '✅' : '❌';
-          const verdictLabel =
-            result.verdict === '正确' ? t.verdictCorrect : t.verdictWrong;
-          const reply = `${verdictColor} ${t.verdictHeading}${verdictLabel}\n\n${result.feedback}`;
+          const reply = `${verdictColor} ${card.word}\n\n${result.feedback}`;
           setMessages((prev) =>
             prev.map((m) => (m.id === assistantId ? { ...m, content: reply } : m))
           );
