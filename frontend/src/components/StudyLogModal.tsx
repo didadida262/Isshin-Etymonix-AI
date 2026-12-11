@@ -2,6 +2,7 @@ import {
   faChevronLeft,
   faChevronRight,
   faClockRotateLeft,
+  faFileWord,
   faSpinner,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
@@ -13,6 +14,11 @@ import { useAppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/cn';
 import {
+  isPcDesktop,
+  triggerBlobDownload,
+} from '../lib/exportWrongWordsDoc';
+import {
+  downloadWrongWordsDoc,
   fetchRoundAnswers,
   fetchRounds,
   type AnswerLogDto,
@@ -39,8 +45,6 @@ const COPY = {
     hit: '对',
     miss: '错',
     accuracy: '正确率',
-    inProgress: '进行中',
-    finished: '已结束',
     word: '单词',
     root: '词根',
     yourAnswer: '你的回答',
@@ -51,6 +55,9 @@ const COPY = {
     close: '关闭',
     back: '返回列表',
     loadMore: '加载更多',
+    exportWrong: '导出错误词',
+    exportEmpty: '本轮没有错误词',
+    exportFailed: '导出失败，请稍后重试',
   },
   en: {
     title: 'Answer log',
@@ -66,8 +73,6 @@ const COPY = {
     hit: 'OK',
     miss: 'NG',
     accuracy: 'Accuracy',
-    inProgress: 'In progress',
-    finished: 'Finished',
     word: 'Word',
     root: 'Root',
     yourAnswer: 'Your answer',
@@ -78,6 +83,9 @@ const COPY = {
     close: 'Close',
     back: 'Back',
     loadMore: 'Load more',
+    exportWrong: 'Export wrong words',
+    exportEmpty: 'No wrong words in this round',
+    exportFailed: 'Export failed. Please try again.',
   },
 } as const;
 
@@ -102,7 +110,6 @@ function RoundRow({
   onOpen: () => void;
 }) {
   const t = COPY[lang];
-  const done = !!item.ended_at;
   const answerCount = item.answer_count ?? 0;
   const total = item.correct_count + item.wrong_count;
   const accuracyPct =
@@ -119,16 +126,6 @@ function RoundRow({
           <span>{formatTime(item.started_at, lang)}</span>
           <span>·</span>
           <span>{t.unit(item.unit_id)}</span>
-          <span
-            className={cn(
-              'rounded-md border px-1.5 py-0.5 text-[10px] font-medium',
-              done
-                ? 'border-white/10 bg-white/[0.04] text-zinc-400'
-                : 'border-amber-500/35 bg-amber-500/10 text-amber-300'
-            )}
-          >
-            {done ? t.finished : t.inProgress}
-          </span>
         </div>
         <p className="mt-1.5 text-xs text-zinc-500">{t.answers(answerCount)}</p>
       </div>
@@ -270,8 +267,19 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [error, setError] = useState('');
+  const [exporting, setExporting] = useState(false);
+  const [exportHint, setExportHint] = useState('');
+  const [isPc, setIsPc] = useState(false);
   /** 1 = list→detail, -1 = detail→list */
   const [slideDir, setSlideDir] = useState(1);
+
+  useEffect(() => {
+    const sync = () => setIsPc(isPcDesktop());
+    sync();
+    const mq = window.matchMedia('(min-width: 768px) and (pointer: fine)');
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const loadRounds = useCallback(
     async (offset: number, append: boolean) => {
@@ -306,6 +314,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
       setAnswers([]);
       setLoadingDetail(true);
       setError('');
+      setExportHint('');
       try {
         const token = await getAccessToken();
         if (!token) {
@@ -330,7 +339,40 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
     setSelected(null);
     setAnswers([]);
     setError('');
+    setExportHint('');
   }, []);
+
+  const exportWrong = useCallback(async () => {
+    if (!selected || exporting) return;
+    if (selected.wrong_count <= 0) {
+      setExportHint(t.exportEmpty);
+      return;
+    }
+    setExporting(true);
+    setExportHint('');
+    try {
+      const token = await getAccessToken();
+      if (!token) {
+        setExportHint(t.exportFailed);
+        return;
+      }
+      const file = await downloadWrongWordsDoc(token, selected.id, lang);
+      if (!file) {
+        setExportHint(t.exportFailed);
+        return;
+      }
+      triggerBlobDownload(file.blob, file.filename);
+    } finally {
+      setExporting(false);
+    }
+  }, [
+    selected,
+    exporting,
+    getAccessToken,
+    lang,
+    t.exportEmpty,
+    t.exportFailed,
+  ]);
 
   useEffect(() => {
     if (!open) return;
@@ -444,6 +486,24 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                   </motion.h2>
                 </AnimatePresence>
               </div>
+              {inDetail && isPc && selected ? (
+                <button
+                  type="button"
+                  disabled={exporting || selected.wrong_count <= 0}
+                  onClick={() => void exportWrong()}
+                  title={
+                    selected.wrong_count <= 0 ? t.exportEmpty : t.exportWrong
+                  }
+                  className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 px-2.5 text-xs text-zinc-300 transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {exporting ? (
+                    <FontAwesomeIcon icon={faSpinner} spin className="h-3.5 w-3.5" />
+                  ) : (
+                    <FontAwesomeIcon icon={faFileWord} className="h-3.5 w-3.5" />
+                  )}
+                  <span className="hidden sm:inline">{t.exportWrong}</span>
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={onClose}
@@ -453,6 +513,11 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                 <FontAwesomeIcon icon={faXmark} className="h-3.5 w-3.5" />
               </button>
             </header>
+            {exportHint && inDetail ? (
+              <p className="border-b border-white/[0.06] px-4 py-1.5 text-center text-[11px] text-amber-300/90">
+                {exportHint}
+              </p>
+            ) : null}
 
             <div className="relative min-h-0 flex-1 overflow-hidden">
               <AnimatePresence mode="wait" initial={false} custom={slideDir}>

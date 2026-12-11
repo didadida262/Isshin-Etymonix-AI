@@ -78,6 +78,27 @@ def list_round_answers(
     )
 
 
+@router.get("/rounds/{round_id}/wrong-words.doc")
+def export_wrong_words_doc(
+    round_id: UUID,
+    lang: str = Query(default="zh", pattern="^(zh|en)$"),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> Response:
+    """Download wrong answers for a round as a Word-openable .doc (HTML Word)."""
+    payload, filename = study_service.export_wrong_words_doc(
+        db, user_id=user.id, round_id=round_id, lang=lang
+    )
+    return Response(
+        content=payload,
+        media_type="application/msword",
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
 @router.post("/answers", response_model=AnswerOut)
 def create_answer(
     body: AnswerCreate,

@@ -172,6 +172,35 @@ export async function fetchRoundAnswers(
   }
 }
 
+/**
+ * Download wrong answers for a round as Word-openable .doc.
+ * Returns null on failure / no wrong words.
+ */
+export async function downloadWrongWordsDoc(
+  accessToken: string,
+  roundId: string,
+  lang: 'zh' | 'en' = 'zh'
+): Promise<{ blob: Blob; filename: string } | null> {
+  try {
+    const res = await fetch(
+      `${API_BASE}/rounds/${roundId}/wrong-words.doc?lang=${lang}`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    const disposition = res.headers.get('Content-Disposition') ?? '';
+    const match = /filename="([^"]+)"/.exec(disposition);
+    const filename = match?.[1] ?? `etymonix_wrong_${roundId}.doc`;
+    return { blob, filename };
+  } catch {
+    return null;
+  }
+}
+
 export interface TodayCompletedUnitsDto {
   unit_ids: number[];
   local_date: string;

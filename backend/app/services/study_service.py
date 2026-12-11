@@ -18,6 +18,7 @@ from app.schemas.study import (
     StatsSummary,
     TodayCompletedUnitsOut,
 )
+from app.services.wrong_words_export import build_wrong_words_doc
 
 
 def _round_out(row, answer_count: int = 0) -> RoundOut:
@@ -128,6 +129,30 @@ def list_round_answers(
         items=[AnswerOut.model_validate(r) for r in rows],
         total=len(rows),
     )
+
+
+def export_wrong_words_doc(
+    db: Session, *, user_id: UUID, round_id: UUID, lang: str = "zh"
+) -> tuple[bytes, str]:
+    """Return (file_bytes, filename) for wrong answers as Word-openable .doc."""
+    round_ = study_repo.get_round_for_user(db, round_id=round_id, user_id=user_id)
+    if round_ is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Round not found")
+    rows = study_repo.list_answers_for_round(
+        db, user_id=user_id, round_id=round_id
+    )
+    if rows is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Round not found")
+
+    payload, filename, count = build_wrong_words_doc(
+        round_=round_, answers=rows, lang=lang
+    )
+    if count == 0:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No wrong answers in this round",
+        )
+    return payload, filename
 
 
 def summary(db: Session, *, user_id: UUID) -> StatsSummary:
