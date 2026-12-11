@@ -57,16 +57,16 @@ struct ChatOverlay: View {
             }
         }
         .onChange(of: game.round) { _, _ in
-            // Judge keeps only the current round's messages
-            model.chatMessages = []
-            error = nil
             if isDocked {
                 dockHasText = false
                 dockClearToken += 1
+                error = nil
                 // Keep keyboard — do not resign between cards.
+                // Keep chat history for the whole session across words.
             }
         }
         .onChange(of: game.serverRoundId) { _, _ in
+            // New bombard session only — keep messages across words in the same run
             model.chatMessages = []
             error = nil
         }

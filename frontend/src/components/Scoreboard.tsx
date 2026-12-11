@@ -15,7 +15,7 @@ export function Scoreboard({ embedded = false }: ScoreboardProps) {
   const game = useGameSessionOptional();
   if (!game?.active) return null;
 
-  const { round, maxRounds, correct, wrong, lastVerdict } = game;
+  const { round, maxRounds, correct, wrong } = game;
 
   if (embedded) {
     return (
@@ -33,21 +33,6 @@ export function Scoreboard({ embedded = false }: ScoreboardProps) {
         <span className="rounded-md border border-rose-500/25 bg-rose-950/40 px-1.5 py-0.5 text-[10px] font-medium text-rose-300">
           {t.wrong(wrong)}
         </span>
-        {lastVerdict && (
-          <motion.span
-            key={lastVerdict}
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className={cn(
-              'rounded-md px-1.5 py-0.5 text-[10px] font-bold',
-              lastVerdict === '正确'
-                ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
-                : 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-400/40'
-            )}
-          >
-            {t.lastVerdict(lastVerdict)}
-          </motion.span>
-        )}
       </motion.div>
     );
   }
@@ -102,21 +87,6 @@ export function Scoreboard({ embedded = false }: ScoreboardProps) {
         </span>
         <span className="mt-0.5 text-sm font-bold leading-none md:text-base">{wrong}</span>
       </span>
-      {lastVerdict && (
-        <motion.span
-          key={lastVerdict}
-          initial={{ scale: 0.86, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          className={cn(
-            'inline-flex h-11 items-center rounded-xl border px-3 text-xs font-bold md:h-12 md:text-sm',
-            lastVerdict === '正确'
-              ? 'border-emerald-400/60 bg-emerald-500/25 text-emerald-100 shadow-[0_0_18px_-4px_rgba(52,211,153,0.55)]'
-              : 'border-rose-400/60 bg-rose-500/25 text-rose-100 shadow-[0_0_18px_-4px_rgba(251,113,133,0.55)]'
-          )}
-        >
-          {t.lastVerdict(lastVerdict)}
-        </motion.span>
-      )}
     </motion.div>
   );
 }

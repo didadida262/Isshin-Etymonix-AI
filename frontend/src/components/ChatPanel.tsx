@@ -234,11 +234,11 @@ export function ChatPanel() {
     requestAnimationFrame(() => initPosition());
   }, [game?.active, initPosition]);
 
-  /** 判官面板只保留本轮对话：换词 / 新开一局时清空历史 */
+  /** 同一局内保留全部对话；仅新开一局时清空 */
   useEffect(() => {
     setMessages([]);
     setError('');
-  }, [game?.round, game?.serverRoundId]);
+  }, [game?.serverRoundId]);
 
   const showJudgeInputPrompt = !collapsed && !!game?.canJudge;
 

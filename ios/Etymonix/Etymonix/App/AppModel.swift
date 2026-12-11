@@ -23,7 +23,7 @@ final class AppModel {
     var bombardSessionLoading = false
     var bombardSessionLoadingTitle: String?
 
-    /// Judge chat — cleared each bombard round / new session (see ChatOverlay)
+    /// Judge chat — cleared on new bombard session only (keeps all words in a run)
     var chatMessages: [ChatMessagePayload] = []
     var chatBusy = false
 
