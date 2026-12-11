@@ -3,11 +3,25 @@ import SwiftUI
 struct ChatOverlay: View {
     @Environment(AppModel.self) private var model
     @State private var draft = ""
+    /// Dock input lives in UIKit — only track emptiness for the send button.
+    @State private var dockHasText = false
+    @State private var dockClearToken = 0
+    @State private var dockSubmitToken = 0
+    /// Bumped when dock appears / session starts so UIKit can claim first responder.
+    @State private var dockFocusToken = 0
     @State private var error: String?
-    @FocusState private var dockFocused: Bool
+    @State private var dockTip: DockVerdictTip?
 
     private var game: GameSessionStore { model.game }
     private var isDocked: Bool { game.active }
+    /// Derived — ChatOverlay is often created *after* `game.active` flips, so
+    /// `onChange(of: active)` never fires and a @State keepKeyboard stays false.
+    private var keepKeyboard: Bool { isDocked }
+
+    private struct DockVerdictTip: Equatable {
+        var ok: Bool
+        var text: String
+    }
 
     var body: some View {
         Group {
@@ -26,50 +40,93 @@ struct ChatOverlay: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.86), value: model.chatExpanded && !isDocked)
         .onChange(of: game.active) { _, active in
             if active {
-                // Docked judge during bombard.
                 model.chatExpanded = true
                 draft = ""
+                dockHasText = false
+                dockClearToken += 1
+                dockFocusToken += 1
                 error = nil
-                focusDockSoon()
+                dockTip = nil
             } else {
-                // Stop / finale: collapse free Judge sheet — don't leave it open over unit grid.
-                dockFocused = false
                 model.chatExpanded = false
                 draft = ""
+                dockHasText = false
+                dockClearToken += 1
                 error = nil
+                dockTip = nil
             }
         }
         .onChange(of: game.round) { _, _ in
             if isDocked {
-                draft = ""
+                dockHasText = false
+                dockClearToken += 1
                 error = nil
-                focusDockSoon()
+                // Keep keyboard — do not resign between cards.
             }
         }
-        .onChange(of: game.canJudge) { _, can in
-            if isDocked, can {
-                focusDockSoon()
+        .onChange(of: game.lastVerdict) { _, verdict in
+            guard isDocked, let verdict else { return }
+            let ok = verdict == "正确"
+            let text: String = {
+                if ok { return model.language.t("bombard.tip.correct") }
+                if game.lastVerdictTimedOut {
+                    return model.language.t("bombard.tip.timeout")
+                }
+                return model.language.t("bombard.tip.wrong")
+            }()
+            let word = game.currentCard?.word ?? ""
+            withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+                dockTip = DockVerdictTip(
+                    ok: ok,
+                    text: word.isEmpty ? text : "\(text) · \(word)"
+                )
+            }
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 900_000_000)
+                withAnimation(.easeOut(duration: 0.2)) {
+                    if dockTip?.text == (word.isEmpty ? text : "\(text) · \(word)") {
+                        dockTip = nil
+                    }
+                }
             }
         }
     }
 
-    /// Bombard dock: bare input + send. Word is on the card — no chip / chrome box.
+    /// Bombard dock: input + send + inline verdict tip. Keyboard stays open.
     private var dockedInputBar: some View {
+        let accepting = game.canJudge && !model.chatBusy
         let placeholder: String = {
             if model.chatBusy {
                 return model.language.t("chat.judging")
+            }
+            if dockTip != nil {
+                return model.language.t("chat.placeholder.nextCard")
             }
             if !game.canJudge {
                 return model.language.t("chat.placeholder.nextCard")
             }
             return model.language.t("chat.dock.placeholder")
         }()
-        let canSend = !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && !model.chatBusy
-            && game.canJudge
-        let canEdit = game.canJudge && !model.chatBusy
+        let canSend = dockHasText && accepting
 
         return VStack(spacing: 0) {
+            if let tip = dockTip {
+                HStack(spacing: 8) {
+                    Image(systemName: tip.ok ? "checkmark.circle.fill" : "xmark.circle.fill")
+                        .font(.system(size: 16, weight: .bold))
+                    Text(tip.text)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(tip.ok ? AppTheme.success : AppTheme.danger)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background((tip.ok ? AppTheme.success : AppTheme.danger).opacity(0.12))
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
             if let error {
                 Text(error)
                     .font(.caption2)
@@ -80,32 +137,34 @@ struct ChatOverlay: View {
             }
 
             HStack(spacing: 10) {
-                TextField(placeholder, text: $draft)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.send)
-                    .focused($dockFocused)
-                    .onSubmit {
-                        guard canSend else { return }
-                        Task { await send() }
+                DockJudgeTextField(
+                    placeholder: placeholder,
+                    acceptsInput: accepting,
+                    keepKeyboard: keepKeyboard,
+                    clearToken: dockClearToken,
+                    submitToken: dockSubmitToken,
+                    focusToken: dockFocusToken,
+                    onEmptyChanged: { empty in
+                        dockHasText = !empty
+                    },
+                    onSubmit: { text in
+                        Task { await sendDock(text) }
                     }
-                    // Prefer opacity over .disabled — disabled fields often need a second tap.
-                    .opacity(canEdit ? 1 : 0.55)
-                    .allowsHitTesting(canEdit)
-                    .padding(.horizontal, 14)
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .background(Color.white.opacity(0.08))
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(
-                                dockFocused ? AppTheme.cyan.opacity(0.55) : Color.white.opacity(0.12),
-                                lineWidth: 1
-                            )
-                    )
+                )
+                .padding(.horizontal, 14)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .background(Color.white.opacity(0.08))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(
+                            keepKeyboard ? AppTheme.cyan.opacity(0.45) : Color.white.opacity(0.12),
+                            lineWidth: 1
+                        )
+                )
 
                 Button {
-                    Task { await send() }
+                    dockSubmitToken += 1
                 } label: {
                     Group {
                         if model.chatBusy {
@@ -130,7 +189,7 @@ struct ChatOverlay: View {
                 .disabled(!canSend)
             }
             .padding(.horizontal, 16)
-            .padding(.top, 10)
+            .padding(.top, dockTip == nil ? 10 : 8)
             .padding(.bottom, 10)
         }
         .frame(maxWidth: .infinity)
@@ -144,12 +203,9 @@ struct ChatOverlay: View {
                 }
                 .ignoresSafeArea(edges: .bottom)
         }
-    }
-
-    private func focusDockSoon() {
-        guard isDocked, game.canJudge, !model.chatBusy else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-            dockFocused = true
+        // Overlay is inserted after `game.active` flips — onChange may miss; force focus here.
+        .onAppear {
+            dockFocusToken += 1
         }
     }
 
@@ -284,6 +340,22 @@ struct ChatOverlay: View {
     }
 
     @MainActor
+    private func sendDock(_ text: String) async {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        dockHasText = false
+        error = nil
+        model.chatBusy = true
+        defer { model.chatBusy = false }
+
+        if game.canJudge, let card = game.currentCard {
+            await sendJudge(text: trimmed, card: card, docked: true)
+        } else {
+            await sendChat(text: trimmed)
+        }
+    }
+
+    @MainActor
     private func send() async {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
@@ -358,7 +430,7 @@ struct ChatOverlay: View {
                 )
             }
 
-            // Toast is shown by BombardView on lastVerdict; then auto-advances.
+            // Dock tip + auto-advance handled via lastVerdict observers.
             game.recordVerdict(result.verdict)
         } catch {
             self.error = error.localizedDescription

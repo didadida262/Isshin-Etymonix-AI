@@ -1,13 +1,28 @@
 import SwiftUI
 
+/// PC `TransitionPhase`: idle → disappearing → moving → whiteout → navigate.
+private enum UnitOpenPhase: Equatable {
+    case idle
+    case disappearing
+    case moving
+    case whiteout
+}
+
 struct UnitsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let library: VocabLibrary
 
     @State private var units: [UnitSummary] = []
     @State private var completedIds: Set<Int> = []
     @State private var loading = true
     @State private var error: String?
+
+    @State private var selectedUnit: UnitSummary?
+    @State private var openPhase: UnitOpenPhase = .idle
+    @State private var openTask: Task<Void, Never>?
+
+    private var isTransitioning: Bool { openPhase != .idle }
 
     private var title: String {
         library == .ielts
@@ -22,14 +37,44 @@ struct UnitsView: View {
                 header
                 content
             }
+
+            // Dim + centered card (PC `moving` / `whiteout`)
+            if openPhase == .moving || openPhase == .whiteout, let unit = selectedUnit {
+                Color.black.opacity(0.80)
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+                SelectedUnitCenterCard(
+                    unit: unit,
+                    library: library,
+                    done: isCompleted(unit),
+                    isWhiteout: openPhase == .whiteout
+                )
+                .transition(
+                    .scale(scale: 0.82).combined(with: .opacity)
+                )
+            }
+
+            // Full white flash (PC whiteout)
+            if openPhase == .whiteout {
+                Color.white
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+                    .allowsHitTesting(true)
+            }
         }
+        .animation(.easeInOut(duration: 0.5), value: openPhase == .moving || openPhase == .whiteout)
+        .animation(.easeInOut(duration: 1.2), value: openPhase == .whiteout)
         .navigationBarHidden(true)
         .task { await reload() }
+        .onDisappear {
+            openTask?.cancel()
+        }
     }
 
     private var header: some View {
         HStack(spacing: 8) {
             Button {
+                guard !isTransitioning else { return }
                 model.path.removeLast()
             } label: {
                 Image(systemName: "chevron.left")
@@ -37,6 +82,8 @@ struct UnitsView: View {
                     .foregroundStyle(AppTheme.cyan)
                     .frame(width: 28, height: 32)
             }
+            .disabled(isTransitioning)
+
             BrandHeader(title: title, logoSize: 36)
             Spacer(minLength: 8)
             ChromeMenu()
@@ -47,6 +94,7 @@ struct UnitsView: View {
         .overlay(alignment: .bottom) {
             HeaderBottomRule()
         }
+        .opacity(openPhase == .whiteout ? 0 : 1)
     }
 
     @ViewBuilder
@@ -82,27 +130,28 @@ struct UnitsView: View {
                 }
                 .padding(16)
                 .padding(.bottom, 100)
+                // PC: grid fades during disappearing / moving / whiteout
+                .opacity(isTransitioning ? 0 : 1)
+                .animation(
+                    .easeOut(duration: reduceMotion ? 0.15 : 0.8),
+                    value: isTransitioning
+                )
+                .allowsHitTesting(!isTransitioning)
             }
         }
     }
 
     private func unitCard(_ unit: UnitSummary) -> some View {
-        // Study ids: IELTS = 1000+unitNo (= unit.id); 韦小绿 = unit_no.
-        // Also accept bare unitNo so older iOS rounds still highlight on this device.
-        let studyId = StudyUnitID.resolve(unitNo: unit.unitNo, library: library, contentId: unit.id)
-        let done = completedIds.contains(unit.id)
-            || completedIds.contains(studyId)
-            || completedIds.contains(unit.unitNo)
+        let done = isCompleted(unit)
         let locked = !unit.unlocked
         let minH: CGFloat = library == .ielts ? 118 : 108
 
         return Button {
-            guard !locked else { return }
-            model.path.append(.bombard(unitNo: unit.unitNo, library: library))
+            openUnit(unit)
         } label: {
             NeonCard(locked: locked, completed: done, cornerRadius: 14, minHeight: minH) {
-                ZStack(alignment: .topTrailing) {
-                    VStack(spacing: 10) {
+                ZStack {
+                    VStack(spacing: 8) {
                         unitIcon(unit: unit, locked: locked, done: done)
                             .frame(height: 22)
 
@@ -120,28 +169,32 @@ struct UnitsView: View {
                             .minimumScaleFactor(0.85)
                             .frame(maxWidth: .infinity)
 
-                        // Status line — completed only (keeps height stable)
-                        Text(done && !locked ? model.language.t("units.completed") : " ")
-                            .font(.system(size: 10, weight: .medium))
-                            .tracking(0.6)
-                            .textCase(.uppercase)
-                            .foregroundStyle(done && !locked ? AppTheme.success.opacity(0.85) : .clear)
-                            .frame(height: 14)
-
-                        if library == .ielts && !locked {
-                            Text("\(unit.wordCount) \(model.language.t("units.words"))")
-                                .font(.system(size: 10, weight: .medium))
-                                .foregroundStyle(
-                                    done
-                                        ? AppTheme.success.opacity(0.70)
-                                        : AppTheme.textSecondary.opacity(0.85)
-                                )
-                        } else if locked {
+                        if locked {
                             Text(model.language.t("units.locked"))
                                 .font(.system(size: 10, weight: .medium))
                                 .textCase(.uppercase)
                                 .foregroundStyle(AppTheme.textSecondary.opacity(0.75))
+                                .frame(height: 14)
+                        } else {
+                            Text(done ? model.language.t("units.completed") : " ")
+                                .font(.system(size: 10, weight: .medium))
+                                .tracking(0.6)
+                                .textCase(.uppercase)
+                                .foregroundStyle(done ? AppTheme.success.opacity(0.85) : .clear)
+                                .frame(height: 14)
                         }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+
+                    if library == .ielts && !locked {
+                        Text("\(unit.wordCount) \(model.language.t("units.words"))")
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundStyle(
+                                done
+                                    ? AppTheme.success.opacity(0.70)
+                                    : AppTheme.textSecondary.opacity(0.85)
+                            )
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                     }
 
                     if done && !locked {
@@ -150,13 +203,14 @@ struct UnitsView: View {
                             .foregroundStyle(.white)
                             .frame(width: 16, height: 16)
                             .background(Circle().fill(AppTheme.success))
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                             .offset(x: 2, y: -4)
                     }
                 }
             }
         }
         .buttonStyle(PressScaleButtonStyle())
-        .disabled(locked)
+        .disabled(locked || isTransitioning)
     }
 
     @ViewBuilder
@@ -181,6 +235,54 @@ struct UnitsView: View {
         }
     }
 
+    private func isCompleted(_ unit: UnitSummary) -> Bool {
+        let studyId = StudyUnitID.resolve(unitNo: unit.unitNo, library: library, contentId: unit.id)
+        return completedIds.contains(unit.id)
+            || completedIds.contains(studyId)
+            || completedIds.contains(unit.unitNo)
+    }
+
+    /// PC timings: disappear 0 → move 800ms → whiteout 1800ms → navigate 3000ms.
+    @MainActor
+    private func openUnit(_ unit: UnitSummary) {
+        guard unit.unlocked, !isTransitioning else { return }
+        openTask?.cancel()
+        selectedUnit = unit
+        openPhase = .disappearing
+
+        let disappearNs: UInt64 = reduceMotion ? 80_000_000 : 800_000_000
+        let moveNs: UInt64 = reduceMotion ? 160_000_000 : 1_800_000_000
+        let navigateNs: UInt64 = reduceMotion ? 280_000_000 : 3_000_000_000
+
+        openTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: disappearNs)
+            guard !Task.isCancelled else { return }
+            withAnimation(.spring(response: 0.55, dampingFraction: 0.82)) {
+                openPhase = .moving
+            }
+
+            try? await Task.sleep(nanoseconds: moveNs - disappearNs)
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: reduceMotion ? 0.2 : 1.2)) {
+                openPhase = .whiteout
+            }
+
+            try? await Task.sleep(nanoseconds: navigateNs - moveNs)
+            guard !Task.isCancelled else { return }
+
+            var tx = Transaction()
+            tx.disablesAnimations = true
+            withTransaction(tx) {
+                model.path.append(.bombard(unitNo: unit.unitNo, library: library))
+            }
+
+            // Reset under bombard so returning to the list is clean.
+            try? await Task.sleep(nanoseconds: 350_000_000)
+            openPhase = .idle
+            selectedUnit = nil
+        }
+    }
+
     @MainActor
     private func reload() async {
         loading = true
@@ -195,6 +297,74 @@ struct UnitsView: View {
             completedIds = Set(completed?.unitIds ?? [])
         } catch {
             self.error = error.localizedDescription
+        }
+    }
+}
+
+/// PC `SelectedCardCenter` — large neon card floating in the middle.
+private struct SelectedUnitCenterCard: View {
+    let unit: UnitSummary
+    let library: VocabLibrary
+    let done: Bool
+    let isWhiteout: Bool
+
+    @State private var pulse = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            centerIcon
+                .font(.system(size: 32, weight: .semibold))
+                .foregroundStyle(AppTheme.cyan)
+
+            Text(unit.title)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .lineLimit(3)
+                .minimumScaleFactor(0.8)
+                .shadow(
+                    color: isWhiteout
+                        ? .white.opacity(0.95)
+                        : AppTheme.cyan.opacity(pulse ? 0.75 : 0.35),
+                    radius: isWhiteout ? 24 : (pulse ? 18 : 10)
+                )
+        }
+        .padding(24)
+        .frame(width: 176, height: 176)
+        .background {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.18, green: 0.08, blue: 0.32).opacity(0.85),
+                            Color(red: 0.04, green: 0.04, blue: 0.06).opacity(0.95),
+                            Color(red: 0.02, green: 0.18, blue: 0.22).opacity(0.80),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+        }
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(AppTheme.cyan.opacity(0.60), lineWidth: 1.2)
+        )
+        .shadow(color: AppTheme.cyan.opacity(0.45), radius: 28, y: 0)
+        .shadow(color: AppTheme.violet.opacity(0.35), radius: 40, y: 8)
+        .scaleEffect(1.12)
+        .onAppear {
+            withAnimation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true)) {
+                pulse = true
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var centerIcon: some View {
+        if library == .ielts {
+            Image(systemName: IeltsUnitIcon.systemName(for: unit.unitNo))
+        } else {
+            Image(systemName: done ? "checkmark.circle.fill" : "wand.and.stars")
         }
     }
 }

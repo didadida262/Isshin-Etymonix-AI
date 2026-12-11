@@ -19,6 +19,7 @@
 		483159F3A52F75454C5ED95D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF7F37FE99EF4F0060AC5C9 /* HomeView.swift */; };
 		4A58903E2C5A9D96A760B053 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3CBCDA2547B125CE71273CA /* AuthView.swift */; };
 		4CA78E2E70C812F2A03E4198 /* StudyLogSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FAC49B2850F94754EA32BD /* StudyLogSheet.swift */; };
+		51A73F1D831873611D80B147 /* DockJudgeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6707DFED849854C0A577597 /* DockJudgeTextField.swift */; };
 		5BD90AAA1E11C1834A92E2E3 /* SSEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF007B471D70FB201D67DCE /* SSEClient.swift */; };
 		5D7E3A555A5E38B84960A29C /* GlassCardChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */; };
 		60BB3702356E952162F016D6 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EB6996F22844DF00889173A /* APIError.swift */; };
@@ -78,6 +79,7 @@
 		A2ADA723CF0FA4353B1ABB2D /* UserMenuSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserMenuSheet.swift; sourceTree = "<group>"; };
 		AEA2050A48FC17D48325536A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatOverlay.swift; sourceTree = "<group>"; };
+		B6707DFED849854C0A577597 /* DockJudgeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockJudgeTextField.swift; sourceTree = "<group>"; };
 		BFF007B471D70FB201D67DCE /* SSEClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEClient.swift; sourceTree = "<group>"; };
 		CC1BA8FF916CB9DBC6D8842C /* EtymonixApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EtymonixApp.swift; sourceTree = "<group>"; };
 		CCE5EFEBC28A33BF4E852A17 /* StudyAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyAPI.swift; sourceTree = "<group>"; };
@@ -235,6 +237,7 @@
 			children = (
 				6998C3E969D6B66448451ADA /* AppModal.swift */,
 				202D5559CFEB1F9F166FB49D /* AppToast.swift */,
+				B6707DFED849854C0A577597 /* DockJudgeTextField.swift */,
 				391B09350C99B3093683E365 /* DraggableJudgeFab.swift */,
 				4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */,
 				798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */,
@@ -379,6 +382,7 @@
 				CCD8AB3A01F3D65CFE3954B7 /* BombardView.swift in Sources */,
 				6768DC834392393CD3C5C0BC /* ChatOverlay.swift in Sources */,
 				E237403CB774DBEE34A43DCB /* ContentAPI.swift in Sources */,
+				51A73F1D831873611D80B147 /* DockJudgeTextField.swift in Sources */,
 				F7F2B3557FD846B1D2938A38 /* DraggableJudgeFab.swift in Sources */,
 				A9243FF1A2F818900DCB9326 /* EtymonixApp.swift in Sources */,
 				13B16EE520221C6B54ABAF3A /* GameSessionStore.swift in Sources */,

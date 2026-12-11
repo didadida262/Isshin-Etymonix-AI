@@ -17,16 +17,19 @@ struct AuthView: View {
         ZStack {
             AmbientBackground()
 
-            ScrollView {
-                VStack(spacing: 28) {
-                    brand
-                    formCard
+            GeometryReader { geo in
+                ScrollView {
+                    VStack(spacing: 28) {
+                        brand
+                        formCard
+                    }
+                    .padding(24)
+                    .frame(maxWidth: 420)
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: geo.size.height, alignment: .center)
                 }
-                .padding(24)
-                .frame(maxWidth: 420)
-                .frame(maxWidth: .infinity)
+                .scrollDismissesKeyboard(.interactively)
             }
-            .scrollDismissesKeyboard(.interactively)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .onAppear {
@@ -64,12 +67,15 @@ struct AuthView: View {
                 .scaledToFit()
                 .frame(width: 124, height: 124)
         }
-        .padding(.top, 56)
         .allowsHitTesting(false)
     }
 
     private var formCard: some View {
-        VStack(spacing: 14) {
+        let canSubmit = !busy && !email.isEmpty && password.count >= 6
+        let cardShape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        let fieldShape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+
+        return VStack(spacing: 12) {
             authField(
                 TextField(model.language.t("auth.email"), text: $email)
                     .textContentType(.username)
@@ -77,20 +83,22 @@ struct AuthView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .focused($focusedField, equals: .email),
-                focused: focusedField == .email
+                focused: focusedField == .email,
+                shape: fieldShape
             )
 
             authField(
                 SecureField(model.language.t("auth.password"), text: $password)
                     .textContentType(isRegister ? .newPassword : .password)
                     .focused($focusedField, equals: .password),
-                focused: focusedField == .password
+                focused: focusedField == .password,
+                shape: fieldShape
             )
 
             if let err = model.auth.errorMessage {
                 Text(err)
                     .font(.footnote)
-                    .foregroundStyle(AppTheme.danger)
+                    .foregroundStyle(AppTheme.danger.opacity(0.95))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
@@ -98,27 +106,32 @@ struct AuthView: View {
                 focusedField = nil
                 Task { await submit() }
             } label: {
-                HStack {
-                    if busy { ProgressView().tint(AppTheme.ink) }
+                HStack(spacing: 8) {
+                    if busy {
+                        ProgressView().tint(Color.white.opacity(0.85))
+                    }
                     Text(model.language.t(isRegister ? "auth.register" : "auth.login"))
-                        .fontWeight(.bold)
+                        .font(.subheadline.weight(.semibold))
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 15)
+                .padding(.vertical, 14)
+                .foregroundStyle(canSubmit ? Color.white.opacity(0.95) : Color.white.opacity(0.40))
                 .background(
-                    LinearGradient(
-                        colors: [AppTheme.cyanGlow, AppTheme.cyan, AppTheme.violet.opacity(0.85)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
+                    fieldShape.fill(
+                        canSubmit
+                            ? Color(red: 0.14, green: 0.15, blue: 0.18)
+                            : Color(red: 0.10, green: 0.10, blue: 0.12)
                     )
-                    .opacity(busy ? 0.55 : 1)
                 )
-                .foregroundStyle(AppTheme.ink)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .shadow(color: AppTheme.cyan.opacity(0.55), radius: 16, y: 4)
-                .shadow(color: AppTheme.violet.opacity(0.35), radius: 22, y: 8)
+                .overlay(
+                    fieldShape.strokeBorder(
+                        canSubmit ? Color.white.opacity(0.16) : Color.white.opacity(0.08),
+                        lineWidth: 1
+                    )
+                )
             }
-            .disabled(busy || email.isEmpty || password.count < 6)
+            .disabled(!canSubmit)
+            .padding(.top, 4)
 
             Button {
                 isRegister.toggle()
@@ -126,57 +139,47 @@ struct AuthView: View {
             } label: {
                 Text(model.language.t(isRegister ? "auth.switch.login" : "auth.switch.register"))
                     .font(.subheadline)
-                    .foregroundStyle(AppTheme.cyan.opacity(0.9))
+                    .foregroundStyle(Color.white.opacity(0.48))
             }
             .padding(.top, 2)
         }
-        .padding(22)
+        .padding(20)
         .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(AppTheme.surface.opacity(0.88))
-                .background(
-                    .ultraThinMaterial.opacity(0.35),
-                    in: RoundedRectangle(cornerRadius: 24, style: .continuous)
+            cardShape.fill(
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.08, green: 0.08, blue: 0.10),
+                        Color(red: 0.04, green: 0.04, blue: 0.05),
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
                 )
+            )
         )
-        .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(
-                    LinearGradient(
-                        colors: [
-                            AppTheme.cyan.opacity(0.75),
-                            AppTheme.violet.opacity(0.45),
-                            AppTheme.magenta.opacity(0.35),
-                            AppTheme.cyan.opacity(0.2),
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1.3
-                )
-        )
-        .shadow(color: AppTheme.cyan.opacity(0.15), radius: 28, y: 12)
+        .overlay(cardShape.strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
+        .shadow(color: .black.opacity(0.55), radius: 20, y: 10)
     }
 
-    private func authField<Content: View>(_ content: Content, focused: Bool) -> some View {
+    private func authField<Content: View>(
+        _ content: Content,
+        focused: Bool,
+        shape: RoundedRectangle
+    ) -> some View {
         content
-            .foregroundStyle(AppTheme.textPrimary)
+            .foregroundStyle(Color.white.opacity(0.92))
+            .tint(Color.white.opacity(0.70))
             .padding(14)
-            .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
-            .background(AppTheme.surfaceDeep)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .background(Color.black.opacity(0.55))
+            .clipShape(shape)
             .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(
-                        focused
-                            ? AppTheme.cyan.opacity(0.95)
-                            : AppTheme.cyan.opacity(0.22),
-                        lineWidth: focused ? 1.4 : 1
-                    )
+                shape.strokeBorder(
+                    focused ? Color.white.opacity(0.28) : Color.white.opacity(0.10),
+                    lineWidth: 1
+                )
             )
-            .shadow(color: focused ? AppTheme.cyan.opacity(0.35) : .clear, radius: 8)
             .contentShape(Rectangle())
-            .animation(.easeOut(duration: 0.18), value: focused)
+            .animation(.easeOut(duration: 0.15), value: focused)
     }
 
     @MainActor

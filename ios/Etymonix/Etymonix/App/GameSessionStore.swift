@@ -27,6 +27,8 @@ final class GameSessionStore {
     var currentCard: ActiveCard?
     var showFinale = false
     var lastVerdict: String?
+    /// True when the latest miss came from countdown expiry (for dock tip copy).
+    var lastVerdictTimedOut = false
     var serverRoundId: String?
     var unitId: Int?
     var library: VocabLibrary = .weixiaolv
@@ -56,6 +58,7 @@ final class GameSessionStore {
         currentCard = nil
         showFinale = false
         lastVerdict = nil
+        lastVerdictTimedOut = false
     }
 
     func stopSession() {
@@ -70,6 +73,7 @@ final class GameSessionStore {
         currentCard = nil
         showFinale = false
         lastVerdict = nil
+        lastVerdictTimedOut = false
     }
 
     func beginRound(card: ActiveCard, round: Int) {
@@ -78,17 +82,20 @@ final class GameSessionStore {
         judgedThisRound = false
         isJudging = false
         lastVerdict = nil
+        lastVerdictTimedOut = false
     }
 
     func setJudging(_ judging: Bool) {
         isJudging = judging
     }
 
-    func recordVerdict(_ verdict: String) {
+    func recordVerdict(_ verdict: String, timedOut: Bool = false) {
         if verdict == "正确" {
             correct += 1
+            lastVerdictTimedOut = false
         } else {
             wrong += 1
+            lastVerdictTimedOut = timedOut
         }
         judgedThisRound = true
         lastVerdict = verdict
@@ -112,5 +119,6 @@ final class GameSessionStore {
         judgedThisRound = false
         currentCard = nil
         lastVerdict = nil
+        lastVerdictTimedOut = false
     }
 }

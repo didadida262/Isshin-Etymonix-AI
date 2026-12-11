@@ -10,7 +10,9 @@ struct BrandHeader: View {
             Image("BrandLogo")
                 .resizable()
                 .scaledToFit()
+                .padding(logoSize * 0.06)
                 .frame(width: logoSize, height: logoSize)
+                .background(Color.black)
                 .clipShape(RoundedRectangle(cornerRadius: logoSize * 0.22, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: logoSize * 0.22, style: .continuous)

@@ -17,7 +17,7 @@ struct NeonCard<Content: View>: View {
         content()
             .padding(.horizontal, 12)
             .padding(.vertical, 16)
-            .frame(maxWidth: .infinity, minHeight: minHeight)
+            .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .center)
             .background { cardFill }
             .clipShape(shape)
             .overlay(shape.strokeBorder(borderColor, lineWidth: 1))

@@ -3,10 +3,6 @@ import SwiftUI
 struct MainShellView: View {
     @Environment(AppModel.self) private var model
 
-    private var showJudgeFab: Bool {
-        !model.chatExpanded && !model.game.active
-    }
-
     var body: some View {
         @Bindable var model = model
         ZStack {
@@ -48,17 +44,6 @@ struct MainShellView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        // FAB: button-sized only
-        .overlay(alignment: .bottomTrailing) {
-            if showJudgeFab {
-                DraggableJudgeFab {
-                    model.chatExpanded = true
-                }
-                .accessibilityLabel(model.language.t("chat.title"))
-                .transition(.scale.combined(with: .opacity))
-            }
-        }
-        .animation(.spring(response: 0.32, dampingFraction: 0.86), value: showJudgeFab)
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: model.game.active)
     }
 }

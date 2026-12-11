@@ -34,6 +34,9 @@ struct BombardView: View {
     @State private var previewFlipped: Set<String> = []
     @State private var toastPayload: AppToastPayload?
 
+    /// Compact mode/reveal controls — keep smaller than ChromeMenu (30).
+    private let headerToolSize: CGFloat = 24
+
     private var game: GameSessionStore { model.game }
 
     /// Study API unit_id — must match PC (`1000 + unitNo` for IELTS).
@@ -76,24 +79,11 @@ struct BombardView: View {
         .task { await loadUnit() }
         .onChange(of: game.lastVerdict) { _, verdict in
             guard let verdict, game.active else { return }
+            // Inline tip lives on the dock input bar (ChatOverlay) — keep keyboard up.
             let ok = verdict == "正确"
-            let timedOut = !ok && secondsLeft <= 0
-            let word = game.currentCard?.word ?? ""
-            let title: String = {
-                if ok { return model.language.t("bombard.tip.correct") }
-                if timedOut { return model.language.t("bombard.tip.timeout") }
-                return model.language.t("bombard.tip.wrong")
-            }()
-            let message = word.isEmpty ? title : "\(title) · \(word)"
-            ToastPresenter.show(
-                message,
-                style: ok ? .success : .danger,
-                into: $toastPayload,
-                seconds: 1.15
-            )
             UIImpactFeedbackGenerator(style: ok ? .medium : .rigid).impactOccurred()
             Task { @MainActor in
-                try? await Task.sleep(nanoseconds: 900_000_000)
+                try? await Task.sleep(nanoseconds: 850_000_000)
                 guard game.active, game.judgedThisRound else { return }
                 advanceOrFinish()
             }
@@ -123,23 +113,39 @@ struct BombardView: View {
                     .frame(width: 28, height: 32)
             }
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(payload?.title ?? "Unit \(unitNo)")
                     .font(.headline)
                     .foregroundStyle(AppTheme.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                 if game.active {
-                    Text("\(game.correct) ✓  \(game.wrong) ✗  ·  \(game.round)/\(game.maxRounds)")
-                        .font(.caption)
-                        .foregroundStyle(AppTheme.textSecondary)
-                        .lineLimit(1)
+                    HStack(spacing: 6) {
+                        scoreTag(
+                            text: "\(game.correct) ✓",
+                            fg: AppTheme.success,
+                            bg: AppTheme.success.opacity(0.16)
+                        )
+                        scoreTag(
+                            text: "\(game.wrong) ✗",
+                            fg: AppTheme.danger,
+                            bg: AppTheme.danger.opacity(0.16)
+                        )
+                        scoreTag(
+                            text: "\(game.round)/\(game.maxRounds)",
+                            fg: AppTheme.cyan,
+                            bg: AppTheme.cyan.opacity(0.14)
+                        )
+                    }
                 }
             }
 
             if !game.active {
-                modeToggleButton
-                revealAllButton
+                HStack(spacing: 4) {
+                    modeToggleButton
+                    revealAllButton
+                }
+                .fixedSize()
             }
 
             Spacer(minLength: 8)
@@ -154,7 +160,19 @@ struct BombardView: View {
         }
     }
 
-    /// Mode icon only (30×30, match ChromeMenu) — toast announces switch.
+    private func scoreTag(text: String, fg: Color, bg: Color) -> some View {
+        Text(text)
+            .font(.system(size: 11, weight: .semibold, design: .rounded))
+            .foregroundStyle(fg)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(Capsule(style: .continuous).fill(bg))
+            .overlay(
+                Capsule(style: .continuous)
+                    .strokeBorder(fg.opacity(0.35), lineWidth: 1)
+            )
+    }
+
     private var modeToggleButton: some View {
         let isFull = practiceMode == .full
         return Button {
@@ -172,19 +190,16 @@ struct BombardView: View {
             )
         } label: {
             Image(systemName: isFull ? "list.number" : "bolt.fill")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(isFull ? Color(red: 0.88, green: 0.82, blue: 1.0) : Color(red: 0.70, green: 0.94, blue: 1.0))
-                .frame(width: 30, height: 30)
-                .background(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(isFull ? AppTheme.violet.opacity(0.22) : AppTheme.cyan.opacity(0.16))
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(
+                    isFull
+                        ? Color(red: 0.88, green: 0.82, blue: 1.0)
+                        : Color(red: 0.70, green: 0.94, blue: 1.0)
                 )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .strokeBorder(
-                            isFull ? AppTheme.violet.opacity(0.45) : AppTheme.cyan.opacity(0.35),
-                            lineWidth: 1
-                        )
+                .frame(width: headerToolSize, height: headerToolSize)
+                .background(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(isFull ? AppTheme.violet.opacity(0.14) : AppTheme.cyan.opacity(0.12))
                 )
         }
         .buttonStyle(.plain)
@@ -193,7 +208,6 @@ struct BombardView: View {
         .accessibilityLabel(isFull ? model.language.t("bombard.full") : model.language.t("bombard.sprint"))
     }
 
-    /// Eye / eye-slash — same 30×30 chrome as right-side icons.
     private var revealAllButton: some View {
         let allOpen = !deck.isEmpty && previewFlipped.count == deck.count
         return Button {
@@ -206,18 +220,19 @@ struct BombardView: View {
             }
         } label: {
             Image(systemName: allOpen ? "eye.slash.fill" : "eye.fill")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(allOpen ? Color(red: 1.0, green: 0.78, blue: 0.35) : AppTheme.textSecondary)
-                .frame(width: 30, height: 30)
-                .background(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(allOpen ? Color(red: 0.45, green: 0.28, blue: 0.05).opacity(0.45) : Color.white.opacity(0.05))
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(
+                    allOpen
+                        ? Color(red: 1.0, green: 0.78, blue: 0.35)
+                        : AppTheme.textSecondary
                 )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .strokeBorder(
-                            allOpen ? Color(red: 0.96, green: 0.62, blue: 0.15).opacity(0.45) : Color.white.opacity(0.10),
-                            lineWidth: 1
+                .frame(width: headerToolSize, height: headerToolSize)
+                .background(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(
+                            allOpen
+                                ? Color(red: 0.45, green: 0.28, blue: 0.05).opacity(0.35)
+                                : Color.clear
                         )
                 )
         }
@@ -615,7 +630,7 @@ struct BombardView: View {
         }
 
         // Tip + advance are handled by onChange(of: lastVerdict).
-        game.recordVerdict("错误")
+        game.recordVerdict("错误", timedOut: true)
     }
 
     @MainActor
@@ -630,6 +645,13 @@ struct BombardView: View {
     @MainActor
     private func finishSession() {
         timerTask?.cancel()
+        // Drop sticky keyboard before dock tears down.
+        UIApplication.shared.sendAction(
+            #selector(UIResponder.resignFirstResponder),
+            to: nil,
+            from: nil,
+            for: nil
+        )
         let snapshot = game.completeSession()
         model.chatExpanded = false
         if let rid = snapshot.serverRoundId {
@@ -899,44 +921,154 @@ struct FinaleView: View {
     let onAgain: () -> Void
     let onDone: () -> Void
 
+    @State private var appeared = false
+
     private var grade: ScoreGrade {
         ScoreGrade.calc(correct: correct, total: correct + wrong)
     }
 
+    private var cardShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: 24, style: .continuous)
+    }
+
     var body: some View {
         ZStack {
-            Color.black.opacity(0.72).ignoresSafeArea()
-            VStack(spacing: 16) {
+            Color.black.opacity(0.78)
+                .ignoresSafeArea()
+
+            VStack(spacing: 18) {
                 Text(grade.label)
-                    .font(.largeTitle.bold())
+                    .font(.system(size: 34, weight: .bold, design: .rounded))
                     .foregroundStyle(grade.color)
+                    .shadow(color: grade.glow.opacity(0.55), radius: 14)
+
                 Text("\(grade.score)%")
-                    .font(.system(size: 48, weight: .bold, design: .rounded))
-                    .foregroundStyle(AppTheme.textPrimary)
+                    .font(.system(size: 56, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .shadow(color: grade.glow.opacity(0.40), radius: 18)
+
                 Text(grade.subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(AppTheme.textSecondary)
+                    .foregroundStyle(Color.white.opacity(0.72))
                     .multilineTextAlignment(.center)
-                Text("\(correct) ✓ · \(wrong) ✗")
-                    .foregroundStyle(AppTheme.textSecondary)
+                    .padding(.horizontal, 8)
 
-                HStack(spacing: 12) {
-                    Button(model.language.t("bombard.again"), action: onAgain)
-                        .buttonStyle(.borderedProminent)
-                        .tint(AppTheme.cyan)
-                    Button(model.language.t("bombard.done"), action: onDone)
-                        .buttonStyle(.bordered)
+                HStack(spacing: 10) {
+                    finaleTag(
+                        text: "\(correct) ✓",
+                        fg: AppTheme.success,
+                        bg: AppTheme.success.opacity(0.18)
+                    )
+                    finaleTag(
+                        text: "\(wrong) ✗",
+                        fg: AppTheme.danger,
+                        bg: AppTheme.danger.opacity(0.18)
+                    )
                 }
-                .padding(.top, 8)
+                .padding(.top, 4)
+
+                VStack(spacing: 10) {
+                    Button(action: onAgain) {
+                        Text(model.language.t("bombard.again"))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 48)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(
+                                        LinearGradient(
+                                            colors: [
+                                                grade.color.opacity(0.95),
+                                                grade.color.opacity(0.65),
+                                            ],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                    )
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                            )
+                            .shadow(color: grade.glow.opacity(0.45), radius: 14, y: 4)
+                    }
+                    .buttonStyle(.plain)
+
+                    Button(action: onDone) {
+                        Text(model.language.t("bombard.done"))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.white.opacity(0.88))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 46)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(Color.white.opacity(0.08))
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .strokeBorder(Color.white.opacity(0.16), lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.top, 10)
             }
-            .padding(28)
-            .background(AppTheme.bg)
+            .padding(.horizontal, 26)
+            .padding(.vertical, 30)
+            .frame(maxWidth: 360)
+            .background {
+                cardShape.fill(
+                    LinearGradient(
+                        colors: grade.cardColors,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            }
             .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(grade.color.opacity(0.5), lineWidth: 1)
+                cardShape.strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            grade.color.opacity(0.85),
+                            grade.color.opacity(0.25),
+                            Color.white.opacity(0.18),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1.4
+                )
             )
-            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .shadow(color: grade.glow.opacity(0.55), radius: 28, y: 10)
+            .shadow(color: .black.opacity(0.55), radius: 24, y: 12)
             .padding(24)
+            .scaleEffect(appeared ? 1 : 0.88)
+            .opacity(appeared ? 1 : 0)
         }
+        .onAppear {
+            UIApplication.shared.sendAction(
+                #selector(UIResponder.resignFirstResponder),
+                to: nil,
+                from: nil,
+                for: nil
+            )
+            withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
+                appeared = true
+            }
+        }
+    }
+
+    private func finaleTag(text: String, fg: Color, bg: Color) -> some View {
+        Text(text)
+            .font(.system(size: 14, weight: .semibold, design: .rounded))
+            .foregroundStyle(fg)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 7)
+            .background(Capsule(style: .continuous).fill(bg))
+            .overlay(
+                Capsule(style: .continuous)
+                    .strokeBorder(fg.opacity(0.40), lineWidth: 1)
+            )
     }
 }
