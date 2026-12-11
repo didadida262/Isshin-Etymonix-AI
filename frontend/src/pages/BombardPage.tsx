@@ -44,6 +44,7 @@ import {
   abandonStudyRound,
   createStudyRound,
   endStudyRound,
+  recordAnswer,
 } from '../lib/studyApi';
 
 /* ── 卡牌：竖版 2:3，卡背参考图二 ── */
@@ -208,6 +209,11 @@ const BOMBARD_UI = {
     modeFullTitle: '全量练习：按顺序练完本单元全部词',
     modeFullCount: (n: number) => `全量 · ${n}`,
     modeSwitchHint: '练习中不可切换模式',
+    tipCorrect: '回答正确',
+    tipWrong: '回答错误',
+    tipTimeout: '超时未答',
+    timeoutExplanation: '（超时未作答）',
+    timeoutFeedback: '倒计时结束，未提交释义，记为错误。',
   },
   en: {
     titleSuffix: 'Root Kill',
@@ -234,6 +240,11 @@ const BOMBARD_UI = {
     modeFullTitle: 'Full: practice every word in order',
     modeFullCount: (n: number) => `Full · ${n}`,
     modeSwitchHint: 'Cannot switch mode while running',
+    tipCorrect: 'Correct',
+    tipWrong: 'Incorrect',
+    tipTimeout: 'Timed out',
+    timeoutExplanation: '(timed out — no answer)',
+    timeoutFeedback: 'Time ran out with no answer — marked wrong.',
   },
 } as const;
 
@@ -270,6 +281,9 @@ export function BombardPage({
   const practiceModeRef = useRef<PracticeMode>('sprint');
   const gameRef = useRef(game);
   gameRef.current = game;
+  const runningRef = useRef(false);
+  /** Filled after handleTimeoutMiss is defined — used by round timers. */
+  const timeoutMissRef = useRef<() => void>(() => {});
 
   // 动态加载单元数据（标题来自 /api/units）
   const [unitData, setUnitData] = useState<RootGroup[]>([]);
@@ -376,6 +390,10 @@ export function BombardPage({
   const [starting, setStarting] = useState(false);
   const [current, setCurrent] = useState<FlatCard | null>(null);
   const [countdown, setCountdown] = useState(0);
+  const [verdictTip, setVerdictTip] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const sectionRefs = useRef<Record<number, HTMLDivElement | null>>({});
@@ -609,7 +627,7 @@ export function BombardPage({
 
         clearTimeout(timeoutRef.current);
         timeoutRef.current = setTimeout(() => {
-          nextRound(card);
+          timeoutMissRef.current();
         }, REVEAL_SECONDS * 1000);
       } catch (err) {
         console.error('Failed to pick card:', err);
@@ -762,17 +780,57 @@ export function BombardPage({
     currentRef.current = current;
   }, [current]);
 
+  runningRef.current = running;
+
   const advanceAfterVerdict = useCallback(() => {
-    if (!running) return;
+    if (!runningRef.current) return;
     clearTimers();
     setCountdown(0);
     void nextRound(currentRef.current);
-  }, [running, clearTimers, nextRound]);
+  }, [clearTimers, nextRound]);
 
   useEffect(() => {
     game.registerAdvanceRound(advanceAfterVerdict);
     return () => game.unregisterAdvanceRound();
   }, [game, advanceAfterVerdict]);
+
+  /** Countdown hit 0 with no answer → mark wrong, tip, then auto-advance. */
+  const handleTimeoutMiss = useCallback(async () => {
+    const g = gameRef.current;
+    if (!runningRef.current || !g.canJudge || !g.currentCard) return;
+
+    clearTimers();
+    setCountdown(0);
+
+    const card = g.currentCard;
+    const tipText = `${ui.tipTimeout} · ${card.word}`;
+    setVerdictTip({ ok: false, text: tipText });
+    window.setTimeout(() => setVerdictTip(null), 1300);
+
+    const token = await getAccessToken();
+    if (token && g.serverRoundId && g.unitId != null) {
+      void recordAnswer(token, {
+        roundId: g.serverRoundId,
+        unitId: g.unitId,
+        roundNo: g.round || 1,
+        word: card.word,
+        definition: card.definition,
+        root: card.root || (card.mode === 'words' ? '—' : ''),
+        rootMeaning: card.rootMeaning,
+        userExplanation: ui.timeoutExplanation,
+        verdict: '错误',
+        feedback: ui.timeoutFeedback,
+      });
+    }
+
+    await new Promise<void>((r) => setTimeout(r, 650));
+    if (!gameRef.current.canJudge) return;
+    gameRef.current.recordVerdict('错误');
+  }, [clearTimers, getAccessToken, ui]);
+
+  timeoutMissRef.current = () => {
+    void handleTimeoutMiss();
+  };
 
   /** 阅卷中暂停倒计时；阅卷失败且仍可提交时恢复剩余时间 */
   useEffect(() => {
@@ -801,7 +859,7 @@ export function BombardPage({
           }
         }, 1000);
         timeoutRef.current = setTimeout(() => {
-          void nextRound(currentRef.current);
+          timeoutMissRef.current();
         }, remaining * 1000);
       }
     }
@@ -874,6 +932,31 @@ export function BombardPage({
         onRestart={handleFinaleRestart}
         onExitToUnits={handleFinaleExitToUnits}
       />
+
+      <AnimatePresence>
+        {verdictTip && (
+          <motion.div
+            key={verdictTip.text}
+            className="pointer-events-none fixed left-1/2 top-20 z-[80] -translate-x-1/2"
+            initial={{ opacity: 0, y: -10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div
+              className={cn(
+                'flex items-center gap-2 rounded-xl border px-5 py-3 text-base font-semibold shadow-lg backdrop-blur-md',
+                verdictTip.ok
+                  ? 'border-emerald-400/55 bg-emerald-950/90 text-emerald-300 shadow-emerald-500/25'
+                  : 'border-rose-400/55 bg-rose-950/90 text-rose-300 shadow-rose-500/25'
+              )}
+            >
+              <span aria-hidden>{verdictTip.ok ? '✅' : '❌'}</span>
+              <span>{verdictTip.text}</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <header
         className={cn(

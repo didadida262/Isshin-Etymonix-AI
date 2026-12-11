@@ -10,26 +10,30 @@ struct DraggableJudgeFab: View {
 
     private let fabSize: CGFloat = 52
     private let edgePad: CGFloat = 16
-    private let dragThreshold: CGFloat = 8
+    private let dragThreshold: CGFloat = 6
 
     @AppStorage("judge-fab-offset-x") private var savedOffsetX: Double = 0
     @AppStorage("judge-fab-offset-y") private var savedOffsetY: Double = 0
 
+    /// Settled offset from bottom-trailing rest position.
     @State private var offset: CGSize = .zero
-    @State private var dragTranslation: CGSize = .zero
+    /// Offset captured at gesture begin — translation is applied relative to this.
+    @State private var dragOrigin: CGSize?
     @State private var isDragging = false
     @State private var didLoad = false
 
     var body: some View {
         JudgeFabButton(connected: connected)
-            .offset(
-                x: offset.width + dragTranslation.width,
-                y: offset.height + dragTranslation.height
+            .scaleEffect(isDragging ? 1.06 : 1)
+            .shadow(
+                color: Color(red: 0.39, green: 0.40, blue: 0.95).opacity(isDragging ? 0.55 : 0.40),
+                radius: isDragging ? 14 : 10
             )
+            .offset(x: offset.width, y: offset.height)
             .padding(.trailing, edgePad)
             .padding(.bottom, edgePad)
-            // minimumDistance 0 so pure taps always reach onEnded (tap → open Judge).
             .gesture(dragGesture)
+            .animation(.interactiveSpring(response: 0.22, dampingFraction: 0.86), value: isDragging)
             .onAppear {
                 if !didLoad {
                     offset = clamp(CGSize(width: savedOffsetX, height: savedOffsetY))
@@ -43,16 +47,34 @@ struct DraggableJudgeFab: View {
     private var dragGesture: some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .global)
             .onChanged { value in
+                if dragOrigin == nil {
+                    dragOrigin = offset
+                }
                 let distance = hypot(value.translation.width, value.translation.height)
-                if distance >= dragThreshold {
+                guard distance >= dragThreshold || isDragging else { return }
+
+                if !isDragging {
                     isDragging = true
-                    dragTranslation = value.translation
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                }
+
+                let origin = dragOrigin ?? offset
+                let proposed = CGSize(
+                    width: origin.width + value.translation.width,
+                    height: origin.height + value.translation.height
+                )
+                // Follow finger 1:1 with no implicit animation.
+                var transaction = Transaction()
+                transaction.disablesAnimations = true
+                withTransaction(transaction) {
+                    offset = clamp(proposed)
                 }
             }
             .onEnded { value in
                 let distance = hypot(value.translation.width, value.translation.height)
                 let wasDragging = isDragging || distance >= dragThreshold
-                dragTranslation = .zero
+                let origin = dragOrigin ?? offset
+                dragOrigin = nil
                 isDragging = false
 
                 if !wasDragging {
@@ -62,11 +84,11 @@ struct DraggableJudgeFab: View {
 
                 let next = clamp(
                     CGSize(
-                        width: offset.width + value.translation.width,
-                        height: offset.height + value.translation.height
+                        width: origin.width + value.translation.width,
+                        height: origin.height + value.translation.height
                     )
                 )
-                withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
+                withAnimation(.interactiveSpring(response: 0.28, dampingFraction: 0.84)) {
                     offset = next
                 }
                 savedOffsetX = next.width
@@ -84,7 +106,7 @@ struct DraggableJudgeFab: View {
 
         let minX = edgePad + fabSize / 2
         let maxX = size.width - edgePad - fabSize / 2
-        let minY = edgePad + fabSize / 2 + 48 // keep below status/nav roughly
+        let minY = edgePad + fabSize / 2 + 48
         let maxY = size.height - edgePad - fabSize / 2
 
         let targetX = restX + proposed.width

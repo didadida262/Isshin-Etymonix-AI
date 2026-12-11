@@ -21,7 +21,7 @@ targets:
     info:
       path: Etymonix/Info.plist
       properties:
-        CFBundleDisplayName: Isshin
+        CFBundleDisplayName: Etymonix
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

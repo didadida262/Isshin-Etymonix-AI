@@ -39,10 +39,12 @@ struct MainShellView: View {
                 StudyLogSheet()
             }
         }
-        // Docked judge: intrinsic height at bottom — does not block unit/card taps above
+        // Docked judge: hug intrinsic height so empty overlay space doesn't steal taps.
         .overlay(alignment: .bottom) {
             if model.game.active {
                 ChatOverlay()
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }

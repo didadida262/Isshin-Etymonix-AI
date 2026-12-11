@@ -32,7 +32,7 @@ struct BombardView: View {
     @State private var flipped = false
     @State private var showDefinition = false
     @State private var previewFlipped: Set<String> = []
-    @State private var toastMessage: String?
+    @State private var toastPayload: AppToastPayload?
 
     private var game: GameSessionStore { model.game }
 
@@ -72,12 +72,29 @@ struct BombardView: View {
             }
         }
         .navigationBarHidden(true)
-        .appToast($toastMessage)
+        .appToast($toastPayload)
         .task { await loadUnit() }
         .onChange(of: game.lastVerdict) { _, verdict in
-            guard verdict != nil, game.active else { return }
+            guard let verdict, game.active else { return }
+            let ok = verdict == "正确"
+            let timedOut = !ok && secondsLeft <= 0
+            let word = game.currentCard?.word ?? ""
+            let title: String = {
+                if ok { return model.language.t("bombard.tip.correct") }
+                if timedOut { return model.language.t("bombard.tip.timeout") }
+                return model.language.t("bombard.tip.wrong")
+            }()
+            let message = word.isEmpty ? title : "\(title) · \(word)"
+            ToastPresenter.show(
+                message,
+                style: ok ? .success : .danger,
+                into: $toastPayload,
+                seconds: 1.15
+            )
+            UIImpactFeedbackGenerator(style: ok ? .medium : .rigid).impactOccurred()
             Task { @MainActor in
                 try? await Task.sleep(nanoseconds: 900_000_000)
+                guard game.active, game.judgedThisRound else { return }
                 advanceOrFinish()
             }
         }
@@ -147,7 +164,12 @@ struct BombardView: View {
                 UserDefaults.standard.set(next.rawValue, forKey: "etymonix-practice-mode")
             }
             let key = next == .full ? "bombard.mode.full" : "bombard.mode.sprint"
-            ToastPresenter.show(model.language.t(key), into: $toastMessage)
+            ToastPresenter.show(
+                model.language.t(key),
+                style: .neutral,
+                into: $toastPayload,
+                seconds: 1.6
+            )
         } label: {
             Image(systemName: isFull ? "list.number" : "bolt.fill")
                 .font(.system(size: 13, weight: .semibold))
@@ -207,24 +229,40 @@ struct BombardView: View {
 
     private var mainContent: some View {
         ZStack(alignment: .bottom) {
-            // Middle: card area (scrolls independently)
-            ScrollView {
-                VStack(spacing: 16) {
-                    if !game.active {
-                        previewCardGrid
-                    } else {
-                        // Active: timer + card only. Answers go through docked Judge panel.
+            if !game.active {
+                ScrollView {
+                    previewCardGrid
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                        .padding(.bottom, 160)
+                }
+            } else {
+                // Center card in the visible band between timer and docked input
+                // (dock is a MainShell overlay — reserve its height so layout isn't optically low).
+                GeometryReader { geo in
+                    let dockReserve: CGFloat = 78
+                    let timerReserve: CGFloat = 60
+                    let band = max(geo.size.height - dockReserve - timerReserve, 120)
+                    VStack(spacing: 0) {
                         timerBar
+                            .padding(.horizontal, 16)
+                            .padding(.top, 8)
+                            .frame(height: timerReserve, alignment: .top)
+
+                        Spacer(minLength: 0)
+
                         cardFace
+                            .padding(.horizontal, 20)
+                            .frame(maxWidth: .infinity)
+                            .frame(maxHeight: min(280, band * 0.78))
+
                         Spacer(minLength: 0)
                     }
+                    .padding(.bottom, dockReserve)
+                    .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, game.active ? 200 : 160)
             }
 
-            // Fixed bottom dock — out of document flow
             if !game.active {
                 bottomDock
             }
@@ -428,14 +466,13 @@ struct BombardView: View {
             if let card = game.currentCard {
                 WordFlipCard(
                     word: card.word,
-                    definition: showDefinition ? card.definition : "···",
+                    definition: showDefinition ? card.definition : "",
                     root: card.root,
                     rootMeaning: showDefinition ? card.rootMeaning : "",
                     flipped: flipped,
                     compact: false
                 )
-                .frame(maxWidth: .infinity)
-                .frame(height: 220)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
     }
@@ -532,20 +569,53 @@ struct BombardView: View {
     private func startTimer() {
         timerTask?.cancel()
         secondsLeft = AppConfig.revealSeconds
+        let roundAtStart = game.round
         timerTask = Task { @MainActor in
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 if Task.isCancelled { break }
                 if game.isJudging { continue }
                 if !game.active || game.judgedThisRound { break }
+                if game.round != roundAtStart { break }
                 if secondsLeft <= 1 {
                     secondsLeft = 0
                     showDefinition = true
+                    await handleTimeoutMiss(forRound: roundAtStart)
                     break
                 }
                 secondsLeft -= 1
             }
         }
+    }
+
+    /// Countdown hit 0 with no answer → mark wrong, tip, then auto-advance via lastVerdict.
+    @MainActor
+    private func handleTimeoutMiss(forRound round: Int) async {
+        guard game.active, game.round == round, !game.judgedThisRound, !game.isJudging else { return }
+        guard let card = game.currentCard else { return }
+
+        let explanation = model.language.t("bombard.timeout.explanation")
+        let feedback = model.language.t("bombard.timeout.feedback")
+
+        if let rid = game.serverRoundId, let unitId = game.unitId,
+           let token = try? await model.auth.getAccessToken() {
+            _ = await StudyAPI.recordAnswer(
+                accessToken: token,
+                roundId: rid,
+                unitId: unitId,
+                roundNo: game.round,
+                word: card.word,
+                definition: card.definition,
+                root: card.root,
+                rootMeaning: card.rootMeaning,
+                userExplanation: explanation,
+                verdict: "错误",
+                feedback: feedback
+            )
+        }
+
+        // Tip + advance are handled by onChange(of: lastVerdict).
+        game.recordVerdict("错误")
     }
 
     @MainActor
@@ -561,6 +631,7 @@ struct BombardView: View {
     private func finishSession() {
         timerTask?.cancel()
         let snapshot = game.completeSession()
+        model.chatExpanded = false
         if let rid = snapshot.serverRoundId {
             Task {
                 if let token = try? await model.auth.getAccessToken() {
@@ -587,6 +658,7 @@ struct BombardView: View {
                 }
             }
             game.stopSession()
+            model.chatExpanded = false
         }
     }
 
@@ -700,9 +772,11 @@ struct WordFlipCard: View {
                     .lineLimit(compact ? 3 : 4)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Rectangle()
-                    .fill(AppTheme.cyan.opacity(0.20))
-                    .frame(height: 1)
+                if !definition.isEmpty || !rootMeaning.isEmpty {
+                    Rectangle()
+                        .fill(AppTheme.cyan.opacity(0.20))
+                        .frame(height: 1)
+                }
 
                 if !definition.isEmpty {
                     Text(definition)
