@@ -2,22 +2,23 @@ import SwiftUI
 import UIKit
 
 /// UIKit field for bombard dock.
-/// Keeps first-responder across rounds and avoids SwiftUI re-render on every keystroke
-/// by holding text in UIKit; only reports emptiness + submit.
+/// Text stays in UIKit (no per-keystroke SwiftUI churn). Sticky focus is opt-in via
+/// `keepKeyboard` and is recovered only from `updateUIView` — never from
+/// `textFieldDidEndEditing` (that path was re-claiming focus after session end
+/// and leaving the keyboard up on the units list).
 struct DockJudgeTextField: UIViewRepresentable {
     var placeholder: String
-    /// When false, typing is ignored but keyboard stays up if `keepKeyboard` is true.
     var acceptsInput: Bool
-    /// While true, never resign — only become if needed.
+    /// While true, `updateUIView` may re-focus. Must be set false *before* teardown.
     var keepKeyboard: Bool
-    /// Bump to clear the field (round change / session end) without Binding thrash.
     var clearToken: Int
-    /// Bump to pull current text and submit (send button).
     var submitToken: Int
-    /// Bump to (re)request keyboard focus — e.g. dock appear / session start.
     var focusToken: Int
+    /// Invalidates in-flight focus retries when the session ends.
+    var stickyGeneration: Int
     var onEmptyChanged: (Bool) -> Void
     var onSubmit: (String) -> Void
+    var onFocused: (() -> Void)?
 
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -49,11 +50,12 @@ struct DockJudgeTextField: UIViewRepresentable {
     }
 
     func updateUIView(_ field: UITextField, context: Context) {
-        context.coordinator.parent = self
-        context.coordinator.field = field
+        let coordinator = context.coordinator
+        coordinator.parent = self
+        coordinator.field = field
 
-        if context.coordinator.lastPlaceholder != placeholder {
-            context.coordinator.lastPlaceholder = placeholder
+        if coordinator.lastPlaceholder != placeholder {
+            coordinator.lastPlaceholder = placeholder
             field.attributedPlaceholder = NSAttributedString(
                 string: placeholder,
                 attributes: [
@@ -63,43 +65,54 @@ struct DockJudgeTextField: UIViewRepresentable {
             )
         }
 
-        if context.coordinator.lastClearToken != clearToken {
-            context.coordinator.lastClearToken = clearToken
+        if coordinator.lastClearToken != clearToken {
+            coordinator.lastClearToken = clearToken
             if field.text?.isEmpty == false {
                 field.text = ""
             }
-            context.coordinator.publishEmpty(true)
+            coordinator.publishEmpty(true)
         }
 
-        if context.coordinator.lastSubmitToken != submitToken {
-            context.coordinator.lastSubmitToken = submitToken
-            context.coordinator.submit(from: field)
+        if coordinator.lastSubmitToken != submitToken {
+            coordinator.lastSubmitToken = submitToken
+            coordinator.submit(from: field)
         }
 
-        // Keep enabled so we don't trigger resignFirstResponder / keyboard flicker.
         if !field.isEnabled {
             field.isEnabled = true
         }
 
+        if coordinator.lastStickyGeneration != stickyGeneration {
+            coordinator.lastStickyGeneration = stickyGeneration
+            coordinator.cancelFocus()
+        }
+
         if keepKeyboard {
-            let focusBump = context.coordinator.lastFocusToken != focusToken
+            let focusBump = coordinator.lastFocusToken != focusToken
             if focusBump {
-                context.coordinator.lastFocusToken = focusToken
-                context.coordinator.scheduleFocus(retries: 8)
-            } else if !field.isFirstResponder, !context.coordinator.isFocusPending {
-                // Recover if we lost first-responder mid-session (without cancelling in-flight retries).
-                context.coordinator.scheduleFocus(retries: 5)
+                coordinator.lastFocusToken = focusToken
+                coordinator.scheduleFocus(retries: 6)
+            } else if !field.isFirstResponder, !coordinator.isFocusPending {
+                coordinator.scheduleFocus(retries: 4)
             }
-        } else if field.isFirstResponder {
-            context.coordinator.cancelFocus()
-            context.coordinator.forceResign(field)
+        } else {
+            coordinator.cancelFocus()
+            if field.isFirstResponder {
+                field.resignFirstResponder()
+            }
         }
     }
 
     static func dismantleUIView(_ uiView: UITextField, coordinator: Coordinator) {
         coordinator.cancelFocus()
-        coordinator.forceResign(uiView)
+        // Ensure no late retry / re-focus can revive the keyboard.
+        var dead = coordinator.parent
+        dead.keepKeyboard = false
+        coordinator.parent = dead
         coordinator.field = nil
+        uiView.delegate = nil
+        uiView.resignFirstResponder()
+        KeyboardDismiss.resign()
     }
 
     final class Coordinator: NSObject, UITextFieldDelegate {
@@ -109,10 +122,10 @@ struct DockJudgeTextField: UIViewRepresentable {
         var lastClearToken: Int = -1
         var lastSubmitToken: Int = 0
         var lastFocusToken: Int = -1
+        var lastStickyGeneration: Int = -1
         var lastReportedEmpty: Bool = true
-        /// Allows resign even while sticky keyboard would otherwise block it (session end / dismantle).
-        private var allowResign = false
         private var focusWorkItem: DispatchWorkItem?
+        private var didNotifyFocused = false
         var isFocusPending: Bool { focusWorkItem != nil }
 
         init(_ parent: DockJudgeTextField) {
@@ -124,25 +137,12 @@ struct DockJudgeTextField: UIViewRepresentable {
             focusWorkItem = nil
         }
 
-        func forceResign(_ field: UITextField) {
-            allowResign = true
-            field.resignFirstResponder()
-            allowResign = false
-            // Also clear any leftover keyboard if resign was ignored mid-teardown.
-            UIApplication.shared.sendAction(
-                #selector(UIResponder.resignFirstResponder),
-                to: nil,
-                from: nil,
-                for: nil
-            )
-        }
-
-        /// Retry becomeFirstResponder — overlay/transition often means window is nil on first pass.
         func scheduleFocus(retries: Int) {
             cancelFocus()
             guard parent.keepKeyboard, retries > 0 else { return }
+            let generation = parent.stickyGeneration
 
-            let delays: [TimeInterval] = [0.0, 0.05, 0.12, 0.22, 0.35, 0.5, 0.7, 1.0]
+            let delays: [TimeInterval] = [0.0, 0.02, 0.06, 0.12, 0.22, 0.35]
             let attemptCount = min(retries, delays.count)
 
             func attempt(_ index: Int) {
@@ -150,18 +150,22 @@ struct DockJudgeTextField: UIViewRepresentable {
                 let work = DispatchWorkItem { [weak self] in
                     guard let self else { return }
                     guard self.parent.keepKeyboard else { return }
+                    guard self.parent.stickyGeneration == generation else { return }
                     guard let field = self.field else {
                         attempt(index + 1)
                         return
                     }
-                    // Must be in a window before keyboard will present.
                     guard field.window != nil else {
                         attempt(index + 1)
                         return
                     }
-                    if field.isFirstResponder { return }
-                    let ok = field.becomeFirstResponder()
-                    if !ok {
+                    if field.isFirstResponder {
+                        self.notifyFocusedIfNeeded()
+                        return
+                    }
+                    if field.becomeFirstResponder() {
+                        self.notifyFocusedIfNeeded()
+                    } else {
                         attempt(index + 1)
                     }
                 }
@@ -170,6 +174,12 @@ struct DockJudgeTextField: UIViewRepresentable {
             }
 
             attempt(0)
+        }
+
+        private func notifyFocusedIfNeeded() {
+            guard !didNotifyFocused else { return }
+            didNotifyFocused = true
+            parent.onFocused?()
         }
 
         func publishEmpty(_ empty: Bool) {
@@ -189,7 +199,6 @@ struct DockJudgeTextField: UIViewRepresentable {
 
         @objc func editingChanged(_ field: UITextField) {
             guard parent.acceptsInput else {
-                // Revert typed chars while judging / between cards.
                 if field.text?.isEmpty == false {
                     field.text = ""
                 }
@@ -213,9 +222,13 @@ struct DockJudgeTextField: UIViewRepresentable {
             return true
         }
 
-        func textFieldShouldEndEditing(_ textField: UITextField) -> Bool {
-            // Sticky keyboard: block accidental resign, but allow forced session-end resign.
-            allowResign || !parent.keepKeyboard
+        func textFieldShouldEndEditing(_ textField: UITextField) -> Bool { true }
+
+        // Intentionally NO didEndEditing re-focus — that left the keyboard stuck
+        // on the units list after finale / navigation.
+
+        func textFieldDidBeginEditing(_ textField: UITextField) {
+            notifyFocusedIfNeeded()
         }
     }
 }

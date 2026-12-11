@@ -32,6 +32,13 @@ final class GameSessionStore {
     var serverRoundId: String?
     var unitId: Int?
     var library: VocabLibrary = .weixiaolv
+    /// Bumped when dock input successfully focuses — BombardView arms round-1 timer.
+    var dockKeyboardReadyEpoch: Int = 0
+    /// Explicit sticky flag — cleared *before* `active = false` so the field
+    /// stops re-focusing before the dock is removed from the hierarchy.
+    var dockKeyboardSticky = false
+    /// Bumped whenever sticky is released — cancels in-flight becomeFirstResponder retries.
+    var dockStickyGeneration = 0
 
     var canJudge: Bool {
         active && currentCard != nil && !judgedThisRound && !showFinale
@@ -52,6 +59,7 @@ final class GameSessionStore {
         self.maxRounds = maxRounds > 0 ? maxRounds : AppConfig.maxSprintRounds
         self.practiceMode = practiceMode
         active = true
+        dockKeyboardSticky = true
         round = 0
         judgedThisRound = false
         isJudging = false
@@ -59,9 +67,22 @@ final class GameSessionStore {
         showFinale = false
         lastVerdict = nil
         lastVerdictTimedOut = false
+        dockKeyboardReadyEpoch = 0
+    }
+
+    func noteDockKeyboardReady() {
+        dockKeyboardReadyEpoch += 1
+    }
+
+    /// Call before tearing down the dock / showing finale.
+    func releaseDockKeyboard() {
+        dockKeyboardSticky = false
+        dockStickyGeneration += 1
+        dockKeyboardReadyEpoch = 0
     }
 
     func stopSession() {
+        releaseDockKeyboard()
         serverRoundId = nil
         unitId = nil
         active = false
@@ -103,6 +124,7 @@ final class GameSessionStore {
 
     @discardableResult
     func completeSession() -> (serverRoundId: String?, correct: Int, wrong: Int) {
+        releaseDockKeyboard()
         active = false
         currentCard = nil
         showFinale = true
@@ -110,6 +132,7 @@ final class GameSessionStore {
     }
 
     func dismissFinale() {
+        releaseDockKeyboard()
         serverRoundId = nil
         unitId = nil
         showFinale = false

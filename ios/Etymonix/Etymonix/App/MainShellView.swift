@@ -35,15 +35,50 @@ struct MainShellView: View {
                 StudyLogSheet()
             }
         }
-        // Docked judge: hug intrinsic height so empty overlay space doesn't steal taps.
+        // Docked judge under the session-loading gate.
         .overlay(alignment: .bottom) {
             if model.game.active {
                 ChatOverlay()
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .animation(.spring(response: 0.32, dampingFraction: 0.86), value: model.game.active)
+        // Must sit ABOVE the dock — otherwise Start Bombard hitch is still visible.
+        .overlay {
+            if model.bombardSessionLoading {
+                BombardSessionLoadingView(
+                    title: model.bombardSessionLoadingTitle,
+                    subtitle: model.language.t("bombard.loading"),
+                    hint: model.language.t("bombard.loading.hint")
+                )
+                .transition(.opacity)
+            }
+        }
+        .onChange(of: model.game.active) { _, active in
+            if !active {
+                model.bombardSessionLoading = false
+                model.game.releaseDockKeyboard()
+                KeyboardDismiss.resign()
+                DispatchQueue.main.async { KeyboardDismiss.resign() }
+            }
+        }
+        .onChange(of: model.game.showFinale) { _, show in
+            if show {
+                model.bombardSessionLoading = false
+                model.game.releaseDockKeyboard()
+                model.chatExpanded = false
+                KeyboardDismiss.resign()
+                DispatchQueue.main.async { KeyboardDismiss.resign() }
+            }
+        }
+        .onChange(of: model.path.count) { _, _ in
+            if !model.game.active {
+                model.bombardSessionLoading = false
+                model.game.releaseDockKeyboard()
+                model.chatExpanded = false
+                KeyboardDismiss.resign()
+                DispatchQueue.main.async { KeyboardDismiss.resign() }
+            }
+        }
     }
 }

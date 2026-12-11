@@ -33,6 +33,11 @@ struct BombardView: View {
     @State private var showDefinition = false
     @State private var previewFlipped: Set<String> = []
     @State private var toastPayload: AppToastPayload?
+    /// Round 1: hold countdown until dock keyboard is actually up.
+    @State private var awaitingFirstKeyboard = false
+    /// Session boot gate is on AppModel/MainShell — track local arming only.
+    @State private var sessionBootStartedAt: Date?
+    @State private var sessionBootKeyboardReady = false
 
     /// Compact mode/reveal controls — keep smaller than ChromeMenu (30).
     private let headerToolSize: CGFloat = 24
@@ -66,10 +71,17 @@ struct BombardView: View {
                 FinaleView(
                     correct: game.correct,
                     wrong: game.wrong,
-                    onAgain: { restartSession() },
+                    onAgain: {
+                        KeyboardDismiss.resign()
+                        restartSession()
+                    },
                     onDone: {
+                        game.releaseDockKeyboard()
+                        KeyboardDismiss.resign()
                         game.dismissFinale()
+                        model.chatExpanded = false
                         model.path.removeLast()
+                        DispatchQueue.main.async { KeyboardDismiss.resign() }
                     }
                 )
             }
@@ -88,8 +100,17 @@ struct BombardView: View {
                 advanceOrFinish()
             }
         }
+        .onChange(of: game.dockKeyboardReadyEpoch) { _, epoch in
+            guard epoch > 0, model.bombardSessionLoading || awaitingFirstKeyboard else { return }
+            sessionBootKeyboardReady = true
+            tryFinishSessionBoot()
+        }
         .onDisappear {
             timerTask?.cancel()
+            awaitingFirstKeyboard = false
+            sessionBootStartedAt = nil
+            sessionBootKeyboardReady = false
+            model.bombardSessionLoading = false
             if game.active, let rid = game.serverRoundId {
                 Task {
                     if let token = try? await model.auth.getAccessToken() {
@@ -495,54 +516,114 @@ struct BombardView: View {
     @MainActor
     private func loadUnit() async {
         loading = true
+        error = nil
         defer { loading = false }
         do {
-            let token = try await model.auth.getAccessToken()
-            let data = try await UnitLoader.load(unitNo: unitNo, accessToken: token, library: library)
-            payload = data
-            var flat: [FlatCard] = []
-            for (ri, root) in data.roots.enumerated() {
-                for (wi, word) in root.words.enumerated() {
-                    flat.append(FlatCard(rootIdx: ri, wordIdx: wi, root: root, word: word))
-                }
+            let data: UnitPayload
+            if let cached = model.takePrefetchedUnit(unitNo: unitNo, library: library) {
+                data = cached
+            } else {
+                let token = try await model.auth.getAccessToken()
+                data = try await UnitLoader.load(unitNo: unitNo, accessToken: token, library: library)
             }
-            deck = flat
+            applyPayload(data)
         } catch {
             self.error = error.localizedDescription
         }
     }
 
     @MainActor
+    private func applyPayload(_ data: UnitPayload) {
+        payload = data
+        var flat: [FlatCard] = []
+        for (ri, root) in data.roots.enumerated() {
+            for (wi, word) in root.words.enumerated() {
+                flat.append(FlatCard(rootIdx: ri, wordIdx: wi, root: root, word: word))
+            }
+        }
+        deck = flat
+    }
+
+    @MainActor
     private func startBombard() async {
         starting = true
-        defer { starting = false }
         usedKeys.removeAll()
         previewFlipped.removeAll()
+        sessionBootKeyboardReady = false
+        sessionBootStartedAt = Date()
+
+        // MainShell mounts this above the dock — must be set before startSession.
+        model.bombardSessionLoadingTitle = payload?.title
+        model.bombardSessionLoading = true
 
         let maxRounds = practiceMode == .sprint
             ? min(AppConfig.maxSprintRounds, max(deck.count, 1))
             : max(deck.count, 1)
 
         let studyId = studyUnitId
-        var serverId: String?
-        if let token = try? await model.auth.getAccessToken() {
-            serverId = await StudyAPI.createRound(
-                accessToken: token,
-                unitId: studyId,
-                maxRounds: maxRounds
-            )?.id
-        }
 
+        // Start UI under the gate — keyboard arms while loading covers the hitch.
         game.startSession(
             unitId: studyId,
-            serverRoundId: serverId,
+            serverRoundId: nil,
             library: library,
             maxRounds: maxRounds,
             practiceMode: practiceMode
         )
-        // Open docked Judge panel at bottom (PC ChatPanel dock behavior)
         model.chatExpanded = true
         dealNext(round: 1)
+        starting = false
+
+        // Min visible time so the gate is actually noticeable; also fallback if focus never reports.
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            guard model.bombardSessionLoading, game.active else { return }
+            tryFinishSessionBoot(force: true)
+        }
+
+        Task { @MainActor in
+            guard let token = try? await model.auth.getAccessToken() else { return }
+            if let id = await StudyAPI.createRound(
+                accessToken: token,
+                unitId: studyId,
+                maxRounds: maxRounds
+            )?.id, game.active {
+                game.serverRoundId = id
+            }
+        }
+    }
+
+    /// Dismiss boot gate once keyboard is ready *and* a minimum time has elapsed.
+    @MainActor
+    private func tryFinishSessionBoot(force: Bool = false) {
+        guard model.bombardSessionLoading, game.active else { return }
+        let elapsed = Date().timeIntervalSince(sessionBootStartedAt ?? .distantPast)
+        let minHold: TimeInterval = 0.65
+        if !force {
+            guard sessionBootKeyboardReady, elapsed >= minHold else {
+                if sessionBootKeyboardReady, elapsed < minHold {
+                    let remain = minHold - elapsed
+                    Task { @MainActor in
+                        try? await Task.sleep(nanoseconds: UInt64(remain * 1_000_000_000))
+                        tryFinishSessionBoot(force: true)
+                    }
+                }
+                return
+            }
+        }
+
+        if awaitingFirstKeyboard {
+            awaitingFirstKeyboard = false
+            startTimer()
+        } else if !game.judgedThisRound, timerTask == nil {
+            startTimer()
+        }
+
+        withAnimation(.easeOut(duration: 0.22)) {
+            model.bombardSessionLoading = false
+        }
+        sessionBootStartedAt = nil
+        sessionBootKeyboardReady = false
     }
 
     @MainActor
@@ -561,6 +642,7 @@ struct BombardView: View {
         game.beginRound(card: active, round: round)
         flipped = false
         showDefinition = false
+        secondsLeft = AppConfig.revealSeconds
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
             withAnimation(WordFlipCard.flipAnimation(opening: true)) {
                 flipped = true
@@ -571,7 +653,15 @@ struct BombardView: View {
                 showDefinition = true
             }
         }
-        startTimer()
+        // Round 1: wait for keyboard so countdown doesn't burn during focus lag.
+        // Later rounds: keyboard already sticky — start immediately.
+        if round == 1 {
+            awaitingFirstKeyboard = true
+            // Timer starts when keyboard ready or session-loading fallback fires.
+        } else {
+            awaitingFirstKeyboard = false
+            startTimer()
+        }
     }
 
     private func pickRandom() -> FlatCard {
@@ -645,15 +735,20 @@ struct BombardView: View {
     @MainActor
     private func finishSession() {
         timerTask?.cancel()
-        // Drop sticky keyboard before dock tears down.
-        UIApplication.shared.sendAction(
-            #selector(UIResponder.resignFirstResponder),
-            to: nil,
-            from: nil,
-            for: nil
-        )
+        awaitingFirstKeyboard = false
+        model.bombardSessionLoading = false
+        // 1) Kill sticky so updateUIView / retries stop reclaiming focus.
+        game.releaseDockKeyboard()
+        KeyboardDismiss.resign()
+        // 2) Tear down session (removes dock). chatExpanded must stay false
+        //    or free ChatOverlay TextField can steal the keyboard.
         let snapshot = game.completeSession()
         model.chatExpanded = false
+        KeyboardDismiss.resign()
+        DispatchQueue.main.async { KeyboardDismiss.resign() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+            KeyboardDismiss.resign()
+        }
         if let rid = snapshot.serverRoundId {
             Task {
                 if let token = try? await model.auth.getAccessToken() {
@@ -671,6 +766,8 @@ struct BombardView: View {
     @MainActor
     private func stopIfNeeded() {
         timerTask?.cancel()
+        awaitingFirstKeyboard = false
+        model.bombardSessionLoading = false
         if game.active {
             if let rid = game.serverRoundId {
                 Task {
@@ -681,6 +778,8 @@ struct BombardView: View {
             }
             game.stopSession()
             model.chatExpanded = false
+            KeyboardDismiss.resign()
+            DispatchQueue.main.async { KeyboardDismiss.resign() }
         }
     }
 
@@ -1047,12 +1146,10 @@ struct FinaleView: View {
             .opacity(appeared ? 1 : 0)
         }
         .onAppear {
-            UIApplication.shared.sendAction(
-                #selector(UIResponder.resignFirstResponder),
-                to: nil,
-                from: nil,
-                for: nil
-            )
+            model.game.releaseDockKeyboard()
+            model.chatExpanded = false
+            KeyboardDismiss.resign()
+            DispatchQueue.main.async { KeyboardDismiss.resign() }
             withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
                 appeared = true
             }

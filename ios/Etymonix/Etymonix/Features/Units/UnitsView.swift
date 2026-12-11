@@ -66,6 +66,13 @@ struct UnitsView: View {
         .animation(.easeInOut(duration: 1.2), value: openPhase == .whiteout)
         .navigationBarHidden(true)
         .task { await reload() }
+        .onAppear {
+            // Orphan keyboard from bombard dock must not survive on this page.
+            model.game.releaseDockKeyboard()
+            model.chatExpanded = false
+            KeyboardDismiss.resign()
+            DispatchQueue.main.async { KeyboardDismiss.resign() }
+        }
         .onDisappear {
             openTask?.cancel()
         }
@@ -249,6 +256,8 @@ struct UnitsView: View {
         openTask?.cancel()
         selectedUnit = unit
         openPhase = .disappearing
+        // Overlap network with the transition so BombardView rarely waits.
+        model.prefetchUnit(unitNo: unit.unitNo, library: library)
 
         let disappearNs: UInt64 = reduceMotion ? 80_000_000 : 800_000_000
         let moveNs: UInt64 = reduceMotion ? 160_000_000 : 1_800_000_000

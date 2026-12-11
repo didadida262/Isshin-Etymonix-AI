@@ -14,9 +14,8 @@ struct ChatOverlay: View {
 
     private var game: GameSessionStore { model.game }
     private var isDocked: Bool { game.active }
-    /// Derived — ChatOverlay is often created *after* `game.active` flips, so
-    /// `onChange(of: active)` never fires and a @State keepKeyboard stays false.
-    private var keepKeyboard: Bool { isDocked }
+    /// Explicit sticky flag from the game store (cleared before dock teardown).
+    private var keepKeyboard: Bool { game.dockKeyboardSticky && game.active }
 
     private struct DockVerdictTip: Equatable {
         var ok: Bool
@@ -54,6 +53,7 @@ struct ChatOverlay: View {
                 dockClearToken += 1
                 error = nil
                 dockTip = nil
+                KeyboardDismiss.resign()
             }
         }
         .onChange(of: game.round) { _, _ in
@@ -144,11 +144,15 @@ struct ChatOverlay: View {
                     clearToken: dockClearToken,
                     submitToken: dockSubmitToken,
                     focusToken: dockFocusToken,
+                    stickyGeneration: game.dockStickyGeneration,
                     onEmptyChanged: { empty in
                         dockHasText = !empty
                     },
                     onSubmit: { text in
                         Task { await sendDock(text) }
+                    },
+                    onFocused: {
+                        model.game.noteDockKeyboardReady()
                     }
                 )
                 .padding(.horizontal, 14)

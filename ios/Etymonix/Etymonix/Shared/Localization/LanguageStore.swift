@@ -57,6 +57,8 @@ enum L10n {
         // Bombard — match BombardPage BOMBARD_UI + chatUiI18n
         "bombard.start": [.zh: "开始轰炸", .en: "Start Bombard"],
         "bombard.starting": [.zh: "启动中…", .en: "Starting…"],
+        "bombard.loading": [.zh: "正在进入轰炸…", .en: "Entering bombard…"],
+        "bombard.loading.hint": [.zh: "准备输入与计时", .en: "Arming input & timer"],
         "bombard.stop": [.zh: "停止轰炸", .en: "Stop Bombard"],
         "bombard.sprint": [.zh: "五词冲刺", .en: "Sprint"],
         "bombard.full": [.zh: "全量练习", .en: "Full"],
