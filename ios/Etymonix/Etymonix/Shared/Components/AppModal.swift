@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Shared modal shell — matches web StudyLog / Settings dialogs:
-/// dimmed blur backdrop + bordered dark panel + title bar with close X.
+/// frosted blur backdrop (no dark dim) + bordered dark panel + title bar with close X.
 struct AppModal<Content: View>: View {
     var title: String
     var maxHeight: CGFloat = 560
@@ -14,15 +14,12 @@ struct AppModal<Content: View>: View {
 
     var body: some View {
         ZStack {
-            // Backdrop — black/60 + light blur (match web)
-            ZStack {
-                Color.black.opacity(appeared ? 0.60 : 0)
-                Rectangle()
-                    .fill(.ultraThinMaterial)
-                    .opacity(appeared ? 0.45 : 0)
-            }
-            .ignoresSafeArea()
-            .onTapGesture(perform: onClose)
+            // Backdrop — blur only, keep underlying scene bright
+            Rectangle()
+                .fill(.regularMaterial)
+                .opacity(appeared ? 1 : 0)
+                .ignoresSafeArea()
+                .onTapGesture(perform: onClose)
 
             // Panel
             VStack(spacing: 0) {
@@ -109,7 +106,9 @@ struct AppNestedModal<Content: View>: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(appeared ? 0.45 : 0)
+            Rectangle()
+                .fill(.regularMaterial)
+                .opacity(appeared ? 1 : 0)
                 .ignoresSafeArea()
                 .onTapGesture(perform: onClose)
 

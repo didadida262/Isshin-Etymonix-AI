@@ -108,6 +108,9 @@ struct ChatOverlay: View {
             if dockTip != nil {
                 return model.language.t("chat.placeholder.nextCard")
             }
+            if game.paused {
+                return model.language.t("chat.placeholder.paused")
+            }
             if !game.canJudge {
                 return model.language.t("chat.placeholder.nextCard")
             }
@@ -440,8 +443,8 @@ struct ChatOverlay: View {
                 )
             }
 
-            // Dock tip + auto-advance handled via lastVerdict observers.
-            game.recordVerdict(result.verdict)
+            // Dock tip + card feedback + auto-advance handled via lastVerdict observers.
+            game.recordVerdict(result.verdict, feedback: feedback)
         } catch {
             self.error = error.localizedDescription
             if let assistantIndex, model.chatMessages.indices.contains(assistantIndex) {

@@ -92,10 +92,18 @@ struct BombardView: View {
         .onChange(of: game.lastVerdict) { _, verdict in
             guard let verdict, game.active else { return }
             // Inline tip lives on the dock input bar (ChatOverlay) — keep keyboard up.
+            timerTask?.cancel()
+            timerTask = nil
             let ok = verdict == "正确"
+            if !ok {
+                // Reveal judge feedback on the card (dock has no chat history).
+                showDefinition = true
+            }
             UIImpactFeedbackGenerator(style: ok ? .medium : .rigid).impactOccurred()
             Task { @MainActor in
-                try? await Task.sleep(nanoseconds: 850_000_000)
+                // Wrong answers need longer hold so the card feedback is readable.
+                let holdNs: UInt64 = ok ? 850_000_000 : 4_000_000_000
+                try? await Task.sleep(nanoseconds: holdNs)
                 guard game.active, game.judgedThisRound else { return }
                 advanceOrFinish()
             }
@@ -421,78 +429,157 @@ struct BombardView: View {
     }
 
     private var timerBar: some View {
-        HStack(spacing: 12) {
-            Text("\(secondsLeft)s")
-                .font(.system(.title2, design: .monospaced).bold())
-                .foregroundStyle(secondsLeft <= 10 ? AppTheme.danger : AppTheme.cyan)
-                .frame(minWidth: 64)
-                .padding(.vertical, 10)
-                .padding(.horizontal, 12)
-                .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(
-                            secondsLeft <= 10
-                                ? LinearGradient(
-                                    colors: [
-                                        Color(red: 0.55, green: 0.12, blue: 0.12).opacity(0.90),
-                                        Color(red: 0.25, green: 0.05, blue: 0.05).opacity(0.95),
-                                    ],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                )
-                                : LinearGradient(
-                                    colors: [
-                                        Color(red: 0.02, green: 0.35, blue: 0.42).opacity(0.70),
-                                        Color(red: 0.01, green: 0.12, blue: 0.18).opacity(0.95),
-                                    ],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                )
-                        )
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(
-                            secondsLeft <= 10 ? AppTheme.danger.opacity(0.55) : AppTheme.cyan.opacity(0.45),
-                            lineWidth: 1
-                        )
-                )
-
+        let warning = !game.paused && secondsLeft > 0 && secondsLeft <= 10
+        // Match PC header: timer + stop + pause as one centered cluster.
+        return HStack {
             Spacer(minLength: 0)
-
-            // PC amber stop button
-            Button {
-                stopIfNeeded()
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "stop.fill")
-                        .font(.system(size: 12, weight: .semibold))
-                    Text(model.language.t("bombard.stop"))
-                        .font(.subheadline.weight(.semibold))
-                }
-                .foregroundStyle(Color(red: 1.0, green: 0.96, blue: 0.88))
-                .padding(.horizontal, 16)
-                .frame(height: 44)
-                .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    Color(red: 0.45, green: 0.28, blue: 0.04).opacity(0.75),
-                                    Color(red: 0.22, green: 0.12, blue: 0.02).opacity(0.90),
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom
+            HStack(spacing: 10) {
+                Text("\(secondsLeft)s")
+                    .font(.system(.title3, design: .monospaced).bold())
+                    .foregroundStyle(
+                        game.paused
+                            ? Color(red: 1.0, green: 0.92, blue: 0.72)
+                            : (warning ? AppTheme.danger : AppTheme.cyan)
+                    )
+                    .frame(minWidth: 56)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 10)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(
+                                game.paused
+                                    ? LinearGradient(
+                                        colors: [
+                                            Color(red: 0.42, green: 0.30, blue: 0.06).opacity(0.78),
+                                            Color(red: 0.10, green: 0.09, blue: 0.06).opacity(0.95),
+                                        ],
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    )
+                                    : warning
+                                        ? LinearGradient(
+                                            colors: [
+                                                Color(red: 0.55, green: 0.12, blue: 0.12).opacity(0.90),
+                                                Color(red: 0.25, green: 0.05, blue: 0.05).opacity(0.95),
+                                            ],
+                                            startPoint: .top,
+                                            endPoint: .bottom
+                                        )
+                                        : LinearGradient(
+                                            colors: [
+                                                Color(red: 0.02, green: 0.35, blue: 0.42).opacity(0.70),
+                                                Color(red: 0.01, green: 0.12, blue: 0.18).opacity(0.95),
+                                            ],
+                                            startPoint: .top,
+                                            endPoint: .bottom
+                                        )
                             )
-                        )
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(Color(red: 0.96, green: 0.72, blue: 0.20).opacity(0.50), lineWidth: 1)
-                )
-                .shadow(color: Color(red: 0.98, green: 0.75, blue: 0.15).opacity(0.35), radius: 12, y: 2)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(
+                                game.paused
+                                    ? Color(red: 0.96, green: 0.72, blue: 0.20).opacity(0.40)
+                                    : (warning ? AppTheme.danger.opacity(0.55) : AppTheme.cyan.opacity(0.45)),
+                                lineWidth: 1
+                            )
+                    )
+
+                // PC amber stop button
+                Button {
+                    stopIfNeeded()
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "stop.fill")
+                            .font(.system(size: 11, weight: .semibold))
+                        Text(model.language.t("bombard.stop.short"))
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .foregroundStyle(Color(red: 1.0, green: 0.96, blue: 0.88))
+                    .padding(.horizontal, 12)
+                    .frame(height: 44)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0.45, green: 0.28, blue: 0.04).opacity(0.75),
+                                        Color(red: 0.22, green: 0.12, blue: 0.02).opacity(0.90),
+                                    ],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                            )
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(Color(red: 0.96, green: 0.72, blue: 0.20).opacity(0.50), lineWidth: 1)
+                    )
+                    .shadow(color: Color(red: 0.98, green: 0.75, blue: 0.15).opacity(0.35), radius: 12, y: 2)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(model.language.t("bombard.stop"))
+
+                // PC sky/emerald pause · resume
+                Button {
+                    togglePause()
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: game.paused ? "play.fill" : "pause.fill")
+                            .font(.system(size: 11, weight: .semibold))
+                        Text(model.language.t(game.paused ? "bombard.resume" : "bombard.pause"))
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .foregroundStyle(
+                        game.paused
+                            ? Color(red: 0.88, green: 0.99, blue: 0.94)
+                            : Color(red: 0.88, green: 0.97, blue: 1.0)
+                    )
+                    .padding(.horizontal, 12)
+                    .frame(height: 44)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(
+                                game.paused
+                                    ? LinearGradient(
+                                        colors: [
+                                            Color(red: 0.02, green: 0.42, blue: 0.30).opacity(0.70),
+                                            Color(red: 0.01, green: 0.16, blue: 0.14).opacity(0.90),
+                                        ],
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    )
+                                    : LinearGradient(
+                                        colors: [
+                                            Color(red: 0.04, green: 0.32, blue: 0.48).opacity(0.78),
+                                            Color(red: 0.04, green: 0.10, blue: 0.18).opacity(0.92),
+                                        ],
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    )
+                            )
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(
+                                game.paused
+                                    ? AppTheme.success.opacity(0.50)
+                                    : Color(red: 0.35, green: 0.75, blue: 0.95).opacity(0.45),
+                                lineWidth: 1
+                            )
+                    )
+                    .shadow(
+                        color: (game.paused ? AppTheme.success : Color(red: 0.22, green: 0.74, blue: 0.97))
+                            .opacity(0.38),
+                        radius: 12,
+                        y: 2
+                    )
+                }
+                .buttonStyle(.plain)
+                .disabled(game.isJudging)
+                .opacity(game.isJudging ? 0.5 : 1)
             }
-            .buttonStyle(.plain)
+            Spacer(minLength: 0)
         }
         .padding(.vertical, 4)
     }
@@ -500,13 +587,21 @@ struct BombardView: View {
     private var cardFace: some View {
         Group {
             if let card = game.currentCard {
+                let wrongReveal = game.judgedThisRound && game.lastVerdict == "错误"
+                let bodyText: String = {
+                    if wrongReveal, let feedback = game.lastFeedback, !feedback.isEmpty {
+                        return feedback
+                    }
+                    return showDefinition ? card.definition : ""
+                }()
                 WordFlipCard(
                     word: card.word,
-                    definition: showDefinition ? card.definition : "",
+                    definition: bodyText,
                     root: card.root,
-                    rootMeaning: showDefinition ? card.rootMeaning : "",
+                    rootMeaning: (showDefinition || wrongReveal) ? card.rootMeaning : "",
                     flipped: flipped,
-                    compact: false
+                    compact: false,
+                    emphasizedBody: wrongReveal
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -614,8 +709,8 @@ struct BombardView: View {
 
         if awaitingFirstKeyboard {
             awaitingFirstKeyboard = false
-            startTimer()
-        } else if !game.judgedThisRound, timerTask == nil {
+            if !game.paused { startTimer() }
+        } else if !game.judgedThisRound, !game.paused, timerTask == nil {
             startTimer()
         }
 
@@ -654,13 +749,15 @@ struct BombardView: View {
             }
         }
         // Round 1: wait for keyboard so countdown doesn't burn during focus lag.
-        // Later rounds: keyboard already sticky — start immediately.
+        // Later rounds: keyboard already sticky — start immediately (unless paused).
         if round == 1 {
             awaitingFirstKeyboard = true
             // Timer starts when keyboard ready or session-loading fallback fires.
         } else {
             awaitingFirstKeyboard = false
-            startTimer()
+            if !game.paused {
+                startTimer()
+            }
         }
     }
 
@@ -671,14 +768,18 @@ struct BombardView: View {
         return source.randomElement()!
     }
 
-    private func startTimer() {
+    private func startTimer(reset: Bool = true) {
         timerTask?.cancel()
-        secondsLeft = AppConfig.revealSeconds
+        if reset {
+            secondsLeft = AppConfig.revealSeconds
+        }
+        guard !game.paused else { return }
         let roundAtStart = game.round
         timerTask = Task { @MainActor in
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 if Task.isCancelled { break }
+                if game.paused { continue }
                 if game.isJudging { continue }
                 if !game.active || game.judgedThisRound { break }
                 if game.round != roundAtStart { break }
@@ -693,10 +794,30 @@ struct BombardView: View {
         }
     }
 
+    @MainActor
+    private func togglePause() {
+        guard game.active, !game.isJudging else { return }
+        if !game.paused {
+            timerTask?.cancel()
+            timerTask = nil
+            game.setPaused(true)
+            return
+        }
+        game.setPaused(false)
+        guard !game.judgedThisRound else { return }
+        let remaining = max(secondsLeft, 0)
+        if remaining > 0 {
+            startTimer(reset: false)
+        } else {
+            secondsLeft = AppConfig.revealSeconds
+            startTimer(reset: true)
+        }
+    }
+
     /// Countdown hit 0 with no answer → mark wrong, tip, then auto-advance via lastVerdict.
     @MainActor
     private func handleTimeoutMiss(forRound round: Int) async {
-        guard game.active, game.round == round, !game.judgedThisRound, !game.isJudging else { return }
+        guard game.active, game.round == round, !game.judgedThisRound, !game.isJudging, !game.paused else { return }
         guard let card = game.currentCard else { return }
 
         let explanation = model.language.t("bombard.timeout.explanation")
@@ -719,8 +840,8 @@ struct BombardView: View {
             )
         }
 
-        // Tip + advance are handled by onChange(of: lastVerdict).
-        game.recordVerdict("错误", timedOut: true)
+        // Tip + card feedback + advance are handled by onChange(of: lastVerdict).
+        game.recordVerdict("错误", timedOut: true, feedback: feedback)
     }
 
     @MainActor
@@ -798,6 +919,8 @@ struct WordFlipCard: View {
     var flipped: Bool
     var compact: Bool
     var highlighted: Bool = false
+    /// Wrong-answer judge feedback — slightly warmer text + scrollable body.
+    var emphasizedBody: Bool = false
 
     /// Match web FLIP_OPEN_MS / FLIP_CLOSE_MS + ease [0.4, 0, 0.2, 1]
     static func flipAnimation(opening: Bool) -> Animation {
@@ -895,18 +1018,37 @@ struct WordFlipCard: View {
 
                 if !definition.isEmpty || !rootMeaning.isEmpty {
                     Rectangle()
-                        .fill(AppTheme.cyan.opacity(0.20))
+                        .fill(
+                            emphasizedBody
+                                ? AppTheme.danger.opacity(0.35)
+                                : AppTheme.cyan.opacity(0.20)
+                        )
                         .frame(height: 1)
                 }
 
                 if !definition.isEmpty {
-                    Text(definition)
-                        .font(compact ? .system(size: 10) : .subheadline)
-                        .foregroundStyle(Color(red: 0.82, green: 0.82, blue: 0.85))
-                        .multilineTextAlignment(.leading)
-                        .lineLimit(compact ? 5 : 10)
-                        .minimumScaleFactor(0.75)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if compact {
+                        Text(definition)
+                            .font(.system(size: 10))
+                            .foregroundStyle(Color(red: 0.82, green: 0.82, blue: 0.85))
+                            .multilineTextAlignment(.leading)
+                            .lineLimit(5)
+                            .minimumScaleFactor(0.75)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        ScrollView(.vertical, showsIndicators: false) {
+                            Text(definition)
+                                .font(.subheadline)
+                                .foregroundStyle(
+                                    emphasizedBody
+                                        ? Color(red: 1.0, green: 0.88, blue: 0.88)
+                                        : Color(red: 0.82, green: 0.82, blue: 0.85)
+                                )
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    }
                 }
 
                 if !rootMeaning.isEmpty {
@@ -916,8 +1058,10 @@ struct WordFlipCard: View {
                         .lineLimit(2)
                 }
 
+                // Pin content to top — ZStack otherwise centers the VStack in the tall card.
                 Spacer(minLength: 0)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(compact ? 10 : 16)
         }
     }

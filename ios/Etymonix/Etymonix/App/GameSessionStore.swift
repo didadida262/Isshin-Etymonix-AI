@@ -24,9 +24,13 @@ final class GameSessionStore {
     var wrong = 0
     var judgedThisRound = false
     var isJudging = false
+    /// User pause — freezes countdown and grading (matches web `paused`).
+    var paused = false
     var currentCard: ActiveCard?
     var showFinale = false
     var lastVerdict: String?
+    /// Judge / timeout feedback shown on the card when wrong (dock has no chat panel).
+    var lastFeedback: String?
     /// True when the latest miss came from countdown expiry (for dock tip copy).
     var lastVerdictTimedOut = false
     var serverRoundId: String?
@@ -41,7 +45,7 @@ final class GameSessionStore {
     var dockStickyGeneration = 0
 
     var canJudge: Bool {
-        active && currentCard != nil && !judgedThisRound && !showFinale
+        active && currentCard != nil && !judgedThisRound && !showFinale && !paused
     }
 
     func startSession(
@@ -63,11 +67,17 @@ final class GameSessionStore {
         round = 0
         judgedThisRound = false
         isJudging = false
+        paused = false
         currentCard = nil
         showFinale = false
         lastVerdict = nil
+        lastFeedback = nil
         lastVerdictTimedOut = false
         dockKeyboardReadyEpoch = 0
+    }
+
+    func setPaused(_ value: Bool) {
+        paused = value
     }
 
     func noteDockKeyboardReady() {
@@ -91,9 +101,11 @@ final class GameSessionStore {
         practiceMode = .sprint
         judgedThisRound = false
         isJudging = false
+        paused = false
         currentCard = nil
         showFinale = false
         lastVerdict = nil
+        lastFeedback = nil
         lastVerdictTimedOut = false
     }
 
@@ -103,6 +115,7 @@ final class GameSessionStore {
         judgedThisRound = false
         isJudging = false
         lastVerdict = nil
+        lastFeedback = nil
         lastVerdictTimedOut = false
     }
 
@@ -110,7 +123,7 @@ final class GameSessionStore {
         isJudging = judging
     }
 
-    func recordVerdict(_ verdict: String, timedOut: Bool = false) {
+    func recordVerdict(_ verdict: String, timedOut: Bool = false, feedback: String? = nil) {
         if verdict == "正确" {
             correct += 1
             lastVerdictTimedOut = false
@@ -119,6 +132,7 @@ final class GameSessionStore {
             lastVerdictTimedOut = timedOut
         }
         judgedThisRound = true
+        lastFeedback = feedback?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
         lastVerdict = verdict
     }
 
@@ -127,6 +141,7 @@ final class GameSessionStore {
         releaseDockKeyboard()
         active = false
         currentCard = nil
+        paused = false
         showFinale = true
         return (serverRoundId, correct, wrong)
     }
@@ -140,8 +155,14 @@ final class GameSessionStore {
         correct = 0
         wrong = 0
         judgedThisRound = false
+        paused = false
         currentCard = nil
         lastVerdict = nil
+        lastFeedback = nil
         lastVerdictTimedOut = false
     }
+}
+
+private extension String {
+    var nilIfEmpty: String? { isEmpty ? nil : self }
 }

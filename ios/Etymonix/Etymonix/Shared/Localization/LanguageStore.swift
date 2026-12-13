@@ -60,6 +60,9 @@ enum L10n {
         "bombard.loading": [.zh: "正在进入轰炸…", .en: "Entering bombard…"],
         "bombard.loading.hint": [.zh: "准备输入与计时", .en: "Arming input & timer"],
         "bombard.stop": [.zh: "停止轰炸", .en: "Stop Bombard"],
+        "bombard.stop.short": [.zh: "停止", .en: "Stop"],
+        "bombard.pause": [.zh: "暂停", .en: "Pause"],
+        "bombard.resume": [.zh: "继续", .en: "Resume"],
         "bombard.sprint": [.zh: "五词冲刺", .en: "Sprint"],
         "bombard.full": [.zh: "全量练习", .en: "Full"],
         "bombard.mode.sprint": [.zh: "五词冲刺：每轮随机 5 个词", .en: "Sprint: 5 random words per run"],
@@ -88,6 +91,7 @@ enum L10n {
         "chat.placeholder.afterJudge": [.zh: "本轮已阅卷，可继续向判官提问", .en: "Round graded — ask the Judge anything"],
         "chat.placeholder.nextCard": [.zh: "判定完成，即将下一张…", .en: "Graded — next card…"],
         "chat.dock.placeholder": [.zh: "输入释义后发送", .en: "Type meaning, then send"],
+        "chat.placeholder.paused": [.zh: "已暂停，继续后再作答", .en: "Paused — resume to answer"],
         "chat.judging": [.zh: "判官阅卷中…", .en: "Judge is grading…"],
         "chat.send": [.zh: "发送", .en: "Send"],
 
