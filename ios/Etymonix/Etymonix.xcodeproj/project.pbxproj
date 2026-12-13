@@ -8,7 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		032EAABC0EB2FD1320163D7A /* BombardSessionLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7F445BE991F596CCFF440B0 /* BombardSessionLoadingView.swift */; };
+		C1D2E3F4051627384A5B6C7D /* AuthBootstrapLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E3F4051627384A5B6C7D8E /* AuthBootstrapLoadingView.swift */; };
 		0766DAF5509B36DBD6919520 /* KeyboardDismiss.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFEC5805022DAA626E2FFC02 /* KeyboardDismiss.swift */; };
+		A1B2C3D4E5F608192A3B4C5D /* NavigationSwipeGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6091A2B3C4D5E6F /* NavigationSwipeGesture.swift */; };
 		099E96F78838DA98DCED3FAC /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 545362D67A08797C2168A893 /* logo.png */; };
 		13B16EE520221C6B54ABAF3A /* GameSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20BC9D19458A1EB7AEE4D098 /* GameSessionStore.swift */; };
 		23DBE20E4F45CFB11AA86122 /* JudgeScaleIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC77261DD3CFD1A3FEB92155 /* JudgeScaleIcon.swift */; };
@@ -80,6 +82,7 @@
 		97F0B47F8D127EC56CAC6B70 /* TokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenStore.swift; sourceTree = "<group>"; };
 		A2ADA723CF0FA4353B1ABB2D /* UserMenuSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserMenuSheet.swift; sourceTree = "<group>"; };
 		A7F445BE991F596CCFF440B0 /* BombardSessionLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BombardSessionLoadingView.swift; sourceTree = "<group>"; };
+		D2E3F4051627384A5B6C7D8E /* AuthBootstrapLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthBootstrapLoadingView.swift; sourceTree = "<group>"; };
 		AEA2050A48FC17D48325536A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatOverlay.swift; sourceTree = "<group>"; };
 		B6707DFED849854C0A577597 /* DockJudgeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockJudgeTextField.swift; sourceTree = "<group>"; };
@@ -97,6 +100,7 @@
 		F8FA6718CE28C1847ECD89C8 /* LlmAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LlmAPI.swift; sourceTree = "<group>"; };
 		FFA885BECAD0ECB3F683EF23 /* UnitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitsView.swift; sourceTree = "<group>"; };
 		FFEC5805022DAA626E2FFC02 /* KeyboardDismiss.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDismiss.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6091A2B3C4D5E6F /* NavigationSwipeGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSwipeGesture.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -165,6 +169,7 @@
 			isa = PBXGroup;
 			children = (
 				FFEC5805022DAA626E2FFC02 /* KeyboardDismiss.swift */,
+				B2C3D4E5F6091A2B3C4D5E6F /* NavigationSwipeGesture.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -250,6 +255,7 @@
 			children = (
 				6998C3E969D6B66448451ADA /* AppModal.swift */,
 				202D5559CFEB1F9F166FB49D /* AppToast.swift */,
+				D2E3F4051627384A5B6C7D8E /* AuthBootstrapLoadingView.swift */,
 				A7F445BE991F596CCFF440B0 /* BombardSessionLoadingView.swift */,
 				B6707DFED849854C0A577597 /* DockJudgeTextField.swift */,
 				391B09350C99B3093683E365 /* DraggableJudgeFab.swift */,
@@ -406,7 +412,9 @@
 				9F1895A04415D8AFC05D7C1F /* IeltsUnitIcon.swift in Sources */,
 				23DBE20E4F45CFB11AA86122 /* JudgeScaleIcon.swift in Sources */,
 				0766DAF5509B36DBD6919520 /* KeyboardDismiss.swift in Sources */,
+				C1D2E3F4051627384A5B6C7D /* AuthBootstrapLoadingView.swift in Sources */,
 				3949EEC74AF718C99CB4B282 /* KeychainStore.swift in Sources */,
+				A1B2C3D4E5F608192A3B4C5D /* NavigationSwipeGesture.swift in Sources */,
 				CBDE59708F9E562E72ED73A0 /* LanguageStore.swift in Sources */,
 				4591C15C5547D106C0903225 /* LlmAPI.swift in Sources */,
 				B3F826ECE655D47045D7D69D /* LlmSettingsStore.swift in Sources */,

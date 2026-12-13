@@ -1,7 +1,8 @@
 import SwiftUI
+import UIKit
 
 /// Shared modal shell — matches web StudyLog / Settings dialogs:
-/// frosted blur backdrop (no dark dim) + bordered dark panel + title bar with close X.
+/// neon frosted backdrop + bordered dark panel + title bar with close X.
 struct AppModal<Content: View>: View {
     var title: String
     var maxHeight: CGFloat = 560
@@ -14,10 +15,7 @@ struct AppModal<Content: View>: View {
 
     var body: some View {
         ZStack {
-            // Backdrop — blur only, keep underlying scene bright
-            Rectangle()
-                .fill(.regularMaterial)
-                .opacity(appeared ? 1 : 0)
+            ModalGlassBackdrop(intensity: appeared ? 1 : 0)
                 .ignoresSafeArea()
                 .onTapGesture(perform: onClose)
 
@@ -38,9 +36,21 @@ struct AppModal<Content: View>: View {
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [
+                                AppTheme.cyan.opacity(0.35),
+                                Color.white.opacity(0.10),
+                                AppTheme.violet.opacity(0.28),
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 1
+                    )
             )
-            .shadow(color: .black.opacity(0.55), radius: 28, y: 12)
+            .shadow(color: AppTheme.cyan.opacity(0.18), radius: 28, y: 8)
+            .shadow(color: .black.opacity(0.45), radius: 24, y: 12)
             .padding(.horizontal, 20)
             .scaleEffect(appeared ? 1 : 0.94)
             .opacity(appeared ? 1 : 0)
@@ -106,9 +116,7 @@ struct AppNestedModal<Content: View>: View {
 
     var body: some View {
         ZStack {
-            Rectangle()
-                .fill(.regularMaterial)
-                .opacity(appeared ? 1 : 0)
+            ModalGlassBackdrop(intensity: appeared ? 0.85 : 0, compact: true)
                 .ignoresSafeArea()
                 .onTapGesture(perform: onClose)
 
@@ -162,5 +170,74 @@ struct AppNestedModal<Content: View>: View {
                 appeared = true
             }
         }
+    }
+}
+
+// MARK: - Cool neon glass backdrop
+
+/// Real UIKit blur + cyan/violet wash — keeps scene visible, not a flat black veil.
+private struct ModalGlassBackdrop: View {
+    var intensity: Double
+    var compact: Bool = false
+
+    var body: some View {
+        ZStack {
+            // True Gaussian-style frost (shows units/grid through)
+            UIKitFrostBlur(style: .systemUltraThinMaterialDark)
+
+            // Soft lift so content isn't crushed flat
+            Color.black.opacity(0.12)
+
+            // Neon diagonal wash
+            LinearGradient(
+                colors: [
+                    AppTheme.cyan.opacity(compact ? 0.10 : 0.16),
+                    Color.clear,
+                    AppTheme.violet.opacity(compact ? 0.10 : 0.15),
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+
+            // Center stays clearer; edges vignette
+            RadialGradient(
+                colors: [
+                    Color.clear,
+                    Color.black.opacity(0.22),
+                ],
+                center: .center,
+                startRadius: compact ? 60 : 90,
+                endRadius: compact ? 320 : 460
+            )
+
+            // Specular sheen
+            LinearGradient(
+                colors: [
+                    Color.white.opacity(0.07),
+                    Color.clear,
+                ],
+                startPoint: .top,
+                endPoint: UnitPoint(x: 0.5, y: 0.45)
+            )
+        }
+        .opacity(intensity)
+        .allowsHitTesting(true)
+        .animation(.easeOut(duration: 0.28), value: intensity)
+    }
+}
+
+/// UIKit blur — SwiftUI Material alone looks muddy/opaque on this dark UI.
+private struct UIKitFrostBlur: UIViewRepresentable {
+    var style: UIBlurEffect.Style
+
+    func makeUIView(context: Context) -> UIVisualEffectView {
+        let view = UIVisualEffectView(effect: UIBlurEffect(style: style))
+        view.isUserInteractionEnabled = false
+        view.backgroundColor = .clear
+        return view
+    }
+
+    func updateUIView(_ uiView: UIVisualEffectView, context: Context) {
+        uiView.effect = UIBlurEffect(style: style)
     }
 }

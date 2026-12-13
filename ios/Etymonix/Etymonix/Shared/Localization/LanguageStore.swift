@@ -101,6 +101,8 @@ enum L10n {
         "auth.password": [.zh: "密码", .en: "Password"],
         "auth.switch.register": [.zh: "没有账号？注册", .en: "Need an account? Register"],
         "auth.switch.login": [.zh: "已有账号？登录", .en: "Have an account? Sign in"],
+        "auth.boot.title": [.zh: "正在进入词库", .en: "Entering arsenal"],
+        "auth.boot.hint": [.zh: "校验会话 · 同步偏好设置…", .en: "Restoring session · syncing prefs…"],
 
         "settings.title": [.zh: "设置", .en: "Settings"],
         "settings.baseUrl": [.zh: "Base URL", .en: "Base URL"],

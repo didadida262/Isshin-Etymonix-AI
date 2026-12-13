@@ -82,7 +82,7 @@ struct UnitsView: View {
         HStack(spacing: 8) {
             Button {
                 guard !isTransitioning else { return }
-                model.path.removeLast()
+                _ = model.goBack()
             } label: {
                 Image(systemName: "chevron.left")
                     .font(.body.weight(.semibold))
@@ -282,7 +282,7 @@ struct UnitsView: View {
             var tx = Transaction()
             tx.disablesAnimations = true
             withTransaction(tx) {
-                model.path.append(.bombard(unitNo: unit.unitNo, library: library))
+                model.pushRoute(.bombard(unitNo: unit.unitNo, library: library))
             }
 
             // Reset under bombard so returning to the list is clean.

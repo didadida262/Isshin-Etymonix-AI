@@ -80,7 +80,7 @@ struct BombardView: View {
                         KeyboardDismiss.resign()
                         game.dismissFinale()
                         model.chatExpanded = false
-                        model.path.removeLast()
+                        _ = model.goBack()
                         DispatchQueue.main.async { KeyboardDismiss.resign() }
                     }
                 )
@@ -134,7 +134,7 @@ struct BombardView: View {
         HStack(spacing: 8) {
             Button {
                 stopIfNeeded()
-                model.path.removeLast()
+                _ = model.goBack()
             } label: {
                 Image(systemName: "chevron.left")
                     .font(.body.weight(.semibold))

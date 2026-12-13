@@ -19,6 +19,8 @@ struct MainShellView: View {
                         }
                     }
             }
+            // 右滑后退 / 左滑前进（与系统侧滑返回一致）
+            .navigationSwipeGestures()
 
             // Free (non-docked) expanded chat with dimmer — only when not in bombard
             if model.chatExpanded && !model.game.active {

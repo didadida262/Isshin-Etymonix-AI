@@ -64,7 +64,7 @@ struct HomeView: View {
         accent: GlassCardAccent
     ) -> some View {
         Button {
-            model.path.append(.units(library))
+            model.pushRoute(.units(library))
         } label: {
             VStack(spacing: 18) {
                 Image(systemName: icon)
