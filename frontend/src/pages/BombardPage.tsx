@@ -1203,117 +1203,115 @@ export function BombardPage({
         >
           {!running ? (
             <>
-              <div className="flex flex-col items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    // 与 Stop 一致：未完成则 abandon，再返回
-                    if (running || game.active) {
-                      clearTimers();
-                      setStarting(false);
-                      setRunning(false);
-                      setCurrent(null);
-                      setActiveCardTransform(null);
-                      setCountdown(0);
-                      setFlipped({});
-                      roundRef.current = 0;
-                      usedCardKeysRef.current.clear();
-                      const roundId = game.serverRoundId;
-                      game.stopSession();
-                      if (roundId) {
-                        void (async () => {
-                          const token = await getAccessToken();
-                          if (token) await abandonStudyRound(token, roundId);
-                        })();
-                      }
+              <button
+                type="button"
+                onClick={() => {
+                  // 与 Stop 一致：未完成则 abandon，再返回
+                  if (running || game.active) {
+                    clearTimers();
+                    setStarting(false);
+                    setRunning(false);
+                    setCurrent(null);
+                    setActiveCardTransform(null);
+                    setCountdown(0);
+                    setFlipped({});
+                    roundRef.current = 0;
+                    usedCardKeysRef.current.clear();
+                    const roundId = game.serverRoundId;
+                    game.stopSession();
+                    if (roundId) {
+                      void (async () => {
+                        const token = await getAccessToken();
+                        if (token) await abandonStudyRound(token, roundId);
+                      })();
                     }
-                    onBack();
-                  }}
-                  title={ui.back}
-                  aria-label={ui.back}
-                  className={sidebarBtnClass}
-                >
-                  <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
-                </button>
-                <motion.button
-                  type="button"
-                  onClick={togglePracticeMode}
-                  disabled={starting || loading || cardsCount === 0}
-                  title={
-                    starting
-                      ? ui.modeSwitchHint
-                      : practiceMode === 'full'
-                        ? `${ui.modeFullTitle}（${cardsCount}）`
-                        : ui.modeSprintTitle
                   }
-                  aria-label={
-                    practiceMode === 'full'
-                      ? `${ui.modeFullTitle}（${cardsCount}）`
-                      : ui.modeSprintTitle
-                  }
-                  aria-pressed={practiceMode === 'full'}
-                  whileTap={
-                    starting || loading || cardsCount === 0
-                      ? undefined
-                      : { scale: 0.92 }
-                  }
-                  className={cn(
-                    'relative inline-flex h-11 w-11 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-lg border text-[9px] font-semibold tabular-nums transition-colors md:h-12 md:w-12 md:text-[10px]',
-                    practiceMode === 'full'
-                      ? 'border-violet-400/45 bg-violet-950/50 text-violet-200 shadow-[0_0_14px_rgba(167,139,250,0.2)] hover:border-violet-400/60 hover:bg-violet-900/45 hover:text-violet-100'
-                      : 'border-cyan-400/35 bg-cyan-950/40 text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.16)] hover:border-cyan-400/50 hover:bg-cyan-900/40 hover:text-cyan-100',
-                    (starting || loading || cardsCount === 0) &&
-                      'cursor-not-allowed opacity-50'
-                  )}
-                >
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={practiceMode}
-                      initial={
-                        reduceMotion
-                          ? { opacity: 0 }
-                          : {
-                              opacity: 0,
-                              y: 6,
-                              scale: 0.86,
-                              filter: 'blur(3px)',
-                            }
-                      }
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                        scale: 1,
-                        filter: 'blur(0px)',
-                      }}
-                      exit={
-                        reduceMotion
-                          ? { opacity: 0 }
-                          : {
-                              opacity: 0,
-                              y: -6,
-                              scale: 0.86,
-                              filter: 'blur(3px)',
-                            }
-                      }
-                      transition={{
-                        duration: 0.2,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="inline-flex flex-col items-center gap-0.5"
-                    >
-                      <FontAwesomeIcon
-                        icon={practiceMode === 'full' ? faListOl : faBolt}
-                        className="h-3.5 w-3.5 md:h-4 md:w-4"
-                      />
-                      <span>
-                        {practiceMode === 'full' ? cardsCount : '5'}
-                      </span>
-                    </motion.span>
-                  </AnimatePresence>
-                </motion.button>
-              </div>
+                  onBack();
+                }}
+                title={ui.back}
+                aria-label={ui.back}
+                className={sidebarBtnClass}
+              >
+                <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
+              </button>
 
               <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
+              <motion.button
+                type="button"
+                onClick={togglePracticeMode}
+                disabled={starting || loading || cardsCount === 0}
+                title={
+                  starting
+                    ? ui.modeSwitchHint
+                    : practiceMode === 'full'
+                      ? `${ui.modeFullTitle}（${cardsCount}）`
+                      : ui.modeSprintTitle
+                }
+                aria-label={
+                  practiceMode === 'full'
+                    ? `${ui.modeFullTitle}（${cardsCount}）`
+                    : ui.modeSprintTitle
+                }
+                aria-pressed={practiceMode === 'full'}
+                whileTap={
+                  starting || loading || cardsCount === 0
+                    ? undefined
+                    : { scale: 0.92 }
+                }
+                className={cn(
+                  'relative inline-flex h-9 w-9 flex-col items-center justify-center gap-px overflow-hidden rounded-lg border text-[8px] font-semibold leading-none tabular-nums transition-colors',
+                  practiceMode === 'full'
+                    ? 'border-violet-400/45 bg-violet-950/50 text-violet-200 shadow-[0_0_14px_rgba(167,139,250,0.2)] hover:border-violet-400/60 hover:bg-violet-900/45 hover:text-violet-100'
+                    : 'border-cyan-400/35 bg-cyan-950/40 text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.16)] hover:border-cyan-400/50 hover:bg-cyan-900/40 hover:text-cyan-100',
+                  (starting || loading || cardsCount === 0) &&
+                    'cursor-not-allowed opacity-50'
+                )}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={practiceMode}
+                    initial={
+                      reduceMotion
+                        ? { opacity: 0 }
+                        : {
+                            opacity: 0,
+                            y: 6,
+                            scale: 0.86,
+                            filter: 'blur(3px)',
+                          }
+                    }
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      filter: 'blur(0px)',
+                    }}
+                    exit={
+                      reduceMotion
+                        ? { opacity: 0 }
+                        : {
+                            opacity: 0,
+                            y: -6,
+                            scale: 0.86,
+                            filter: 'blur(3px)',
+                          }
+                    }
+                    transition={{
+                      duration: 0.2,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-flex flex-col items-center gap-px"
+                  >
+                    <FontAwesomeIcon
+                      icon={practiceMode === 'full' ? faListOl : faBolt}
+                      className="h-3 w-3"
+                    />
+                    <span>
+                      {practiceMode === 'full' ? cardsCount : '5'}
+                    </span>
+                  </motion.span>
+                </AnimatePresence>
+              </motion.button>
               <button
                 type="button"
                 onClick={toggleTestRevealAll}
@@ -1335,6 +1333,8 @@ export function BombardPage({
                   className="h-4 w-4"
                 />
               </button>
+              <UserMenu menuPlacement="right-end" />
+              <SettingsButton onClick={openSettings} />
               <button
                 type="button"
                 onClick={toggleLang}
@@ -1346,8 +1346,6 @@ export function BombardPage({
               >
                 <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
               </button>
-              <SettingsButton onClick={openSettings} />
-              <UserMenu menuPlacement="right-end" />
               </div>
             </>
           ) : null}

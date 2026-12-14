@@ -2,6 +2,7 @@ import {
   faClockRotateLeft,
   faRightFromBracket,
   faSpinner,
+  faUser,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -151,11 +152,12 @@ export function UserMenu({
         aria-label={t.menuLabel}
         title={email}
         className={cn(
-          'rounded-full transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400/60',
-          open && 'ring-2 ring-cyan-400/40 ring-offset-2 ring-offset-zinc-950'
+          'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400/60',
+          open &&
+            'border-cyan-500/40 bg-cyan-500/10 text-cyan-300'
         )}
       >
-        <UserAvatar />
+        <FontAwesomeIcon icon={faUser} className="h-4 w-4" />
       </button>
 
       <AnimatePresence>
