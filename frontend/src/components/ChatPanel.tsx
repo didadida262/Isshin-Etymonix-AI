@@ -78,7 +78,11 @@ export function ChatPanel() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  /** 与 loading 同步，供按键/输入回调同步读取，避免为锁输入去改 DOM 属性（会卸 IME） */
+  const loadingRef = useRef(false);
+  loadingRef.current = loading;
   const [error, setError] = useState('');
+  const composingRef = useRef(false);
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -241,6 +245,7 @@ export function ChatPanel() {
   }, [game?.serverRoundId]);
 
   const showJudgeInputPrompt = !collapsed && !!game?.canJudge;
+  const prevJudgePromptRef = useRef(false);
 
   /** 仅在失焦时聚焦，避免对已聚焦输入框再次 focus() 重置系统输入法 */
   const focusInputIfNeeded = useCallback(() => {
@@ -249,12 +254,19 @@ export function ChatPanel() {
     el.focus({ preventScroll: true });
   }, []);
 
-  /** 轮到阅卷时引导用户聚焦输入框 */
+  /**
+   * 只在「开始可阅卷」且当前未聚焦时补一次焦点。
+   * 不要按 word 每轮重 focus；也不要在已聚焦时再调 focus（会搅动 macOS 输入法）。
+   */
   useEffect(() => {
-    if (!showJudgeInputPrompt || loading) return;
+    const ready = showJudgeInputPrompt && !loading;
+    const becameReady = ready && !prevJudgePromptRef.current;
+    prevJudgePromptRef.current = ready;
+    if (!becameReady) return;
+    if (document.activeElement === textareaRef.current) return;
     const t = window.setTimeout(() => focusInputIfNeeded(), 420);
     return () => window.clearTimeout(t);
-  }, [showJudgeInputPrompt, loading, game?.currentCard?.word, focusInputIfNeeded]);
+  }, [showJudgeInputPrompt, loading, focusInputIfNeeded]);
 
   useEffect(
     () => () => {
@@ -627,14 +639,18 @@ export function ChatPanel() {
       ]);
     } finally {
       setLoading(false);
-      // 阅卷期间勿 disabled 输入框，否则系统会卸掉中文 IME；此处也只在失焦时补回焦点
-      focusInputIfNeeded();
+      // 不在此处 focus：字段若仍聚焦，再 focus 也会搅动 macOS 输入法
     }
-  }, [game, input, loading, messages, settings, t, getAccessToken, focusInputIfNeeded]);
+  }, [game, input, loading, messages, settings, t, getAccessToken]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    // 组字中的 Enter 只确认候选，不提交
+    if (e.nativeEvent.isComposing || e.keyCode === 229 || composingRef.current) {
+      return;
+    }
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
+      if (loadingRef.current) return;
       void submit();
     }
   };
@@ -1008,6 +1024,12 @@ export function ChatPanel() {
                     rows={1}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
+                    onCompositionStart={() => {
+                      composingRef.current = true;
+                    }}
+                    onCompositionEnd={() => {
+                      composingRef.current = false;
+                    }}
                     onKeyDown={handleKeyDown}
                     placeholder={
                       game?.paused && game.active
@@ -1020,11 +1042,10 @@ export function ChatPanel() {
                             ? t.placeholderAfterJudge
                             : t.placeholderIdle
                     }
-                    /* loading 用 readOnly 而非 disabled：disabled 会 blur 并重置系统输入法（中→英） */
-                    readOnly={loading}
+                    /* 阅卷中绝不用 disabled/readOnly：二者都会拆掉系统 IME 连接，下一轮变回英文 */
                     disabled={!!game?.paused && !!game.active && !game.judgedThisRound}
                     className={cn(
-                      'max-h-[120px] min-h-[24px] min-w-0 flex-1 resize-none bg-transparent px-1 py-1 text-sm outline-none disabled:opacity-50 read-only:opacity-70',
+                      'max-h-[120px] min-h-[24px] min-w-0 flex-1 resize-none bg-transparent px-1 py-1 text-sm outline-none disabled:opacity-50',
                       showJudgeInputPrompt
                         ? 'text-white placeholder:text-cyan-200/45'
                         : 'text-white/90 placeholder:text-white/25'
@@ -1032,6 +1053,10 @@ export function ChatPanel() {
                   />
                   <button
                     type="button"
+                    onMouseDown={(e) => {
+                      // 避免按钮抢焦点导致 textarea blur → 系统输入法被重置
+                      e.preventDefault();
+                    }}
                     onClick={() => void submit()}
                     disabled={!canSend}
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-opacity disabled:opacity-35"

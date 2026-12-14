@@ -58,7 +58,8 @@ export function TiltLogo({
         onPointerLeave={reset}
         onPointerCancel={reset}
         className={cn(
-          'relative touch-none rounded-[0.65rem]',
+          'relative touch-none overflow-hidden rounded-[0.65rem]',
+          'border border-white/[0.08]',
           '[transform-style:preserve-3d] will-change-transform',
           'transition-transform duration-200 ease-out',
           !reduceMotion && tilt.active && 'duration-75'
@@ -74,18 +75,12 @@ export function TiltLogo({
           alt={alt}
           draggable={false}
           className={cn(
-            'relative z-0 block rounded-[0.65rem] object-contain select-none',
-            'border border-white/20 bg-zinc-950',
-            'shadow-[0_10px_28px_rgba(0,0,0,0.5),0_0_0_1px_rgba(34,211,238,0.1)]',
+            'logo-feather relative z-0 block rounded-[0.65rem] object-contain select-none',
             className
           )}
           style={className ? undefined : { height: size, width: 'auto' }}
         />
 
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-10 rounded-[0.65rem] ring-1 ring-inset ring-white/20"
-        />
 
         {!reduceMotion ? (
           <div
@@ -102,9 +97,9 @@ export function TiltLogo({
         {!reduceMotion ? (
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-1.5 left-1/2 z-[-1] h-2.5 w-[78%] -translate-x-1/2 rounded-full bg-cyan-400/25 blur-md transition-opacity duration-200"
+            className="pointer-events-none absolute -bottom-1.5 left-1/2 z-[-1] h-2.5 w-[78%] -translate-x-1/2 rounded-full bg-cyan-400/20 blur-md transition-opacity duration-200"
             style={{
-              opacity: tilt.active ? 0.65 : 0.28,
+              opacity: tilt.active ? 0.5 : 0.15,
               transform: `translateX(calc(-50% + ${tilt.ry * 0.55}px))`,
             }}
           />

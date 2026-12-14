@@ -15,6 +15,7 @@ import { BombardBackdrop } from '../components/BombardBackdrop';
 import { FinaleOverlay } from '../components/FinaleOverlay';
 import { Scoreboard } from '../components/Scoreboard';
 import { SettingsButton } from '../components/SettingsButton';
+import { TiltLogo } from '../components/TiltLogo';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
 import { useAuth } from '../context/AuthContext';
@@ -1008,10 +1009,11 @@ export function BombardPage({
         )}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2 md:gap-3">
-          <img
+          <TiltLogo
             src={logoUrl}
-            alt=""
-            className="h-10 w-10 shrink-0 rounded-lg border border-white/15 bg-white object-contain shadow-sm shadow-black/20 md:h-12 md:w-auto"
+            alt="Isshin Etymonix AI"
+            className="h-14 w-14 md:h-16 md:w-16"
+            maxTilt={16}
           />
           <h1 className="min-w-0 truncate font-display text-sm font-semibold tracking-tight text-white md:text-lg">
             {titleSuffix} · {unitTitle}
