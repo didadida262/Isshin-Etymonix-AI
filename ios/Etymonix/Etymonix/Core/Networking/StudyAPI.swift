@@ -61,12 +61,30 @@ struct AnswerList: Codable {
 
 struct TodayCompletedUnits: Codable {
     let unitIds: [Int]
+    let sprintUnitIds: [Int]
+    let fullUnitIds: [Int]
     let localDate: String
 
     enum CodingKeys: String, CodingKey {
         case unitIds = "unit_ids"
+        case sprintUnitIds = "sprint_unit_ids"
+        case fullUnitIds = "full_unit_ids"
         case localDate = "local_date"
     }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        unitIds = try c.decode([Int].self, forKey: .unitIds)
+        localDate = try c.decode(String.self, forKey: .localDate)
+        sprintUnitIds = try c.decodeIfPresent([Int].self, forKey: .sprintUnitIds) ?? []
+        fullUnitIds = try c.decodeIfPresent([Int].self, forKey: .fullUnitIds) ?? []
+    }
+}
+
+enum UnitCompletionTier: Equatable {
+    case none
+    case sprint
+    case full
 }
 
 enum StudyAPI {

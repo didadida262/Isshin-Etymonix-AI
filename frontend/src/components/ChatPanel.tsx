@@ -238,10 +238,20 @@ export function ChatPanel() {
     requestAnimationFrame(() => initPosition());
   }, [game?.active, initPosition]);
 
-  /** 同一局内保留全部对话；仅新开一局时清空 */
+  /**
+   * 仅「新开一局」拿到新的 serverRoundId 时清空对话。
+   * 结束/返回时 id 变为 null 不清理，浮窗回到单元页仍保留刚才的阅卷内容。
+   */
+  const prevServerRoundIdRef = useRef<string | null | undefined>(undefined);
   useEffect(() => {
-    setMessages([]);
-    setError('');
+    const id = game?.serverRoundId ?? null;
+    const prev = prevServerRoundIdRef.current;
+    prevServerRoundIdRef.current = id;
+    if (prev === undefined) return;
+    if (id && id !== prev) {
+      setMessages([]);
+      setError('');
+    }
   }, [game?.serverRoundId]);
 
   const showJudgeInputPrompt = !collapsed && !!game?.canJudge;

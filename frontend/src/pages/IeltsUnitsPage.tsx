@@ -3,6 +3,7 @@ import {
   faCircleCheck,
   faGlobe,
   faLock,
+  faTrophy,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -17,7 +18,11 @@ import { useAuth } from '../context/AuthContext';
 import { useSettingsModal } from '../context/SettingsModalContext';
 import { ieltsUnitIcon } from '../data/ieltsUnitIcons';
 import { getAvailableRootUnits } from '../data/rootUnits';
-import { fetchTodayCompletedUnits } from '../lib/studyApi';
+import {
+  fetchTodayCompletedUnits,
+  unitCompletionTier,
+  type UnitCompletionTier,
+} from '../lib/studyApi';
 import type { RootUnit } from '../types/rootUnit';
 import { cn } from '../lib/cn';
 
@@ -31,7 +36,8 @@ const TRANSLATIONS = {
     title: '雅思核心词库',
     locked: '锁定',
     words: '词',
-    completed: '已完成',
+    completed: 'DONE',
+    fullCompleted: '全通',
     back: '返回首页',
     lang: 'EN',
   },
@@ -40,6 +46,7 @@ const TRANSLATIONS = {
     locked: 'LOCKED',
     words: 'words',
     completed: 'Done',
+    fullCompleted: 'Full',
     back: 'Back home',
     lang: '中',
   },
@@ -59,7 +66,8 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
 
   const [units, setUnits] = useState<RootUnit[]>([]);
   const [unitsLoading, setUnitsLoading] = useState(true);
-  const [completedIds, setCompletedIds] = useState<Set<number>>(() => new Set());
+  const [sprintIds, setSprintIds] = useState<Set<number>>(() => new Set());
+  const [fullIds, setFullIds] = useState<Set<number>>(() => new Set());
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [transitionPhase, setTransitionPhase] =
@@ -81,7 +89,18 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
         ]);
         if (!mounted) return;
         setUnits(list);
-        if (completed) setCompletedIds(new Set(completed.unit_ids));
+        if (completed) {
+          const sprint = completed.sprint_unit_ids ?? [];
+          const full = completed.full_unit_ids ?? [];
+          // 旧后端无拆分字段时，并集记为冲刺高亮
+          if (sprint.length === 0 && full.length === 0 && completed.unit_ids.length) {
+            setSprintIds(new Set(completed.unit_ids));
+            setFullIds(new Set());
+          } else {
+            setSprintIds(new Set(sprint));
+            setFullIds(new Set(full));
+          }
+        }
       } finally {
         if (mounted) setUnitsLoading(false);
       }
@@ -164,21 +183,26 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
                   transitionPhase === 'whiteout' && 'pointer-events-none'
                 )}
               >
-                {units.map((unit, index) => (
-                  <UnitCard
-                    key={unit.id}
-                    unit={unit}
-                    index={index}
-                    lockedLabel={t.locked}
-                    wordsLabel={t.words}
-                    completedLabel={t.completed}
-                    completed={completedIds.has(unit.id)}
-                    reduceMotion={!!reduceMotion}
-                    isTransitioning={isTransitioning}
-                    transitionPhase={transitionPhase}
-                    onOpen={() => openUnit(unit)}
-                  />
-                ))}
+                {units.map((unit, index) => {
+                  const tier = unitCompletionTier(unit.id, sprintIds, fullIds);
+                  return (
+                    <UnitCard
+                      key={unit.id}
+                      unit={unit}
+                      index={index}
+                      lockedLabel={t.locked}
+                      wordsLabel={t.words}
+                      completedLabel={
+                        tier === 'full' ? t.fullCompleted : t.completed
+                      }
+                      completionTier={tier}
+                      reduceMotion={!!reduceMotion}
+                      isTransitioning={isTransitioning}
+                      transitionPhase={transitionPhase}
+                      onOpen={() => openUnit(unit)}
+                    />
+                  );
+                })}
               </ul>
             )}
           </div>
@@ -264,7 +288,7 @@ const UnitCard = React.memo(function UnitCard({
   lockedLabel,
   wordsLabel,
   completedLabel,
-  completed,
+  completionTier,
   reduceMotion,
   isTransitioning,
   transitionPhase,
@@ -275,13 +299,15 @@ const UnitCard = React.memo(function UnitCard({
   lockedLabel: string;
   wordsLabel: string;
   completedLabel: string;
-  completed: boolean;
+  completionTier: UnitCompletionTier;
   reduceMotion: boolean;
   isTransitioning: boolean;
   transitionPhase: TransitionPhase;
   onOpen: () => void;
 }) {
   const locked = unit.locked;
+  const completed = completionTier !== 'none';
+  const isFull = completionTier === 'full';
 
   const gridOpacity = (() => {
     if (!isTransitioning) return 1;
@@ -357,19 +383,26 @@ const UnitCard = React.memo(function UnitCard({
           'group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border px-3 py-4 text-center md:py-4',
           'outline-none transition-all duration-500',
           CARD_MIN_H,
-          completed
-            ? 'border-emerald-400/55 bg-emerald-950/20 shadow-[0_0_28px_-8px_rgba(52,211,153,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-emerald-300/70'
-            : 'border-white/20 bg-white/[0.02] hover:border-cyan-400/40 hover:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+          isFull
+            ? 'border-amber-400/70 bg-amber-950/25 shadow-[0_0_36px_-6px_rgba(251,191,36,0.55),0_0_18px_-6px_rgba(245,158,11,0.4),inset_0_1px_0_rgba(255,255,255,0.16)] hover:border-amber-300/80'
+            : completed
+              ? 'border-emerald-400/55 bg-emerald-950/20 shadow-[0_0_28px_-8px_rgba(52,211,153,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-emerald-300/70'
+              : 'border-white/20 bg-white/[0.02] hover:border-cyan-400/40 hover:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
           isTransitioning && 'pointer-events-none'
         )}
       >
         {completed ? (
           <span
-            className="absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[10px] text-white shadow-lg shadow-emerald-500/35"
+            className={cn(
+              'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[10px] text-white shadow-lg',
+              isFull
+                ? 'bg-gradient-to-br from-amber-400 to-orange-500 shadow-amber-500/45'
+                : 'bg-emerald-500 shadow-emerald-500/35'
+            )}
             title={completedLabel}
             aria-label={completedLabel}
           >
-            <FontAwesomeIcon icon={faCircleCheck} />
+            <FontAwesomeIcon icon={isFull ? faTrophy : faCircleCheck} />
           </span>
         ) : null}
 
@@ -380,25 +413,38 @@ const UnitCard = React.memo(function UnitCard({
           <div
             className={cn(
               'absolute inset-0 bg-gradient-to-br opacity-80 transition-all duration-700 group-hover:opacity-100',
-              completed
-                ? 'from-emerald-600/25 via-zinc-900/80 to-cyan-600/20'
-                : 'from-violet-600/15 via-zinc-900/80 to-cyan-600/15'
+              isFull
+                ? 'from-amber-500/30 via-zinc-900/80 to-orange-600/25'
+                : completed
+                  ? 'from-emerald-600/25 via-zinc-900/80 to-cyan-600/20'
+                  : 'from-violet-600/15 via-zinc-900/80 to-cyan-600/15'
             )}
           />
           <div className="absolute inset-0 rounded-xl bg-[linear-gradient(155deg,rgba(255,255,255,0.06)_0%,transparent_40%,transparent_60%,rgba(139,92,246,0.06)_100%)] opacity-80" />
           <div
             className={cn(
               'absolute -right-8 -top-10 h-28 w-28 rounded-full blur-2xl opacity-60 transition-opacity duration-500 group-hover:opacity-100',
-              completed ? 'bg-emerald-400/30' : 'bg-cyan-500/22'
+              isFull
+                ? 'bg-amber-400/40'
+                : completed
+                  ? 'bg-emerald-400/30'
+                  : 'bg-cyan-500/22'
             )}
           />
-          <div className="absolute -bottom-10 -left-8 h-32 w-32 rounded-full bg-violet-600/28 blur-2xl opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
+          <div
+            className={cn(
+              'absolute -bottom-10 -left-8 h-32 w-32 rounded-full blur-2xl opacity-60 transition-opacity duration-500 group-hover:opacity-100',
+              isFull ? 'bg-orange-500/30' : 'bg-violet-600/28'
+            )}
+          />
           <div
             className={cn(
               'absolute inset-0',
-              completed
-                ? 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(52,211,153,0.28),transparent_58%)]'
-                : 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(139,92,246,0.28),transparent_58%)]'
+              isFull
+                ? 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(251,191,36,0.34),transparent_58%)]'
+                : completed
+                  ? 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(52,211,153,0.28),transparent_58%)]'
+                  : 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(139,92,246,0.28),transparent_58%)]'
             )}
           />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_75%_85%,rgba(34,211,238,0.18),transparent_52%)]" />
@@ -413,9 +459,11 @@ const UnitCard = React.memo(function UnitCard({
           <div
             className={cn(
               'absolute inset-x-3 bottom-0 h-px bg-gradient-to-r from-transparent to-transparent',
-              completed
-                ? 'via-emerald-400/55 group-hover:via-emerald-300/65'
-                : 'via-violet-400/40 group-hover:via-cyan-400/45'
+              isFull
+                ? 'via-amber-300/70 group-hover:via-amber-200/80'
+                : completed
+                  ? 'via-emerald-400/55 group-hover:via-emerald-300/65'
+                  : 'via-violet-400/40 group-hover:via-cyan-400/45'
             )}
           />
           <div className="absolute inset-0 opacity-0 bg-[length:200%_100%] bg-[linear-gradient(105deg,transparent_40%,rgba(255,255,255,0.18)_50%,transparent_60%)] group-hover:animate-sheen-sweep-once" />
@@ -430,9 +478,11 @@ const UnitCard = React.memo(function UnitCard({
             icon={ieltsUnitIcon(unit.unitNo)}
             className={cn(
               'h-5 w-5 transition-colors duration-300',
-              completed
-                ? 'text-emerald-300'
-                : 'text-zinc-300 group-hover:text-cyan-200'
+              isFull
+                ? 'text-amber-300'
+                : completed
+                  ? 'text-emerald-300'
+                  : 'text-zinc-300 group-hover:text-cyan-200'
             )}
           />
         </motion.span>
@@ -440,9 +490,11 @@ const UnitCard = React.memo(function UnitCard({
         <span
           className={cn(
             'relative z-10 font-display text-base font-semibold transition-colors duration-300 md:text-lg',
-            completed
-              ? 'text-emerald-50 group-hover:text-white'
-              : 'text-zinc-200 group-hover:text-white'
+            isFull
+              ? 'text-amber-50 group-hover:text-white'
+              : completed
+                ? 'text-emerald-50 group-hover:text-white'
+                : 'text-zinc-200 group-hover:text-white'
           )}
         >
           {unit.label}
@@ -451,7 +503,11 @@ const UnitCard = React.memo(function UnitCard({
         <span
           className={cn(
             'relative z-10 flex h-4 items-center justify-center text-xs font-medium uppercase tracking-wider',
-            completed ? 'text-emerald-400/90' : 'pointer-events-none text-transparent select-none'
+            isFull
+              ? 'text-amber-300/95'
+              : completed
+                ? 'text-emerald-400/90'
+                : 'pointer-events-none text-transparent select-none'
           )}
           aria-hidden={!completed}
         >
@@ -462,7 +518,11 @@ const UnitCard = React.memo(function UnitCard({
           <span
             className={cn(
               'pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs uppercase tracking-wider',
-              completed ? 'text-emerald-500/80' : 'text-zinc-500'
+              isFull
+                ? 'text-amber-400/85'
+                : completed
+                  ? 'text-emerald-500/80'
+                  : 'text-zinc-500'
             )}
           >
             {unit.wordCount} {wordsLabel}

@@ -177,13 +177,17 @@ def today_completed_units(
     now_local = datetime.now(tz)
     day_start_local = now_local.replace(hour=0, minute=0, second=0, microsecond=0)
     day_end_local = day_start_local + timedelta(days=1)
-    unit_ids = study_repo.list_perfect_unit_ids_in_range(
+    by_mode = study_repo.list_perfect_units_by_mode_in_range(
         db,
         user_id=user_id,
         range_start=day_start_local.astimezone(timezone.utc),
         range_end=day_end_local.astimezone(timezone.utc),
     )
+    sprint_ids = by_mode["sprint_unit_ids"]
+    full_ids = by_mode["full_unit_ids"]
     return TodayCompletedUnitsOut(
-        unit_ids=unit_ids,
+        unit_ids=sorted(set(sprint_ids) | set(full_ids)),
+        sprint_unit_ids=sprint_ids,
+        full_unit_ids=full_ids,
         local_date=day_start_local.date().isoformat(),
     )

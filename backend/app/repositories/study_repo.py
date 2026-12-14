@@ -160,6 +160,10 @@ def list_answers_for_round(
     )
 
 
+# 五词冲刺默认 max_rounds；更大视为全量训练
+SPRINT_MAX_ROUNDS = 5
+
+
 def list_perfect_unit_ids_in_range(
     db: Session,
     *,
@@ -168,10 +172,26 @@ def list_perfect_unit_ids_in_range(
     range_end: datetime,
 ) -> list[int]:
     """已结束回合：时间窗内、wrong_count==0 且 correct_count>0 的 distinct unit_id。"""
+    by_mode = list_perfect_units_by_mode_in_range(
+        db,
+        user_id=user_id,
+        range_start=range_start,
+        range_end=range_end,
+    )
+    return sorted(set(by_mode["sprint_unit_ids"]) | set(by_mode["full_unit_ids"]))
+
+
+def list_perfect_units_by_mode_in_range(
+    db: Session,
+    *,
+    user_id: UUID,
+    range_start: datetime,
+    range_end: datetime,
+) -> dict[str, list[int]]:
+    """满分单元按模式拆分：sprint（max_rounds<=5）/ full（max_rounds>5）。"""
     rows = list(
-        db.scalars(
-            select(StudyRound.unit_id)
-            .where(
+        db.execute(
+            select(StudyRound.unit_id, StudyRound.max_rounds).where(
                 StudyRound.user_id == user_id,
                 StudyRound.ended_at.is_not(None),
                 StudyRound.ended_at >= range_start,
@@ -179,10 +199,20 @@ def list_perfect_unit_ids_in_range(
                 StudyRound.wrong_count == 0,
                 StudyRound.correct_count > 0,
             )
-            .distinct()
         ).all()
     )
-    return [int(uid) for uid in rows]
+    sprint: set[int] = set()
+    full: set[int] = set()
+    for unit_id, max_rounds in rows:
+        uid = int(unit_id)
+        if int(max_rounds) > SPRINT_MAX_ROUNDS:
+            full.add(uid)
+        else:
+            sprint.add(uid)
+    return {
+        "sprint_unit_ids": sorted(sprint),
+        "full_unit_ids": sorted(full),
+    }
 
 
 def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict:

@@ -201,12 +201,19 @@ export async function downloadWrongWordsDoc(
   }
 }
 
+export type UnitCompletionTier = 'none' | 'sprint' | 'full';
+
 export interface TodayCompletedUnitsDto {
+  /** 冲刺+全量并集（兼容旧逻辑） */
   unit_ids: number[];
+  /** 五词冲刺满分 */
+  sprint_unit_ids?: number[];
+  /** 全量训练满分（展示优先） */
+  full_unit_ids?: number[];
   local_date: string;
 }
 
-/** 当天已完成且正确率 100% 的 study unit_id 列表 */
+/** 当天已完成且正确率 100% 的 study unit_id 列表（按冲刺/全量拆分） */
 export async function fetchTodayCompletedUnits(
   accessToken: string
 ): Promise<TodayCompletedUnitsDto | null> {
@@ -222,4 +229,15 @@ export async function fetchTodayCompletedUnits(
   } catch {
     return null;
   }
+}
+
+/** 全量满分优先于冲刺满分 */
+export function unitCompletionTier(
+  unitId: number,
+  sprintIds: Set<number>,
+  fullIds: Set<number>
+): UnitCompletionTier {
+  if (fullIds.has(unitId)) return 'full';
+  if (sprintIds.has(unitId)) return 'sprint';
+  return 'none';
 }

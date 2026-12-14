@@ -14,7 +14,8 @@ struct UnitsView: View {
     let library: VocabLibrary
 
     @State private var units: [UnitSummary] = []
-    @State private var completedIds: Set<Int> = []
+    @State private var sprintIds: Set<Int> = []
+    @State private var fullIds: Set<Int> = []
     @State private var loading = true
     @State private var error: String?
 
@@ -46,7 +47,7 @@ struct UnitsView: View {
                 SelectedUnitCenterCard(
                     unit: unit,
                     library: library,
-                    done: isCompleted(unit),
+                    tier: completionTier(unit),
                     isWhiteout: openPhase == .whiteout
                 )
                 .transition(
@@ -149,17 +150,26 @@ struct UnitsView: View {
     }
 
     private func unitCard(_ unit: UnitSummary) -> some View {
-        let done = isCompleted(unit)
+        let tier = completionTier(unit)
+        let done = tier != .none
+        let mastered = tier == .full
         let locked = !unit.unlocked
         let minH: CGFloat = library == .ielts ? 118 : 108
+        let accent = mastered ? AppTheme.gold : AppTheme.success
 
         return Button {
             openUnit(unit)
         } label: {
-            NeonCard(locked: locked, completed: done, cornerRadius: 14, minHeight: minH) {
+            NeonCard(
+                locked: locked,
+                completed: done,
+                mastered: mastered,
+                cornerRadius: 14,
+                minHeight: minH
+            ) {
                 ZStack {
                     VStack(spacing: 8) {
-                        unitIcon(unit: unit, locked: locked, done: done)
+                        unitIcon(unit: unit, locked: locked, tier: tier)
                             .frame(height: 22)
 
                         Text(unit.title)
@@ -167,9 +177,11 @@ struct UnitsView: View {
                             .foregroundStyle(
                                 locked
                                     ? AppTheme.textSecondary
-                                    : done
-                                        ? Color(red: 0.88, green: 0.98, blue: 0.93)
-                                        : AppTheme.textPrimary
+                                    : mastered
+                                        ? Color(red: 1.0, green: 0.96, blue: 0.88)
+                                        : done
+                                            ? Color(red: 0.88, green: 0.98, blue: 0.93)
+                                            : AppTheme.textPrimary
                             )
                             .multilineTextAlignment(.center)
                             .lineLimit(2)
@@ -183,12 +195,18 @@ struct UnitsView: View {
                                 .foregroundStyle(AppTheme.textSecondary.opacity(0.75))
                                 .frame(height: 14)
                         } else {
-                            Text(done ? model.language.t("units.completed") : " ")
-                                .font(.system(size: 10, weight: .medium))
-                                .tracking(0.6)
-                                .textCase(.uppercase)
-                                .foregroundStyle(done ? AppTheme.success.opacity(0.85) : .clear)
-                                .frame(height: 14)
+                            Text(
+                                done
+                                    ? model.language.t(
+                                        mastered ? "units.fullCompleted" : "units.completed"
+                                    )
+                                    : " "
+                            )
+                            .font(.system(size: 10, weight: .medium))
+                            .tracking(0.6)
+                            .textCase(.uppercase)
+                            .foregroundStyle(done ? accent.opacity(0.90) : .clear)
+                            .frame(height: 14)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
@@ -198,18 +216,35 @@ struct UnitsView: View {
                             .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(
                                 done
-                                    ? AppTheme.success.opacity(0.70)
+                                    ? accent.opacity(0.75)
                                     : AppTheme.textSecondary.opacity(0.85)
                             )
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                     }
 
                     if done && !locked {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 8, weight: .bold))
+                        Image(systemName: mastered ? "trophy.fill" : "checkmark")
+                            .font(.system(size: mastered ? 7 : 8, weight: .bold))
                             .foregroundStyle(.white)
                             .frame(width: 16, height: 16)
-                            .background(Circle().fill(AppTheme.success))
+                            .background(
+                                Circle().fill(
+                                    mastered
+                                        ? LinearGradient(
+                                            colors: [
+                                                Color(red: 1.0, green: 0.78, blue: 0.25),
+                                                Color(red: 0.95, green: 0.45, blue: 0.12),
+                                            ],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                        : LinearGradient(
+                                            colors: [AppTheme.success, AppTheme.success],
+                                            startPoint: .top,
+                                            endPoint: .bottom
+                                        )
+                                )
+                            )
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                             .offset(x: 2, y: -4)
                     }
@@ -221,11 +256,14 @@ struct UnitsView: View {
     }
 
     @ViewBuilder
-    private func unitIcon(unit: UnitSummary, locked: Bool, done: Bool) -> some View {
+    private func unitIcon(unit: UnitSummary, locked: Bool, tier: UnitCompletionTier) -> some View {
         let color: Color = {
             if locked { return AppTheme.textSecondary.opacity(0.70) }
-            if done { return AppTheme.success.opacity(0.90) }
-            return AppTheme.textSecondary
+            switch tier {
+            case .full: return AppTheme.gold.opacity(0.95)
+            case .sprint: return AppTheme.success.opacity(0.90)
+            case .none: return AppTheme.textSecondary
+            }
         }()
         if locked {
             Image(systemName: "lock.fill")
@@ -236,17 +274,21 @@ struct UnitsView: View {
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(color)
         } else {
-            Image(systemName: done ? "checkmark.circle.fill" : "wand.and.stars")
+            Image(systemName: tier == .none ? "wand.and.stars" : tier == .full ? "trophy.fill" : "checkmark.circle.fill")
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(color)
         }
     }
 
-    private func isCompleted(_ unit: UnitSummary) -> Bool {
+    private func idsContain(_ set: Set<Int>, unit: UnitSummary) -> Bool {
         let studyId = StudyUnitID.resolve(unitNo: unit.unitNo, library: library, contentId: unit.id)
-        return completedIds.contains(unit.id)
-            || completedIds.contains(studyId)
-            || completedIds.contains(unit.unitNo)
+        return set.contains(unit.id) || set.contains(studyId) || set.contains(unit.unitNo)
+    }
+
+    private func completionTier(_ unit: UnitSummary) -> UnitCompletionTier {
+        if idsContain(fullIds, unit: unit) { return .full }
+        if idsContain(sprintIds, unit: unit) { return .sprint }
+        return .none
     }
 
     /// PC timings: disappear 0 → move 800ms → whiteout 1800ms → navigate 3000ms.
@@ -303,7 +345,20 @@ struct UnitsView: View {
             async let today = StudyAPI.fetchTodayCompletedUnits(accessToken: token)
             let (unitList, completed) = try await (list, today)
             units = unitList.items
-            completedIds = Set(completed?.unitIds ?? [])
+            if let completed {
+                let sprint = completed.sprintUnitIds
+                let full = completed.fullUnitIds
+                if sprint.isEmpty && full.isEmpty && !completed.unitIds.isEmpty {
+                    sprintIds = Set(completed.unitIds)
+                    fullIds = []
+                } else {
+                    sprintIds = Set(sprint)
+                    fullIds = Set(full)
+                }
+            } else {
+                sprintIds = []
+                fullIds = []
+            }
         } catch {
             self.error = error.localizedDescription
         }
@@ -314,7 +369,7 @@ struct UnitsView: View {
 private struct SelectedUnitCenterCard: View {
     let unit: UnitSummary
     let library: VocabLibrary
-    let done: Bool
+    let tier: UnitCompletionTier
     let isWhiteout: Bool
 
     @State private var pulse = false
@@ -373,7 +428,14 @@ private struct SelectedUnitCenterCard: View {
         if library == .ielts {
             Image(systemName: IeltsUnitIcon.systemName(for: unit.unitNo))
         } else {
-            Image(systemName: done ? "checkmark.circle.fill" : "wand.and.stars")
+            switch tier {
+            case .full:
+                Image(systemName: "trophy.fill")
+            case .sprint:
+                Image(systemName: "checkmark.circle.fill")
+            case .none:
+                Image(systemName: "wand.and.stars")
+            }
         }
     }
 }

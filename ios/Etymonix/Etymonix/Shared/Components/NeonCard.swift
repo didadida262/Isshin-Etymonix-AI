@@ -1,10 +1,12 @@
 import SwiftUI
 
 /// Unified unit card chrome — clean dark surface, one border language.
-/// Completed = soft emerald accent only (no blobs / grid / neon hairlines).
+/// Sprint perfect = emerald; full-train perfect = amber (higher tier).
 struct NeonCard<Content: View>: View {
     var locked: Bool = false
     var completed: Bool = false
+    /// When true, show the premium amber “full clear” chrome.
+    var mastered: Bool = false
     var cornerRadius: CGFloat = 12
     var minHeight: CGFloat? = 108
     @ViewBuilder var content: () -> Content
@@ -13,6 +15,9 @@ struct NeonCard<Content: View>: View {
         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
     }
 
+    private var showSprint: Bool { completed && !mastered && !locked }
+    private var showFull: Bool { mastered && !locked }
+
     var body: some View {
         content()
             .padding(.horizontal, 12)
@@ -20,10 +25,14 @@ struct NeonCard<Content: View>: View {
             .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .center)
             .background { cardFill }
             .clipShape(shape)
-            .overlay(shape.strokeBorder(borderColor, lineWidth: 1))
+            .overlay(shape.strokeBorder(borderColor, lineWidth: showFull ? 1.2 : 1))
             .shadow(
-                color: completed && !locked ? AppTheme.success.opacity(0.28) : .clear,
-                radius: completed && !locked ? 10 : 0
+                color: showFull
+                    ? AppTheme.gold.opacity(0.42)
+                    : showSprint
+                        ? AppTheme.success.opacity(0.28)
+                        : .clear,
+                radius: showFull ? 14 : showSprint ? 10 : 0
             )
             .opacity(locked ? 0.85 : 1)
     }
@@ -32,6 +41,17 @@ struct NeonCard<Content: View>: View {
     private var cardFill: some View {
         if locked {
             LockedCardChrome(cornerRadius: cornerRadius)
+        } else if showFull {
+            shape.fill(
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.18, green: 0.12, blue: 0.04).opacity(0.96),
+                        Color(red: 0.04, green: 0.05, blue: 0.06),
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
         } else if completed {
             shape.fill(
                 LinearGradient(
@@ -51,6 +71,9 @@ struct NeonCard<Content: View>: View {
     private var borderColor: Color {
         if locked {
             return Color(red: 0.45, green: 0.45, blue: 0.48).opacity(0.35)
+        }
+        if showFull {
+            return AppTheme.gold.opacity(0.70)
         }
         if completed {
             return AppTheme.success.opacity(0.50)
