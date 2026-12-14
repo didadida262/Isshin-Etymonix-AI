@@ -1005,14 +1005,14 @@ export function BombardPage({
 
       <header
         className={cn(
-          'relative sticky top-0 z-50 flex w-full min-h-[3.5rem] shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/90 px-3 py-3 backdrop-blur-xl md:min-h-[4rem] md:px-6 md:py-3.5'
+          'relative sticky top-0 z-50 flex w-full min-h-[3rem] shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/90 px-3 py-1.5 backdrop-blur-xl md:min-h-[3.5rem] md:px-6 md:py-2'
         )}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2 md:gap-3">
           <TiltLogo
             src={logoUrl}
             alt="Isshin Etymonix AI"
-            className="h-14 w-14 md:h-16 md:w-16"
+            className="h-12 w-12 md:h-14 md:w-14"
             maxTilt={16}
           />
           <h1 className="min-w-0 truncate font-display text-sm font-semibold tracking-tight text-white md:text-lg">
@@ -1183,7 +1183,7 @@ export function BombardPage({
       <div className="relative flex min-h-0 min-w-0 flex-1">
         <aside
           className={cn(
-            'sticky top-[3.5rem] z-30 flex h-[calc(100dvh-3.5rem)] w-14 shrink-0 flex-col items-center border-r border-white/[0.08] bg-zinc-950/40 py-4 backdrop-blur-md md:top-16 md:h-[calc(100dvh-4rem)] md:w-16',
+            'sticky top-[3.75rem] z-30 flex h-[calc(100dvh-3.75rem)] w-14 shrink-0 flex-col items-center border-r border-white/[0.08] bg-zinc-950/40 py-4 backdrop-blur-md md:top-[4.5rem] md:h-[calc(100dvh-4.5rem)] md:w-16',
             showFocusBackdrop && 'z-20'
           )}
           aria-label="toolbar"
@@ -1338,7 +1338,7 @@ export function BombardPage({
           {showFocusBackdrop && (
             <motion.div
               key="card-focus-backdrop"
-              className="pointer-events-none fixed bottom-0 left-0 z-[40] bg-zinc-950/55 backdrop-blur-[2px] top-14 md:top-16"
+              className="pointer-events-none fixed bottom-0 left-0 z-[40] bg-zinc-950/55 backdrop-blur-[2px] top-[3.75rem] md:top-[4.5rem]"
               style={{
                 right: showIeltsStage
                   ? ieltsStageBox.right

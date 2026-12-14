@@ -196,7 +196,7 @@ export function AuthPage() {
       transition={{ duration: 0.35 }}
     >
       <div className="mb-8 flex justify-center">
-        <SiteBrand title={t.brand} logoClassName="h-14 w-14 md:h-16 md:w-16" />
+        <SiteBrand title={t.brand} logoClassName="h-12 w-12 md:h-14 md:w-14" />
       </div>
 
       <AuthThemeCard className="p-6 sm:p-8">

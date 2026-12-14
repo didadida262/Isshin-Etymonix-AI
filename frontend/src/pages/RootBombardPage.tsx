@@ -162,8 +162,8 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
       <AmbientBackdrop />
 
-      <header className="relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 px-4 py-3 backdrop-blur-md md:px-6 md:py-4">
-        <SiteBrand title={t.title} logoClassName="h-14 w-14 md:h-16 md:w-16" />
+      <header className="relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 px-4 py-1.5 backdrop-blur-md md:px-6 md:py-2">
+        <SiteBrand title={t.title} logoClassName="h-12 w-12 md:h-14 md:w-14" />
       </header>
 
       <div className="relative z-10 flex min-h-0 min-w-0 flex-1">
