@@ -242,12 +242,19 @@ export function ChatPanel() {
 
   const showJudgeInputPrompt = !collapsed && !!game?.canJudge;
 
+  /** 仅在失焦时聚焦，避免对已聚焦输入框再次 focus() 重置系统输入法 */
+  const focusInputIfNeeded = useCallback(() => {
+    const el = textareaRef.current;
+    if (!el || el.disabled || document.activeElement === el) return;
+    el.focus({ preventScroll: true });
+  }, []);
+
   /** 轮到阅卷时引导用户聚焦输入框 */
   useEffect(() => {
     if (!showJudgeInputPrompt || loading) return;
-    const t = window.setTimeout(() => textareaRef.current?.focus(), 420);
+    const t = window.setTimeout(() => focusInputIfNeeded(), 420);
     return () => window.clearTimeout(t);
-  }, [showJudgeInputPrompt, loading, game?.currentCard?.word]);
+  }, [showJudgeInputPrompt, loading, game?.currentCard?.word, focusInputIfNeeded]);
 
   useEffect(
     () => () => {
@@ -620,9 +627,10 @@ export function ChatPanel() {
       ]);
     } finally {
       setLoading(false);
-      textareaRef.current?.focus();
+      // 阅卷期间勿 disabled 输入框，否则系统会卸掉中文 IME；此处也只在失焦时补回焦点
+      focusInputIfNeeded();
     }
-  }, [game, input, loading, messages, settings, t, getAccessToken]);
+  }, [game, input, loading, messages, settings, t, getAccessToken, focusInputIfNeeded]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -1012,9 +1020,11 @@ export function ChatPanel() {
                             ? t.placeholderAfterJudge
                             : t.placeholderIdle
                     }
-                    disabled={loading || (!!game?.paused && !!game.active && !game.judgedThisRound)}
+                    /* loading 用 readOnly 而非 disabled：disabled 会 blur 并重置系统输入法（中→英） */
+                    readOnly={loading}
+                    disabled={!!game?.paused && !!game.active && !game.judgedThisRound}
                     className={cn(
-                      'max-h-[120px] min-h-[24px] min-w-0 flex-1 resize-none bg-transparent px-1 py-1 text-sm outline-none disabled:opacity-50',
+                      'max-h-[120px] min-h-[24px] min-w-0 flex-1 resize-none bg-transparent px-1 py-1 text-sm outline-none disabled:opacity-50 read-only:opacity-70',
                       showJudgeInputPrompt
                         ? 'text-white placeholder:text-cyan-200/45'
                         : 'text-white/90 placeholder:text-white/25'
