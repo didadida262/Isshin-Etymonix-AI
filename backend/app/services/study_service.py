@@ -35,6 +35,8 @@ def _round_out(row, answer_count: int = 0) -> RoundOut:
 
 
 def start_round(db: Session, *, user_id: UUID, body: RoundCreate) -> RoundOut:
+    # 开新局前清掉该用户所有未完成半截回合，避免残留答卷进历史
+    study_repo.delete_incomplete_rounds_for_user(db, user_id=user_id)
     row = study_repo.create_round(
         db, user_id=user_id, unit_id=body.unit_id, max_rounds=body.max_rounds
     )
@@ -106,6 +108,8 @@ def list_rounds(
 ) -> RoundListOut:
     limit = max(1, min(limit, 100))
     offset = max(0, offset)
+    # 打开记录时顺带清掉未完成残留
+    study_repo.delete_incomplete_rounds_for_user(db, user_id=user_id)
     rows, total = study_repo.list_rounds_for_user(
         db, user_id=user_id, limit=limit, offset=offset
     )

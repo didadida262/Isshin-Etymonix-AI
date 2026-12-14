@@ -55,6 +55,23 @@ def delete_round(db: Session, *, round_: StudyRound) -> None:
     db.commit()
 
 
+def delete_incomplete_rounds_for_user(db: Session, *, user_id: UUID) -> int:
+    """未结束（ended_at IS NULL）的回合一律删除，不保留半截记录。"""
+    rows = list(
+        db.scalars(
+            select(StudyRound).where(
+                StudyRound.user_id == user_id,
+                StudyRound.ended_at.is_(None),
+            )
+        ).all()
+    )
+    for row in rows:
+        db.delete(row)
+    if rows:
+        db.commit()
+    return len(rows)
+
+
 def count_answers_for_round(db: Session, *, round_id: UUID) -> int:
     return (
         db.scalar(
@@ -107,12 +124,14 @@ def list_rounds_for_user(
     limit: int = 50,
     offset: int = 0,
 ) -> tuple[list[tuple[StudyRound, int]], int]:
-    # Log only shows rounds that actually have answers (skip abandoned empty starts).
+    # 仅已正常结束的回合；未完成（ended_at 为空）不入库展示。
+    completed = (
+        StudyRound.user_id == user_id,
+        StudyRound.ended_at.is_not(None),
+    )
     total = (
         db.scalar(
-            select(func.count(func.distinct(AnswerRecord.round_id))).where(
-                AnswerRecord.user_id == user_id
-            )
+            select(func.count()).select_from(StudyRound).where(*completed)
         )
         or 0
     )
@@ -127,10 +146,10 @@ def list_rounds_for_user(
     rows = list(
         db.execute(
             select(StudyRound, answer_count_sq.c.answer_count)
-            .join(
+            .outerjoin(
                 answer_count_sq, StudyRound.id == answer_count_sq.c.round_id
             )
-            .where(StudyRound.user_id == user_id)
+            .where(*completed)
             .order_by(StudyRound.started_at.desc())
             .offset(offset)
             .limit(limit)

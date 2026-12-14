@@ -297,8 +297,10 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
           setError(t.loadFailed);
           return;
         }
+        // 仅展示已正常结束的回合（未完成不入库 / 不显示）
+        const items = data.items.filter((r) => r.ended_at != null);
         setTotal(data.total);
-        setRounds((prev) => (append ? [...prev, ...data.items] : data.items));
+        setRounds((prev) => (append ? [...prev, ...items] : items));
       } finally {
         setLoading(false);
         setLoadingMore(false);

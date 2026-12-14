@@ -307,10 +307,23 @@ export function BombardPage({
     practiceModeRef.current = practiceMode;
   }, [practiceMode]);
 
-  /** 离开轰炸页时结束会话；判官面板常驻，不在此清空对话 */
+  const getAccessTokenRef = useRef(getAccessToken);
+  getAccessTokenRef.current = getAccessToken;
+
+  /** 离开轰炸页：未完成回合直接丢弃（不入库历史）；判官对话常驻不清空 */
   useEffect(() => {
     return () => {
-      gameRef.current.stopSession();
+      const g = gameRef.current;
+      const roundId = g.serverRoundId;
+      const wasActive = g.active;
+      g.stopSession();
+      if (wasActive && roundId) {
+        void (async () => {
+          const token = await getAccessTokenRef.current();
+          if (!token) return;
+          await abandonStudyRound(token, roundId);
+        })();
+      }
     };
   }, []);
 
@@ -1306,7 +1319,29 @@ export function BombardPage({
               <UserMenu menuPlacement="right-end" />
               <button
                 type="button"
-                onClick={onBack}
+                onClick={() => {
+                  // 与 Stop 一致：未完成则 abandon，再返回
+                  if (running || game.active) {
+                    clearTimers();
+                    setStarting(false);
+                    setRunning(false);
+                    setCurrent(null);
+                    setActiveCardTransform(null);
+                    setCountdown(0);
+                    setFlipped({});
+                    roundRef.current = 0;
+                    usedCardKeysRef.current.clear();
+                    const roundId = game.serverRoundId;
+                    game.stopSession();
+                    if (roundId) {
+                      void (async () => {
+                        const token = await getAccessToken();
+                        if (token) await abandonStudyRound(token, roundId);
+                      })();
+                    }
+                  }
+                  onBack();
+                }}
                 title={ui.back}
                 aria-label={ui.back}
                 className={sidebarBtnClass}
