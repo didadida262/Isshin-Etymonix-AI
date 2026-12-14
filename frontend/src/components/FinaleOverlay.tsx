@@ -20,7 +20,7 @@ const COPY = {
     correct: '正确',
     wrong: '错误',
     restart: '重新斩词',
-    close: '返回单元选择',
+    close: '返回词卡',
   },
   en: {
     titleSprint: '5 Rounds · Final Verdict',
@@ -29,7 +29,7 @@ const COPY = {
     correct: 'Correct',
     wrong: 'Wrong',
     restart: 'Restart',
-    close: 'Back to units',
+    close: 'Back to cards',
   },
 } as const;
 
@@ -39,7 +39,7 @@ export function FinaleOverlay({
 }: {
   /** 本单元重新开始轰炸 */
   onRestart: () => void;
-  /** 回到单元选择页 */
+  /** 关闭终局，回到本单元词卡预览 */
   onExitToUnits: () => void;
 }) {
   const { lang } = useAppLanguage();

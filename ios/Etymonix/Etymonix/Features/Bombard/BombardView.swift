@@ -76,11 +76,14 @@ struct BombardView: View {
                         restartSession()
                     },
                     onDone: {
+                        // Stay on this unit's word-card preview (don't pop to units grid).
+                        timerTask?.cancel()
+                        awaitingFirstKeyboard = false
+                        model.bombardSessionLoading = false
                         game.releaseDockKeyboard()
                         KeyboardDismiss.resign()
                         game.dismissFinale()
                         model.chatExpanded = false
-                        _ = model.goBack()
                         DispatchQueue.main.async { KeyboardDismiss.resign() }
                     }
                 )

@@ -82,7 +82,7 @@ enum L10n {
         "bombard.wrong": [.zh: "错误", .en: "Incorrect"],
         "bombard.verdict": [.zh: "【裁决】", .en: "[Verdict]"],
         "bombard.again": [.zh: "再来一局", .en: "Play again"],
-        "bombard.done": [.zh: "返回单元", .en: "Back to units"],
+        "bombard.done": [.zh: "返回词卡", .en: "Back to cards"],
         "bombard.reveal": [.zh: "全开", .en: "Reveal all"],
         "bombard.restore": [.zh: "还原", .en: "Restore"],
 

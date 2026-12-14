@@ -828,11 +828,19 @@ export function BombardPage({
     startBombard();
   }, [clearTimers, game, startBombard]);
 
-  /** 终局：回到单元选择 */
-  const handleFinaleExitToUnits = useCallback(() => {
+  /** 终局关闭：留在本单元词卡预览（不回单元列表） */
+  const handleFinaleExitToCards = useCallback(() => {
     game.dismissFinale();
-    onBack();
-  }, [game, onBack]);
+    clearTimers();
+    setStarting(false);
+    setRunning(false);
+    setCurrent(null);
+    setActiveCardTransform(null);
+    setCountdown(0);
+    setFlipped({});
+    roundRef.current = 0;
+    usedCardKeysRef.current.clear();
+  }, [clearTimers, game]);
   
   /* 性能优化：缓存 allCards 长度 */
   const cardsCount = allCards.length;
@@ -988,7 +996,7 @@ export function BombardPage({
       <BombardBackdrop />
       <FinaleOverlay
         onRestart={handleFinaleRestart}
-        onExitToUnits={handleFinaleExitToUnits}
+        onExitToUnits={handleFinaleExitToCards}
       />
 
       <AnimatePresence>
