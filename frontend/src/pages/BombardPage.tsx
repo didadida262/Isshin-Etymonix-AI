@@ -1204,6 +1204,37 @@ export function BombardPage({
           {!running ? (
             <>
               <div className="flex flex-col items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    // 与 Stop 一致：未完成则 abandon，再返回
+                    if (running || game.active) {
+                      clearTimers();
+                      setStarting(false);
+                      setRunning(false);
+                      setCurrent(null);
+                      setActiveCardTransform(null);
+                      setCountdown(0);
+                      setFlipped({});
+                      roundRef.current = 0;
+                      usedCardKeysRef.current.clear();
+                      const roundId = game.serverRoundId;
+                      game.stopSession();
+                      if (roundId) {
+                        void (async () => {
+                          const token = await getAccessToken();
+                          if (token) await abandonStudyRound(token, roundId);
+                        })();
+                      }
+                    }
+                    onBack();
+                  }}
+                  title={ui.back}
+                  aria-label={ui.back}
+                  className={sidebarBtnClass}
+                >
+                  <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
+                </button>
                 <motion.button
                   type="button"
                   onClick={togglePracticeMode}
@@ -1317,37 +1348,6 @@ export function BombardPage({
               </button>
               <SettingsButton onClick={openSettings} />
               <UserMenu menuPlacement="right-end" />
-              <button
-                type="button"
-                onClick={() => {
-                  // 与 Stop 一致：未完成则 abandon，再返回
-                  if (running || game.active) {
-                    clearTimers();
-                    setStarting(false);
-                    setRunning(false);
-                    setCurrent(null);
-                    setActiveCardTransform(null);
-                    setCountdown(0);
-                    setFlipped({});
-                    roundRef.current = 0;
-                    usedCardKeysRef.current.clear();
-                    const roundId = game.serverRoundId;
-                    game.stopSession();
-                    if (roundId) {
-                      void (async () => {
-                        const token = await getAccessToken();
-                        if (token) await abandonStudyRound(token, roundId);
-                      })();
-                    }
-                  }
-                  onBack();
-                }}
-                title={ui.back}
-                aria-label={ui.back}
-                className={sidebarBtnClass}
-              >
-                <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
-              </button>
               </div>
             </>
           ) : null}

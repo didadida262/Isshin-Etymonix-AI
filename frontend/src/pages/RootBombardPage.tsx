@@ -189,6 +189,17 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
           className="relative z-30 flex w-14 shrink-0 flex-col items-center border-r border-white/[0.08] bg-zinc-950/40 py-4 backdrop-blur-md md:w-16"
           aria-label="toolbar"
         >
+          {onBack ? (
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300"
+              title={lang === 'zh' ? '返回首页' : 'Back home'}
+              aria-label={lang === 'zh' ? '返回首页' : 'Back home'}
+            >
+              <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
+            </button>
+          ) : null}
           <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
             <UserMenu menuPlacement="right-end" />
             <SettingsButton onClick={openSettings} />
@@ -205,17 +216,6 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
             >
               <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
             </button>
-            {onBack ? (
-              <button
-                type="button"
-                onClick={onBack}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300"
-                title={lang === 'zh' ? '返回首页' : 'Back home'}
-                aria-label={lang === 'zh' ? '返回首页' : 'Back home'}
-              >
-                <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
-              </button>
-            ) : null}
           </div>
         </aside>
 
