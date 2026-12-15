@@ -17,6 +17,15 @@ CHAPTER_RE = re.compile(
 
 @dataclass(frozen=True)
 class IeltsChapter:
+    """One IELTS unit card.
+
+    ``unit_no`` is the unique sequential id used in seed JSON / DB (1..N in
+    document order). ``chapter_no`` is the Chapter N label from the docx
+    header — split chapters like "Chapter 21-… - 1/2" share chapter_no but
+    get distinct unit_no so each becomes its own unit card.
+    """
+
+    unit_no: int
     chapter_no: int
     title: str
     words: list[str]
@@ -54,8 +63,11 @@ def parse_ielts_paragraphs(paras: list[str]) -> list[IeltsChapter]:
                 continue
             seen.add(key)
             unique.append(w)
+        # Document order → unique unit cards (supports Chapter 21 split into 2)
+        unit_no = len(chapters) + 1
         chapters.append(
             IeltsChapter(
+                unit_no=unit_no,
                 chapter_no=current_no,
                 title=current_title or f"Chapter {current_no}",
                 words=unique,
@@ -85,7 +97,7 @@ def parse_ielts_paragraphs(paras: list[str]) -> list[IeltsChapter]:
         current_words.append(word)
 
     flush()
-    chapters.sort(key=lambda c: c.chapter_no)
+    # Keep document order (do not collapse split chapters by chapter_no)
     return chapters
 
 

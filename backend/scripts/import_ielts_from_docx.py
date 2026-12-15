@@ -76,7 +76,10 @@ def main() -> int:
         chapters = parse_ielts_docx(docx)
         print(f"Parsed {len(chapters)} chapters from {docx}")
         for ch in chapters:
-            print(f"  Chapter {ch.chapter_no}: {ch.title} ({len(ch.words)} words)")
+            print(
+                f"  Unit {ch.unit_no} (Chapter {ch.chapter_no}): "
+                f"{ch.title} ({len(ch.words)} words)"
+            )
         return 0
 
     if args.json_only:

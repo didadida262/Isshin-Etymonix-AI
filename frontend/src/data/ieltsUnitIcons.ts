@@ -47,8 +47,9 @@ const IELTS_UNIT_ICONS: Readonly<Record<number, IconDefinition>> = {
   18: faShieldHalved, // 沙场争锋
   19: faUsers, // 社会角色
   20: faHandFist, // 行为动作
-  21: faBrain, // 身心健康
-  22: faCalendarDays, // 时间日期
+  21: faBrain, // 身心健康 - 1
+  22: faBrain, // 身心健康 - 2
+  23: faCalendarDays, // 时间日期
 };
 
 export function ieltsUnitIcon(unitNo: number): IconDefinition {

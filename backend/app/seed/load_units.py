@@ -185,22 +185,34 @@ def write_ielts_seed_from_docx(docx_path: Path) -> list[dict]:
     IELTS_SEED_DIR.mkdir(parents=True, exist_ok=True)
 
     summaries: list[dict] = []
+    written_nos: set[int] = set()
     for ch in chapters:
         payload = chapter_to_seed_payload(ch)
         meta = {
+            "unit_no": ch.unit_no,
             "chapter_no": ch.chapter_no,
             "title": ch.title,
             "word_count": len(ch.words),
             "roots": payload,
         }
-        _write_json(IELTS_SEED_DIR / f"unit{ch.chapter_no}.json", meta)
+        # unit_no is unique sequential (split Chapter 21 → unit 21 + 22, …)
+        _write_json(IELTS_SEED_DIR / f"unit{ch.unit_no}.json", meta)
+        written_nos.add(ch.unit_no)
         summaries.append(
             {
+                "unit_no": ch.unit_no,
                 "chapter_no": ch.chapter_no,
                 "title": ch.title,
                 "word_count": len(ch.words),
             }
         )
+
+    # Drop stale unitN.json left from previous numbering (e.g. pre-split)
+    for path in IELTS_SEED_DIR.glob("unit*.json"):
+        suffix = path.stem[len("unit") :]
+        if suffix.isdigit() and int(suffix) not in written_nos:
+            path.unlink(missing_ok=True)
+
     _write_json(
         IELTS_SEED_DIR / "manifest.json",
         {"chapters": summaries, "source": str(docx_path.name)},

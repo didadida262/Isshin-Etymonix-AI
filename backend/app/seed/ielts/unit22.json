@@ -1,7 +1,8 @@
 {
-  "chapter_no": 22,
-  "title": "时间日期",
-  "word_count": 51,
+  "unit_no": 22,
+  "chapter_no": 21,
+  "title": "身心健康 - 2",
+  "word_count": 161,
   "roots": [
     {
       "root": "_flat",
@@ -9,207 +10,647 @@
       "rootNote": null,
       "words": [
         {
-          "word": "daily",
+          "word": "curious",
           "definition": ""
         },
         {
-          "word": "monthly",
+          "word": "daring",
           "definition": ""
         },
         {
-          "word": "quarterly",
+          "word": "manly",
           "definition": ""
         },
         {
-          "word": "annual",
+          "word": "direct",
           "definition": ""
         },
         {
-          "word": "yearly",
+          "word": "earnest",
           "definition": ""
         },
         {
-          "word": "anniversary",
+          "word": "honesty",
           "definition": ""
         },
         {
-          "word": "era",
+          "word": "proud",
           "definition": ""
         },
         {
-          "word": "present",
+          "word": "rational",
           "definition": ""
         },
         {
-          "word": "contemporary",
+          "word": "seriously",
           "definition": ""
         },
         {
-          "word": "medieval",
+          "word": "stern",
           "definition": ""
         },
         {
-          "word": "century",
+          "word": "friendly",
           "definition": ""
         },
         {
-          "word": "millennium",
+          "word": "hospitable",
           "definition": ""
         },
         {
-          "word": "million",
+          "word": "romantic",
           "definition": ""
         },
         {
-          "word": "billion",
+          "word": "freedom",
           "definition": ""
         },
         {
-          "word": "dozen",
+          "word": "careful",
           "definition": ""
         },
         {
-          "word": "dawn",
+          "word": "concern",
           "definition": ""
         },
         {
-          "word": "midday",
+          "word": "confidence",
           "definition": ""
         },
         {
-          "word": "midnight",
+          "word": "considerate",
           "definition": ""
         },
         {
-          "word": "overnight",
+          "word": "thoughtful",
           "definition": ""
         },
         {
-          "word": "night",
+          "word": "sympathetic",
           "definition": ""
         },
         {
-          "word": "modern",
+          "word": "ready",
           "definition": ""
         },
         {
-          "word": "recent",
+          "word": "apologise",
           "definition": ""
         },
         {
-          "word": "up-to-date",
+          "word": "apology",
           "definition": ""
         },
         {
-          "word": "first",
+          "word": "mercy",
           "definition": ""
         },
         {
-          "word": "finally",
+          "word": "admire",
           "definition": ""
         },
         {
-          "word": "finish",
+          "word": "remarkable",
           "definition": ""
         },
         {
-          "word": "immediately",
+          "word": "grateful",
           "definition": ""
         },
         {
-          "word": "instant",
+          "word": "gratitude",
           "definition": ""
         },
         {
-          "word": "moment",
+          "word": "eager",
           "definition": ""
         },
         {
-          "word": "minute",
+          "word": "sound",
           "definition": ""
         },
         {
-          "word": "prior",
+          "word": "picturesque",
           "definition": ""
         },
         {
-          "word": "former",
+          "word": "prominent",
           "definition": ""
         },
         {
-          "word": "preceding",
+          "word": "awesome",
           "definition": ""
         },
         {
-          "word": "precedent",
+          "word": "arduous",
           "definition": ""
         },
         {
-          "word": "foremost",
+          "word": "tough",
           "definition": ""
         },
         {
-          "word": "opening",
+          "word": "robust",
           "definition": ""
         },
         {
-          "word": "initially",
+          "word": "sturdy",
           "definition": ""
         },
         {
-          "word": "intermediate",
+          "word": "steadfast",
           "definition": ""
         },
         {
-          "word": "midst",
+          "word": "tender",
           "definition": ""
         },
         {
-          "word": "meantime",
+          "word": "temperate",
           "definition": ""
         },
         {
-          "word": "meanwhile",
+          "word": "delicate",
           "definition": ""
         },
         {
-          "word": "simultaneous",
+          "word": "mundane",
           "definition": ""
         },
         {
-          "word": "ongoing",
+          "word": "naive",
           "definition": ""
         },
         {
-          "word": "everlasting",
+          "word": "childish",
           "definition": ""
         },
         {
-          "word": "permanent",
+          "word": "sincere",
           "definition": ""
         },
         {
-          "word": "punctual",
+          "word": "liable",
           "definition": ""
         },
         {
-          "word": "duration",
+          "word": "trustworthy",
           "definition": ""
         },
         {
-          "word": "consecutive",
+          "word": "enterprising",
           "definition": ""
         },
         {
-          "word": "periodically",
+          "word": "sane",
           "definition": ""
         },
         {
-          "word": "imminent",
+          "word": "strenuous",
           "definition": ""
         },
         {
-          "word": "incidentally",
+          "word": "rigorous",
+          "definition": ""
+        },
+        {
+          "word": "strict",
+          "definition": ""
+        },
+        {
+          "word": "severe",
+          "definition": ""
+        },
+        {
+          "word": "mutual",
+          "definition": ""
+        },
+        {
+          "word": "resemble",
+          "definition": ""
+        },
+        {
+          "word": "similar",
+          "definition": ""
+        },
+        {
+          "word": "familiar",
+          "definition": ""
+        },
+        {
+          "word": "naked",
+          "definition": ""
+        },
+        {
+          "word": "bare",
+          "definition": ""
+        },
+        {
+          "word": "private",
+          "definition": ""
+        },
+        {
+          "word": "intuition",
+          "definition": ""
+        },
+        {
+          "word": "spontaneous",
+          "definition": ""
+        },
+        {
+          "word": "implicit",
+          "definition": ""
+        },
+        {
+          "word": "illusion",
+          "definition": ""
+        },
+        {
+          "word": "imaginary",
+          "definition": ""
+        },
+        {
+          "word": "fancy",
+          "definition": ""
+        },
+        {
+          "word": "fate",
+          "definition": ""
+        },
+        {
+          "word": "fortune",
+          "definition": ""
+        },
+        {
+          "word": "agony",
+          "definition": ""
+        },
+        {
+          "word": "grief",
+          "definition": ""
+        },
+        {
+          "word": "grieve",
+          "definition": ""
+        },
+        {
+          "word": "miserable",
+          "definition": ""
+        },
+        {
+          "word": "distress",
+          "definition": ""
+        },
+        {
+          "word": "sadness",
+          "definition": ""
+        },
+        {
+          "word": "gloomy",
+          "definition": ""
+        },
+        {
+          "word": "disappoint",
+          "definition": ""
+        },
+        {
+          "word": "discourage",
+          "definition": ""
+        },
+        {
+          "word": "wretched",
+          "definition": ""
+        },
+        {
+          "word": "frustrating",
+          "definition": ""
+        },
+        {
+          "word": "mourn",
+          "definition": ""
+        },
+        {
+          "word": "anger",
+          "definition": ""
+        },
+        {
+          "word": "furious",
+          "definition": ""
+        },
+        {
+          "word": "frown",
+          "definition": ""
+        },
+        {
+          "word": "rage",
+          "definition": ""
+        },
+        {
+          "word": "irritate",
+          "definition": ""
+        },
+        {
+          "word": "hate",
+          "definition": ""
+        },
+        {
+          "word": "hatred",
+          "definition": ""
+        },
+        {
+          "word": "nuisance",
+          "definition": ""
+        },
+        {
+          "word": "disgust",
+          "definition": ""
+        },
+        {
+          "word": "vex",
+          "definition": ""
+        },
+        {
+          "word": "harass",
+          "definition": ""
+        },
+        {
+          "word": "bore",
+          "definition": ""
+        },
+        {
+          "word": "bother",
+          "definition": ""
+        },
+        {
+          "word": "troublesome",
+          "definition": ""
+        },
+        {
+          "word": "awful",
+          "definition": ""
+        },
+        {
+          "word": "unpleasant",
+          "definition": ""
+        },
+        {
+          "word": "adverse",
+          "definition": ""
+        },
+        {
+          "word": "hostile",
+          "definition": ""
+        },
+        {
+          "word": "indignant",
+          "definition": ""
+        },
+        {
+          "word": "radical",
+          "definition": ""
+        },
+        {
+          "word": "mad",
+          "definition": ""
+        },
+        {
+          "word": "crazy",
+          "definition": ""
+        },
+        {
+          "word": "wicked",
+          "definition": ""
+        },
+        {
+          "word": "vicious",
+          "definition": ""
+        },
+        {
+          "word": "vulgar",
+          "definition": ""
+        },
+        {
+          "word": "mean",
+          "definition": ""
+        },
+        {
+          "word": "ego",
+          "definition": ""
+        },
+        {
+          "word": "selfish",
+          "definition": ""
+        },
+        {
+          "word": "nasty",
+          "definition": ""
+        },
+        {
+          "word": "rash",
+          "definition": ""
+        },
+        {
+          "word": "volatile",
+          "definition": ""
+        },
+        {
+          "word": "weird",
+          "definition": ""
+        },
+        {
+          "word": "excessive",
+          "definition": ""
+        },
+        {
+          "word": "anxiety",
+          "definition": ""
+        },
+        {
+          "word": "restless",
+          "definition": ""
+        },
+        {
+          "word": "uneasy",
+          "definition": ""
+        },
+        {
+          "word": "fear",
+          "definition": ""
+        },
+        {
+          "word": "timid",
+          "definition": ""
+        },
+        {
+          "word": "fuss",
+          "definition": ""
+        },
+        {
+          "word": "insult",
+          "definition": ""
+        },
+        {
+          "word": "unkind",
+          "definition": ""
+        },
+        {
+          "word": "envy",
+          "definition": ""
+        },
+        {
+          "word": "jealous",
+          "definition": ""
+        },
+        {
+          "word": "doubt",
+          "definition": ""
+        },
+        {
+          "word": "suspicion",
+          "definition": ""
+        },
+        {
+          "word": "sceptical",
+          "definition": ""
+        },
+        {
+          "word": "unsatisfactory",
+          "definition": ""
+        },
+        {
+          "word": "unstable",
+          "definition": ""
+        },
+        {
+          "word": "unsuitable",
+          "definition": ""
+        },
+        {
+          "word": "unwilling",
+          "definition": ""
+        },
+        {
+          "word": "reluctant",
+          "definition": ""
+        },
+        {
+          "word": "hesitate",
+          "definition": ""
+        },
+        {
+          "word": "confuse",
+          "definition": ""
+        },
+        {
+          "word": "guilty",
+          "definition": ""
+        },
+        {
+          "word": "embarrass",
+          "definition": ""
+        },
+        {
+          "word": "regret",
+          "definition": ""
+        },
+        {
+          "word": "repent",
+          "definition": ""
+        },
+        {
+          "word": "ashamed",
+          "definition": ""
+        },
+        {
+          "word": "sigh",
+          "definition": ""
+        },
+        {
+          "word": "weep",
+          "definition": ""
+        },
+        {
+          "word": "tolerance",
+          "definition": ""
+        },
+        {
+          "word": "ignorant",
+          "definition": ""
+        },
+        {
+          "word": "endure",
+          "definition": ""
+        },
+        {
+          "word": "sly",
+          "definition": ""
+        },
+        {
+          "word": "cunning",
+          "definition": ""
+        },
+        {
+          "word": "arbitrary",
+          "definition": ""
+        },
+        {
+          "word": "ridiculous",
+          "definition": ""
+        },
+        {
+          "word": "stupid",
+          "definition": ""
+        },
+        {
+          "word": "awkward",
+          "definition": ""
+        },
+        {
+          "word": "clumsy",
+          "definition": ""
+        },
+        {
+          "word": "careless",
+          "definition": ""
+        },
+        {
+          "word": "oblivious",
+          "definition": ""
+        },
+        {
+          "word": "naughty",
+          "definition": ""
+        },
+        {
+          "word": "greedy",
+          "definition": ""
+        },
+        {
+          "word": "obtrusive",
+          "definition": ""
+        },
+        {
+          "word": "slothful",
+          "definition": ""
+        },
+        {
+          "word": "sluggish",
+          "definition": ""
+        },
+        {
+          "word": "impulse",
+          "definition": ""
+        },
+        {
+          "word": "rigid",
+          "definition": ""
+        },
+        {
+          "word": "stubborn",
+          "definition": ""
+        },
+        {
+          "word": "stereotype",
           "definition": ""
         }
       ]

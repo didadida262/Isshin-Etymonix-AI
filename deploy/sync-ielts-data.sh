@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 从本机 docs/resources/汇总.docx 切分并 force 写入远程 Postgres。
+# 从本机 docs/resources/汇总.docx 切分写 seed JSON，再 force 写入远程 Postgres。
 # 前端通过 /api/units 读库，更新数据后无需 rebuild web。
 #
 # 用法：
@@ -15,8 +15,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 HOST="${DEPLOY_HOST:-root@47.98.156.56}"
 REMOTE="${DEPLOY_PATH:-/opt/etymonix}"
 DOCX_LOCAL="${ROOT}/docs/resources/汇总.docx"
-REMOTE_TMP="/tmp/etymonix-ielts-汇总.docx"
-CONTAINER_TMP="/tmp/etymonix-ielts-汇总.docx"
+SEED_LOCAL="${ROOT}/backend/app/seed/ielts"
+REMOTE_SEED_TMP="/tmp/etymonix-ielts-seed"
+CONTAINER_SEED="/app/app/seed/ielts"
 MODE="${1:-}"
 
 if [[ ! -f "$DOCX_LOCAL" ]]; then
@@ -42,32 +43,34 @@ if [[ "$MODE" == "--dry-run" ]]; then
   exit 0
 fi
 
-echo "==> upload docx → ${HOST}:${REMOTE_TMP}"
-rsync -az "$DOCX_LOCAL" "${HOST}:${REMOTE_TMP}"
-
-echo "==> docker cp into etymonix-api + force-reseed IELTS DB"
-ssh "${HOST}" "docker cp '${REMOTE_TMP}' etymonix-api:'${CONTAINER_TMP}' && \
-  docker exec -w /app etymonix-api python -c \"
-from pathlib import Path
-from app.core.database import SessionLocal
-from app.seed.load_units import import_and_seed_ielts
-db = SessionLocal()
-try:
-    result = import_and_seed_ielts(db, docx_path=Path('${CONTAINER_TMP}'), force=True)
-    print('seeded_unit_nos=', result.get('seeded_unit_nos'))
-    print('docx=', result.get('docx'))
-    print('chapters=', len(result.get('chapters') or []))
-finally:
-    db.close()
-\" && \
-  docker exec etymonix-api rm -f '${CONTAINER_TMP}' && \
-  rm -f '${REMOTE_TMP}'"
-
-echo "==> sync backend seed JSON → ${HOST}:${REMOTE}/backend/app/seed/ielts"
+echo "==> sync seed JSON → ${HOST}:${REMOTE}/backend/app/seed/ielts"
 rsync -az --delete \
   --exclude '汇总.docx' \
   --exclude '*.docx' \
-  "${ROOT}/backend/app/seed/ielts/" \
+  "${SEED_LOCAL}/" \
   "${HOST}:${REMOTE}/backend/app/seed/ielts/"
+
+echo "==> docker cp seed JSON into etymonix-api + force-reseed from JSON"
+# Seed from local-parsed unitN.json so remote image parser lag cannot collapse
+# split chapters (e.g. Chapter 21 → unit 21 + 22).
+ssh "${HOST}" "rm -rf '${REMOTE_SEED_TMP}' && mkdir -p '${REMOTE_SEED_TMP}' && \
+  rsync -a --delete \
+    --exclude '汇总.docx' --exclude '*.docx' \
+    '${REMOTE}/backend/app/seed/ielts/' '${REMOTE_SEED_TMP}/' && \
+  docker exec etymonix-api rm -rf '${CONTAINER_SEED}' && \
+  docker cp '${REMOTE_SEED_TMP}/.' etymonix-api:'${CONTAINER_SEED}/' && \
+  docker exec -w /app etymonix-api python -c \"
+from app.core.database import SessionLocal
+from app.seed.load_units import discover_ielts_seed_unit_nos, seed_ielts_from_json
+db = SessionLocal()
+try:
+    nos = discover_ielts_seed_unit_nos()
+    seeded = seed_ielts_from_json(db, force=True)
+    print('discovered_unit_nos=', nos)
+    print('seeded_unit_nos=', seeded)
+finally:
+    db.close()
+\" && \
+  rm -rf '${REMOTE_SEED_TMP}'"
 
 echo "IELTS data sync done (docs → remote DB; UI via /api/units)."
