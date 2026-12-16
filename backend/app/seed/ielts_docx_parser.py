@@ -14,6 +14,18 @@ CHAPTER_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Docx still labels the split as "身心健康 - 1/2"; card titles use thematic names.
+TITLE_ALIASES: dict[str, str] = {
+    "身心健康 - 1": "身体机能",
+    "身心健康-1": "身体机能",
+    "身心健康 – 1": "身体机能",
+    "身心健康 — 1": "身体机能",
+    "身心健康 - 2": "性格品质",
+    "身心健康-2": "性格品质",
+    "身心健康 – 2": "性格品质",
+    "身心健康 — 2": "性格品质",
+}
+
 
 @dataclass(frozen=True)
 class IeltsChapter:
@@ -85,6 +97,7 @@ def parse_ielts_paragraphs(paras: list[str]) -> list[IeltsChapter]:
             title = (m.group(2) or "").strip()
             # normalize "自然地理" from "1-自然地理" leftovers
             title = re.sub(r"^\d+\s*[-–—]\s*", "", title).strip() or title
+            title = TITLE_ALIASES.get(title, title)
             current_title = title
             current_words = []
             continue

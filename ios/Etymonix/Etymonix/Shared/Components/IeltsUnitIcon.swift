@@ -24,8 +24,8 @@ enum IeltsUnitIcon {
         case 18: return "shield.lefthalf.filled"
         case 19: return "person.3.fill"
         case 20: return "hand.raised.fill"
-        case 21: return "brain.head.profile" // 身心健康 - 1
-        case 22: return "brain.head.profile" // 身心健康 - 2
+        case 21: return "brain.head.profile" // 身体机能
+        case 22: return "brain.head.profile" // 性格品质
         case 23: return "calendar" // 时间日期
         default: return "wand.and.stars"
         }
