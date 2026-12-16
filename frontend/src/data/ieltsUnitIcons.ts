@@ -5,6 +5,7 @@ import {
   faCalendarDays,
   faChartLine,
   faCubes,
+  faFingerprint,
   faFootball,
   faGavel,
   faGraduationCap,
@@ -48,7 +49,7 @@ const IELTS_UNIT_ICONS: Readonly<Record<number, IconDefinition>> = {
   19: faUsers, // 社会角色
   20: faHandFist, // 行为动作
   21: faBrain, // 身体机能
-  22: faBrain, // 性格品质
+  22: faFingerprint, // 性格品质
   23: faCalendarDays, // 时间日期
 };
 
