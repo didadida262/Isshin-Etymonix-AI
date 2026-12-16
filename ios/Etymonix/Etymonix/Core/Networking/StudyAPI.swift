@@ -63,12 +63,15 @@ struct TodayCompletedUnits: Codable {
     let unitIds: [Int]
     let sprintUnitIds: [Int]
     let fullUnitIds: [Int]
+    /// unit_id → today's perfect-run count (sprint + full)
+    let unitPerfectCounts: [Int: Int]
     let localDate: String
 
     enum CodingKeys: String, CodingKey {
         case unitIds = "unit_ids"
         case sprintUnitIds = "sprint_unit_ids"
         case fullUnitIds = "full_unit_ids"
+        case unitPerfectCounts = "unit_perfect_counts"
         case localDate = "local_date"
     }
 
@@ -78,6 +81,15 @@ struct TodayCompletedUnits: Codable {
         localDate = try c.decode(String.self, forKey: .localDate)
         sprintUnitIds = try c.decodeIfPresent([Int].self, forKey: .sprintUnitIds) ?? []
         fullUnitIds = try c.decodeIfPresent([Int].self, forKey: .fullUnitIds) ?? []
+        if let raw = try c.decodeIfPresent([String: Int].self, forKey: .unitPerfectCounts) {
+            var map: [Int: Int] = [:]
+            for (key, value) in raw where value > 0 {
+                if let id = Int(key) { map[id] = value }
+            }
+            unitPerfectCounts = map
+        } else {
+            unitPerfectCounts = [:]
+        }
     }
 }
 

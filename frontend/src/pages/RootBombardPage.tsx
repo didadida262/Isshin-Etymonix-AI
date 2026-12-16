@@ -17,6 +17,8 @@ import { cn } from '../lib/cn';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
 import {
   fetchTodayCompletedUnits,
+  formatCompletedLabel,
+  parsePerfectCountMap,
   unitCompletionTier,
   type UnitCompletionTier,
 } from '../lib/studyApi';
@@ -92,6 +94,9 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
   const [unitsLoading, setUnitsLoading] = useState(true);
   const [sprintIds, setSprintIds] = useState<Set<number>>(() => new Set());
   const [fullIds, setFullIds] = useState<Set<number>>(() => new Set());
+  const [perfectCounts, setPerfectCounts] = useState<Map<number, number>>(
+    () => new Map()
+  );
 
   useEffect(() => {
     let mounted = true;
@@ -111,6 +116,7 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
             );
             setSprintIds(new Set());
             setFullIds(new Set());
+            setPerfectCounts(new Map());
           }
           return;
         }
@@ -130,6 +136,9 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
             setSprintIds(new Set(sprint));
             setFullIds(new Set(full));
           }
+          setPerfectCounts(parsePerfectCountMap(completed.unit_perfect_counts));
+        } else {
+          setPerfectCounts(new Map());
         }
       } finally {
         if (mounted) setUnitsLoading(false);
@@ -240,6 +249,10 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
                       : byId === 'sprint' || byNo === 'sprint'
                         ? 'sprint'
                         : 'none';
+                  const perfectCount =
+                    perfectCounts.get(unit.id) ??
+                    perfectCounts.get(unit.unitNo) ??
+                    0;
                   return (
                     <UnitCard
                       key={unit.id}
@@ -252,6 +265,7 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
                       translations={t}
                       selected={selectedId === unit.id}
                       completionTier={tier}
+                      perfectCount={perfectCount}
                       isTransitioning={isTransitioning}
                       transitionPhase={transitionPhase}
                       onSelect={() => handleOpenUnit(unit)}
@@ -347,6 +361,7 @@ interface UnitCardProps {
   translations: (typeof TRANSLATIONS)['zh' | 'en'];
   selected: boolean;
   completionTier: UnitCompletionTier;
+  perfectCount: number;
   isTransitioning: boolean;
   transitionPhase: 'idle' | 'disappearing' | 'moving' | 'whiteout';
   onSelect: () => void;
@@ -362,6 +377,7 @@ const UnitCard = React.memo(({
   translations,
   selected,
   completionTier,
+  perfectCount,
   isTransitioning,
   transitionPhase,
   onSelect,
@@ -369,7 +385,10 @@ const UnitCard = React.memo(({
   const locked = unit.locked;
   const completed = completionTier !== 'none';
   const isFull = completionTier === 'full';
-  const doneLabel = isFull ? translations.fullCompleted : translations.completed;
+  const doneLabel = formatCompletedLabel(
+    isFull ? translations.fullCompleted : translations.completed,
+    perfectCount
+  );
   const off = spreadOffset(index, cell, gridCols, gridRows);
   const stackTwist = (index % 7) * 0.9 - 2.7;
 

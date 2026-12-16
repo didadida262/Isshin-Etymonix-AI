@@ -86,9 +86,11 @@ class TodayCompletedUnitsOut(BaseModel):
     - sprint_unit_ids：五词冲刺满分（max_rounds <= 5）
     - full_unit_ids：全量训练满分（max_rounds > 5）
     - unit_ids：二者并集（兼容旧客户端）
+    - unit_perfect_counts：各单元当天满分次数（冲刺+全量合计）
     """
 
     unit_ids: list[int]
     sprint_unit_ids: list[int] = Field(default_factory=list)
     full_unit_ids: list[int] = Field(default_factory=list)
+    unit_perfect_counts: dict[int, int] = Field(default_factory=dict)
     local_date: str

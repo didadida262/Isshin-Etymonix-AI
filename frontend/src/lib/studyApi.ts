@@ -210,7 +210,45 @@ export interface TodayCompletedUnitsDto {
   sprint_unit_ids?: number[];
   /** 全量训练满分（展示优先） */
   full_unit_ids?: number[];
+  /** 当天每单元满分次数（冲刺+全量合计；JSON key 可能是 string） */
+  unit_perfect_counts?: Record<string, number> | Record<number, number>;
   local_date: string;
+}
+
+/** 读取某单元当天满分次数；旧后端无字段时返回 0 */
+export function unitPerfectCount(
+  counts: TodayCompletedUnitsDto['unit_perfect_counts'] | Map<number, number> | undefined,
+  unitId: number
+): number {
+  if (!counts) return 0;
+  if (counts instanceof Map) {
+    return counts.get(unitId) ?? 0;
+  }
+  const raw = (counts as Record<string | number, number>)[unitId]
+    ?? (counts as Record<string, number>)[String(unitId)];
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+
+/** DONE / 全通 旁附带次数（仅 >1 时显示 ×N） */
+export function formatCompletedLabel(base: string, count: number): string {
+  if (count > 1) return `${base} ×${count}`;
+  return base;
+}
+
+export function parsePerfectCountMap(
+  counts: TodayCompletedUnitsDto['unit_perfect_counts']
+): Map<number, number> {
+  const map = new Map<number, number>();
+  if (!counts) return map;
+  for (const [key, value] of Object.entries(counts)) {
+    const id = Number(key);
+    const n = Number(value);
+    if (Number.isFinite(id) && Number.isFinite(n) && n > 0) {
+      map.set(id, Math.floor(n));
+    }
+  }
+  return map;
 }
 
 /** 当天已完成且正确率 100% 的 study unit_id 列表（按冲刺/全量拆分） */

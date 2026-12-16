@@ -206,8 +206,12 @@ def list_perfect_units_by_mode_in_range(
     user_id: UUID,
     range_start: datetime,
     range_end: datetime,
-) -> dict[str, list[int]]:
-    """满分单元按模式拆分：sprint（max_rounds<=5）/ full（max_rounds>5）。"""
+) -> dict:
+    """满分单元按模式拆分，并统计当天每单元满分次数。
+
+    - sprint（max_rounds<=5）/ full（max_rounds>5）
+    - unit_perfect_counts：该时段内每单元满分回合数（冲刺+全量合计）
+    """
     rows = list(
         db.execute(
             select(StudyRound.unit_id, StudyRound.max_rounds).where(
@@ -222,8 +226,10 @@ def list_perfect_units_by_mode_in_range(
     )
     sprint: set[int] = set()
     full: set[int] = set()
+    counts: dict[int, int] = {}
     for unit_id, max_rounds in rows:
         uid = int(unit_id)
+        counts[uid] = counts.get(uid, 0) + 1
         if int(max_rounds) > SPRINT_MAX_ROUNDS:
             full.add(uid)
         else:
@@ -231,6 +237,7 @@ def list_perfect_units_by_mode_in_range(
     return {
         "sprint_unit_ids": sorted(sprint),
         "full_unit_ids": sorted(full),
+        "unit_perfect_counts": counts,
     }
 
 

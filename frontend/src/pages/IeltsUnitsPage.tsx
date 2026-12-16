@@ -20,6 +20,8 @@ import { ieltsUnitIcon } from '../data/ieltsUnitIcons';
 import { getAvailableRootUnits } from '../data/rootUnits';
 import {
   fetchTodayCompletedUnits,
+  formatCompletedLabel,
+  parsePerfectCountMap,
   unitCompletionTier,
   type UnitCompletionTier,
 } from '../lib/studyApi';
@@ -68,6 +70,9 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
   const [unitsLoading, setUnitsLoading] = useState(true);
   const [sprintIds, setSprintIds] = useState<Set<number>>(() => new Set());
   const [fullIds, setFullIds] = useState<Set<number>>(() => new Set());
+  const [perfectCounts, setPerfectCounts] = useState<Map<number, number>>(
+    () => new Map()
+  );
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [transitionPhase, setTransitionPhase] =
@@ -100,6 +105,9 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
             setSprintIds(new Set(sprint));
             setFullIds(new Set(full));
           }
+          setPerfectCounts(parsePerfectCountMap(completed.unit_perfect_counts));
+        } else {
+          setPerfectCounts(new Map());
         }
       } finally {
         if (mounted) setUnitsLoading(false);
@@ -185,6 +193,9 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
               >
                 {units.map((unit, index) => {
                   const tier = unitCompletionTier(unit.id, sprintIds, fullIds);
+                  const baseLabel =
+                    tier === 'full' ? t.fullCompleted : t.completed;
+                  const perfectCount = perfectCounts.get(unit.id) ?? 0;
                   return (
                     <UnitCard
                       key={unit.id}
@@ -192,9 +203,10 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
                       index={index}
                       lockedLabel={t.locked}
                       wordsLabel={t.words}
-                      completedLabel={
-                        tier === 'full' ? t.fullCompleted : t.completed
-                      }
+                      completedLabel={formatCompletedLabel(
+                        baseLabel,
+                        perfectCount
+                      )}
                       completionTier={tier}
                       reduceMotion={!!reduceMotion}
                       isTransitioning={isTransitioning}

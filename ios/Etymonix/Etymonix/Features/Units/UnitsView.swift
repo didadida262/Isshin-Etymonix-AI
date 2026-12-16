@@ -16,6 +16,7 @@ struct UnitsView: View {
     @State private var units: [UnitSummary] = []
     @State private var sprintIds: Set<Int> = []
     @State private var fullIds: Set<Int> = []
+    @State private var perfectCounts: [Int: Int] = [:]
     @State private var loading = true
     @State private var error: String?
 
@@ -197,9 +198,7 @@ struct UnitsView: View {
                         } else {
                             Text(
                                 done
-                                    ? model.language.t(
-                                        mastered ? "units.fullCompleted" : "units.completed"
-                                    )
+                                    ? completedLabel(unit: unit, mastered: mastered)
                                     : " "
                             )
                             .font(.system(size: 10, weight: .medium))
@@ -291,6 +290,20 @@ struct UnitsView: View {
         return .none
     }
 
+    private func perfectCount(for unit: UnitSummary) -> Int {
+        let studyId = StudyUnitID.resolve(unitNo: unit.unitNo, library: library, contentId: unit.id)
+        return perfectCounts[unit.id]
+            ?? perfectCounts[studyId]
+            ?? perfectCounts[unit.unitNo]
+            ?? 0
+    }
+
+    private func completedLabel(unit: UnitSummary, mastered: Bool) -> String {
+        let base = model.language.t(mastered ? "units.fullCompleted" : "units.completed")
+        let count = perfectCount(for: unit)
+        return count > 1 ? "\(base) ×\(count)" : base
+    }
+
     /// PC timings: disappear 0 → move 800ms → whiteout 1800ms → navigate 3000ms.
     @MainActor
     private func openUnit(_ unit: UnitSummary) {
@@ -355,9 +368,11 @@ struct UnitsView: View {
                     sprintIds = Set(sprint)
                     fullIds = Set(full)
                 }
+                perfectCounts = completed.unitPerfectCounts
             } else {
                 sprintIds = []
                 fullIds = []
+                perfectCounts = [:]
             }
         } catch {
             self.error = error.localizedDescription

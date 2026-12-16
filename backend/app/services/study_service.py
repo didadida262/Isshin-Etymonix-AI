@@ -189,9 +189,11 @@ def today_completed_units(
     )
     sprint_ids = by_mode["sprint_unit_ids"]
     full_ids = by_mode["full_unit_ids"]
+    counts = by_mode.get("unit_perfect_counts") or {}
     return TodayCompletedUnitsOut(
         unit_ids=sorted(set(sprint_ids) | set(full_ids)),
         sprint_unit_ids=sprint_ids,
         full_unit_ids=full_ids,
+        unit_perfect_counts={int(k): int(v) for k, v in counts.items()},
         local_date=day_start_local.date().isoformat(),
     )
