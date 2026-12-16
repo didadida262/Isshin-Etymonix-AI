@@ -195,17 +195,37 @@ struct UnitsView: View {
                                 .textCase(.uppercase)
                                 .foregroundStyle(AppTheme.textSecondary.opacity(0.75))
                                 .frame(height: 14)
+                        } else if done {
+                            let count = perfectCount(for: unit)
+                            HStack(spacing: 6) {
+                                Text(
+                                    model.language.t(
+                                        mastered ? "units.fullCompleted" : "units.completed"
+                                    )
+                                )
+                                .font(.system(size: 10, weight: .medium))
+                                .tracking(0.6)
+                                .textCase(.uppercase)
+                                .foregroundStyle(accent.opacity(0.90))
+
+                                if count > 1 {
+                                    Text("×\(count)")
+                                        .font(.system(size: 13, weight: .bold, design: .rounded))
+                                        .foregroundStyle(Color.black.opacity(0.88))
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 2)
+                                        .background(
+                                            Capsule(style: .continuous)
+                                                .fill(accent)
+                                                .shadow(color: accent.opacity(0.45), radius: 4, y: 1)
+                                        )
+                                }
+                            }
+                            .frame(height: 18)
                         } else {
-                            Text(
-                                done
-                                    ? completedLabel(unit: unit, mastered: mastered)
-                                    : " "
-                            )
-                            .font(.system(size: 10, weight: .medium))
-                            .tracking(0.6)
-                            .textCase(.uppercase)
-                            .foregroundStyle(done ? accent.opacity(0.90) : .clear)
-                            .frame(height: 14)
+                            Text(" ")
+                                .font(.system(size: 10, weight: .medium))
+                                .frame(height: 18)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
@@ -296,12 +316,6 @@ struct UnitsView: View {
             ?? perfectCounts[studyId]
             ?? perfectCounts[unit.unitNo]
             ?? 0
-    }
-
-    private func completedLabel(unit: UnitSummary, mastered: Bool) -> String {
-        let base = model.language.t(mastered ? "units.fullCompleted" : "units.completed")
-        let count = perfectCount(for: unit)
-        return count > 1 ? "\(base) ×\(count)" : base
     }
 
     /// PC timings: disappear 0 → move 800ms → whiteout 1800ms → navigate 3000ms.

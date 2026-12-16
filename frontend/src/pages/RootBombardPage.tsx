@@ -17,7 +17,6 @@ import { cn } from '../lib/cn';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
 import {
   fetchTodayCompletedUnits,
-  formatCompletedLabel,
   parsePerfectCountMap,
   unitCompletionTier,
   type UnitCompletionTier,
@@ -385,10 +384,8 @@ const UnitCard = React.memo(({
   const locked = unit.locked;
   const completed = completionTier !== 'none';
   const isFull = completionTier === 'full';
-  const doneLabel = formatCompletedLabel(
-    isFull ? translations.fullCompleted : translations.completed,
-    perfectCount
-  );
+  const doneLabel = isFull ? translations.fullCompleted : translations.completed;
+  const showCount = completed && perfectCount > 1;
   const off = spreadOffset(index, cell, gridCols, gridRows);
   const stackTwist = (index % 7) * 0.9 - 2.7;
 
@@ -647,7 +644,7 @@ const UnitCard = React.memo(({
           </span>
           <span
             className={cn(
-              'relative z-10 flex h-4 items-center justify-center text-[10px] font-medium uppercase tracking-wider',
+              'relative z-10 flex h-5 items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-wider',
               completed && !selected
                 ? isFull
                   ? 'text-amber-300/95'
@@ -656,7 +653,25 @@ const UnitCard = React.memo(({
             )}
             aria-hidden={!(completed && !selected)}
           >
-            {completed && !selected ? doneLabel : translations.locked}
+            {completed && !selected ? (
+              <>
+                <span>{doneLabel}</span>
+                {showCount ? (
+                  <span
+                    className={cn(
+                      'inline-flex min-w-[1.5rem] items-center justify-center rounded-md px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight normal-case shadow-sm',
+                      isFull
+                        ? 'bg-amber-400 text-amber-950 shadow-amber-400/40'
+                        : 'bg-emerald-400 text-emerald-950 shadow-emerald-400/40'
+                    )}
+                  >
+                    ×{perfectCount}
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              translations.locked
+            )}
           </span>
         </motion.button>
       )}

@@ -20,7 +20,6 @@ import { ieltsUnitIcon } from '../data/ieltsUnitIcons';
 import { getAvailableRootUnits } from '../data/rootUnits';
 import {
   fetchTodayCompletedUnits,
-  formatCompletedLabel,
   parsePerfectCountMap,
   unitCompletionTier,
   type UnitCompletionTier,
@@ -193,8 +192,6 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
               >
                 {units.map((unit, index) => {
                   const tier = unitCompletionTier(unit.id, sprintIds, fullIds);
-                  const baseLabel =
-                    tier === 'full' ? t.fullCompleted : t.completed;
                   const perfectCount = perfectCounts.get(unit.id) ?? 0;
                   return (
                     <UnitCard
@@ -203,11 +200,11 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
                       index={index}
                       lockedLabel={t.locked}
                       wordsLabel={t.words}
-                      completedLabel={formatCompletedLabel(
-                        baseLabel,
-                        perfectCount
-                      )}
+                      completedLabel={
+                        tier === 'full' ? t.fullCompleted : t.completed
+                      }
                       completionTier={tier}
+                      perfectCount={perfectCount}
                       reduceMotion={!!reduceMotion}
                       isTransitioning={isTransitioning}
                       transitionPhase={transitionPhase}
@@ -301,6 +298,7 @@ const UnitCard = React.memo(function UnitCard({
   wordsLabel,
   completedLabel,
   completionTier,
+  perfectCount,
   reduceMotion,
   isTransitioning,
   transitionPhase,
@@ -312,6 +310,7 @@ const UnitCard = React.memo(function UnitCard({
   wordsLabel: string;
   completedLabel: string;
   completionTier: UnitCompletionTier;
+  perfectCount: number;
   reduceMotion: boolean;
   isTransitioning: boolean;
   transitionPhase: TransitionPhase;
@@ -320,6 +319,7 @@ const UnitCard = React.memo(function UnitCard({
   const locked = unit.locked;
   const completed = completionTier !== 'none';
   const isFull = completionTier === 'full';
+  const showCount = completed && perfectCount > 1;
 
   const gridOpacity = (() => {
     if (!isTransitioning) return 1;
@@ -514,7 +514,7 @@ const UnitCard = React.memo(function UnitCard({
 
         <span
           className={cn(
-            'relative z-10 flex h-4 items-center justify-center text-xs font-medium uppercase tracking-wider',
+            'relative z-10 flex h-5 items-center justify-center gap-1.5 text-xs font-medium uppercase tracking-wider',
             isFull
               ? 'text-amber-300/95'
               : completed
@@ -523,7 +523,26 @@ const UnitCard = React.memo(function UnitCard({
           )}
           aria-hidden={!completed}
         >
-          {completed ? completedLabel : lockedLabel}
+          {completed ? (
+            <>
+              <span>{completedLabel}</span>
+              {showCount ? (
+                <span
+                  className={cn(
+                    'inline-flex min-w-[1.5rem] items-center justify-center rounded-md px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight normal-case shadow-sm',
+                    isFull
+                      ? 'bg-amber-400 text-amber-950 shadow-amber-400/40'
+                      : 'bg-emerald-400 text-emerald-950 shadow-emerald-400/40'
+                  )}
+                  title={`${perfectCount}`}
+                >
+                  ×{perfectCount}
+                </span>
+              ) : null}
+            </>
+          ) : (
+            lockedLabel
+          )}
         </span>
 
         {typeof unit.wordCount === 'number' ? (
