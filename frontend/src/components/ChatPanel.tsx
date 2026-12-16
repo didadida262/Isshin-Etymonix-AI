@@ -238,6 +238,19 @@ export function ChatPanel() {
     requestAnimationFrame(() => initPosition());
   }, [game?.active, initPosition]);
 
+  /** 回到单元列表 / 首页时自动收起，避免挡住卡片 */
+  useEffect(() => {
+    const collapseOffBombard = () => {
+      const path = window.location.hash.replace(/^#/, '').split('?')[0] || '';
+      if (!path.startsWith('bombard')) {
+        setCollapsed(true);
+      }
+    };
+    collapseOffBombard();
+    window.addEventListener('hashchange', collapseOffBombard);
+    return () => window.removeEventListener('hashchange', collapseOffBombard);
+  }, []);
+
   /**
    * 仅「新开一局」拿到新的 serverRoundId 时清空对话。
    * 结束/返回时 id 变为 null 不清理，浮窗回到单元页仍保留刚才的阅卷内容。
