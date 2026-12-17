@@ -27,8 +27,6 @@ struct AuthBootstrapLoadingView: View {
             }
 
             VStack(spacing: 28) {
-                brandMark
-
                 spinnerStack
 
                 VStack(spacing: 8) {
@@ -79,15 +77,6 @@ struct AuthBootstrapLoadingView: View {
                 showParticles = true
             }
         }
-    }
-
-    private var brandMark: some View {
-        Image("BrandLogo")
-            .resizable()
-            .scaledToFit()
-            .frame(height: 72)
-            .shadow(color: AppTheme.cyan.opacity(0.35), radius: 18, y: 0)
-            .shadow(color: AppTheme.violet.opacity(0.22), radius: 28, y: 6)
     }
 
     private var spinnerStack: some View {
