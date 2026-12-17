@@ -100,6 +100,8 @@ export function ChatPanel() {
   }));
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  /** 用户是否贴着底部；贴边↔浮窗改高度时若仍贴底则保持滚到最新 */
+  const stickToBottomRef = useRef(true);
   const cardRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const dragOffsetRef = useRef({ x: 0, y: 0 });
@@ -173,11 +175,42 @@ export function ChatPanel() {
     );
   }, [clampPositionForCollapsed, collapsed, game?.active, isMobile]);
 
+  const scrollChatToBottom = useCallback((force = false) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    if (!force && !stickToBottomRef.current) return;
+    el.scrollTop = el.scrollHeight;
+  }, []);
+
+  const onChatScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const dist = el.scrollHeight - el.scrollTop - el.clientHeight;
+    stickToBottomRef.current = dist <= 56;
+  }, []);
+
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages, loading]);
+    stickToBottomRef.current = true;
+    scrollChatToBottom(true);
+  }, [messages, loading, scrollChatToBottom]);
+
+  /** 面板高度动画 / 贴边切换时，clientHeight 变化会导致「看起来往上跳」——贴底则持续纠正 */
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || collapsed) return;
+    const ro = new ResizeObserver(() => {
+      scrollChatToBottom(false);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [collapsed, scrollChatToBottom, game?.active]);
+
+  /** 贴边→浮窗形变结束后再钉一次底，避免过渡帧漏掉 */
+  useEffect(() => {
+    if (game?.active || collapsed) return;
+    const t = window.setTimeout(() => scrollChatToBottom(false), SHELL_MORPH_MS + 64);
+    return () => window.clearTimeout(t);
+  }, [game?.active, collapsed, scrollChatToBottom]);
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
@@ -947,6 +980,7 @@ export function ChatPanel() {
             >
               <div
                 ref={scrollRef}
+                onScroll={onChatScroll}
                 className="scrollbar-chat min-h-0 flex-1 select-text space-y-3 overflow-y-auto px-3 py-3"
               >
                 {messages.length === 0 && !loading && (
