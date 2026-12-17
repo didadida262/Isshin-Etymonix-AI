@@ -12,16 +12,18 @@ struct AuthBootstrapLoadingView: View {
     @State private var diamondSpin = false
     @State private var barPhase = false
     @State private var appeared = false
+    @State private var showParticles = false
 
     var body: some View {
         ZStack {
             AmbientBackground()
 
-            // Soft particle field (lighter than web canvas)
-            if !reduceMotion {
+            // Soft particle field — deferred so first paint isn't blocked by Canvas/Metal.
+            if !reduceMotion, showParticles {
                 LoadingParticleField()
                     .opacity(0.85)
                     .allowsHitTesting(false)
+                    .transition(.opacity)
             }
 
             VStack(spacing: 28) {
@@ -44,14 +46,14 @@ struct AuthBootstrapLoadingView: View {
                 }
             }
             .padding(.horizontal, 32)
-            .scaleEffect(appeared ? 1 : 0.94)
-            .opacity(appeared ? 1 : 0)
+            // Keep content visible immediately — starting at opacity 0 looked like a black screen
+            // when bootstrap network was slow or the appear animation never committed.
+            .scaleEffect(appeared ? 1 : 0.98)
+            .opacity(1)
         }
         .ignoresSafeArea()
         .onAppear {
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
-                appeared = true
-            }
+            appeared = true
             guard !reduceMotion else { return }
             withAnimation(.linear(duration: 2.8).repeatForever(autoreverses: false)) {
                 outerSpin = true
@@ -67,6 +69,14 @@ struct AuthBootstrapLoadingView: View {
             }
             withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: false)) {
                 barPhase = true
+            }
+        }
+        .task {
+            guard !reduceMotion else { return }
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.35)) {
+                showParticles = true
             }
         }
     }

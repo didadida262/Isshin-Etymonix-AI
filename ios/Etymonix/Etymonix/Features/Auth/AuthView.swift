@@ -1,25 +1,49 @@
 import SwiftUI
+import UIKit
 
 struct AuthView: View {
     @Environment(AppModel.self) private var model
     @State private var isRegister = false
     @State private var email = ""
     @State private var password = ""
+    @State private var confirmPassword = ""
+    @State private var showPassword = false
+    @State private var showConfirmPassword = false
     @State private var busy = false
-    @State private var glow = false
     @FocusState private var focusedField: Field?
 
     private enum Field {
-        case email, password
+        case email, password, confirmPassword
     }
+
+    private var passwordsMatch: Bool {
+        !isRegister || password == confirmPassword
+    }
+
+    private var formReady: Bool {
+        guard !email.trimmingCharacters(in: .whitespaces).isEmpty, password.count >= 6 else {
+            return false
+        }
+        if isRegister {
+            return confirmPassword.count >= 6 && passwordsMatch
+        }
+        return true
+    }
+
+    /// Tap enabled only when form is valid and not already submitting.
+    private var canSubmit: Bool { formReady && !busy }
+
+    /// Keep the neon active look while loading so the spinner is visible.
+    private var submitLooksActive: Bool { formReady || busy }
 
     var body: some View {
         ZStack {
-            AmbientBackground()
+            // Only TextFlow-style background motion — UI chrome stays still.
+            LoginBackdropView()
 
             GeometryReader { geo in
                 ScrollView {
-                    VStack(spacing: 28) {
+                    VStack(spacing: 24) {
                         brand
                         formCard
                     }
@@ -29,49 +53,47 @@ struct AuthView: View {
                     .frame(minHeight: geo.size.height, alignment: .center)
                 }
                 .scrollDismissesKeyboard(.interactively)
+                // Don't let keyboard show/hide resize the centered card — that jump reads as a flash.
+                .ignoresSafeArea(.keyboard)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .onAppear {
-            withAnimation(.easeInOut(duration: 2.2).repeatForever(autoreverses: true)) {
-                glow = true
+        .onChange(of: isRegister) { _, next in
+            if !next {
+                confirmPassword = ""
+                showConfirmPassword = false
             }
+            model.auth.errorMessage = nil
+            focusedField = nil
         }
     }
 
     private var brand: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(AppTheme.surfaceDeep)
-                .frame(width: 148, height: 148)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .stroke(
-                            LinearGradient(
-                                colors: [
-                                    AppTheme.cyan.opacity(glow ? 0.95 : 0.45),
-                                    AppTheme.violet.opacity(0.7),
-                                    AppTheme.magenta.opacity(0.5),
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            ),
-                            lineWidth: 1.4
-                        )
+        let plate = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        return Image("BrandLogo")
+            .resizable()
+            .scaledToFit()
+            .frame(width: 96, height: 96)
+            .padding(14)
+            .background(
+                plate.fill(
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.08, green: 0.08, blue: 0.10).opacity(0.94),
+                            Color(red: 0.04, green: 0.04, blue: 0.05).opacity(0.94),
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
                 )
-                .shadow(color: AppTheme.cyan.opacity(glow ? 0.45 : 0.18), radius: glow ? 22 : 12, y: 0)
-                .shadow(color: AppTheme.violet.opacity(0.25), radius: 18, y: 6)
-
-            Image("BrandLogo")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 124, height: 124)
-        }
-        .allowsHitTesting(false)
+            )
+            .overlay(plate.strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
+            .shadow(color: AppTheme.cyan.opacity(0.18), radius: 18, y: 0)
+            .shadow(color: .black.opacity(0.45), radius: 16, y: 8)
+            .allowsHitTesting(false)
     }
 
     private var formCard: some View {
-        let canSubmit = !busy && !email.isEmpty && password.count >= 6
         let cardShape = RoundedRectangle(cornerRadius: 20, style: .continuous)
         let fieldShape = RoundedRectangle(cornerRadius: 12, style: .continuous)
 
@@ -87,47 +109,89 @@ struct AuthView: View {
                 shape: fieldShape
             )
 
-            authField(
-                SecureField(model.language.t("auth.password"), text: $password)
-                    .textContentType(isRegister ? .newPassword : .password)
-                    .focused($focusedField, equals: .password),
-                focused: focusedField == .password,
+            passwordField(
+                text: $password,
+                placeholder: model.language.t("auth.password"),
+                visible: $showPassword,
+                field: .password,
+                isNewPassword: isRegister,
                 shape: fieldShape
             )
 
-            if let err = model.auth.errorMessage {
-                Text(err)
-                    .font(.footnote)
-                    .foregroundStyle(AppTheme.danger.opacity(0.95))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            if isRegister {
+                passwordField(
+                    text: $confirmPassword,
+                    placeholder: model.language.t("auth.confirmPassword"),
+                    visible: $showConfirmPassword,
+                    field: .confirmPassword,
+                    isNewPassword: true,
+                    shape: fieldShape
+                )
             }
 
+            // Always reserve error space so show/hide doesn't reflow the button.
+            Text(model.auth.errorMessage ?? " ")
+                .font(.footnote)
+                .foregroundStyle(AppTheme.danger.opacity(0.95))
+                .frame(maxWidth: .infinity, minHeight: 36, alignment: .topLeading)
+                .lineLimit(3)
+                .opacity(model.auth.errorMessage == nil ? 0 : 1)
+                .accessibilityHidden(model.auth.errorMessage == nil)
+
             Button {
-                focusedField = nil
                 Task { await submit() }
             } label: {
                 HStack(spacing: 8) {
                     if busy {
-                        ProgressView().tint(Color.white.opacity(0.85))
+                        ProgressView()
+                            .controlSize(.small)
+                            .tint(Color.black.opacity(0.82))
                     }
-                    Text(model.language.t(isRegister ? "auth.register" : "auth.login"))
-                        .font(.subheadline.weight(.semibold))
+                    Text(
+                        model.language.t(
+                            busy
+                                ? (isRegister ? "auth.register.busy" : "auth.login.busy")
+                                : (isRegister ? "auth.register" : "auth.login")
+                        )
+                    )
+                    .font(.subheadline.weight(.semibold))
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .foregroundStyle(canSubmit ? Color.white.opacity(0.95) : Color.white.opacity(0.40))
+                .foregroundStyle(submitLooksActive ? Color.black.opacity(0.92) : Color.white.opacity(0.35))
                 .background(
                     fieldShape.fill(
-                        canSubmit
-                            ? Color(red: 0.14, green: 0.15, blue: 0.18)
-                            : Color(red: 0.10, green: 0.10, blue: 0.12)
+                        submitLooksActive
+                            ? LinearGradient(
+                                colors: [
+                                    Color(red: 0.15, green: 1.0, blue: 0.55),
+                                    Color(red: 0.0, green: 0.92, blue: 0.72),
+                                ],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                            : LinearGradient(
+                                colors: [
+                                    Color(red: 0.12, green: 0.12, blue: 0.14),
+                                    Color(red: 0.10, green: 0.10, blue: 0.12),
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
                     )
                 )
                 .overlay(
                     fieldShape.strokeBorder(
-                        canSubmit ? Color.white.opacity(0.16) : Color.white.opacity(0.08),
+                        submitLooksActive ? Color.white.opacity(0.22) : Color.white.opacity(0.08),
                         lineWidth: 1
                     )
+                )
+                .shadow(
+                    color: submitLooksActive
+                        ? Color(red: 0.0, green: 1.0, blue: 0.55).opacity(busy ? 0.22 : 0.35)
+                        : .clear,
+                    radius: submitLooksActive ? 14 : 0,
+                    y: 0
                 )
             }
             .disabled(!canSubmit)
@@ -135,12 +199,12 @@ struct AuthView: View {
 
             Button {
                 isRegister.toggle()
-                model.auth.errorMessage = nil
             } label: {
                 Text(model.language.t(isRegister ? "auth.switch.login" : "auth.switch.register"))
                     .font(.subheadline)
-                    .foregroundStyle(Color.white.opacity(0.48))
+                    .foregroundStyle(Color.white.opacity(busy ? 0.28 : 0.48))
             }
+            .disabled(busy)
             .padding(.top, 2)
         }
         .padding(20)
@@ -148,8 +212,8 @@ struct AuthView: View {
             cardShape.fill(
                 LinearGradient(
                     colors: [
-                        Color(red: 0.08, green: 0.08, blue: 0.10),
-                        Color(red: 0.04, green: 0.04, blue: 0.05),
+                        Color(red: 0.08, green: 0.08, blue: 0.10).opacity(0.94),
+                        Color(red: 0.04, green: 0.04, blue: 0.05).opacity(0.94),
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -158,6 +222,61 @@ struct AuthView: View {
         )
         .overlay(cardShape.strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
         .shadow(color: .black.opacity(0.55), radius: 20, y: 10)
+    }
+
+    private func passwordField(
+        text: Binding<String>,
+        placeholder: String,
+        visible: Binding<Bool>,
+        field: Field,
+        isNewPassword: Bool,
+        shape: RoundedRectangle
+    ) -> some View {
+        let focused = focusedField == field
+        return HStack(spacing: 8) {
+            Group {
+                if visible.wrappedValue {
+                    TextField(placeholder, text: text)
+                        .textContentType(isNewPassword ? .newPassword : .password)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .focused($focusedField, equals: field)
+                } else {
+                    SecureField(placeholder, text: text)
+                        .textContentType(isNewPassword ? .newPassword : .password)
+                        .focused($focusedField, equals: field)
+                }
+            }
+            .foregroundStyle(Color.white.opacity(0.92))
+            .tint(Color.white.opacity(0.70))
+
+            Button {
+                visible.wrappedValue.toggle()
+            } label: {
+                Image(systemName: visible.wrappedValue ? "eye.slash.fill" : "eye.fill")
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(Color.white.opacity(0.45))
+                    .frame(width: 28, height: 28)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                model.language.t(visible.wrappedValue ? "auth.hidePassword" : "auth.showPassword")
+            )
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 10)
+        .padding(.vertical, 14)
+        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+        .background(Color.black.opacity(0.55))
+        .clipShape(shape)
+        .overlay(
+            shape.strokeBorder(
+                focused ? Color.white.opacity(0.28) : Color.white.opacity(0.10),
+                lineWidth: 1
+            )
+        )
+        .contentShape(Rectangle())
     }
 
     private func authField<Content: View>(
@@ -179,17 +298,26 @@ struct AuthView: View {
                 )
             )
             .contentShape(Rectangle())
-            .animation(.easeOut(duration: 0.15), value: focused)
     }
 
     @MainActor
     private func submit() async {
+        let trimmed = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        if isRegister, password != confirmPassword {
+            model.auth.errorMessage = model.language.t("auth.passwordMismatch")
+            return
+        }
+        // Cheap client check — avoids a fast failed round-trip that flashes busy→error.
+        guard trimmed.contains("@"), trimmed.contains("."), trimmed.count >= 5 else {
+            model.auth.errorMessage = model.language.t("auth.invalidEmail")
+            return
+        }
         busy = true
         defer { busy = false }
         if isRegister {
-            await model.auth.register(email: email.trimmingCharacters(in: .whitespaces), password: password)
+            await model.auth.register(email: trimmed, password: password)
         } else {
-            await model.auth.login(email: email.trimmingCharacters(in: .whitespaces), password: password)
+            await model.auth.login(email: trimmed, password: password)
         }
     }
 }

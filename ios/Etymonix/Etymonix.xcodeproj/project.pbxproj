@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		032EAABC0EB2FD1320163D7A /* BombardSessionLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7F445BE991F596CCFF440B0 /* BombardSessionLoadingView.swift */; };
 		C1D2E3F4051627384A5B6C7D /* AuthBootstrapLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E3F4051627384A5B6C7D8E /* AuthBootstrapLoadingView.swift */; };
+		8F5B02D3C9E15A7F0B2D4E6A /* LoginBackdropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E4A91C2B8D04F6E9A1C3D5F /* LoginBackdropView.swift */; };
 		0766DAF5509B36DBD6919520 /* KeyboardDismiss.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFEC5805022DAA626E2FFC02 /* KeyboardDismiss.swift */; };
 		A1B2C3D4E5F608192A3B4C5D /* NavigationSwipeGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6091A2B3C4D5E6F /* NavigationSwipeGesture.swift */; };
 		099E96F78838DA98DCED3FAC /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 545362D67A08797C2168A893 /* logo.png */; };
@@ -83,6 +84,7 @@
 		A2ADA723CF0FA4353B1ABB2D /* UserMenuSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserMenuSheet.swift; sourceTree = "<group>"; };
 		A7F445BE991F596CCFF440B0 /* BombardSessionLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BombardSessionLoadingView.swift; sourceTree = "<group>"; };
 		D2E3F4051627384A5B6C7D8E /* AuthBootstrapLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthBootstrapLoadingView.swift; sourceTree = "<group>"; };
+		7E4A91C2B8D04F6E9A1C3D5F /* LoginBackdropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginBackdropView.swift; sourceTree = "<group>"; };
 		AEA2050A48FC17D48325536A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatOverlay.swift; sourceTree = "<group>"; };
 		B6707DFED849854C0A577597 /* DockJudgeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockJudgeTextField.swift; sourceTree = "<group>"; };
@@ -257,6 +259,7 @@
 				202D5559CFEB1F9F166FB49D /* AppToast.swift */,
 				D2E3F4051627384A5B6C7D8E /* AuthBootstrapLoadingView.swift */,
 				A7F445BE991F596CCFF440B0 /* BombardSessionLoadingView.swift */,
+				7E4A91C2B8D04F6E9A1C3D5F /* LoginBackdropView.swift */,
 				B6707DFED849854C0A577597 /* DockJudgeTextField.swift */,
 				391B09350C99B3093683E365 /* DraggableJudgeFab.swift */,
 				4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */,
@@ -413,6 +416,7 @@
 				23DBE20E4F45CFB11AA86122 /* JudgeScaleIcon.swift in Sources */,
 				0766DAF5509B36DBD6919520 /* KeyboardDismiss.swift in Sources */,
 				C1D2E3F4051627384A5B6C7D /* AuthBootstrapLoadingView.swift in Sources */,
+				8F5B02D3C9E15A7F0B2D4E6A /* LoginBackdropView.swift in Sources */,
 				3949EEC74AF718C99CB4B282 /* KeychainStore.swift in Sources */,
 				A1B2C3D4E5F608192A3B4C5D /* NavigationSwipeGesture.swift in Sources */,
 				CBDE59708F9E562E72ED73A0 /* LanguageStore.swift in Sources */,
@@ -442,8 +446,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 7A8K96L6JL;
+				ENABLE_DEBUG_DYLIB = NO;
 				INFOPLIST_FILE = Etymonix/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -584,8 +589,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 7A8K96L6JL;
+				ENABLE_DEBUG_DYLIB = NO;
 				INFOPLIST_FILE = Etymonix/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

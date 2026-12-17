@@ -4,37 +4,65 @@ import Observation
 @Observable
 final class AuthStore {
     private(set) var user: AuthUser?
-    private(set) var loading = true
+    /// Only true when restoring an existing session. First install skips the boot gate
+    /// so the login UI can paint on the first frame (avoids long black/white launch).
+    private(set) var loading: Bool
     var errorMessage: String?
 
     private var refreshInFlight: Task<TokenPair, Error>?
 
     var isSignedIn: Bool { user != nil }
 
+    init() {
+        loading = TokenStore.load() != nil
+    }
+
     @MainActor
     func bootstrap() async {
-        loading = true
-        defer { loading = false }
-        guard let tokens = TokenStore.load() else {
+        guard TokenStore.load() != nil else {
             user = nil
+            loading = false
             return
         }
+        loading = true
+        defer { loading = false }
         do {
-            let access = try await ensureAccessToken()
-            user = try await AuthAPI.me(accessToken: access)
+            // Don't hang forever on a bad network — fall through to login UI.
+            try await withTimeout(seconds: 8) {
+                let access = try await self.ensureAccessToken()
+                self.user = try await AuthAPI.me(accessToken: access)
+            }
         } catch {
             TokenStore.clear()
             user = nil
         }
     }
 
+    private func withTimeout<T: Sendable>(
+        seconds: Double,
+        operation: @escaping @Sendable () async throws -> T
+    ) async throws -> T {
+        try await withThrowingTaskGroup(of: T.self) { group in
+            group.addTask { try await operation() }
+            group.addTask {
+                try await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+                throw APIError.unauthorized
+            }
+            let result = try await group.next()!
+            group.cancelAll()
+            return result
+        }
+    }
+
     @MainActor
     func login(email: String, password: String) async {
-        errorMessage = nil
+        // Keep previous error visible until the new result arrives — clearing it
+        // first makes the form card jump (feels like a flash on tap).
         do {
             let tokens = try await AuthAPI.login(email: email, password: password)
             TokenStore.save(tokens)
             user = try await AuthAPI.me(accessToken: tokens.accessToken)
+            errorMessage = nil
         } catch {
             errorMessage = Self.friendlyError(error)
         }
@@ -42,11 +70,11 @@ final class AuthStore {
 
     @MainActor
     func register(email: String, password: String) async {
-        errorMessage = nil
         do {
             let tokens = try await AuthAPI.register(email: email, password: password)
             TokenStore.save(tokens)
             user = try await AuthAPI.me(accessToken: tokens.accessToken)
+            errorMessage = nil
         } catch {
             errorMessage = Self.friendlyError(error)
         }
