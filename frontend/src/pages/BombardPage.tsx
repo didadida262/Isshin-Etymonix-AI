@@ -70,6 +70,147 @@ const CARD_DOT_GRID =
 const CARD_CORNER =
   'pointer-events-none absolute bg-cyan-400/70 shadow-[0_0_6px_rgba(0,242,255,0.45)]';
 
+/**
+ * IELTS bombard keeps the full deck visible behind the stage card.
+ * Full FlipCard (framer-motion + dual faces + logos) × 150+ re-renders every
+ * countdown tick and gets progressively heavier — use static backs instead.
+ */
+const DimmedCardWall = React.memo(function DimmedCardWall({
+  unitData,
+  isIelts,
+}: {
+  unitData: RootGroup[];
+  isIelts: boolean;
+}) {
+  return (
+    <>
+      {unitData.map((root, ri) => (
+        <div
+          key={isIelts ? `ielts-dim-${ri}` : root.root || `root-dim-${ri}`}
+          className="scroll-mt-32 overflow-visible md:scroll-mt-36"
+          aria-hidden
+        >
+          <div className="mx-auto flex w-fit max-w-full flex-col gap-1.5 overflow-visible sm:gap-2">
+            {!isIelts && root.root ? (
+              <div className="flex items-center gap-2 opacity-40 sm:gap-3">
+                <span className="font-display text-sm font-bold tracking-widest text-cyan-300/80 sm:text-base">
+                  {root.root}
+                </span>
+              </div>
+            ) : null}
+            <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-5 overflow-visible sm:grid-cols-3 sm:gap-x-7 sm:gap-y-6 md:grid-cols-4 md:gap-x-9 lg:gap-x-11">
+              {root.words.map((_, wi) => (
+                <div
+                  key={wi}
+                  className={cn(CARD_WRAPPER, 'pointer-events-none opacity-55')}
+                >
+                  <div className={cn(CARD_BASE, 'h-full w-full')}>
+                    <div className={CARD_DOT_GRID} />
+                    <div className="relative z-10 flex h-full w-full items-center justify-center">
+                      <img
+                        src={brainLogoUrl}
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                        className="h-[78%] w-[78%] object-contain opacity-80"
+                        draggable={false}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </>
+  );
+});
+
+/** Isolated HUD so 1Hz countdown ticks do not reconcile the whole card grid. */
+const CountdownHud = React.memo(function CountdownHud({
+  armId,
+  initialSeconds,
+  ticking,
+  paused,
+  onRemaining,
+}: {
+  armId: number;
+  initialSeconds: number;
+  ticking: boolean;
+  paused: boolean;
+  onRemaining: (n: number) => void;
+}) {
+  const [left, setLeft] = useState(initialSeconds);
+  const onRemainingRef = useRef(onRemaining);
+  onRemainingRef.current = onRemaining;
+
+  useEffect(() => {
+    setLeft(initialSeconds);
+    onRemainingRef.current(initialSeconds);
+  }, [armId, initialSeconds]);
+
+  useEffect(() => {
+    if (!ticking || paused || initialSeconds <= 0) return;
+    const startedAt = Date.now();
+    const base = initialSeconds;
+    const id = window.setInterval(() => {
+      const next = Math.max(0, base - Math.floor((Date.now() - startedAt) / 1000));
+      setLeft(next);
+      onRemainingRef.current(next);
+      if (next <= 0) window.clearInterval(id);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [armId, initialSeconds, ticking, paused]);
+
+  if (left <= 0) return null;
+
+  const warning = ticking && !paused && left <= 10;
+  const urgency = warning ? 11 - left : 0;
+
+  return (
+    <motion.span
+      key={paused ? 'paused' : warning ? `warn-${left}` : 'cd'}
+      initial={
+        warning ? { opacity: 0.7, scale: 1.14 } : { opacity: 0, scale: 0.92 }
+      }
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.92 }}
+      transition={
+        warning
+          ? { type: 'spring', stiffness: 520, damping: 22 }
+          : { duration: 0.2 }
+      }
+      className={cn(
+        'relative inline-flex h-11 w-full items-center justify-center rounded-xl border font-mono font-bold tabular-nums tracking-wide md:h-12',
+        paused
+          ? 'border-amber-400/40 bg-gradient-to-b from-amber-900/60 to-zinc-950/95 text-amber-100/90 text-lg shadow-[0_0_20px_-6px_rgba(251,191,36,0.35)] md:text-xl'
+          : warning
+            ? cn(
+                'animate-countdown-warning-tick',
+                'border-red-400/60 bg-gradient-to-b from-red-800/90 to-red-950/95 text-red-50',
+                'shadow-[0_0_32px_-4px_rgba(248,113,113,0.65)]',
+                urgency >= 7 && 'text-2xl md:text-3xl',
+                urgency >= 4 && urgency < 7 && 'text-xl md:text-2xl',
+                urgency < 4 && 'text-lg md:text-xl'
+              )
+            : cn(
+                'border-cyan-400/50 bg-gradient-to-b from-cyan-800/70 to-cyan-950/95 text-cyan-50',
+                'text-lg shadow-[0_0_28px_-6px_rgba(34,211,238,0.55)] md:text-xl'
+              )
+      )}
+    >
+      {warning && (
+        <span
+          className="pointer-events-none absolute inset-0 rounded-xl bg-red-500/20 animate-countdown-warning-glow"
+          aria-hidden
+        />
+      )}
+      <span className="relative">{left}s</span>
+    </motion.span>
+  );
+});
+
 function cardHighlightClass(highlighted: boolean, hovered?: boolean) {
   if (highlighted) {
     return 'border-cyan-400/60 shadow-[0_0_28px_rgba(0,242,255,0.38)]';
@@ -413,12 +554,23 @@ export function BombardPage({
   const [running, setRunning] = useState(false);
   const [starting, setStarting] = useState(false);
   const [current, setCurrent] = useState<FlatCard | null>(null);
-  const [countdown, setCountdown] = useState(0);
+  /** HUD-only arm token — ticking lives in CountdownHud so 1Hz updates skip the grid. */
+  const [countdownArm, setCountdownArm] = useState<{
+    id: number;
+    seconds: number;
+  } | null>(null);
+  const countdownRemainingRef = useRef(0);
+  const syncCountdownRemaining = useCallback((n: number) => {
+    countdownRemainingRef.current = n;
+  }, []);
+  const clearCountdownHud = useCallback(() => {
+    countdownRemainingRef.current = 0;
+    setCountdownArm(null);
+  }, []);
   const [verdictTip, setVerdictTip] = useState<{
     ok: boolean;
     text: string;
   } | null>(null);
-  const timerRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const sectionRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
@@ -437,9 +589,8 @@ export function BombardPage({
     );
   }, [unitData]);
 
-  /* ── 清理定时器 ── */
+  /* ── 清理超时（显示倒计时由 CountdownHud 自管） ── */
   const clearTimers = useCallback(() => {
-    clearInterval(timerRef.current);
     clearTimeout(timeoutRef.current);
   }, []);
 
@@ -448,26 +599,16 @@ export function BombardPage({
     (seconds: number) => {
       clearTimers();
       if (seconds <= 0) {
-        setCountdown(0);
+        clearCountdownHud();
         return;
       }
-      setCountdown(seconds);
-      const startTime = Date.now();
-      timerRef.current = setInterval(() => {
-        const elapsed = Math.floor((Date.now() - startTime) / 1000);
-        const left = seconds - elapsed;
-        if (left <= 0) {
-          clearInterval(timerRef.current);
-          setCountdown(0);
-        } else {
-          setCountdown(left);
-        }
-      }, 1000);
+      countdownRemainingRef.current = seconds;
+      setCountdownArm({ id: Date.now(), seconds });
       timeoutRef.current = setTimeout(() => {
         timeoutMissRef.current();
       }, seconds * 1000);
     },
-    [clearTimers]
+    [clearCountdownHud, clearTimers]
   );
 
   /* ── 翻开一张卡 ── */
@@ -583,7 +724,7 @@ export function BombardPage({
       if (nextRoundNum > sessionMaxRounds) {
         clearTimers();
         setRunning(false);
-        setCountdown(0);
+        clearCountdownHud();
         setCurrent(null);
         setActiveCardTransform(null);
         setFlipped({});
@@ -611,7 +752,7 @@ export function BombardPage({
         if (!card) {
           clearTimers();
           setRunning(false);
-          setCountdown(0);
+          clearCountdownHud();
           setCurrent(null);
           setActiveCardTransform(null);
           setFlipped({});
@@ -662,7 +803,8 @@ export function BombardPage({
 
         if (pausedRef.current) {
           pausedCountdownRef.current = REVEAL_SECONDS;
-          setCountdown(REVEAL_SECONDS);
+          countdownRemainingRef.current = REVEAL_SECONDS;
+          setCountdownArm({ id: Date.now(), seconds: REVEAL_SECONDS });
           clearTimers();
           return;
         }
@@ -675,6 +817,7 @@ export function BombardPage({
       allCards,
       armCountdown,
       centerCardInView,
+      clearCountdownHud,
       clearTimers,
       flipClose,
       flipOpen,
@@ -766,7 +909,7 @@ export function BombardPage({
       setRunning(false);
       setCurrent(null);
       setActiveCardTransform(null);
-      setCountdown(0);
+      clearCountdownHud();
       setFlipped({});
       roundRef.current = 0;
       usedCardKeysRef.current.clear();
@@ -784,6 +927,7 @@ export function BombardPage({
     }
     startBombard();
   }, [
+    clearCountdownHud,
     clearTimers,
     game,
     getAccessToken,
@@ -796,8 +940,15 @@ export function BombardPage({
   const togglePause = useCallback(() => {
     if (!running || starting || game.isJudging) return;
     if (!game.paused) {
-      pausedCountdownRef.current = countdown > 0 ? countdown : REVEAL_SECONDS;
+      pausedCountdownRef.current =
+        countdownRemainingRef.current > 0
+          ? countdownRemainingRef.current
+          : REVEAL_SECONDS;
       clearTimers();
+      setCountdownArm({
+        id: Date.now(),
+        seconds: pausedCountdownRef.current,
+      });
       game.setPaused(true);
       return;
     }
@@ -805,14 +956,7 @@ export function BombardPage({
     if (game.judgedThisRound) return;
     const remaining = pausedCountdownRef.current;
     if (remaining > 0) armCountdown(remaining);
-  }, [
-    armCountdown,
-    clearTimers,
-    countdown,
-    game,
-    running,
-    starting,
-  ]);
+  }, [armCountdown, clearTimers, game, running, starting]);
 
   /** 终局：本单元重新斩词 */
   const handleFinaleRestart = useCallback(() => {
@@ -821,12 +965,12 @@ export function BombardPage({
     setRunning(false);
     setCurrent(null);
     setActiveCardTransform(null);
-    setCountdown(0);
+    clearCountdownHud();
     setFlipped({});
     roundRef.current = 0;
     usedCardKeysRef.current.clear();
     startBombard();
-  }, [clearTimers, game, startBombard]);
+  }, [clearCountdownHud, clearTimers, game, startBombard]);
 
   /** 终局关闭：留在本单元词卡预览（不回单元列表） */
   const handleFinaleExitToCards = useCallback(() => {
@@ -836,11 +980,11 @@ export function BombardPage({
     setRunning(false);
     setCurrent(null);
     setActiveCardTransform(null);
-    setCountdown(0);
+    clearCountdownHud();
     setFlipped({});
     roundRef.current = 0;
     usedCardKeysRef.current.clear();
-  }, [clearTimers, game]);
+  }, [clearCountdownHud, clearTimers, game]);
   
   /* 性能优化：缓存 allCards 长度 */
   const cardsCount = allCards.length;
@@ -854,9 +998,9 @@ export function BombardPage({
   const advanceAfterVerdict = useCallback(() => {
     if (!runningRef.current) return;
     clearTimers();
-    setCountdown(0);
+    clearCountdownHud();
     void nextRound(currentRef.current);
-  }, [clearTimers, nextRound]);
+  }, [clearCountdownHud, clearTimers, nextRound]);
 
   useEffect(() => {
     game.registerAdvanceRound(advanceAfterVerdict);
@@ -869,7 +1013,7 @@ export function BombardPage({
     if (!runningRef.current || !g.canJudge || !g.currentCard) return;
 
     clearTimers();
-    setCountdown(0);
+    clearCountdownHud();
 
     const card = g.currentCard;
     const tipText = `${ui.tipTimeout} · ${card.word}`;
@@ -895,7 +1039,7 @@ export function BombardPage({
     await new Promise<void>((r) => setTimeout(r, 650));
     if (!gameRef.current.canJudge) return;
     gameRef.current.recordVerdict('错误');
-  }, [clearTimers, getAccessToken, ui]);
+  }, [clearCountdownHud, clearTimers, getAccessToken, ui]);
 
   timeoutMissRef.current = () => {
     void handleTimeoutMiss();
@@ -909,9 +1053,8 @@ export function BombardPage({
     }
 
     if (game.isJudging && !wasJudgingRef.current) {
-      pausedCountdownRef.current = countdown;
-      clearInterval(timerRef.current);
-      clearTimeout(timeoutRef.current);
+      pausedCountdownRef.current = countdownRemainingRef.current;
+      clearTimers();
     } else if (!game.isJudging && wasJudgingRef.current) {
       if (
         game.canJudge &&
@@ -925,11 +1068,11 @@ export function BombardPage({
     wasJudgingRef.current = game.isJudging;
   }, [
     armCountdown,
+    clearTimers,
     game.canJudge,
     game.isJudging,
     game.paused,
     running,
-    countdown,
   ]);
 
   /* ── 卸载清理 ── */
@@ -937,12 +1080,12 @@ export function BombardPage({
 
   /* ── running 变化时取消正在进行的循环 ── */
   useEffect(() => {
-    if (!running) clearTimers();
-  }, [clearTimers, running]);
+    if (!running) {
+      clearTimers();
+      clearCountdownHud();
+    }
+  }, [clearCountdownHud, clearTimers, running]);
 
-  const countdownWarning =
-    running && !game.paused && countdown > 0 && countdown <= 10;
-  const countdownUrgency = countdownWarning ? 11 - countdown : 0;
   const showIeltsStage = isIelts && running && !!current;
   const showFocusBackdrop =
     running && !!current && (!!activeCardTransform || showIeltsStage);
@@ -993,7 +1136,7 @@ export function BombardPage({
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#020508] text-zinc-100">
-      <BombardBackdrop />
+      <BombardBackdrop calm={running} />
       <FinaleOverlay
         onRestart={handleFinaleRestart}
         onExitToUnits={handleFinaleExitToCards}
@@ -1045,65 +1188,22 @@ export function BombardPage({
           <div
             className={cn(
               'relative flex h-11 shrink-0 items-center justify-center overflow-visible transition-[width] duration-200 md:h-12',
-              running
-                ? countdownWarning
-                  ? 'w-[4.75rem] md:w-[5.25rem]'
-                  : 'w-[4.25rem] md:w-[4.75rem]'
+              running && countdownArm
+                ? 'w-[4.75rem] md:w-[5.25rem]'
                 : 'w-0 overflow-hidden'
             )}
             aria-hidden={!running}
           >
             <AnimatePresence mode="wait">
-              {running && countdown > 0 ? (
-                <motion.span
-                  key={
-                    game.paused
-                      ? 'paused'
-                      : countdownWarning
-                        ? `warn-${countdown}`
-                        : 'cd'
-                  }
-                  initial={
-                    countdownWarning
-                      ? { opacity: 0.7, scale: 1.14 }
-                      : { opacity: 0, scale: 0.92 }
-                  }
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={
-                    countdownWarning
-                      ? { type: 'spring', stiffness: 520, damping: 22 }
-                      : { duration: 0.2 }
-                  }
-                  className={cn(
-                    'relative inline-flex h-11 w-full items-center justify-center rounded-xl border font-mono font-bold tabular-nums tracking-wide md:h-12',
-                    game.paused
-                      ? 'border-amber-400/40 bg-gradient-to-b from-amber-900/60 to-zinc-950/95 text-amber-100/90 text-lg shadow-[0_0_20px_-6px_rgba(251,191,36,0.35)] md:text-xl'
-                      : countdownWarning
-                        ? cn(
-                            'animate-countdown-warning-tick',
-                            'border-red-400/60 bg-gradient-to-b from-red-800/90 to-red-950/95 text-red-50',
-                            'shadow-[0_0_32px_-4px_rgba(248,113,113,0.65)]',
-                            countdownUrgency >= 7 && 'text-2xl md:text-3xl',
-                            countdownUrgency >= 4 &&
-                              countdownUrgency < 7 &&
-                              'text-xl md:text-2xl',
-                            countdownUrgency < 4 && 'text-lg md:text-xl'
-                          )
-                        : cn(
-                            'border-cyan-400/50 bg-gradient-to-b from-cyan-800/70 to-cyan-950/95 text-cyan-50',
-                            'text-lg shadow-[0_0_28px_-6px_rgba(34,211,238,0.55)] md:text-xl'
-                          )
-                  )}
-                >
-                  {countdownWarning && (
-                    <span
-                      className="pointer-events-none absolute inset-0 rounded-xl bg-red-500/20 animate-countdown-warning-glow"
-                      aria-hidden
-                    />
-                  )}
-                  <span className="relative">{countdown}s</span>
-                </motion.span>
+              {running && countdownArm ? (
+                <CountdownHud
+                  key={countdownArm.id}
+                  armId={countdownArm.id}
+                  initialSeconds={countdownArm.seconds}
+                  ticking={!game.paused && !game.isJudging}
+                  paused={game.paused || game.isJudging}
+                  onRemaining={syncCountdownRemaining}
+                />
               ) : null}
             </AnimatePresence>
           </div>
@@ -1221,7 +1321,7 @@ export function BombardPage({
                     setRunning(false);
                     setCurrent(null);
                     setActiveCardTransform(null);
-                    setCountdown(0);
+                    clearCountdownHud();
                     setFlipped({});
                     roundRef.current = 0;
                     usedCardKeysRef.current.clear();
@@ -1379,7 +1479,7 @@ export function BombardPage({
           {showFocusBackdrop && (
             <motion.div
               key="card-focus-backdrop"
-              className="pointer-events-none fixed bottom-0 left-0 z-[40] bg-zinc-950/55 backdrop-blur-[2px] top-[3.75rem] md:top-[4.5rem]"
+              className="pointer-events-none fixed bottom-0 left-0 z-[40] bg-zinc-950/70 top-[3.75rem] md:top-[4.5rem]"
               style={{
                 right: showIeltsStage
                   ? ieltsStageBox.right
@@ -1479,6 +1579,10 @@ export function BombardPage({
 
         {/* 词根 / 单词卡牌列表（轰炸时保留背景卡，当前牌翻开并居中放大） */}
         {!loading && !error && cardsCount > 0 && (
+          showIeltsStage ? (
+            // Full FlipCard wall × 150+ during IELTS bombard is the main jank source.
+            <DimmedCardWall unitData={unitData} isIelts />
+          ) : (
           unitData.map((root, ri) => (
             <div
               key={isIelts ? `ielts-${ri}` : root.root || `root-${ri}`}
@@ -1539,6 +1643,7 @@ export function BombardPage({
               </div>
             </div>
           ))
+          )
         )}
           </div>
         </main>

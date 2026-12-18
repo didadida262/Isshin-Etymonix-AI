@@ -601,6 +601,23 @@ export function ChatPanel() {
         ]);
         try {
           const judgeMode = card.mode ?? (card.root ? 'roots' : 'words');
+          // Coalesce stream tokens — per-token setState janks the dock + card layer.
+          let pendingDelta = '';
+          let flushTimer: ReturnType<typeof setTimeout> | undefined;
+          const flushDelta = () => {
+            if (!pendingDelta) return;
+            const chunk = pendingDelta;
+            pendingDelta = '';
+            setMessages((prev) => {
+              const existing = prev.find((m) => m.id === assistantId);
+              if (!existing) {
+                return [...prev, { id: assistantId, role: 'assistant', content: chunk }];
+              }
+              return prev.map((m) =>
+                m.id === assistantId ? { ...m, content: m.content + chunk } : m
+              );
+            });
+          };
           const result = await sendJudgeStream(
             {
               word: card.word,
@@ -613,17 +630,16 @@ export function ChatPanel() {
             settings,
             accessToken,
             (delta) => {
-              setMessages((prev) => {
-                const existing = prev.find((m) => m.id === assistantId);
-                if (!existing) {
-                  return [...prev, { id: assistantId, role: 'assistant', content: delta }];
-                }
-                return prev.map((m) =>
-                  m.id === assistantId ? { ...m, content: m.content + delta } : m
-                );
-              });
+              pendingDelta += delta;
+              if (flushTimer) return;
+              flushTimer = setTimeout(() => {
+                flushTimer = undefined;
+                flushDelta();
+              }, 50);
             }
           );
+          if (flushTimer) clearTimeout(flushTimer);
+          flushDelta();
           if (game.serverRoundId && game.unitId != null) {
             void recordAnswer(accessToken, {
               roundId: game.serverRoundId,
@@ -656,23 +672,38 @@ export function ChatPanel() {
           role: m.role,
           content: m.content,
         }));
+        let pendingDelta = '';
+        let flushTimer: ReturnType<typeof setTimeout> | undefined;
+        const flushDelta = () => {
+          if (!pendingDelta) return;
+          const chunk = pendingDelta;
+          pendingDelta = '';
+          setMessages((prev) => {
+            const existing = prev.find((m) => m.id === assistantId);
+            if (!existing) {
+              return [...prev, { id: assistantId, role: 'assistant', content: chunk }];
+            }
+            return prev.map((m) =>
+              m.id === assistantId ? { ...m, content: m.content + chunk } : m
+            );
+          });
+        };
         await sendChatStream(
           text,
           history,
           settings,
           accessToken,
           (delta) => {
-            setMessages((prev) => {
-              const existing = prev.find((m) => m.id === assistantId);
-              if (!existing) {
-                return [...prev, { id: assistantId, role: 'assistant', content: delta }];
-              }
-              return prev.map((m) =>
-                m.id === assistantId ? { ...m, content: m.content + delta } : m
-              );
-            });
+            pendingDelta += delta;
+            if (flushTimer) return;
+            flushTimer = setTimeout(() => {
+              flushTimer = undefined;
+              flushDelta();
+            }, 50);
           }
         );
+        if (flushTimer) clearTimeout(flushTimer);
+        flushDelta();
         setMessages((prev) => {
           const hasReply = prev.some((m) => m.id === assistantId && m.content.trim());
           if (hasReply) return prev;
