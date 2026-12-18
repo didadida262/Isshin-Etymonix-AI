@@ -1,8 +1,8 @@
 {
   "unit_no": 9,
-  "chapter_no": 9,
-  "title": "娱乐运动",
-  "word_count": 174,
+  "chapter_no": 8,
+  "title": "语言演化",
+  "word_count": 67,
   "roots": [
     {
       "root": "_flat",
@@ -10,699 +10,271 @@
       "rootNote": null,
       "words": [
         {
-          "word": "medium",
+          "word": "language",
           "definition": ""
         },
         {
-          "word": "press",
+          "word": "symbol",
           "definition": ""
         },
         {
-          "word": "journalist",
+          "word": "sign",
           "definition": ""
         },
         {
-          "word": "critic",
+          "word": "gesture",
           "definition": ""
         },
         {
-          "word": "commentator",
+          "word": "handwriting",
           "definition": ""
         },
         {
-          "word": "exponent",
+          "word": "pictograph",
           "definition": ""
         },
         {
-          "word": "announcer",
+          "word": "wedge",
           "definition": ""
         },
         {
-          "word": "correspondent",
+          "word": "knot",
           "definition": ""
         },
         {
-          "word": "messenger",
+          "word": "linguistic",
           "definition": ""
         },
         {
-          "word": "editor",
+          "word": "semantic",
           "definition": ""
         },
         {
-          "word": "typist",
+          "word": "syntax",
           "definition": ""
         },
         {
-          "word": "handout",
+          "word": "grammar",
           "definition": ""
         },
         {
-          "word": "leaflet",
+          "word": "phonetics",
           "definition": ""
         },
         {
-          "word": "propaganda",
+          "word": "pronounce",
           "definition": ""
         },
         {
-          "word": "publish",
+          "word": "intonation",
           "definition": ""
         },
         {
-          "word": "disseminate",
+          "word": "inflection",
           "definition": ""
         },
         {
-          "word": "foresee",
+          "word": "dialect",
           "definition": ""
         },
         {
-          "word": "anticipate",
+          "word": "accent",
           "definition": ""
         },
         {
-          "word": "expect",
+          "word": "utterance",
           "definition": ""
         },
         {
-          "word": "await",
+          "word": "oral",
           "definition": ""
         },
         {
-          "word": "pastime",
+          "word": "verbal",
           "definition": ""
         },
         {
-          "word": "entertain",
+          "word": "syllable",
           "definition": ""
         },
         {
-          "word": "recreation",
+          "word": "phoneme",
           "definition": ""
         },
         {
-          "word": "amuse",
+          "word": "vowel",
           "definition": ""
         },
         {
-          "word": "gossip",
+          "word": "consonant",
           "definition": ""
         },
         {
-          "word": "rumour",
+          "word": "alphabet",
           "definition": ""
         },
         {
-          "word": "consensus",
+          "word": "logogram",
           "definition": ""
         },
         {
-          "word": "festival",
+          "word": "vocabulary",
           "definition": ""
         },
         {
-          "word": "feast",
+          "word": "dictionary",
           "definition": ""
         },
         {
-          "word": "programme",
+          "word": "idiom",
           "definition": ""
         },
         {
-          "word": "rehearsal",
+          "word": "phrase",
           "definition": ""
         },
         {
-          "word": "perform",
+          "word": "clause",
           "definition": ""
         },
         {
-          "word": "imitate",
+          "word": "expression",
           "definition": ""
         },
         {
-          "word": "mimic",
+          "word": "tense",
           "definition": ""
         },
         {
-          "word": "simulate",
+          "word": "root",
           "definition": ""
         },
         {
-          "word": "circus",
+          "word": "prefix",
           "definition": ""
         },
         {
-          "word": "magic",
+          "word": "suffix",
           "definition": ""
         },
         {
-          "word": "drama",
+          "word": "abbreviation",
           "definition": ""
         },
         {
-          "word": "concert",
+          "word": "antonym",
           "definition": ""
         },
         {
-          "word": "symphony",
+          "word": "noun",
           "definition": ""
         },
         {
-          "word": "orchestra",
+          "word": "singular",
           "definition": ""
         },
         {
-          "word": "ballet",
+          "word": "plural",
           "definition": ""
         },
         {
-          "word": "opera",
+          "word": "pronoun",
           "definition": ""
         },
         {
-          "word": "comedy",
+          "word": "verb",
           "definition": ""
         },
         {
-          "word": "tragedy",
+          "word": "adjective",
           "definition": ""
         },
         {
-          "word": "animation",
+          "word": "adverb",
           "definition": ""
         },
         {
-          "word": "film",
+          "word": "preposition",
           "definition": ""
         },
         {
-          "word": "movie",
+          "word": "conjunction",
           "definition": ""
         },
         {
-          "word": "x-rated",
+          "word": "consistent",
           "definition": ""
         },
         {
-          "word": "artist",
+          "word": "complicated",
           "definition": ""
         },
         {
-          "word": "craftsman",
+          "word": "complex",
           "definition": ""
         },
         {
-          "word": "painter",
+          "word": "compile",
           "definition": ""
         },
         {
-          "word": "role",
+          "word": "version",
           "definition": ""
         },
         {
-          "word": "scene",
+          "word": "translate",
           "definition": ""
         },
         {
-          "word": "stage",
+          "word": "paraphrase",
           "definition": ""
         },
         {
-          "word": "gallery",
+          "word": "interpret",
           "definition": ""
         },
         {
-          "word": "exhibition",
+          "word": "narrate",
           "definition": ""
         },
         {
-          "word": "aesthetic",
+          "word": "illuminate",
           "definition": ""
         },
         {
-          "word": "collect",
+          "word": "decipher",
           "definition": ""
         },
         {
-          "word": "select",
+          "word": "eloquence",
           "definition": ""
         },
         {
-          "word": "opt",
+          "word": "communicate",
           "definition": ""
         },
         {
-          "word": "photograph",
+          "word": "discussion",
           "definition": ""
         },
         {
-          "word": "portrait",
+          "word": "brainstorm",
           "definition": ""
         },
         {
-          "word": "painting",
+          "word": "debate",
           "definition": ""
         },
         {
-          "word": "sculpture",
+          "word": "commentary",
           "definition": ""
         },
         {
-          "word": "draw",
+          "word": "negotiate",
           "definition": ""
         },
         {
-          "word": "depict",
-          "definition": ""
-        },
-        {
-          "word": "describe",
-          "definition": ""
-        },
-        {
-          "word": "carve",
-          "definition": ""
-        },
-        {
-          "word": "improvise",
-          "definition": ""
-        },
-        {
-          "word": "musical",
-          "definition": ""
-        },
-        {
-          "word": "classical",
-          "definition": ""
-        },
-        {
-          "word": "jazz",
-          "definition": ""
-        },
-        {
-          "word": "rock",
-          "definition": ""
-        },
-        {
-          "word": "hip-hop",
-          "definition": ""
-        },
-        {
-          "word": "pop",
-          "definition": ""
-        },
-        {
-          "word": "lyric",
-          "definition": ""
-        },
-        {
-          "word": "band",
-          "definition": ""
-        },
-        {
-          "word": "solo",
-          "definition": ""
-        },
-        {
-          "word": "melody",
-          "definition": ""
-        },
-        {
-          "word": "rhythm",
-          "definition": ""
-        },
-        {
-          "word": "tone",
-          "definition": ""
-        },
-        {
-          "word": "tune",
-          "definition": ""
-        },
-        {
-          "word": "disc",
-          "definition": ""
-        },
-        {
-          "word": "piano",
-          "definition": ""
-        },
-        {
-          "word": "violin",
-          "definition": ""
-        },
-        {
-          "word": "cello",
-          "definition": ""
-        },
-        {
-          "word": "guitar",
-          "definition": ""
-        },
-        {
-          "word": "harmonica",
-          "definition": ""
-        },
-        {
-          "word": "trumpet",
-          "definition": ""
-        },
-        {
-          "word": "drum",
-          "definition": ""
-        },
-        {
-          "word": "flute",
-          "definition": ""
-        },
-        {
-          "word": "competition",
-          "definition": ""
-        },
-        {
-          "word": "tournament",
-          "definition": ""
-        },
-        {
-          "word": "Olympic",
-          "definition": ""
-        },
-        {
-          "word": "sponsor",
-          "definition": ""
-        },
-        {
-          "word": "patron",
-          "definition": ""
-        },
-        {
-          "word": "athlete",
-          "definition": ""
-        },
-        {
-          "word": "champion",
-          "definition": ""
-        },
-        {
-          "word": "spectator",
-          "definition": ""
-        },
-        {
-          "word": "volunteer",
-          "definition": ""
-        },
-        {
-          "word": "famous",
-          "definition": ""
-        },
-        {
-          "word": "well-known",
-          "definition": ""
-        },
-        {
-          "word": "energetic",
-          "definition": ""
-        },
-        {
-          "word": "vigorous",
-          "definition": ""
-        },
-        {
-          "word": "stadium",
-          "definition": ""
-        },
-        {
-          "word": "gym",
-          "definition": ""
-        },
-        {
-          "word": "training",
-          "definition": ""
-        },
-        {
-          "word": "exercise",
-          "definition": ""
-        },
-        {
-          "word": "indoor",
-          "definition": ""
-        },
-        {
-          "word": "outdoor",
-          "definition": ""
-        },
-        {
-          "word": "motion",
-          "definition": ""
-        },
-        {
-          "word": "mobile",
-          "definition": ""
-        },
-        {
-          "word": "movement",
-          "definition": ""
-        },
-        {
-          "word": "yoga",
-          "definition": ""
-        },
-        {
-          "word": "sprawl",
-          "definition": ""
-        },
-        {
-          "word": "stretch",
-          "definition": ""
-        },
-        {
-          "word": "strain",
-          "definition": ""
-        },
-        {
-          "word": "chess",
-          "definition": ""
-        },
-        {
-          "word": "badminton",
-          "definition": ""
-        },
-        {
-          "word": "golf",
-          "definition": ""
-        },
-        {
-          "word": "billiards",
-          "definition": ""
-        },
-        {
-          "word": "soccer",
-          "definition": ""
-        },
-        {
-          "word": "tennis",
-          "definition": ""
-        },
-        {
-          "word": "volleyball",
-          "definition": ""
-        },
-        {
-          "word": "hockey",
-          "definition": ""
-        },
-        {
-          "word": "cricket",
-          "definition": ""
-        },
-        {
-          "word": "goal",
-          "definition": ""
-        },
-        {
-          "word": "bat",
-          "definition": ""
-        },
-        {
-          "word": "racket",
-          "definition": ""
-        },
-        {
-          "word": "kick",
-          "definition": ""
-        },
-        {
-          "word": "knock",
-          "definition": ""
-        },
-        {
-          "word": "flip",
-          "definition": ""
-        },
-        {
-          "word": "pitch",
-          "definition": ""
-        },
-        {
-          "word": "throw",
-          "definition": ""
-        },
-        {
-          "word": "toss",
-          "definition": ""
-        },
-        {
-          "word": "slide",
-          "definition": ""
-        },
-        {
-          "word": "slip",
-          "definition": ""
-        },
-        {
-          "word": "glide",
-          "definition": ""
-        },
-        {
-          "word": "tumble",
-          "definition": ""
-        },
-        {
-          "word": "ski",
-          "definition": ""
-        },
-        {
-          "word": "skate",
-          "definition": ""
-        },
-        {
-          "word": "cycling",
-          "definition": ""
-        },
-        {
-          "word": "dive",
-          "definition": ""
-        },
-        {
-          "word": "drift",
-          "definition": ""
-        },
-        {
-          "word": "jump",
-          "definition": ""
-        },
-        {
-          "word": "leap",
-          "definition": ""
-        },
-        {
-          "word": "plunge",
-          "definition": ""
-        },
-        {
-          "word": "hop",
-          "definition": ""
-        },
-        {
-          "word": "bounce",
-          "definition": ""
-        },
-        {
-          "word": "tent",
-          "definition": ""
-        },
-        {
-          "word": "camp",
-          "definition": ""
-        },
-        {
-          "word": "picnic",
-          "definition": ""
-        },
-        {
-          "word": "hunt",
-          "definition": ""
-        },
-        {
-          "word": "race",
-          "definition": ""
-        },
-        {
-          "word": "marathon",
-          "definition": ""
-        },
-        {
-          "word": "pedestrian",
-          "definition": ""
-        },
-        {
-          "word": "pace",
-          "definition": ""
-        },
-        {
-          "word": "step",
-          "definition": ""
-        },
-        {
-          "word": "excursion",
-          "definition": ""
-        },
-        {
-          "word": "cruise",
-          "definition": ""
-        },
-        {
-          "word": "trip",
-          "definition": ""
-        },
-        {
-          "word": "vacation",
-          "definition": ""
-        },
-        {
-          "word": "hike",
-          "definition": ""
-        },
-        {
-          "word": "jog",
-          "definition": ""
-        },
-        {
-          "word": "stride",
-          "definition": ""
-        },
-        {
-          "word": "wander",
-          "definition": ""
-        },
-        {
-          "word": "linger",
-          "definition": ""
-        },
-        {
-          "word": "lag",
-          "definition": ""
-        },
-        {
-          "word": "climb",
-          "definition": ""
-        },
-        {
-          "word": "pull",
-          "definition": ""
-        },
-        {
-          "word": "drag",
-          "definition": ""
-        },
-        {
-          "word": "bend",
-          "definition": ""
-        },
-        {
-          "word": "bow",
+          "word": "contention",
           "definition": ""
         }
       ]

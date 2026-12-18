@@ -1,8 +1,8 @@
 {
   "unit_no": 13,
-  "chapter_no": 13,
-  "title": "建筑场所",
-  "word_count": 133,
+  "chapter_no": 12,
+  "title": "饮食健康",
+  "word_count": 172,
   "roots": [
     {
       "root": "_flat",
@@ -10,535 +10,691 @@
       "rootNote": null,
       "words": [
         {
-          "word": "architecture",
+          "word": "food",
           "definition": ""
         },
         {
-          "word": "erection",
+          "word": "diet",
           "definition": ""
         },
         {
-          "word": "structure",
+          "word": "appetite",
           "definition": ""
         },
         {
-          "word": "construct",
+          "word": "treat",
           "definition": ""
         },
         {
-          "word": "obstruct",
+          "word": "cater",
           "definition": ""
         },
         {
-          "word": "establish",
+          "word": "provision",
           "definition": ""
         },
         {
-          "word": "build",
+          "word": "edible",
           "definition": ""
         },
         {
-          "word": "found",
+          "word": "recipe",
           "definition": ""
         },
         {
-          "word": "concrete",
+          "word": "restaurant",
           "definition": ""
         },
         {
-          "word": "steel",
+          "word": "refectory",
           "definition": ""
         },
         {
-          "word": "stability",
+          "word": "bar",
           "definition": ""
         },
         {
-          "word": "site",
+          "word": "cafeteria",
           "definition": ""
         },
         {
-          "word": "venue",
+          "word": "buffet",
           "definition": ""
         },
         {
-          "word": "landmark",
+          "word": "barbecue",
           "definition": ""
         },
         {
-          "word": "situated",
+          "word": "supper",
           "definition": ""
         },
         {
-          "word": "locate",
+          "word": "banquet",
           "definition": ""
         },
         {
-          "word": "reside",
+          "word": "refreshment",
           "definition": ""
         },
         {
-          "word": "inhabit",
+          "word": "snack",
           "definition": ""
         },
         {
-          "word": "migrate",
+          "word": "appetiser",
           "definition": ""
         },
         {
-          "word": "settle",
+          "word": "cuisine",
           "definition": ""
         },
         {
-          "word": "dwelling",
+          "word": "menu",
           "definition": ""
         },
         {
-          "word": "skyscraper",
+          "word": "order",
           "definition": ""
         },
         {
-          "word": "villa",
+          "word": "takeaway",
           "definition": ""
         },
         {
-          "word": "mansion",
+          "word": "chef",
           "definition": ""
         },
         {
-          "word": "apartment",
+          "word": "gourmet",
           "definition": ""
         },
         {
-          "word": "flat",
+          "word": "vegetarian",
           "definition": ""
         },
         {
-          "word": "hostel",
+          "word": "cutlery",
           "definition": ""
         },
         {
-          "word": "lodge",
+          "word": "silver",
           "definition": ""
         },
         {
-          "word": "hut",
+          "word": "ceramic",
           "definition": ""
         },
         {
-          "word": "cabin",
+          "word": "porcelain",
           "definition": ""
         },
         {
-          "word": "cellar",
+          "word": "bowl",
           "definition": ""
         },
         {
-          "word": "shed",
+          "word": "dish",
           "definition": ""
         },
         {
-          "word": "cottage",
+          "word": "saucer",
           "definition": ""
         },
         {
-          "word": "nursery",
+          "word": "tray",
           "definition": ""
         },
         {
-          "word": "cradle",
+          "word": "fork",
           "definition": ""
         },
         {
-          "word": "shelter",
+          "word": "knife",
           "definition": ""
         },
         {
-          "word": "block",
+          "word": "spoon",
           "definition": ""
         },
         {
-          "word": "grid",
+          "word": "glass",
           "definition": ""
         },
         {
-          "word": "aisle",
+          "word": "mug",
           "definition": ""
         },
         {
-          "word": "porch",
+          "word": "kettle",
           "definition": ""
         },
         {
-          "word": "corridor",
+          "word": "pan",
           "definition": ""
         },
         {
-          "word": "stair",
+          "word": "pot",
           "definition": ""
         },
         {
-          "word": "staircase",
+          "word": "stove",
           "definition": ""
         },
         {
-          "word": "storey",
+          "word": "furnace",
           "definition": ""
         },
         {
-          "word": "layer",
+          "word": "oven",
           "definition": ""
         },
         {
-          "word": "elevator",
+          "word": "tin",
           "definition": ""
         },
         {
-          "word": "escalator",
+          "word": "lid",
           "definition": ""
         },
         {
-          "word": "handrail",
+          "word": "drink",
           "definition": ""
         },
         {
-          "word": "pillar",
+          "word": "beverage",
           "definition": ""
         },
         {
-          "word": "column",
+          "word": "juice",
           "definition": ""
         },
         {
-          "word": "beam",
+          "word": "soda",
           "definition": ""
         },
         {
-          "word": "vault",
+          "word": "coffee",
           "definition": ""
         },
         {
-          "word": "arch",
+          "word": "alcohol",
           "definition": ""
         },
         {
-          "word": "ceiling",
+          "word": "liquor",
           "definition": ""
         },
         {
-          "word": "eaves",
+          "word": "whisky",
           "definition": ""
         },
         {
-          "word": "chimney",
+          "word": "brandy",
           "definition": ""
         },
         {
-          "word": "reception",
+          "word": "drunk",
           "definition": ""
         },
         {
-          "word": "lobby",
+          "word": "tobacco",
           "definition": ""
         },
         {
-          "word": "bench",
+          "word": "cigarette",
           "definition": ""
         },
         {
-          "word": "parlour",
+          "word": "sober",
           "definition": ""
         },
         {
-          "word": "fireplace",
+          "word": "vegetable",
           "definition": ""
         },
         {
-          "word": "radiator",
+          "word": "tomato",
           "definition": ""
         },
         {
-          "word": "living room",
+          "word": "potato",
           "definition": ""
         },
         {
-          "word": "cabinet",
+          "word": "pea",
           "definition": ""
         },
         {
-          "word": "balcony",
+          "word": "bean",
           "definition": ""
         },
         {
-          "word": "terrace",
+          "word": "cucumber",
           "definition": ""
         },
         {
-          "word": "kitchen",
+          "word": "cabbage",
           "definition": ""
         },
         {
-          "word": "lavatory",
+          "word": "onion",
           "definition": ""
         },
         {
-          "word": "toilet",
+          "word": "mushroom",
           "definition": ""
         },
         {
-          "word": "bath",
+          "word": "eggplant",
           "definition": ""
         },
         {
-          "word": "basin",
+          "word": "carrot",
           "definition": ""
         },
         {
-          "word": "reserve",
+          "word": "turnip",
           "definition": ""
         },
         {
-          "word": "store",
+          "word": "radish",
           "definition": ""
         },
         {
-          "word": "mall",
+          "word": "fruit",
           "definition": ""
         },
         {
-          "word": "complex",
+          "word": "peel",
           "definition": ""
         },
         {
-          "word": "supermarket",
+          "word": "strip",
           "definition": ""
         },
         {
-          "word": "booth",
+          "word": "core",
           "definition": ""
         },
         {
-          "word": "casino",
+          "word": "hull",
           "definition": ""
         },
         {
-          "word": "studio",
+          "word": "cherry",
           "definition": ""
         },
         {
-          "word": "downtown",
+          "word": "berry",
           "definition": ""
         },
         {
-          "word": "urban",
+          "word": "grape",
           "definition": ""
         },
         {
-          "word": "peripheral",
+          "word": "papaya",
           "definition": ""
         },
         {
-          "word": "vicinity",
+          "word": "peach",
           "definition": ""
         },
         {
-          "word": "room",
+          "word": "pear",
           "definition": ""
         },
         {
-          "word": "void",
+          "word": "plum",
           "definition": ""
         },
         {
-          "word": "spacious",
+          "word": "orange",
           "definition": ""
         },
         {
-          "word": "airtight",
+          "word": "melon",
           "definition": ""
         },
         {
-          "word": "expanse",
+          "word": "lemon",
           "definition": ""
         },
         {
-          "word": "plaza",
+          "word": "kiwi",
           "definition": ""
         },
         {
-          "word": "castle",
+          "word": "crop",
           "definition": ""
         },
         {
-          "word": "carpenter",
+          "word": "corn",
           "definition": ""
         },
         {
-          "word": "mason",
+          "word": "grain",
           "definition": ""
         },
         {
-          "word": "tile",
+          "word": "wheat",
           "definition": ""
         },
         {
-          "word": "brickwork",
+          "word": "reap",
           "definition": ""
         },
         {
-          "word": "suspension",
+          "word": "flour",
           "definition": ""
         },
         {
-          "word": "hook",
+          "word": "porridge",
           "definition": ""
         },
         {
-          "word": "lever",
+          "word": "paste",
           "definition": ""
         },
         {
-          "word": "pole",
+          "word": "livestock",
           "definition": ""
         },
         {
-          "word": "scaffold",
+          "word": "chicken",
           "definition": ""
         },
         {
-          "word": "infrastructure",
+          "word": "turkey",
           "definition": ""
         },
         {
-          "word": "apparatus",
+          "word": "beef",
           "definition": ""
         },
         {
-          "word": "crane",
+          "word": "pork",
           "definition": ""
         },
         {
-          "word": "malfunction",
+          "word": "mutton",
           "definition": ""
         },
         {
-          "word": "maintain",
+          "word": "sausage",
           "definition": ""
         },
         {
-          "word": "fix",
+          "word": "fish",
           "definition": ""
         },
         {
-          "word": "mend",
+          "word": "pond",
           "definition": ""
         },
         {
-          "word": "modify",
+          "word": "rod",
           "definition": ""
         },
         {
-          "word": "trim",
+          "word": "dairy",
           "definition": ""
         },
         {
-          "word": "weld",
+          "word": "milk",
           "definition": ""
         },
         {
-          "word": "saw",
+          "word": "yogurt",
           "definition": ""
         },
         {
-          "word": "screw",
+          "word": "cream",
           "definition": ""
         },
         {
-          "word": "drill",
+          "word": "cheese",
           "definition": ""
         },
         {
-          "word": "plumb",
+          "word": "butter",
           "definition": ""
         },
         {
-          "word": "viaduct",
+          "word": "salad",
           "definition": ""
         },
         {
-          "word": "span",
+          "word": "sandwich",
           "definition": ""
         },
         {
-          "word": "dam",
+          "word": "hamburger",
           "definition": ""
         },
         {
-          "word": "install",
+          "word": "loaf",
           "definition": ""
         },
         {
-          "word": "furnish",
+          "word": "pie",
           "definition": ""
         },
         {
-          "word": "placement",
+          "word": "pizza",
           "definition": ""
         },
         {
-          "word": "layout",
+          "word": "pasta",
           "definition": ""
         },
         {
-          "word": "design",
+          "word": "spaghetti",
           "definition": ""
         },
         {
-          "word": "entrance",
+          "word": "soup",
           "definition": ""
         },
         {
-          "word": "entry",
+          "word": "pudding",
           "definition": ""
         },
         {
-          "word": "enter",
+          "word": "biscuit",
           "definition": ""
         },
         {
-          "word": "exit",
+          "word": "jam",
           "definition": ""
         },
         {
-          "word": "outside",
+          "word": "nut",
           "definition": ""
         },
         {
-          "word": "outward",
+          "word": "chocolate",
           "definition": ""
         },
         {
-          "word": "exterior",
+          "word": "ice cream",
           "definition": ""
         },
         {
-          "word": "external",
+          "word": "vanilla",
           "definition": ""
         },
         {
-          "word": "inner",
+          "word": "mustard",
           "definition": ""
         },
         {
-          "word": "interior",
+          "word": "wasabi",
           "definition": ""
         },
         {
-          "word": "inward",
+          "word": "pepper",
           "definition": ""
         },
         {
-          "word": "internal",
+          "word": "ginger",
+          "definition": ""
+        },
+        {
+          "word": "garlic",
+          "definition": ""
+        },
+        {
+          "word": "scallion",
+          "definition": ""
+        },
+        {
+          "word": "vinegar",
+          "definition": ""
+        },
+        {
+          "word": "salt",
+          "definition": ""
+        },
+        {
+          "word": "sugar",
+          "definition": ""
+        },
+        {
+          "word": "candy",
+          "definition": ""
+        },
+        {
+          "word": "honey",
+          "definition": ""
+        },
+        {
+          "word": "flavour",
+          "definition": ""
+        },
+        {
+          "word": "sour",
+          "definition": ""
+        },
+        {
+          "word": "sweet",
+          "definition": ""
+        },
+        {
+          "word": "bitter",
+          "definition": ""
+        },
+        {
+          "word": "spicy",
+          "definition": ""
+        },
+        {
+          "word": "delicious",
+          "definition": ""
+        },
+        {
+          "word": "yummy",
+          "definition": ""
+        },
+        {
+          "word": "tasty",
+          "definition": ""
+        },
+        {
+          "word": "hunger",
+          "definition": ""
+        },
+        {
+          "word": "thirsty",
+          "definition": ""
+        },
+        {
+          "word": "spice",
+          "definition": ""
+        },
+        {
+          "word": "sauce",
+          "definition": ""
+        },
+        {
+          "word": "ketchup",
+          "definition": ""
+        },
+        {
+          "word": "perfume",
+          "definition": ""
+        },
+        {
+          "word": "ingredient",
+          "definition": ""
+        },
+        {
+          "word": "supplement",
+          "definition": ""
+        },
+        {
+          "word": "digest",
+          "definition": ""
+        },
+        {
+          "word": "cook",
+          "definition": ""
+        },
+        {
+          "word": "bake",
+          "definition": ""
+        },
+        {
+          "word": "fry",
+          "definition": ""
+        },
+        {
+          "word": "roast",
+          "definition": ""
+        },
+        {
+          "word": "toast",
+          "definition": ""
+        },
+        {
+          "word": "suck",
+          "definition": ""
+        },
+        {
+          "word": "swallow",
+          "definition": ""
+        },
+        {
+          "word": "lick",
+          "definition": ""
+        },
+        {
+          "word": "chew",
+          "definition": ""
+        },
+        {
+          "word": "soak",
+          "definition": ""
+        },
+        {
+          "word": "dip",
+          "definition": ""
+        },
+        {
+          "word": "squeeze",
+          "definition": ""
+        },
+        {
+          "word": "stir",
+          "definition": ""
+        },
+        {
+          "word": "grind",
+          "definition": ""
+        },
+        {
+          "word": "slice",
           "definition": ""
         }
       ]

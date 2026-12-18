@@ -28,112 +28,118 @@
       "unit_no": 5,
       "chapter_no": 5,
       "title": "学校教育",
-      "word_count": 400
+      "word_count": 174
     },
     {
       "unit_no": 6,
+      "chapter_no": 5,
+      "title": "学业研习",
+      "word_count": 226
+    },
+    {
+      "unit_no": 7,
       "chapter_no": 6,
       "title": "科技发明",
       "word_count": 121
     },
     {
-      "unit_no": 7,
+      "unit_no": 8,
       "chapter_no": 7,
       "title": "文化历史",
       "word_count": 79
     },
     {
-      "unit_no": 8,
+      "unit_no": 9,
       "chapter_no": 8,
       "title": "语言演化",
       "word_count": 67
     },
     {
-      "unit_no": 9,
+      "unit_no": 10,
       "chapter_no": 9,
       "title": "娱乐运动",
       "word_count": 174
     },
     {
-      "unit_no": 10,
+      "unit_no": 11,
       "chapter_no": 10,
       "title": "物品材料",
       "word_count": 153
     },
     {
-      "unit_no": 11,
+      "unit_no": 12,
       "chapter_no": 11,
       "title": "时尚潮流",
       "word_count": 115
     },
     {
-      "unit_no": 12,
+      "unit_no": 13,
       "chapter_no": 12,
       "title": "饮食健康",
       "word_count": 172
     },
     {
-      "unit_no": 13,
+      "unit_no": 14,
       "chapter_no": 13,
       "title": "建筑场所",
       "word_count": 133
     },
     {
-      "unit_no": 14,
+      "unit_no": 15,
       "chapter_no": 14,
       "title": "交通旅行",
       "word_count": 133
     },
     {
-      "unit_no": 15,
+      "unit_no": 16,
       "chapter_no": 15,
       "title": "国家政府",
       "word_count": 148
     },
     {
-      "unit_no": 16,
+      "unit_no": 17,
       "chapter_no": 16,
       "title": "社会经济",
       "word_count": 170
     },
     {
-      "unit_no": 17,
+      "unit_no": 18,
       "chapter_no": 17,
       "title": "法律法规",
       "word_count": 116
     },
     {
-      "unit_no": 18,
+      "unit_no": 19,
       "chapter_no": 18,
       "title": "沙场争锋",
       "word_count": 212
     },
     {
-      "unit_no": 19,
+      "unit_no": 20,
       "chapter_no": 19,
       "title": "社会角色",
       "word_count": 121
     },
     {
-      "unit_no": 20,
+      "unit_no": 21,
       "chapter_no": 20,
       "title": "行为动作",
       "word_count": 268
     },
     {
-      "unit_no": 21,
+      "unit_no": 22,
       "chapter_no": 21,
       "title": "身体机能",
       "word_count": 255
     },
     {
-      "unit_no": 22,
+      "unit_no": 23,
       "chapter_no": 21,
       "title": "性格品质",
       "word_count": 161
     },
     {
-      "unit_no": 23,
+      "unit_no": 24,
       "chapter_no": 22,
       "title": "时间日期",
       "word_count": 51

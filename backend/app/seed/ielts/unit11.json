@@ -1,8 +1,8 @@
 {
   "unit_no": 11,
-  "chapter_no": 11,
-  "title": "时尚潮流",
-  "word_count": 115,
+  "chapter_no": 10,
+  "title": "物品材料",
+  "word_count": 153,
   "roots": [
     {
       "root": "_flat",
@@ -10,463 +10,615 @@
       "rootNote": null,
       "words": [
         {
-          "word": "fashion",
+          "word": "stuff",
           "definition": ""
         },
         {
-          "word": "style",
+          "word": "item",
           "definition": ""
         },
         {
-          "word": "trend",
+          "word": "merchandise",
           "definition": ""
         },
         {
-          "word": "tendency",
+          "word": "souvenir",
           "definition": ""
         },
         {
-          "word": "current",
+          "word": "artefact",
           "definition": ""
         },
         {
-          "word": "popularity",
+          "word": "material",
           "definition": ""
         },
         {
-          "word": "vogue",
+          "word": "raw",
           "definition": ""
         },
         {
-          "word": "prevail",
+          "word": "crude",
           "definition": ""
         },
         {
-          "word": "model",
+          "word": "necessity",
           "definition": ""
         },
         {
-          "word": "icon",
+          "word": "outfit",
           "definition": ""
         },
         {
-          "word": "idol",
+          "word": "kit",
           "definition": ""
         },
         {
-          "word": "luxury",
+          "word": "utensil",
           "definition": ""
         },
         {
-          "word": "extravagant",
+          "word": "garbage",
           "definition": ""
         },
         {
-          "word": "jewellery",
+          "word": "rubbish",
           "definition": ""
         },
         {
-          "word": "jewel",
+          "word": "trash",
           "definition": ""
         },
         {
-          "word": "gem",
+          "word": "recycle",
           "definition": ""
         },
         {
-          "word": "jade",
+          "word": "reuse",
           "definition": ""
         },
         {
-          "word": "adorn",
+          "word": "litter",
           "definition": ""
         },
         {
-          "word": "ornament",
+          "word": "waste",
           "definition": ""
         },
         {
-          "word": "embellish",
+          "word": "junk",
           "definition": ""
         },
         {
-          "word": "embroider",
+          "word": "landfill",
           "definition": ""
         },
         {
-          "word": "hairdressing",
+          "word": "sewerage",
           "definition": ""
         },
         {
-          "word": "pigment",
+          "word": "detergent",
           "definition": ""
         },
         {
-          "word": "dye",
+          "word": "lotion",
           "definition": ""
         },
         {
-          "word": "masquerade",
+          "word": "shampoo",
           "definition": ""
         },
         {
-          "word": "veil",
+          "word": "soap",
           "definition": ""
         },
         {
-          "word": "costume",
+          "word": "tub",
           "definition": ""
         },
         {
-          "word": "fascinate",
+          "word": "plug",
           "definition": ""
         },
         {
-          "word": "decent",
+          "word": "tap",
           "definition": ""
         },
         {
-          "word": "exquisite",
+          "word": "pipe",
           "definition": ""
         },
         {
-          "word": "grace",
+          "word": "tube",
           "definition": ""
         },
         {
-          "word": "elegance",
+          "word": "mop",
           "definition": ""
         },
         {
-          "word": "perfect",
+          "word": "broom",
           "definition": ""
         },
         {
-          "word": "appearance",
+          "word": "sweep",
           "definition": ""
         },
         {
-          "word": "cosmetics",
+          "word": "mattress",
           "definition": ""
         },
         {
-          "word": "make-up",
+          "word": "carpet",
           "definition": ""
         },
         {
-          "word": "handsome",
+          "word": "rug",
           "definition": ""
         },
         {
-          "word": "charming",
+          "word": "mat",
           "definition": ""
         },
         {
-          "word": "pretty",
+          "word": "cushion",
           "definition": ""
         },
         {
-          "word": "beautiful",
+          "word": "pad",
           "definition": ""
         },
         {
-          "word": "ugly",
+          "word": "blanket",
           "definition": ""
         },
         {
-          "word": "dress",
+          "word": "quilt",
           "definition": ""
         },
         {
-          "word": "clothe",
+          "word": "sheet",
           "definition": ""
         },
         {
-          "word": "uniform",
+          "word": "pillow",
           "definition": ""
         },
         {
-          "word": "garment",
+          "word": "sponge",
           "definition": ""
         },
         {
-          "word": "laundry",
+          "word": "towel",
           "definition": ""
         },
         {
-          "word": "wardrobe",
+          "word": "staple",
           "definition": ""
         },
         {
-          "word": "overall",
+          "word": "nail",
           "definition": ""
         },
         {
-          "word": "overcoat",
+          "word": "razor",
           "definition": ""
         },
         {
-          "word": "robe",
+          "word": "shave",
           "definition": ""
         },
         {
-          "word": "gown",
+          "word": "fuse",
           "definition": ""
         },
         {
-          "word": "sweater",
+          "word": "cable",
           "definition": ""
         },
         {
-          "word": "jacket",
+          "word": "cord",
           "definition": ""
         },
         {
-          "word": "skirt",
+          "word": "strand",
           "definition": ""
         },
         {
-          "word": "jeans",
+          "word": "match",
           "definition": ""
         },
         {
-          "word": "trousers",
+          "word": "candle",
           "definition": ""
         },
         {
-          "word": "clasp",
+          "word": "wax",
           "definition": ""
         },
         {
-          "word": "button",
+          "word": "portfolio",
           "definition": ""
         },
         {
-          "word": "glove",
+          "word": "paperback",
           "definition": ""
         },
         {
-          "word": "hat",
+          "word": "pamphlet",
           "definition": ""
         },
         {
-          "word": "cap",
+          "word": "tissue",
           "definition": ""
         },
         {
-          "word": "brim",
+          "word": "cover",
           "definition": ""
         },
         {
-          "word": "scarf",
+          "word": "Xerox",
           "definition": ""
         },
         {
-          "word": "handkerchief",
+          "word": "duplicate",
           "definition": ""
         },
         {
-          "word": "purse",
+          "word": "memorandum",
           "definition": ""
         },
         {
-          "word": "wallet",
+          "word": "stationery",
           "definition": ""
         },
         {
-          "word": "vest",
+          "word": "glue",
           "definition": ""
         },
         {
-          "word": "wrap",
+          "word": "ink",
           "definition": ""
         },
         {
-          "word": "cloak",
+          "word": "rubber",
           "definition": ""
         },
         {
-          "word": "collar",
+          "word": "scissors",
           "definition": ""
         },
         {
-          "word": "sleeve",
+          "word": "shear",
           "definition": ""
         },
         {
-          "word": "sock",
+          "word": "edge",
           "definition": ""
         },
         {
-          "word": "stocking",
+          "word": "rim",
           "definition": ""
         },
         {
-          "word": "slipper",
+          "word": "element",
           "definition": ""
         },
         {
-          "word": "boot",
+          "word": "factor",
           "definition": ""
         },
         {
-          "word": "lace",
+          "word": "section",
           "definition": ""
         },
         {
-          "word": "tailor",
+          "word": "tag",
           "definition": ""
         },
         {
-          "word": "sew",
+          "word": "label",
           "definition": ""
         },
         {
-          "word": "spin",
+          "word": "badge",
           "definition": ""
         },
         {
-          "word": "stitch",
+          "word": "bolt",
           "definition": ""
         },
         {
-          "word": "needle",
+          "word": "knob",
           "definition": ""
         },
         {
-          "word": "pin",
+          "word": "handle",
           "definition": ""
         },
         {
-          "word": "string",
+          "word": "shutter",
           "definition": ""
         },
         {
-          "word": "thread",
+          "word": "curtain",
           "definition": ""
         },
         {
-          "word": "strap",
+          "word": "pane",
           "definition": ""
         },
         {
-          "word": "stripe",
+          "word": "opacity",
           "definition": ""
         },
         {
-          "word": "ribbon",
+          "word": "jar",
           "definition": ""
         },
         {
-          "word": "belt",
+          "word": "barrel",
           "definition": ""
         },
         {
-          "word": "chain",
+          "word": "bucket",
           "definition": ""
         },
         {
-          "word": "bracelet",
+          "word": "pail",
           "definition": ""
         },
         {
-          "word": "necklace",
+          "word": "phone",
           "definition": ""
         },
         {
-          "word": "bead",
+          "word": "bell",
           "definition": ""
         },
         {
-          "word": "textile",
+          "word": "camera",
           "definition": ""
         },
         {
-          "word": "velvet",
+          "word": "portable",
           "definition": ""
         },
         {
-          "word": "wool",
+          "word": "spotlight",
           "definition": ""
         },
         {
-          "word": "patch",
+          "word": "lantern",
           "definition": ""
         },
         {
-          "word": "rag",
+          "word": "bulb",
           "definition": ""
         },
         {
-          "word": "shabby",
+          "word": "flashlight",
           "definition": ""
         },
         {
-          "word": "tight",
+          "word": "refrigerator",
           "definition": ""
         },
         {
-          "word": "colour",
+          "word": "fridge",
           "definition": ""
         },
         {
-          "word": "white",
+          "word": "vacuum",
           "definition": ""
         },
         {
-          "word": "brown",
+          "word": "fan",
           "definition": ""
         },
         {
-          "word": "grey",
+          "word": "switch",
           "definition": ""
         },
         {
-          "word": "pink",
+          "word": "hurdle",
           "definition": ""
         },
         {
-          "word": "purple",
+          "word": "fence",
           "definition": ""
         },
         {
-          "word": "tan",
+          "word": "pedal",
           "definition": ""
         },
         {
-          "word": "fade",
+          "word": "shelf",
           "definition": ""
         },
         {
-          "word": "stain",
+          "word": "ladder",
           "definition": ""
         },
         {
-          "word": "blot",
+          "word": "lift",
           "definition": ""
         },
         {
-          "word": "figure",
+          "word": "stool",
           "definition": ""
         },
         {
-          "word": "slender",
+          "word": "drawer",
           "definition": ""
         },
         {
-          "word": "slight",
+          "word": "umbrella",
           "definition": ""
         },
         {
-          "word": "apron",
+          "word": "raincoat",
           "definition": ""
         },
         {
-          "word": "kiln",
+          "word": "dredge",
           "definition": ""
         },
         {
-          "word": "bear in mind",
+          "word": "can",
+          "definition": ""
+        },
+        {
+          "word": "mill",
+          "definition": ""
+        },
+        {
+          "word": "forge",
+          "definition": ""
+        },
+        {
+          "word": "alloy",
+          "definition": ""
+        },
+        {
+          "word": "metal",
+          "definition": ""
+        },
+        {
+          "word": "iron",
+          "definition": ""
+        },
+        {
+          "word": "lead",
+          "definition": ""
+        },
+        {
+          "word": "brass",
+          "definition": ""
+        },
+        {
+          "word": "bronze",
+          "definition": ""
+        },
+        {
+          "word": "cement",
+          "definition": ""
+        },
+        {
+          "word": "pitch",
+          "definition": ""
+        },
+        {
+          "word": "lime",
+          "definition": ""
+        },
+        {
+          "word": "plaster",
+          "definition": ""
+        },
+        {
+          "word": "leather",
+          "definition": ""
+        },
+        {
+          "word": "plastic",
+          "definition": ""
+        },
+        {
+          "word": "fibre",
+          "definition": ""
+        },
+        {
+          "word": "fabric",
+          "definition": ""
+        },
+        {
+          "word": "knit",
+          "definition": ""
+        },
+        {
+          "word": "weave",
+          "definition": ""
+        },
+        {
+          "word": "canvas",
+          "definition": ""
+        },
+        {
+          "word": "linen",
+          "definition": ""
+        },
+        {
+          "word": "cotton",
+          "definition": ""
+        },
+        {
+          "word": "nylon",
+          "definition": ""
+        },
+        {
+          "word": "lumber",
+          "definition": ""
+        },
+        {
+          "word": "wooden",
+          "definition": ""
+        },
+        {
+          "word": "mine",
+          "definition": ""
+        },
+        {
+          "word": "pit",
+          "definition": ""
+        },
+        {
+          "word": "fuel",
+          "definition": ""
+        },
+        {
+          "word": "lubricate",
+          "definition": ""
+        },
+        {
+          "word": "diamond",
+          "definition": ""
+        },
+        {
+          "word": "crystal",
+          "definition": ""
+        },
+        {
+          "word": "inferior",
+          "definition": ""
+        },
+        {
+          "word": "counterfeit",
+          "definition": ""
+        },
+        {
+          "word": "fake",
+          "definition": ""
+        },
+        {
+          "word": "fragile",
+          "definition": ""
+        },
+        {
+          "word": "miniature",
+          "definition": ""
+        },
+        {
+          "word": "available",
+          "definition": ""
+        },
+        {
+          "word": "durable",
+          "definition": ""
+        },
+        {
+          "word": "warehouse",
           "definition": ""
         }
       ]

@@ -1,8 +1,8 @@
 {
   "unit_no": 8,
-  "chapter_no": 8,
-  "title": "语言演化",
-  "word_count": 67,
+  "chapter_no": 7,
+  "title": "文化历史",
+  "word_count": 79,
   "roots": [
     {
       "root": "_flat",
@@ -10,271 +10,319 @@
       "rootNote": null,
       "words": [
         {
-          "word": "language",
+          "word": "culture",
           "definition": ""
         },
         {
-          "word": "symbol",
+          "word": "civilisation",
           "definition": ""
         },
         {
-          "word": "sign",
+          "word": "renaissance",
           "definition": ""
         },
         {
-          "word": "gesture",
+          "word": "epic",
           "definition": ""
         },
         {
-          "word": "handwriting",
+          "word": "ideology",
           "definition": ""
         },
         {
-          "word": "pictograph",
+          "word": "tradition",
           "definition": ""
         },
         {
-          "word": "wedge",
+          "word": "convention",
           "definition": ""
         },
         {
-          "word": "knot",
+          "word": "custom",
           "definition": ""
         },
         {
-          "word": "linguistic",
+          "word": "feudalism",
           "definition": ""
         },
         {
-          "word": "semantic",
+          "word": "slavery",
           "definition": ""
         },
         {
-          "word": "syntax",
+          "word": "ethical",
           "definition": ""
         },
         {
-          "word": "grammar",
+          "word": "moral",
           "definition": ""
         },
         {
-          "word": "phonetics",
+          "word": "tribe",
           "definition": ""
         },
         {
-          "word": "pronounce",
+          "word": "aboriginal",
           "definition": ""
         },
         {
-          "word": "intonation",
+          "word": "inhabitant",
           "definition": ""
         },
         {
-          "word": "inflection",
+          "word": "native",
           "definition": ""
         },
         {
-          "word": "dialect",
+          "word": "local",
           "definition": ""
         },
         {
-          "word": "accent",
+          "word": "exotic",
           "definition": ""
         },
         {
-          "word": "utterance",
+          "word": "alien",
           "definition": ""
         },
         {
-          "word": "oral",
+          "word": "foreigner",
           "definition": ""
         },
         {
-          "word": "verbal",
+          "word": "anthropologist",
           "definition": ""
         },
         {
-          "word": "syllable",
+          "word": "humanitarian",
           "definition": ""
         },
         {
-          "word": "phoneme",
+          "word": "heritage",
           "definition": ""
         },
         {
-          "word": "vowel",
+          "word": "inherit",
           "definition": ""
         },
         {
-          "word": "consonant",
+          "word": "antique",
           "definition": ""
         },
         {
-          "word": "alphabet",
+          "word": "archaeology",
           "definition": ""
         },
         {
-          "word": "logogram",
+          "word": "excavate",
           "definition": ""
         },
         {
-          "word": "vocabulary",
+          "word": "museum",
           "definition": ""
         },
         {
-          "word": "dictionary",
+          "word": "pottery",
           "definition": ""
         },
         {
-          "word": "idiom",
+          "word": "engrave",
           "definition": ""
         },
         {
-          "word": "phrase",
+          "word": "decorate",
           "definition": ""
         },
         {
-          "word": "clause",
+          "word": "religion",
           "definition": ""
         },
         {
-          "word": "expression",
+          "word": "ritual",
           "definition": ""
         },
         {
-          "word": "tense",
+          "word": "etiquette",
           "definition": ""
         },
         {
-          "word": "root",
+          "word": "belief",
           "definition": ""
         },
         {
-          "word": "prefix",
+          "word": "soul",
           "definition": ""
         },
         {
-          "word": "suffix",
+          "word": "spirit",
           "definition": ""
         },
         {
-          "word": "abbreviation",
+          "word": "sacred",
           "definition": ""
         },
         {
-          "word": "antonym",
+          "word": "hallowed",
           "definition": ""
         },
         {
-          "word": "noun",
+          "word": "holy",
           "definition": ""
         },
         {
-          "word": "singular",
+          "word": "pope",
           "definition": ""
         },
         {
-          "word": "plural",
+          "word": "bishop",
           "definition": ""
         },
         {
-          "word": "pronoun",
+          "word": "missionary",
           "definition": ""
         },
         {
-          "word": "verb",
+          "word": "preist",
           "definition": ""
         },
         {
-          "word": "adjective",
+          "word": "bible",
           "definition": ""
         },
         {
-          "word": "adverb",
+          "word": "church",
           "definition": ""
         },
         {
-          "word": "preposition",
+          "word": "cathedral",
           "definition": ""
         },
         {
-          "word": "conjunction",
+          "word": "choir",
           "definition": ""
         },
         {
-          "word": "consistent",
+          "word": "monk",
           "definition": ""
         },
         {
-          "word": "complicated",
+          "word": "temple",
           "definition": ""
         },
         {
-          "word": "complex",
+          "word": "pagoda",
           "definition": ""
         },
         {
-          "word": "compile",
+          "word": "empire",
           "definition": ""
         },
         {
-          "word": "version",
+          "word": "imperial",
           "definition": ""
         },
         {
-          "word": "translate",
+          "word": "royal",
           "definition": ""
         },
         {
-          "word": "paraphrase",
+          "word": "dynasty",
           "definition": ""
         },
         {
-          "word": "interpret",
+          "word": "chronology",
           "definition": ""
         },
         {
-          "word": "narrate",
+          "word": "emperor",
           "definition": ""
         },
         {
-          "word": "illuminate",
+          "word": "king",
           "definition": ""
         },
         {
-          "word": "decipher",
+          "word": "queen",
           "definition": ""
         },
         {
-          "word": "eloquence",
+          "word": "prince",
           "definition": ""
         },
         {
-          "word": "communicate",
+          "word": "princess",
           "definition": ""
         },
         {
-          "word": "discussion",
+          "word": "majesty",
           "definition": ""
         },
         {
-          "word": "brainstorm",
+          "word": "nobility",
           "definition": ""
         },
         {
-          "word": "debate",
+          "word": "lord",
           "definition": ""
         },
         {
-          "word": "commentary",
+          "word": "knight",
           "definition": ""
         },
         {
-          "word": "negotiate",
+          "word": "guardian",
           "definition": ""
         },
         {
-          "word": "contention",
+          "word": "nostalgia",
+          "definition": ""
+        },
+        {
+          "word": "homesick",
+          "definition": ""
+        },
+        {
+          "word": "celebrity",
+          "definition": ""
+        },
+        {
+          "word": "status",
+          "definition": ""
+        },
+        {
+          "word": "background",
+          "definition": ""
+        },
+        {
+          "word": "experience",
+          "definition": ""
+        },
+        {
+          "word": "anecdote",
+          "definition": ""
+        },
+        {
+          "word": "accident",
+          "definition": ""
+        },
+        {
+          "word": "incident",
+          "definition": ""
+        },
+        {
+          "word": "thrive",
+          "definition": ""
+        },
+        {
+          "word": "prosperity",
+          "definition": ""
+        },
+        {
+          "word": "setback",
+          "definition": ""
+        },
+        {
+          "word": "adversity",
           "definition": ""
         }
       ]

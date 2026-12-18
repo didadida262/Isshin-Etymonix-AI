@@ -1,8 +1,8 @@
 {
   "unit_no": 6,
-  "chapter_no": 6,
-  "title": "科技发明",
-  "word_count": 121,
+  "chapter_no": 5,
+  "title": "学业研习",
+  "word_count": 226,
   "roots": [
     {
       "root": "_flat",
@@ -10,115 +10,879 @@
       "rootNote": null,
       "words": [
         {
-          "word": "technology",
+          "word": "calculus",
           "definition": ""
         },
         {
-          "word": "technique",
+          "word": "plus",
           "definition": ""
         },
         {
-          "word": "polytechnic",
+          "word": "sum",
           "definition": ""
         },
         {
-          "word": "engineer",
+          "word": "total",
           "definition": ""
         },
         {
-          "word": "mechanic",
+          "word": "merger",
           "definition": ""
         },
         {
-          "word": "advance",
+          "word": "equation",
           "definition": ""
         },
         {
-          "word": "innovate",
+          "word": "identical",
           "definition": ""
         },
         {
-          "word": "breakthrough",
+          "word": "minus",
           "definition": ""
         },
         {
-          "word": "gizmo",
+          "word": "subtract",
           "definition": ""
         },
         {
-          "word": "patent",
+          "word": "multiply",
           "definition": ""
         },
         {
-          "word": "devise",
+          "word": "divide",
           "definition": ""
         },
         {
-          "word": "invent",
+          "word": "dividend",
           "definition": ""
         },
         {
-          "word": "discover",
+          "word": "remainder",
           "definition": ""
         },
         {
-          "word": "disclose",
+          "word": "rational",
           "definition": ""
         },
         {
-          "word": "reveal",
+          "word": "parameter",
           "definition": ""
         },
         {
-          "word": "uncover",
+          "word": "variable",
           "definition": ""
         },
         {
-          "word": "expose",
+          "word": "even",
           "definition": ""
         },
         {
-          "word": "domain",
+          "word": "odd",
           "definition": ""
         },
         {
-          "word": "field",
+          "word": "mean",
           "definition": ""
         },
         {
-          "word": "realm",
+          "word": "double",
           "definition": ""
         },
         {
-          "word": "foundation",
+          "word": "triple",
           "definition": ""
         },
         {
-          "word": "specialise",
+          "word": "quadruple",
           "definition": ""
         },
         {
-          "word": "absorb",
+          "word": "multiple",
           "definition": ""
         },
         {
-          "word": "concentrate",
+          "word": "maximum",
           "definition": ""
         },
         {
-          "word": "focus",
+          "word": "minimum",
           "definition": ""
         },
         {
-          "word": "utilise",
+          "word": "approximately",
           "definition": ""
         },
         {
-          "word": "usage",
+          "word": "chart",
           "definition": ""
         },
         {
-          "word": "tester",
+          "word": "graph",
+          "definition": ""
+        },
+        {
+          "word": "diagram",
+          "definition": ""
+        },
+        {
+          "word": "table",
+          "definition": ""
+        },
+        {
+          "word": "matrix",
+          "definition": ""
+        },
+        {
+          "word": "rectangle",
+          "definition": ""
+        },
+        {
+          "word": "cube",
+          "definition": ""
+        },
+        {
+          "word": "angle",
+          "definition": ""
+        },
+        {
+          "word": "triangle",
+          "definition": ""
+        },
+        {
+          "word": "diagonal",
+          "definition": ""
+        },
+        {
+          "word": "straight",
+          "definition": ""
+        },
+        {
+          "word": "circle",
+          "definition": ""
+        },
+        {
+          "word": "round",
+          "definition": ""
+        },
+        {
+          "word": "dot",
+          "definition": ""
+        },
+        {
+          "word": "sphere",
+          "definition": ""
+        },
+        {
+          "word": "cone",
+          "definition": ""
+        },
+        {
+          "word": "extent",
+          "definition": ""
+        },
+        {
+          "word": "width",
+          "definition": ""
+        },
+        {
+          "word": "length",
+          "definition": ""
+        },
+        {
+          "word": "decimal",
+          "definition": ""
+        },
+        {
+          "word": "per cent",
+          "definition": ""
+        },
+        {
+          "word": "proportion",
+          "definition": ""
+        },
+        {
+          "word": "rate",
+          "definition": ""
+        },
+        {
+          "word": "ratio",
+          "definition": ""
+        },
+        {
+          "word": "fraction",
+          "definition": ""
+        },
+        {
+          "word": "scale",
+          "definition": ""
+        },
+        {
+          "word": "ounce",
+          "definition": ""
+        },
+        {
+          "word": "density",
+          "definition": ""
+        },
+        {
+          "word": "fahrenheit",
+          "definition": ""
+        },
+        {
+          "word": "mercury",
+          "definition": ""
+        },
+        {
+          "word": "volt",
+          "definition": ""
+        },
+        {
+          "word": "radiate",
+          "definition": ""
+        },
+        {
+          "word": "emit",
+          "definition": ""
+        },
+        {
+          "word": "transparent",
+          "definition": ""
+        },
+        {
+          "word": "hollow",
+          "definition": ""
+        },
+        {
+          "word": "ozone",
+          "definition": ""
+        },
+        {
+          "word": "gravity",
+          "definition": ""
+        },
+        {
+          "word": "friction",
+          "definition": ""
+        },
+        {
+          "word": "eccentric",
+          "definition": ""
+        },
+        {
+          "word": "displace",
+          "definition": ""
+        },
+        {
+          "word": "boil",
+          "definition": ""
+        },
+        {
+          "word": "melt",
+          "definition": ""
+        },
+        {
+          "word": "dissolve",
+          "definition": ""
+        },
+        {
+          "word": "rust",
+          "definition": ""
+        },
+        {
+          "word": "ferment",
+          "definition": ""
+        },
+        {
+          "word": "dilute",
+          "definition": ""
+        },
+        {
+          "word": "acid",
+          "definition": ""
+        },
+        {
+          "word": "noxious",
+          "definition": ""
+        },
+        {
+          "word": "static",
+          "definition": ""
+        },
+        {
+          "word": "inert",
+          "definition": ""
+        },
+        {
+          "word": "inherent",
+          "definition": ""
+        },
+        {
+          "word": "formula",
+          "definition": ""
+        },
+        {
+          "word": "component",
+          "definition": ""
+        },
+        {
+          "word": "compose",
+          "definition": ""
+        },
+        {
+          "word": "mixture",
+          "definition": ""
+        },
+        {
+          "word": "blend",
+          "definition": ""
+        },
+        {
+          "word": "theory",
+          "definition": ""
+        },
+        {
+          "word": "empirical",
+          "definition": ""
+        },
+        {
+          "word": "practical",
+          "definition": ""
+        },
+        {
+          "word": "doctrine",
+          "definition": ""
+        },
+        {
+          "word": "principle",
+          "definition": ""
+        },
+        {
+          "word": "discipline",
+          "definition": ""
+        },
+        {
+          "word": "term",
+          "definition": ""
+        },
+        {
+          "word": "semester",
+          "definition": ""
+        },
+        {
+          "word": "timetable",
+          "definition": ""
+        },
+        {
+          "word": "schedule",
+          "definition": ""
+        },
+        {
+          "word": "deadline",
+          "definition": ""
+        },
+        {
+          "word": "course",
+          "definition": ""
+        },
+        {
+          "word": "lesson",
+          "definition": ""
+        },
+        {
+          "word": "curriculum",
+          "definition": ""
+        },
+        {
+          "word": "seminar",
+          "definition": ""
+        },
+        {
+          "word": "forum",
+          "definition": ""
+        },
+        {
+          "word": "syllabus",
+          "definition": ""
+        },
+        {
+          "word": "system",
+          "definition": ""
+        },
+        {
+          "word": "rudimentary",
+          "definition": ""
+        },
+        {
+          "word": "basic",
+          "definition": ""
+        },
+        {
+          "word": "fundamental",
+          "definition": ""
+        },
+        {
+          "word": "elementary",
+          "definition": ""
+        },
+        {
+          "word": "profound",
+          "definition": ""
+        },
+        {
+          "word": "superficial",
+          "definition": ""
+        },
+        {
+          "word": "surface",
+          "definition": ""
+        },
+        {
+          "word": "compulsory",
+          "definition": ""
+        },
+        {
+          "word": "prerequisite",
+          "definition": ""
+        },
+        {
+          "word": "selective",
+          "definition": ""
+        },
+        {
+          "word": "elective",
+          "definition": ""
+        },
+        {
+          "word": "assignment",
+          "definition": ""
+        },
+        {
+          "word": "submit",
+          "definition": ""
+        },
+        {
+          "word": "preview",
+          "definition": ""
+        },
+        {
+          "word": "review",
+          "definition": ""
+        },
+        {
+          "word": "revise",
+          "definition": ""
+        },
+        {
+          "word": "inspect",
+          "definition": ""
+        },
+        {
+          "word": "consult",
+          "definition": ""
+        },
+        {
+          "word": "skim",
+          "definition": ""
+        },
+        {
+          "word": "scan",
+          "definition": ""
+        },
+        {
+          "word": "scrutinise（英）/scrutinize（美）",
+          "definition": ""
+        },
+        {
+          "word": "recite",
+          "definition": ""
+        },
+        {
+          "word": "dictate",
+          "definition": ""
+        },
+        {
+          "word": "examination",
+          "definition": ""
+        },
+        {
+          "word": "test",
+          "definition": ""
+        },
+        {
+          "word": "quiz",
+          "definition": ""
+        },
+        {
+          "word": "presentation",
+          "definition": ""
+        },
+        {
+          "word": "plagiarise（英）/plagiarize（美）",
+          "definition": ""
+        },
+        {
+          "word": "copy",
+          "definition": ""
+        },
+        {
+          "word": "print",
+          "definition": ""
+        },
+        {
+          "word": "Thesis",
+          "definition": ""
+        },
+        {
+          "word": "essay",
+          "definition": ""
+        },
+        {
+          "word": "paper",
+          "definition": ""
+        },
+        {
+          "word": "dissertation",
+          "definition": ""
+        },
+        {
+          "word": "project",
+          "definition": ""
+        },
+        {
+          "word": "heading",
+          "definition": ""
+        },
+        {
+          "word": "outset",
+          "definition": ""
+        },
+        {
+          "word": "outline",
+          "definition": ""
+        },
+        {
+          "word": "point",
+          "definition": ""
+        },
+        {
+          "word": "gist",
+          "definition": ""
+        },
+        {
+          "word": "opinion",
+          "definition": ""
+        },
+        {
+          "word": "introduce",
+          "definition": ""
+        },
+        {
+          "word": "reference",
+          "definition": ""
+        },
+        {
+          "word": "cite",
+          "definition": ""
+        },
+        {
+          "word": "elicit",
+          "definition": ""
+        },
+        {
+          "word": "quote",
+          "definition": ""
+        },
+        {
+          "word": "extract",
+          "definition": ""
+        },
+        {
+          "word": "abstract",
+          "definition": ""
+        },
+        {
+          "word": "summary",
+          "definition": ""
+        },
+        {
+          "word": "assume",
+          "definition": ""
+        },
+        {
+          "word": "presume",
+          "definition": ""
+        },
+        {
+          "word": "suppose",
+          "definition": ""
+        },
+        {
+          "word": "Hypothesis",
+          "definition": ""
+        },
+        {
+          "word": "postulate",
+          "definition": ""
+        },
+        {
+          "word": "speculate",
+          "definition": ""
+        },
+        {
+          "word": "predict",
+          "definition": ""
+        },
+        {
+          "word": "perceive",
+          "definition": ""
+        },
+        {
+          "word": "detect",
+          "definition": ""
+        },
+        {
+          "word": "discern",
+          "definition": ""
+        },
+        {
+          "word": "recognise",
+          "definition": ""
+        },
+        {
+          "word": "Conscious",
+          "definition": ""
+        },
+        {
+          "word": "reckon",
+          "definition": ""
+        },
+        {
+          "word": "deem",
+          "definition": ""
+        },
+        {
+          "word": "imply",
+          "definition": ""
+        },
+        {
+          "word": "deliberate",
+          "definition": ""
+        },
+        {
+          "word": "represent",
+          "definition": ""
+        },
+        {
+          "word": "insist",
+          "definition": ""
+        },
+        {
+          "word": "persist",
+          "definition": ""
+        },
+        {
+          "word": "understand",
+          "definition": ""
+        },
+        {
+          "word": "comprehend",
+          "definition": ""
+        },
+        {
+          "word": "analyse",
+          "definition": ""
+        },
+        {
+          "word": "diagnose",
+          "definition": ""
+        },
+        {
+          "word": "infer",
+          "definition": ""
+        },
+        {
+          "word": "deduce",
+          "definition": ""
+        },
+        {
+          "word": "conclude",
+          "definition": ""
+        },
+        {
+          "word": "analogy",
+          "definition": ""
+        },
+        {
+          "word": "compare",
+          "definition": ""
+        },
+        {
+          "word": "contrast",
+          "definition": ""
+        },
+        {
+          "word": "overlap",
+          "definition": ""
+        },
+        {
+          "word": "contradiction",
+          "definition": ""
+        },
+        {
+          "word": "disagree",
+          "definition": ""
+        },
+        {
+          "word": "differ",
+          "definition": ""
+        },
+        {
+          "word": "diverse",
+          "definition": ""
+        },
+        {
+          "word": "nuance",
+          "definition": ""
+        },
+        {
+          "word": "inductive",
+          "definition": ""
+        },
+        {
+          "word": "detail",
+          "definition": ""
+        },
+        {
+          "word": "thorough",
+          "definition": ""
+        },
+        {
+          "word": "example",
+          "definition": ""
+        },
+        {
+          "word": "instance",
+          "definition": ""
+        },
+        {
+          "word": "confirm",
+          "definition": ""
+        },
+        {
+          "word": "demonstrate",
+          "definition": ""
+        },
+        {
+          "word": "illustrate",
+          "definition": ""
+        },
+        {
+          "word": "manifest",
+          "definition": ""
+        },
+        {
+          "word": "prove",
+          "definition": ""
+        },
+        {
+          "word": "determine",
+          "definition": ""
+        },
+        {
+          "word": "decide",
+          "definition": ""
+        },
+        {
+          "word": "resolve",
+          "definition": ""
+        },
+        {
+          "word": "survey",
+          "definition": ""
+        },
+        {
+          "word": "research",
+          "definition": ""
+        },
+        {
+          "word": "observe",
+          "definition": ""
+        },
+        {
+          "word": "inquire",
+          "definition": ""
+        },
+        {
+          "word": "query",
+          "definition": ""
+        },
+        {
+          "word": "questionnaire",
+          "definition": ""
+        },
+        {
+          "word": "achieve",
+          "definition": ""
+        },
+        {
+          "word": "accompolish",
+          "definition": ""
+        },
+        {
+          "word": "attain",
+          "definition": ""
+        },
+        {
+          "word": "credit",
+          "definition": ""
+        },
+        {
+          "word": "score",
+          "definition": ""
+        },
+        {
+          "word": "mark",
+          "definition": ""
+        },
+        {
+          "word": "grade",
+          "definition": ""
+        },
+        {
+          "word": "rank",
+          "definition": ""
+        },
+        {
+          "word": "row",
+          "definition": ""
+        },
+        {
+          "word": "queue",
+          "definition": ""
+        },
+        {
+          "word": "grant",
+          "definition": ""
+        },
+        {
+          "word": "praise",
+          "definition": ""
+        },
+        {
+          "word": "appreciate",
+          "definition": ""
+        },
+        {
+          "word": "feedback",
+          "definition": ""
+        },
+        {
+          "word": "underestimate",
+          "definition": ""
+        },
+        {
+          "word": "overestimate",
           "definition": ""
         },
         {
@@ -126,371 +890,27 @@
           "definition": ""
         },
         {
-          "word": "device",
+          "word": "fellowship",
           "definition": ""
         },
         {
-          "word": "appliance",
+          "word": "scholarship",
           "definition": ""
         },
         {
-          "word": "facility",
+          "word": "reward",
           "definition": ""
         },
         {
-          "word": "equipment",
+          "word": "award",
           "definition": ""
         },
         {
-          "word": "instrument",
+          "word": "prize",
           "definition": ""
         },
         {
-          "word": "tool",
-          "definition": ""
-        },
-        {
-          "word": "gauge",
-          "definition": ""
-        },
-        {
-          "word": "measure",
-          "definition": ""
-        },
-        {
-          "word": "calculate",
-          "definition": ""
-        },
-        {
-          "word": "compute",
-          "definition": ""
-        },
-        {
-          "word": "count",
-          "definition": ""
-        },
-        {
-          "word": "estimate",
-          "definition": ""
-        },
-        {
-          "word": "assess",
-          "definition": ""
-        },
-        {
-          "word": "evaluate",
-          "definition": ""
-        },
-        {
-          "word": "accessory",
-          "definition": ""
-        },
-        {
-          "word": "byproduct",
-          "definition": ""
-        },
-        {
-          "word": "auxiliary",
-          "definition": ""
-        },
-        {
-          "word": "versatile",
-          "definition": ""
-        },
-        {
-          "word": "add",
-          "definition": ""
-        },
-        {
-          "word": "accumulate",
-          "definition": ""
-        },
-        {
-          "word": "assemble",
-          "definition": ""
-        },
-        {
-          "word": "gather",
-          "definition": ""
-        },
-        {
-          "word": "attach",
-          "definition": ""
-        },
-        {
-          "word": "belong",
-          "definition": ""
-        },
-        {
-          "word": "optics",
-          "definition": ""
-        },
-        {
-          "word": "microscope",
-          "definition": ""
-        },
-        {
-          "word": "lens",
-          "definition": ""
-        },
-        {
-          "word": "radar",
-          "definition": ""
-        },
-        {
-          "word": "echo",
-          "definition": ""
-        },
-        {
-          "word": "sensor",
-          "definition": ""
-        },
-        {
-          "word": "multimedia",
-          "definition": ""
-        },
-        {
-          "word": "network",
-          "definition": ""
-        },
-        {
-          "word": "browser",
-          "definition": ""
-        },
-        {
-          "word": "dial",
-          "definition": ""
-        },
-        {
-          "word": "microcomputer",
-          "definition": ""
-        },
-        {
-          "word": "laptop",
-          "definition": ""
-        },
-        {
-          "word": "software",
-          "definition": ""
-        },
-        {
-          "word": "keyboard",
-          "definition": ""
-        },
-        {
-          "word": "screen",
-          "definition": ""
-        },
-        {
-          "word": "loudspeaker",
-          "definition": ""
-        },
-        {
-          "word": "microphone",
-          "definition": ""
-        },
-        {
-          "word": "cassette",
-          "definition": ""
-        },
-        {
-          "word": "tape",
-          "definition": ""
-        },
-        {
-          "word": "binary",
-          "definition": ""
-        },
-        {
-          "word": "digital",
-          "definition": ""
-        },
-        {
-          "word": "wireless",
-          "definition": ""
-        },
-        {
-          "word": "high-definition",
-          "definition": ""
-        },
-        {
-          "word": "audio",
-          "definition": ""
-        },
-        {
-          "word": "vision",
-          "definition": ""
-        },
-        {
-          "word": "fantasy",
-          "definition": ""
-        },
-        {
-          "word": "pump",
-          "definition": ""
-        },
-        {
-          "word": "generator",
-          "definition": ""
-        },
-        {
-          "word": "gear",
-          "definition": ""
-        },
-        {
-          "word": "pivot",
-          "definition": ""
-        },
-        {
-          "word": "hydraulic",
-          "definition": ""
-        },
-        {
-          "word": "drainage",
-          "definition": ""
-        },
-        {
-          "word": "sewage",
-          "definition": ""
-        },
-        {
-          "word": "ventilation",
-          "definition": ""
-        },
-        {
-          "word": "compress",
-          "definition": ""
-        },
-        {
-          "word": "condense",
-          "definition": ""
-        },
-        {
-          "word": "refine",
-          "definition": ""
-        },
-        {
-          "word": "simplify",
-          "definition": ""
-        },
-        {
-          "word": "purify",
-          "definition": ""
-        },
-        {
-          "word": "filter",
-          "definition": ""
-        },
-        {
-          "word": "distil",
-          "definition": ""
-        },
-        {
-          "word": "mode",
-          "definition": ""
-        },
-        {
-          "word": "mould",
-          "definition": ""
-        },
-        {
-          "word": "prototype",
-          "definition": ""
-        },
-        {
-          "word": "framework",
-          "definition": ""
-        },
-        {
-          "word": "aspect",
-          "definition": ""
-        },
-        {
-          "word": "phase",
-          "definition": ""
-        },
-        {
-          "word": "operate",
-          "definition": ""
-        },
-        {
-          "word": "facilitate",
-          "definition": ""
-        },
-        {
-          "word": "transform",
-          "definition": ""
-        },
-        {
-          "word": "convert",
-          "definition": ""
-        },
-        {
-          "word": "alter",
-          "definition": ""
-        },
-        {
-          "word": "shift",
-          "definition": ""
-        },
-        {
-          "word": "turn",
-          "definition": ""
-        },
-        {
-          "word": "adapt",
-          "definition": ""
-        },
-        {
-          "word": "adjust",
-          "definition": ""
-        },
-        {
-          "word": "pinpoint",
-          "definition": ""
-        },
-        {
-          "word": "accurate",
-          "definition": ""
-        },
-        {
-          "word": "precise",
-          "definition": ""
-        },
-        {
-          "word": "correct",
-          "definition": ""
-        },
-        {
-          "word": "error",
-          "definition": ""
-        },
-        {
-          "word": "mistake",
-          "definition": ""
-        },
-        {
-          "word": "flaw",
-          "definition": ""
-        },
-        {
-          "word": "wrong",
-          "definition": ""
-        },
-        {
-          "word": "fault",
-          "definition": ""
-        },
-        {
-          "word": "stumble",
-          "definition": ""
-        },
-        {
-          "word": "contingency",
-          "definition": ""
-        },
-        {
-          "word": "circumstance",
+          "word": "fee",
           "definition": ""
         }
       ]

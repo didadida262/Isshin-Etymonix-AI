@@ -1,8 +1,8 @@
 {
   "unit_no": 12,
-  "chapter_no": 12,
-  "title": "饮食健康",
-  "word_count": 172,
+  "chapter_no": 11,
+  "title": "时尚潮流",
+  "word_count": 115,
   "roots": [
     {
       "root": "_flat",
@@ -10,691 +10,463 @@
       "rootNote": null,
       "words": [
         {
-          "word": "food",
+          "word": "fashion",
           "definition": ""
         },
         {
-          "word": "diet",
+          "word": "style",
           "definition": ""
         },
         {
-          "word": "appetite",
+          "word": "trend",
           "definition": ""
         },
         {
-          "word": "treat",
+          "word": "tendency",
           "definition": ""
         },
         {
-          "word": "cater",
+          "word": "current",
           "definition": ""
         },
         {
-          "word": "provision",
+          "word": "popularity",
           "definition": ""
         },
         {
-          "word": "edible",
+          "word": "vogue",
           "definition": ""
         },
         {
-          "word": "recipe",
+          "word": "prevail",
           "definition": ""
         },
         {
-          "word": "restaurant",
+          "word": "model",
           "definition": ""
         },
         {
-          "word": "refectory",
+          "word": "icon",
           "definition": ""
         },
         {
-          "word": "bar",
+          "word": "idol",
           "definition": ""
         },
         {
-          "word": "cafeteria",
+          "word": "luxury",
           "definition": ""
         },
         {
-          "word": "buffet",
+          "word": "extravagant",
           "definition": ""
         },
         {
-          "word": "barbecue",
+          "word": "jewellery",
           "definition": ""
         },
         {
-          "word": "supper",
+          "word": "jewel",
           "definition": ""
         },
         {
-          "word": "banquet",
+          "word": "gem",
           "definition": ""
         },
         {
-          "word": "refreshment",
+          "word": "jade",
           "definition": ""
         },
         {
-          "word": "snack",
+          "word": "adorn",
           "definition": ""
         },
         {
-          "word": "appetiser",
+          "word": "ornament",
           "definition": ""
         },
         {
-          "word": "cuisine",
+          "word": "embellish",
           "definition": ""
         },
         {
-          "word": "menu",
+          "word": "embroider",
           "definition": ""
         },
         {
-          "word": "order",
+          "word": "hairdressing",
           "definition": ""
         },
         {
-          "word": "takeaway",
+          "word": "pigment",
           "definition": ""
         },
         {
-          "word": "chef",
+          "word": "dye",
           "definition": ""
         },
         {
-          "word": "gourmet",
+          "word": "masquerade",
           "definition": ""
         },
         {
-          "word": "vegetarian",
+          "word": "veil",
           "definition": ""
         },
         {
-          "word": "cutlery",
+          "word": "costume",
           "definition": ""
         },
         {
-          "word": "silver",
+          "word": "fascinate",
           "definition": ""
         },
         {
-          "word": "ceramic",
+          "word": "decent",
           "definition": ""
         },
         {
-          "word": "porcelain",
+          "word": "exquisite",
           "definition": ""
         },
         {
-          "word": "bowl",
+          "word": "grace",
           "definition": ""
         },
         {
-          "word": "dish",
+          "word": "elegance",
           "definition": ""
         },
         {
-          "word": "saucer",
+          "word": "perfect",
           "definition": ""
         },
         {
-          "word": "tray",
+          "word": "appearance",
           "definition": ""
         },
         {
-          "word": "fork",
+          "word": "cosmetics",
           "definition": ""
         },
         {
-          "word": "knife",
+          "word": "make-up",
           "definition": ""
         },
         {
-          "word": "spoon",
+          "word": "handsome",
           "definition": ""
         },
         {
-          "word": "glass",
+          "word": "charming",
           "definition": ""
         },
         {
-          "word": "mug",
+          "word": "pretty",
           "definition": ""
         },
         {
-          "word": "kettle",
+          "word": "beautiful",
           "definition": ""
         },
         {
-          "word": "pan",
+          "word": "ugly",
           "definition": ""
         },
         {
-          "word": "pot",
+          "word": "dress",
           "definition": ""
         },
         {
-          "word": "stove",
+          "word": "clothe",
           "definition": ""
         },
         {
-          "word": "furnace",
+          "word": "uniform",
           "definition": ""
         },
         {
-          "word": "oven",
+          "word": "garment",
           "definition": ""
         },
         {
-          "word": "tin",
+          "word": "laundry",
           "definition": ""
         },
         {
-          "word": "lid",
+          "word": "wardrobe",
           "definition": ""
         },
         {
-          "word": "drink",
+          "word": "overall",
           "definition": ""
         },
         {
-          "word": "beverage",
+          "word": "overcoat",
           "definition": ""
         },
         {
-          "word": "juice",
+          "word": "robe",
           "definition": ""
         },
         {
-          "word": "soda",
+          "word": "gown",
           "definition": ""
         },
         {
-          "word": "coffee",
+          "word": "sweater",
           "definition": ""
         },
         {
-          "word": "alcohol",
+          "word": "jacket",
           "definition": ""
         },
         {
-          "word": "liquor",
+          "word": "skirt",
           "definition": ""
         },
         {
-          "word": "whisky",
+          "word": "jeans",
           "definition": ""
         },
         {
-          "word": "brandy",
+          "word": "trousers",
           "definition": ""
         },
         {
-          "word": "drunk",
+          "word": "clasp",
           "definition": ""
         },
         {
-          "word": "tobacco",
+          "word": "button",
           "definition": ""
         },
         {
-          "word": "cigarette",
+          "word": "glove",
           "definition": ""
         },
         {
-          "word": "sober",
+          "word": "hat",
           "definition": ""
         },
         {
-          "word": "vegetable",
+          "word": "cap",
           "definition": ""
         },
         {
-          "word": "tomato",
+          "word": "brim",
           "definition": ""
         },
         {
-          "word": "potato",
+          "word": "scarf",
           "definition": ""
         },
         {
-          "word": "pea",
+          "word": "handkerchief",
           "definition": ""
         },
         {
-          "word": "bean",
+          "word": "purse",
           "definition": ""
         },
         {
-          "word": "cucumber",
+          "word": "wallet",
           "definition": ""
         },
         {
-          "word": "cabbage",
+          "word": "vest",
           "definition": ""
         },
         {
-          "word": "onion",
+          "word": "wrap",
           "definition": ""
         },
         {
-          "word": "mushroom",
+          "word": "cloak",
           "definition": ""
         },
         {
-          "word": "eggplant",
+          "word": "collar",
           "definition": ""
         },
         {
-          "word": "carrot",
+          "word": "sleeve",
           "definition": ""
         },
         {
-          "word": "turnip",
+          "word": "sock",
           "definition": ""
         },
         {
-          "word": "radish",
+          "word": "stocking",
           "definition": ""
         },
         {
-          "word": "fruit",
+          "word": "slipper",
           "definition": ""
         },
         {
-          "word": "peel",
+          "word": "boot",
           "definition": ""
         },
         {
-          "word": "strip",
+          "word": "lace",
           "definition": ""
         },
         {
-          "word": "core",
+          "word": "tailor",
           "definition": ""
         },
         {
-          "word": "hull",
+          "word": "sew",
           "definition": ""
         },
         {
-          "word": "cherry",
+          "word": "spin",
           "definition": ""
         },
         {
-          "word": "berry",
+          "word": "stitch",
           "definition": ""
         },
         {
-          "word": "grape",
+          "word": "needle",
           "definition": ""
         },
         {
-          "word": "papaya",
+          "word": "pin",
           "definition": ""
         },
         {
-          "word": "peach",
+          "word": "string",
           "definition": ""
         },
         {
-          "word": "pear",
+          "word": "thread",
           "definition": ""
         },
         {
-          "word": "plum",
+          "word": "strap",
           "definition": ""
         },
         {
-          "word": "orange",
+          "word": "stripe",
           "definition": ""
         },
         {
-          "word": "melon",
+          "word": "ribbon",
           "definition": ""
         },
         {
-          "word": "lemon",
+          "word": "belt",
           "definition": ""
         },
         {
-          "word": "kiwi",
+          "word": "chain",
           "definition": ""
         },
         {
-          "word": "crop",
+          "word": "bracelet",
           "definition": ""
         },
         {
-          "word": "corn",
+          "word": "necklace",
           "definition": ""
         },
         {
-          "word": "grain",
+          "word": "bead",
           "definition": ""
         },
         {
-          "word": "wheat",
+          "word": "textile",
           "definition": ""
         },
         {
-          "word": "reap",
+          "word": "velvet",
           "definition": ""
         },
         {
-          "word": "flour",
+          "word": "wool",
           "definition": ""
         },
         {
-          "word": "porridge",
+          "word": "patch",
           "definition": ""
         },
         {
-          "word": "paste",
+          "word": "rag",
           "definition": ""
         },
         {
-          "word": "livestock",
+          "word": "shabby",
           "definition": ""
         },
         {
-          "word": "chicken",
+          "word": "tight",
           "definition": ""
         },
         {
-          "word": "turkey",
+          "word": "colour",
           "definition": ""
         },
         {
-          "word": "beef",
+          "word": "white",
           "definition": ""
         },
         {
-          "word": "pork",
+          "word": "brown",
           "definition": ""
         },
         {
-          "word": "mutton",
+          "word": "grey",
           "definition": ""
         },
         {
-          "word": "sausage",
+          "word": "pink",
           "definition": ""
         },
         {
-          "word": "fish",
+          "word": "purple",
           "definition": ""
         },
         {
-          "word": "pond",
+          "word": "tan",
           "definition": ""
         },
         {
-          "word": "rod",
+          "word": "fade",
           "definition": ""
         },
         {
-          "word": "dairy",
+          "word": "stain",
           "definition": ""
         },
         {
-          "word": "milk",
+          "word": "blot",
           "definition": ""
         },
         {
-          "word": "yogurt",
+          "word": "figure",
           "definition": ""
         },
         {
-          "word": "cream",
+          "word": "slender",
           "definition": ""
         },
         {
-          "word": "cheese",
+          "word": "slight",
           "definition": ""
         },
         {
-          "word": "butter",
+          "word": "apron",
           "definition": ""
         },
         {
-          "word": "salad",
+          "word": "kiln",
           "definition": ""
         },
         {
-          "word": "sandwich",
-          "definition": ""
-        },
-        {
-          "word": "hamburger",
-          "definition": ""
-        },
-        {
-          "word": "loaf",
-          "definition": ""
-        },
-        {
-          "word": "pie",
-          "definition": ""
-        },
-        {
-          "word": "pizza",
-          "definition": ""
-        },
-        {
-          "word": "pasta",
-          "definition": ""
-        },
-        {
-          "word": "spaghetti",
-          "definition": ""
-        },
-        {
-          "word": "soup",
-          "definition": ""
-        },
-        {
-          "word": "pudding",
-          "definition": ""
-        },
-        {
-          "word": "biscuit",
-          "definition": ""
-        },
-        {
-          "word": "jam",
-          "definition": ""
-        },
-        {
-          "word": "nut",
-          "definition": ""
-        },
-        {
-          "word": "chocolate",
-          "definition": ""
-        },
-        {
-          "word": "ice cream",
-          "definition": ""
-        },
-        {
-          "word": "vanilla",
-          "definition": ""
-        },
-        {
-          "word": "mustard",
-          "definition": ""
-        },
-        {
-          "word": "wasabi",
-          "definition": ""
-        },
-        {
-          "word": "pepper",
-          "definition": ""
-        },
-        {
-          "word": "ginger",
-          "definition": ""
-        },
-        {
-          "word": "garlic",
-          "definition": ""
-        },
-        {
-          "word": "scallion",
-          "definition": ""
-        },
-        {
-          "word": "vinegar",
-          "definition": ""
-        },
-        {
-          "word": "salt",
-          "definition": ""
-        },
-        {
-          "word": "sugar",
-          "definition": ""
-        },
-        {
-          "word": "candy",
-          "definition": ""
-        },
-        {
-          "word": "honey",
-          "definition": ""
-        },
-        {
-          "word": "flavour",
-          "definition": ""
-        },
-        {
-          "word": "sour",
-          "definition": ""
-        },
-        {
-          "word": "sweet",
-          "definition": ""
-        },
-        {
-          "word": "bitter",
-          "definition": ""
-        },
-        {
-          "word": "spicy",
-          "definition": ""
-        },
-        {
-          "word": "delicious",
-          "definition": ""
-        },
-        {
-          "word": "yummy",
-          "definition": ""
-        },
-        {
-          "word": "tasty",
-          "definition": ""
-        },
-        {
-          "word": "hunger",
-          "definition": ""
-        },
-        {
-          "word": "thirsty",
-          "definition": ""
-        },
-        {
-          "word": "spice",
-          "definition": ""
-        },
-        {
-          "word": "sauce",
-          "definition": ""
-        },
-        {
-          "word": "ketchup",
-          "definition": ""
-        },
-        {
-          "word": "perfume",
-          "definition": ""
-        },
-        {
-          "word": "ingredient",
-          "definition": ""
-        },
-        {
-          "word": "supplement",
-          "definition": ""
-        },
-        {
-          "word": "digest",
-          "definition": ""
-        },
-        {
-          "word": "cook",
-          "definition": ""
-        },
-        {
-          "word": "bake",
-          "definition": ""
-        },
-        {
-          "word": "fry",
-          "definition": ""
-        },
-        {
-          "word": "roast",
-          "definition": ""
-        },
-        {
-          "word": "toast",
-          "definition": ""
-        },
-        {
-          "word": "suck",
-          "definition": ""
-        },
-        {
-          "word": "swallow",
-          "definition": ""
-        },
-        {
-          "word": "lick",
-          "definition": ""
-        },
-        {
-          "word": "chew",
-          "definition": ""
-        },
-        {
-          "word": "soak",
-          "definition": ""
-        },
-        {
-          "word": "dip",
-          "definition": ""
-        },
-        {
-          "word": "squeeze",
-          "definition": ""
-        },
-        {
-          "word": "stir",
-          "definition": ""
-        },
-        {
-          "word": "grind",
-          "definition": ""
-        },
-        {
-          "word": "slice",
+          "word": "bear in mind",
           "definition": ""
         }
       ]

@@ -1,8 +1,8 @@
 {
   "unit_no": 16,
-  "chapter_no": 16,
-  "title": "社会经济",
-  "word_count": 170,
+  "chapter_no": 15,
+  "title": "国家政府",
+  "word_count": 148,
   "roots": [
     {
       "root": "_flat",
@@ -10,683 +10,595 @@
       "rootNote": null,
       "words": [
         {
-          "word": "economy",
+          "word": "republic",
           "definition": ""
         },
         {
-          "word": "trade",
+          "word": "marxism",
           "definition": ""
         },
         {
-          "word": "market",
+          "word": "socialism",
           "definition": ""
         },
         {
-          "word": "industry",
+          "word": "communism",
           "definition": ""
         },
         {
-          "word": "merchant",
+          "word": "regime",
           "definition": ""
         },
         {
-          "word": "financial",
+          "word": "government",
           "definition": ""
         },
         {
-          "word": "fund",
+          "word": "authority",
           "definition": ""
         },
         {
-          "word": "donate",
+          "word": "political",
           "definition": ""
         },
         {
-          "word": "endow",
+          "word": "hierarchy",
           "definition": ""
         },
         {
-          "word": "commercial",
+          "word": "democracy",
           "definition": ""
         },
         {
-          "word": "advertise",
+          "word": "bureaucracy",
           "definition": ""
         },
         {
-          "word": "slogan",
+          "word": "egalitarian",
           "definition": ""
         },
         {
-          "word": "purchase",
+          "word": "materialism",
           "definition": ""
         },
         {
-          "word": "lease",
+          "word": "revolution",
           "definition": ""
         },
         {
-          "word": "afford",
+          "word": "reform",
           "definition": ""
         },
         {
-          "word": "retail",
+          "word": "process",
           "definition": ""
         },
         {
-          "word": "chain",
+          "word": "conservative",
           "definition": ""
         },
         {
-          "word": "grocery",
+          "word": "meltdown",
           "definition": ""
         },
         {
-          "word": "discount",
+          "word": "municipal",
           "definition": ""
         },
         {
-          "word": "promotion",
+          "word": "neutral",
           "definition": ""
         },
         {
-          "word": "voucher",
+          "word": "bilateral",
           "definition": ""
         },
         {
-          "word": "coupon",
+          "word": "arena",
           "definition": ""
         },
         {
-          "word": "currency",
+          "word": "flag",
           "definition": ""
         },
         {
-          "word": "exchange",
+          "word": "banner",
           "definition": ""
         },
         {
-          "word": "swap",
+          "word": "president",
           "definition": ""
         },
         {
-          "word": "receipt",
+          "word": "premier",
           "definition": ""
         },
         {
-          "word": "invoice",
+          "word": "minister",
           "definition": ""
         },
         {
-          "word": "tax",
+          "word": "secretary",
           "definition": ""
         },
         {
-          "word": "levy",
+          "word": "parliament",
           "definition": ""
         },
         {
-          "word": "tariff",
+          "word": "senate",
           "definition": ""
         },
         {
-          "word": "duty",
+          "word": "conference",
           "definition": ""
         },
         {
-          "word": "impose",
+          "word": "meeting",
           "definition": ""
         },
         {
-          "word": "consume",
+          "word": "headquarters",
           "definition": ""
         },
         {
-          "word": "spend",
+          "word": "delegation",
           "definition": ""
         },
         {
-          "word": "cost",
+          "word": "behalf",
           "definition": ""
         },
         {
-          "word": "expense",
+          "word": "police",
           "definition": ""
         },
         {
-          "word": "revenue",
+          "word": "statesman",
           "definition": ""
         },
         {
-          "word": "gross",
+          "word": "mayor",
           "definition": ""
         },
         {
-          "word": "recession",
+          "word": "service",
           "definition": ""
         },
         {
-          "word": "depression",
+          "word": "office",
           "definition": ""
         },
         {
-          "word": "crisis",
+          "word": "bureau",
           "definition": ""
         },
         {
-          "word": "security",
+          "word": "department",
           "definition": ""
         },
         {
-          "word": "bond",
+          "word": "administration",
           "definition": ""
         },
         {
-          "word": "debt",
+          "word": "dominate",
           "definition": ""
         },
         {
-          "word": "deficit",
+          "word": "power",
           "definition": ""
         },
         {
-          "word": "inflation",
+          "word": "influence",
           "definition": ""
         },
         {
-          "word": "deflation",
+          "word": "affect",
           "definition": ""
         },
         {
-          "word": "dwindle",
+          "word": "importance",
           "definition": ""
         },
         {
-          "word": "decrease",
+          "word": "significance",
           "definition": ""
         },
         {
-          "word": "decline",
+          "word": "organisation",
           "definition": ""
         },
         {
-          "word": "diminish",
+          "word": "association",
           "definition": ""
         },
         {
-          "word": "reduce",
+          "word": "union",
           "definition": ""
         },
         {
-          "word": "increase",
+          "word": "community",
           "definition": ""
         },
         {
-          "word": "increment",
+          "word": "consortium",
           "definition": ""
         },
         {
-          "word": "growth",
+          "word": "league",
           "definition": ""
         },
         {
-          "word": "escalate",
+          "word": "institution",
           "definition": ""
         },
         {
-          "word": "expand",
+          "word": "unite",
           "definition": ""
         },
         {
-          "word": "influx",
+          "word": "unique",
           "definition": ""
         },
         {
-          "word": "affluent",
+          "word": "nation",
           "definition": ""
         },
         {
-          "word": "enrich",
+          "word": "global",
           "definition": ""
         },
         {
-          "word": "sufficient",
+          "word": "worldwide",
           "definition": ""
         },
         {
-          "word": "adequate",
+          "word": "federal",
           "definition": ""
         },
         {
-          "word": "spare",
+          "word": "foreign",
           "definition": ""
         },
         {
-          "word": "saving",
+          "word": "overseas",
           "definition": ""
         },
         {
-          "word": "redundant",
+          "word": "abroad",
           "definition": ""
         },
         {
-          "word": "lack",
+          "word": "civil",
           "definition": ""
         },
         {
-          "word": "company",
+          "word": "emigrate",
           "definition": ""
         },
         {
-          "word": "firm",
+          "word": "immigrate",
           "definition": ""
         },
         {
-          "word": "enterprise",
+          "word": "reign",
           "definition": ""
         },
         {
-          "word": "agent",
+          "word": "puppet",
           "definition": ""
         },
         {
-          "word": "entity",
+          "word": "throne",
           "definition": ""
         },
         {
-          "word": "invest",
+          "word": "crown",
           "definition": ""
         },
         {
-          "word": "input",
+          "word": "wreath",
           "definition": ""
         },
         {
-          "word": "product",
+          "word": "colony",
           "definition": ""
         },
         {
-          "word": "acquisition",
+          "word": "liberty",
           "definition": ""
         },
         {
-          "word": "goods",
+          "word": "independence",
           "definition": ""
         },
         {
-          "word": "cargo",
+          "word": "slum",
           "definition": ""
         },
         {
-          "word": "insure",
+          "word": "refuge",
           "definition": ""
         },
         {
-          "word": "guarantee",
+          "word": "asylum",
           "definition": ""
         },
         {
-          "word": "reliable",
+          "word": "population",
           "definition": ""
         },
         {
-          "word": "negotiation",
+          "word": "demographic",
           "definition": ""
         },
         {
-          "word": "attend",
+          "word": "citizen",
           "definition": ""
         },
         {
-          "word": "absent",
+          "word": "resident",
           "definition": ""
         },
         {
-          "word": "sale",
+          "word": "ethnic",
           "definition": ""
         },
         {
-          "word": "wholesale",
+          "word": "racial",
           "definition": ""
         },
         {
-          "word": "auction",
+          "word": "clan",
           "definition": ""
         },
         {
-          "word": "bid",
+          "word": "franchise",
           "definition": ""
         },
         {
-          "word": "deal",
+          "word": "entitle",
           "definition": ""
         },
         {
-          "word": "transaction",
+          "word": "preference",
           "definition": ""
         },
         {
-          "word": "turnover",
+          "word": "vote",
           "definition": ""
         },
         {
-          "word": "dump",
+          "word": "elect",
           "definition": ""
         },
         {
-          "word": "export",
+          "word": "respondent",
           "definition": ""
         },
         {
-          "word": "import",
+          "word": "poll",
           "definition": ""
         },
         {
-          "word": "quota",
+          "word": "ambition",
           "definition": ""
         },
         {
-          "word": "share",
+          "word": "nominate",
           "definition": ""
         },
         {
-          "word": "benefit",
+          "word": "checklist",
           "definition": ""
         },
         {
-          "word": "interest",
+          "word": "succession",
           "definition": ""
         },
         {
-          "word": "dividend",
+          "word": "safety",
           "definition": ""
         },
         {
-          "word": "stock",
+          "word": "welfare",
           "definition": ""
         },
         {
-          "word": "account",
+          "word": "well-being",
           "definition": ""
         },
         {
-          "word": "deposit",
+          "word": "harmony",
           "definition": ""
         },
         {
-          "word": "instalment",
+          "word": "steady",
           "definition": ""
         },
         {
-          "word": "cheque",
+          "word": "flourish",
           "definition": ""
         },
         {
-          "word": "cash",
+          "word": "succeed",
           "definition": ""
         },
         {
-          "word": "coin",
+          "word": "prospect",
           "definition": ""
         },
         {
-          "word": "shilling",
+          "word": "perspective",
           "definition": ""
         },
         {
-          "word": "copper",
+          "word": "viewpoint",
           "definition": ""
         },
         {
-          "word": "treasure",
+          "word": "standpoint",
           "definition": ""
         },
         {
-          "word": "wealth",
+          "word": "outlook",
           "definition": ""
         },
         {
-          "word": "estate",
+          "word": "guideline",
           "definition": ""
         },
         {
-          "word": "possess",
+          "word": "ethic",
           "definition": ""
         },
         {
-          "word": "legacy",
+          "word": "suggest",
           "definition": ""
         },
         {
-          "word": "descend",
+          "word": "advise",
           "definition": ""
         },
         {
-          "word": "worthy",
+          "word": "proposal",
           "definition": ""
         },
         {
-          "word": "valuable",
+          "word": "hint",
           "definition": ""
         },
         {
-          "word": "cheap",
+          "word": "declare",
           "definition": ""
         },
         {
-          "word": "incentive",
+          "word": "affirm",
           "definition": ""
         },
         {
-          "word": "accelerate",
+          "word": "claim",
           "definition": ""
         },
         {
-          "word": "prompt",
+          "word": "proclaim",
           "definition": ""
         },
         {
-          "word": "salary",
+          "word": "state",
           "definition": ""
         },
         {
-          "word": "income",
+          "word": "announce",
           "definition": ""
         },
         {
-          "word": "wage",
+          "word": "clarify",
           "definition": ""
         },
         {
-          "word": "payment",
+          "word": "assist",
           "definition": ""
         },
         {
-          "word": "refund",
+          "word": "aid",
           "definition": ""
         },
         {
-          "word": "reimburse",
+          "word": "encourage",
           "definition": ""
         },
         {
-          "word": "payroll",
+          "word": "implement",
           "definition": ""
         },
         {
-          "word": "remuneration",
+          "word": "monitor",
           "definition": ""
         },
         {
-          "word": "subsidy",
+          "word": "admit",
           "definition": ""
         },
         {
-          "word": "earn",
+          "word": "african",
           "definition": ""
         },
         {
-          "word": "undertaking",
+          "word": "european",
           "definition": ""
         },
         {
-          "word": "career",
+          "word": "latin",
           "definition": ""
         },
         {
-          "word": "profession",
+          "word": "jewish",
           "definition": ""
         },
         {
-          "word": "occupation",
+          "word": "arabian",
           "definition": ""
         },
         {
-          "word": "job",
+          "word": "portuguese",
           "definition": ""
         },
         {
-          "word": "vocation",
+          "word": "roman",
           "definition": ""
         },
         {
-          "word": "labour",
+          "word": "Russian",
           "definition": ""
         },
         {
-          "word": "workforce",
+          "word": "spanish",
           "definition": ""
         },
         {
-          "word": "workaholic",
+          "word": "Swiss",
           "definition": ""
         },
         {
-          "word": "personnel",
+          "word": "greek",
           "definition": ""
         },
         {
-          "word": "clerk",
+          "word": "italian",
           "definition": ""
         },
         {
-          "word": "interview",
+          "word": "soviet",
           "definition": ""
         },
         {
-          "word": "resume",
+          "word": "indian",
           "definition": ""
         },
         {
-          "word": "recommend",
+          "word": "australia",
           "definition": ""
         },
         {
-          "word": "employ",
+          "word": "New zealand",
           "definition": ""
         },
         {
-          "word": "hire",
+          "word": "canada",
           "definition": ""
         },
         {
-          "word": "fire",
+          "word": "britain",
           "definition": ""
         },
         {
-          "word": "lay-off",
+          "word": "france",
           "definition": ""
         },
         {
-          "word": "dismiss",
-          "definition": ""
-        },
-        {
-          "word": "discharge",
-          "definition": ""
-        },
-        {
-          "word": "resign",
-          "definition": ""
-        },
-        {
-          "word": "sack",
-          "definition": ""
-        },
-        {
-          "word": "retire",
-          "definition": ""
-        },
-        {
-          "word": "result",
-          "definition": ""
-        },
-        {
-          "word": "failure",
-          "definition": ""
-        },
-        {
-          "word": "abortion",
-          "definition": ""
-        },
-        {
-          "word": "loss",
-          "definition": ""
-        },
-        {
-          "word": "opportunity",
-          "definition": ""
-        },
-        {
-          "word": "chance",
-          "definition": ""
-        },
-        {
-          "word": "choose",
-          "definition": ""
-        },
-        {
-          "word": "change",
-          "definition": ""
-        },
-        {
-          "word": "solve",
-          "definition": ""
-        },
-        {
-          "word": "develop",
-          "definition": ""
-        },
-        {
-          "word": "sustainable",
-          "definition": ""
-        },
-        {
-          "word": "improve",
-          "definition": ""
-        },
-        {
-          "word": "manage",
-          "definition": ""
-        },
-        {
-          "word": "regulate",
-          "definition": ""
-        },
-        {
-          "word": "sanction",
-          "definition": ""
-        },
-        {
-          "word": "coordinate",
-          "definition": ""
-        },
-        {
-          "word": "cooperate",
-          "definition": ""
-        },
-        {
-          "word": "collaborate",
+          "word": "germany",
           "definition": ""
         }
       ]

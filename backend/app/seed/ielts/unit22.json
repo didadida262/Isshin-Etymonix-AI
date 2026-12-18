@@ -1,8 +1,8 @@
 {
   "unit_no": 22,
   "chapter_no": 21,
-  "title": "性格品质",
-  "word_count": 161,
+  "title": "身体机能",
+  "word_count": 255,
   "roots": [
     {
       "root": "_flat",
@@ -10,647 +10,1023 @@
       "rootNote": null,
       "words": [
         {
-          "word": "curious",
+          "word": "feel",
           "definition": ""
         },
         {
-          "word": "daring",
+          "word": "mood",
           "definition": ""
         },
         {
-          "word": "manly",
+          "word": "emotion",
           "definition": ""
         },
         {
-          "word": "direct",
+          "word": "temper",
           "definition": ""
         },
         {
-          "word": "earnest",
+          "word": "manner",
           "definition": ""
         },
         {
-          "word": "honesty",
+          "word": "attitude",
           "definition": ""
         },
         {
-          "word": "proud",
+          "word": "character",
           "definition": ""
         },
         {
-          "word": "rational",
+          "word": "personality",
           "definition": ""
         },
         {
-          "word": "seriously",
+          "word": "trait",
           "definition": ""
         },
         {
-          "word": "stern",
+          "word": "virtue",
           "definition": ""
         },
         {
-          "word": "friendly",
+          "word": "feature",
           "definition": ""
         },
         {
-          "word": "hospitable",
+          "word": "stature",
           "definition": ""
         },
         {
-          "word": "romantic",
+          "word": "flesh",
           "definition": ""
         },
         {
-          "word": "freedom",
+          "word": "mankind",
           "definition": ""
         },
         {
-          "word": "careful",
+          "word": "human",
           "definition": ""
         },
         {
-          "word": "concern",
+          "word": "bone",
           "definition": ""
         },
         {
-          "word": "confidence",
+          "word": "backbone",
           "definition": ""
         },
         {
-          "word": "considerate",
+          "word": "skeleton",
           "definition": ""
         },
         {
-          "word": "thoughtful",
+          "word": "skull",
           "definition": ""
         },
         {
-          "word": "sympathetic",
+          "word": "brain",
           "definition": ""
         },
         {
-          "word": "ready",
+          "word": "mind",
           "definition": ""
         },
         {
-          "word": "apologise",
+          "word": "physical",
           "definition": ""
         },
         {
-          "word": "apology",
+          "word": "mental",
           "definition": ""
         },
         {
-          "word": "mercy",
+          "word": "cheek",
           "definition": ""
         },
         {
-          "word": "admire",
+          "word": "forehead",
           "definition": ""
         },
         {
-          "word": "remarkable",
+          "word": "brow",
           "definition": ""
         },
         {
-          "word": "grateful",
+          "word": "eyelash",
           "definition": ""
         },
         {
-          "word": "gratitude",
+          "word": "lip",
           "definition": ""
         },
         {
-          "word": "eager",
+          "word": "mouth",
           "definition": ""
         },
         {
-          "word": "sound",
+          "word": "tongue",
           "definition": ""
         },
         {
-          "word": "picturesque",
+          "word": "throat",
           "definition": ""
         },
         {
-          "word": "prominent",
+          "word": "gorge",
           "definition": ""
         },
         {
-          "word": "awesome",
+          "word": "chin",
           "definition": ""
         },
         {
-          "word": "arduous",
+          "word": "jaw",
           "definition": ""
         },
         {
-          "word": "tough",
+          "word": "neck",
           "definition": ""
         },
         {
-          "word": "robust",
+          "word": "beard",
           "definition": ""
         },
         {
-          "word": "sturdy",
+          "word": "shoulder",
           "definition": ""
         },
         {
-          "word": "steadfast",
+          "word": "limb",
           "definition": ""
         },
         {
-          "word": "tender",
+          "word": "elbow",
           "definition": ""
         },
         {
-          "word": "temperate",
+          "word": "wrist",
           "definition": ""
         },
         {
-          "word": "delicate",
+          "word": "thumb",
           "definition": ""
         },
         {
-          "word": "mundane",
+          "word": "palm",
           "definition": ""
         },
         {
-          "word": "naive",
+          "word": "finger",
           "definition": ""
         },
         {
-          "word": "childish",
+          "word": "fist",
           "definition": ""
         },
         {
-          "word": "sincere",
+          "word": "chest",
           "definition": ""
         },
         {
-          "word": "liable",
+          "word": "abdomen",
           "definition": ""
         },
         {
-          "word": "trustworthy",
+          "word": "rib",
           "definition": ""
         },
         {
-          "word": "enterprising",
+          "word": "waist",
           "definition": ""
         },
         {
-          "word": "sane",
+          "word": "organ",
           "definition": ""
         },
         {
-          "word": "strenuous",
+          "word": "liver",
           "definition": ""
         },
         {
-          "word": "rigorous",
+          "word": "stomach",
           "definition": ""
         },
         {
-          "word": "strict",
+          "word": "womb",
           "definition": ""
         },
         {
-          "word": "severe",
+          "word": "kidney",
           "definition": ""
         },
         {
-          "word": "mutual",
+          "word": "lung",
           "definition": ""
         },
         {
-          "word": "resemble",
+          "word": "gland",
           "definition": ""
         },
         {
-          "word": "similar",
+          "word": "chamber",
           "definition": ""
         },
         {
-          "word": "familiar",
+          "word": "intestine",
           "definition": ""
         },
         {
-          "word": "naked",
+          "word": "thigh",
           "definition": ""
         },
         {
-          "word": "bare",
+          "word": "joint",
           "definition": ""
         },
         {
-          "word": "private",
+          "word": "knee",
           "definition": ""
         },
         {
-          "word": "intuition",
+          "word": "lap",
           "definition": ""
         },
         {
-          "word": "spontaneous",
+          "word": "ankle",
           "definition": ""
         },
         {
-          "word": "implicit",
+          "word": "heel",
           "definition": ""
         },
         {
-          "word": "illusion",
+          "word": "toe",
           "definition": ""
         },
         {
-          "word": "imaginary",
+          "word": "muscle",
           "definition": ""
         },
         {
-          "word": "fancy",
+          "word": "pore",
           "definition": ""
         },
         {
-          "word": "fate",
+          "word": "pulse",
           "definition": ""
         },
         {
-          "word": "fortune",
+          "word": "artery",
           "definition": ""
         },
         {
-          "word": "agony",
+          "word": "nerve",
           "definition": ""
         },
         {
-          "word": "grief",
+          "word": "hormone",
           "definition": ""
         },
         {
-          "word": "grieve",
+          "word": "immune",
           "definition": ""
         },
         {
-          "word": "miserable",
+          "word": "stimulus",
           "definition": ""
         },
         {
-          "word": "distress",
+          "word": "biorhythm",
           "definition": ""
         },
         {
-          "word": "sadness",
+          "word": "lifestyle",
           "definition": ""
         },
         {
-          "word": "gloomy",
+          "word": "habit",
           "definition": ""
         },
         {
-          "word": "disappoint",
+          "word": "sense",
           "definition": ""
         },
         {
-          "word": "discourage",
+          "word": "sight",
           "definition": ""
         },
         {
-          "word": "wretched",
+          "word": "eyesight",
           "definition": ""
         },
         {
-          "word": "frustrating",
+          "word": "view",
           "definition": ""
         },
         {
-          "word": "mourn",
+          "word": "visual",
           "definition": ""
         },
         {
-          "word": "anger",
+          "word": "visible",
           "definition": ""
         },
         {
-          "word": "furious",
+          "word": "vague",
           "definition": ""
         },
         {
-          "word": "frown",
+          "word": "blind",
           "definition": ""
         },
         {
-          "word": "rage",
+          "word": "dumb",
           "definition": ""
         },
         {
-          "word": "irritate",
+          "word": "aural",
           "definition": ""
         },
         {
-          "word": "hate",
+          "word": "dental",
           "definition": ""
         },
         {
-          "word": "hatred",
+          "word": "awake",
           "definition": ""
         },
         {
-          "word": "nuisance",
+          "word": "yawn",
           "definition": ""
         },
         {
-          "word": "disgust",
+          "word": "nap",
           "definition": ""
         },
         {
-          "word": "vex",
+          "word": "doze",
           "definition": ""
         },
         {
-          "word": "harass",
+          "word": "quiet",
           "definition": ""
         },
         {
-          "word": "bore",
+          "word": "asleep",
           "definition": ""
         },
         {
-          "word": "bother",
+          "word": "cripple",
           "definition": ""
         },
         {
-          "word": "troublesome",
+          "word": "lame",
           "definition": ""
         },
         {
-          "word": "awful",
+          "word": "dwarf",
           "definition": ""
         },
         {
-          "word": "unpleasant",
+          "word": "pregnancy",
           "definition": ""
         },
         {
-          "word": "adverse",
+          "word": "born",
           "definition": ""
         },
         {
-          "word": "hostile",
+          "word": "condom",
           "definition": ""
         },
         {
-          "word": "indignant",
+          "word": "clone",
           "definition": ""
         },
         {
-          "word": "radical",
+          "word": "symptom",
           "definition": ""
         },
         {
-          "word": "mad",
+          "word": "disease",
           "definition": ""
         },
         {
-          "word": "crazy",
+          "word": "illness",
           "definition": ""
         },
         {
-          "word": "wicked",
+          "word": "moan",
           "definition": ""
         },
         {
-          "word": "vicious",
+          "word": "infection",
           "definition": ""
         },
         {
-          "word": "vulgar",
+          "word": "detriment",
           "definition": ""
         },
         {
-          "word": "mean",
+          "word": "broken",
           "definition": ""
         },
         {
-          "word": "ego",
+          "word": "disable",
           "definition": ""
         },
         {
-          "word": "selfish",
+          "word": "invalid",
           "definition": ""
         },
         {
-          "word": "nasty",
+          "word": "patient",
           "definition": ""
         },
         {
-          "word": "rash",
+          "word": "dysfunction",
           "definition": ""
         },
         {
-          "word": "volatile",
+          "word": "diabetes",
           "definition": ""
         },
         {
-          "word": "weird",
+          "word": "obesity",
           "definition": ""
         },
         {
-          "word": "excessive",
+          "word": "overweight",
           "definition": ""
         },
         {
-          "word": "anxiety",
+          "word": "hypertension",
           "definition": ""
         },
         {
-          "word": "restless",
+          "word": "paralyse",
           "definition": ""
         },
         {
-          "word": "uneasy",
+          "word": "dizzy",
           "definition": ""
         },
         {
-          "word": "fear",
+          "word": "insane",
           "definition": ""
         },
         {
-          "word": "timid",
+          "word": "insomnia",
           "definition": ""
         },
         {
-          "word": "fuss",
+          "word": "allergy",
           "definition": ""
         },
         {
-          "word": "insult",
+          "word": "heartattack",
           "definition": ""
         },
         {
-          "word": "unkind",
+          "word": "cancer",
           "definition": ""
         },
         {
-          "word": "envy",
+          "word": "arthritis",
           "definition": ""
         },
         {
-          "word": "jealous",
+          "word": "pimple",
           "definition": ""
         },
         {
-          "word": "doubt",
+          "word": "stroke",
           "definition": ""
         },
         {
-          "word": "suspicion",
+          "word": "plague",
           "definition": ""
         },
         {
-          "word": "sceptical",
+          "word": "flu",
           "definition": ""
         },
         {
-          "word": "unsatisfactory",
+          "word": "fever",
           "definition": ""
         },
         {
-          "word": "unstable",
+          "word": "headache",
           "definition": ""
         },
         {
-          "word": "unsuitable",
+          "word": "swell",
           "definition": ""
         },
         {
-          "word": "unwilling",
+          "word": "choke",
           "definition": ""
         },
         {
-          "word": "reluctant",
+          "word": "injure",
           "definition": ""
         },
         {
-          "word": "hesitate",
+          "word": "injury",
           "definition": ""
         },
         {
-          "word": "confuse",
+          "word": "hurt",
           "definition": ""
         },
         {
-          "word": "guilty",
+          "word": "bleed",
           "definition": ""
         },
         {
-          "word": "embarrass",
+          "word": "bruise",
           "definition": ""
         },
         {
-          "word": "regret",
+          "word": "scar",
           "definition": ""
         },
         {
-          "word": "repent",
+          "word": "wound",
           "definition": ""
         },
         {
-          "word": "ashamed",
+          "word": "trauma",
           "definition": ""
         },
         {
-          "word": "sigh",
+          "word": "lump",
           "definition": ""
         },
         {
-          "word": "weep",
+          "word": "pain",
           "definition": ""
         },
         {
-          "word": "tolerance",
+          "word": "death",
           "definition": ""
         },
         {
-          "word": "ignorant",
+          "word": "mortal",
           "definition": ""
         },
         {
-          "word": "endure",
+          "word": "demise",
           "definition": ""
         },
         {
-          "word": "sly",
+          "word": "doom",
           "definition": ""
         },
         {
-          "word": "cunning",
+          "word": "fatal",
           "definition": ""
         },
         {
-          "word": "arbitrary",
+          "word": "lethal",
           "definition": ""
         },
         {
-          "word": "ridiculous",
+          "word": "corpus",
           "definition": ""
         },
         {
-          "word": "stupid",
+          "word": "overwork",
           "definition": ""
         },
         {
-          "word": "awkward",
+          "word": "tire",
           "definition": ""
         },
         {
-          "word": "clumsy",
+          "word": "exhaust",
           "definition": ""
         },
         {
-          "word": "careless",
+          "word": "fatigue",
           "definition": ""
         },
         {
-          "word": "oblivious",
+          "word": "faint",
           "definition": ""
         },
         {
-          "word": "naughty",
+          "word": "feeble",
           "definition": ""
         },
         {
-          "word": "greedy",
+          "word": "weary",
           "definition": ""
         },
         {
-          "word": "obtrusive",
+          "word": "weaken",
           "definition": ""
         },
         {
-          "word": "slothful",
+          "word": "uncomfortable",
           "definition": ""
         },
         {
-          "word": "sluggish",
+          "word": "unconscious",
           "definition": ""
         },
         {
-          "word": "impulse",
+          "word": "chronic",
           "definition": ""
         },
         {
-          "word": "rigid",
+          "word": "acute",
           "definition": ""
         },
         {
-          "word": "stubborn",
+          "word": "sore",
           "definition": ""
         },
         {
-          "word": "stereotype",
+          "word": "sorrow",
+          "definition": ""
+        },
+        {
+          "word": "suffering",
+          "definition": ""
+        },
+        {
+          "word": "lament",
+          "definition": ""
+        },
+        {
+          "word": "hospital",
+          "definition": ""
+        },
+        {
+          "word": "therapy",
+          "definition": ""
+        },
+        {
+          "word": "health care",
+          "definition": ""
+        },
+        {
+          "word": "sanitary",
+          "definition": ""
+        },
+        {
+          "word": "medical",
+          "definition": ""
+        },
+        {
+          "word": "curative",
+          "definition": ""
+        },
+        {
+          "word": "hygiene",
+          "definition": ""
+        },
+        {
+          "word": "fitness",
+          "definition": ""
+        },
+        {
+          "word": "clinic",
+          "definition": ""
+        },
+        {
+          "word": "physician",
+          "definition": ""
+        },
+        {
+          "word": "surgeon",
+          "definition": ""
+        },
+        {
+          "word": "operation",
+          "definition": ""
+        },
+        {
+          "word": "cure",
+          "definition": ""
+        },
+        {
+          "word": "heal",
+          "definition": ""
+        },
+        {
+          "word": "treatment",
+          "definition": ""
+        },
+        {
+          "word": "check",
+          "definition": ""
+        },
+        {
+          "word": "prescription",
+          "definition": ""
+        },
+        {
+          "word": "transplant",
+          "definition": ""
+        },
+        {
+          "word": "x-ray",
+          "definition": ""
+        },
+        {
+          "word": "injection",
+          "definition": ""
+        },
+        {
+          "word": "precaution",
+          "definition": ""
+        },
+        {
+          "word": "vaccinate",
+          "definition": ""
+        },
+        {
+          "word": "quarantine",
+          "definition": ""
+        },
+        {
+          "word": "segregate",
+          "definition": ""
+        },
+        {
+          "word": "isolate",
+          "definition": ""
+        },
+        {
+          "word": "pharmacy",
+          "definition": ""
+        },
+        {
+          "word": "medicine",
+          "definition": ""
+        },
+        {
+          "word": "remedy",
+          "definition": ""
+        },
+        {
+          "word": "drug",
+          "definition": ""
+        },
+        {
+          "word": "pill",
+          "definition": ""
+        },
+        {
+          "word": "antibiotic",
+          "definition": ""
+        },
+        {
+          "word": "acupuncture",
+          "definition": ""
+        },
+        {
+          "word": "penicillin",
+          "definition": ""
+        },
+        {
+          "word": "morphine",
+          "definition": ""
+        },
+        {
+          "word": "dose",
+          "definition": ""
+        },
+        {
+          "word": "recovery",
+          "definition": ""
+        },
+        {
+          "word": "refresh",
+          "definition": ""
+        },
+        {
+          "word": "relief",
+          "definition": ""
+        },
+        {
+          "word": "relieve",
+          "definition": ""
+        },
+        {
+          "word": "alleviate",
+          "definition": ""
+        },
+        {
+          "word": "resume",
+          "definition": ""
+        },
+        {
+          "word": "ease",
+          "definition": ""
+        },
+        {
+          "word": "relax",
+          "definition": ""
+        },
+        {
+          "word": "normal",
+          "definition": ""
+        },
+        {
+          "word": "common",
+          "definition": ""
+        },
+        {
+          "word": "usual",
+          "definition": ""
+        },
+        {
+          "word": "optimistic",
+          "definition": ""
+        },
+        {
+          "word": "pessimistic",
+          "definition": ""
+        },
+        {
+          "word": "positive",
+          "definition": ""
+        },
+        {
+          "word": "negative",
+          "definition": ""
+        },
+        {
+          "word": "passive",
+          "definition": ""
+        },
+        {
+          "word": "enthusiastic",
+          "definition": ""
+        },
+        {
+          "word": "indifferent",
+          "definition": ""
+        },
+        {
+          "word": "apathetic",
+          "definition": ""
+        },
+        {
+          "word": "negligible",
+          "definition": ""
+        },
+        {
+          "word": "happiness",
+          "definition": ""
+        },
+        {
+          "word": "delight",
+          "definition": ""
+        },
+        {
+          "word": "merry",
+          "definition": ""
+        },
+        {
+          "word": "fun",
+          "definition": ""
+        },
+        {
+          "word": "joke",
+          "definition": ""
+        },
+        {
+          "word": "laughter",
+          "definition": ""
+        },
+        {
+          "word": "joy",
+          "definition": ""
+        },
+        {
+          "word": "please",
+          "definition": ""
+        },
+        {
+          "word": "rejoice",
+          "definition": ""
+        },
+        {
+          "word": "thrill",
+          "definition": ""
+        },
+        {
+          "word": "cheer",
+          "definition": ""
+        },
+        {
+          "word": "pleasure",
+          "definition": ""
+        },
+        {
+          "word": "agreeable",
+          "definition": ""
+        },
+        {
+          "word": "exhilarate",
+          "definition": ""
+        },
+        {
+          "word": "satisfactory",
+          "definition": ""
+        },
+        {
+          "word": "desirable",
+          "definition": ""
+        },
+        {
+          "word": "exciting",
+          "definition": ""
+        },
+        {
+          "word": "keen",
+          "definition": ""
+        },
+        {
+          "word": "zeal",
+          "definition": ""
+        },
+        {
+          "word": "lively",
+          "definition": ""
+        },
+        {
+          "word": "lovely",
+          "definition": ""
+        },
+        {
+          "word": "fond",
+          "definition": ""
+        },
+        {
+          "word": "favour / favor（美）",
+          "definition": ""
+        },
+        {
+          "word": "surprising",
+          "definition": ""
+        },
+        {
+          "word": "startle",
+          "definition": ""
+        },
+        {
+          "word": "amazing",
+          "definition": ""
+        },
+        {
+          "word": "astound",
+          "definition": ""
+        },
+        {
+          "word": "hectic",
+          "definition": ""
+        },
+        {
+          "word": "liberal",
+          "definition": ""
+        },
+        {
+          "word": "generous",
+          "definition": ""
+        },
+        {
+          "word": "gentle",
+          "definition": ""
+        },
+        {
+          "word": "humble",
+          "definition": ""
+        },
+        {
+          "word": "modest",
+          "definition": ""
+        },
+        {
+          "word": "humorous",
+          "definition": ""
+        },
+        {
+          "word": "polite",
+          "definition": ""
+        },
+        {
+          "word": "frank",
+          "definition": ""
+        },
+        {
+          "word": "mysterious",
           "definition": ""
         }
       ]

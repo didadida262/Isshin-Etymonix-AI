@@ -1,8 +1,8 @@
 {
   "unit_no": 7,
-  "chapter_no": 7,
-  "title": "文化历史",
-  "word_count": 79,
+  "chapter_no": 6,
+  "title": "科技发明",
+  "word_count": 121,
   "roots": [
     {
       "root": "_flat",
@@ -10,319 +10,487 @@
       "rootNote": null,
       "words": [
         {
-          "word": "culture",
+          "word": "technology",
           "definition": ""
         },
         {
-          "word": "civilisation",
+          "word": "technique",
           "definition": ""
         },
         {
-          "word": "renaissance",
+          "word": "polytechnic",
           "definition": ""
         },
         {
-          "word": "epic",
+          "word": "engineer",
           "definition": ""
         },
         {
-          "word": "ideology",
+          "word": "mechanic",
           "definition": ""
         },
         {
-          "word": "tradition",
+          "word": "advance",
           "definition": ""
         },
         {
-          "word": "convention",
+          "word": "innovate",
           "definition": ""
         },
         {
-          "word": "custom",
+          "word": "breakthrough",
           "definition": ""
         },
         {
-          "word": "feudalism",
+          "word": "gizmo",
           "definition": ""
         },
         {
-          "word": "slavery",
+          "word": "patent",
           "definition": ""
         },
         {
-          "word": "ethical",
+          "word": "devise",
           "definition": ""
         },
         {
-          "word": "moral",
+          "word": "invent",
           "definition": ""
         },
         {
-          "word": "tribe",
+          "word": "discover",
           "definition": ""
         },
         {
-          "word": "aboriginal",
+          "word": "disclose",
           "definition": ""
         },
         {
-          "word": "inhabitant",
+          "word": "reveal",
           "definition": ""
         },
         {
-          "word": "native",
+          "word": "uncover",
           "definition": ""
         },
         {
-          "word": "local",
+          "word": "expose",
           "definition": ""
         },
         {
-          "word": "exotic",
+          "word": "domain",
           "definition": ""
         },
         {
-          "word": "alien",
+          "word": "field",
           "definition": ""
         },
         {
-          "word": "foreigner",
+          "word": "realm",
           "definition": ""
         },
         {
-          "word": "anthropologist",
+          "word": "foundation",
           "definition": ""
         },
         {
-          "word": "humanitarian",
+          "word": "specialise",
           "definition": ""
         },
         {
-          "word": "heritage",
+          "word": "absorb",
           "definition": ""
         },
         {
-          "word": "inherit",
+          "word": "concentrate",
           "definition": ""
         },
         {
-          "word": "antique",
+          "word": "focus",
           "definition": ""
         },
         {
-          "word": "archaeology",
+          "word": "utilise",
           "definition": ""
         },
         {
-          "word": "excavate",
+          "word": "usage",
           "definition": ""
         },
         {
-          "word": "museum",
+          "word": "tester",
           "definition": ""
         },
         {
-          "word": "pottery",
+          "word": "apply",
           "definition": ""
         },
         {
-          "word": "engrave",
+          "word": "device",
           "definition": ""
         },
         {
-          "word": "decorate",
+          "word": "appliance",
           "definition": ""
         },
         {
-          "word": "religion",
+          "word": "facility",
           "definition": ""
         },
         {
-          "word": "ritual",
+          "word": "equipment",
           "definition": ""
         },
         {
-          "word": "etiquette",
+          "word": "instrument",
           "definition": ""
         },
         {
-          "word": "belief",
+          "word": "tool",
           "definition": ""
         },
         {
-          "word": "soul",
+          "word": "gauge",
           "definition": ""
         },
         {
-          "word": "spirit",
+          "word": "measure",
           "definition": ""
         },
         {
-          "word": "sacred",
+          "word": "calculate",
           "definition": ""
         },
         {
-          "word": "hallowed",
+          "word": "compute",
           "definition": ""
         },
         {
-          "word": "holy",
+          "word": "count",
           "definition": ""
         },
         {
-          "word": "pope",
+          "word": "estimate",
           "definition": ""
         },
         {
-          "word": "bishop",
+          "word": "assess",
           "definition": ""
         },
         {
-          "word": "missionary",
+          "word": "evaluate",
           "definition": ""
         },
         {
-          "word": "preist",
+          "word": "accessory",
           "definition": ""
         },
         {
-          "word": "bible",
+          "word": "byproduct",
           "definition": ""
         },
         {
-          "word": "church",
+          "word": "auxiliary",
           "definition": ""
         },
         {
-          "word": "cathedral",
+          "word": "versatile",
           "definition": ""
         },
         {
-          "word": "choir",
+          "word": "add",
           "definition": ""
         },
         {
-          "word": "monk",
+          "word": "accumulate",
           "definition": ""
         },
         {
-          "word": "temple",
+          "word": "assemble",
           "definition": ""
         },
         {
-          "word": "pagoda",
+          "word": "gather",
           "definition": ""
         },
         {
-          "word": "empire",
+          "word": "attach",
           "definition": ""
         },
         {
-          "word": "imperial",
+          "word": "belong",
           "definition": ""
         },
         {
-          "word": "royal",
+          "word": "optics",
           "definition": ""
         },
         {
-          "word": "dynasty",
+          "word": "microscope",
           "definition": ""
         },
         {
-          "word": "chronology",
+          "word": "lens",
           "definition": ""
         },
         {
-          "word": "emperor",
+          "word": "radar",
           "definition": ""
         },
         {
-          "word": "king",
+          "word": "echo",
           "definition": ""
         },
         {
-          "word": "queen",
+          "word": "sensor",
           "definition": ""
         },
         {
-          "word": "prince",
+          "word": "multimedia",
           "definition": ""
         },
         {
-          "word": "princess",
+          "word": "network",
           "definition": ""
         },
         {
-          "word": "majesty",
+          "word": "browser",
           "definition": ""
         },
         {
-          "word": "nobility",
+          "word": "dial",
           "definition": ""
         },
         {
-          "word": "lord",
+          "word": "microcomputer",
           "definition": ""
         },
         {
-          "word": "knight",
+          "word": "laptop",
           "definition": ""
         },
         {
-          "word": "guardian",
+          "word": "software",
           "definition": ""
         },
         {
-          "word": "nostalgia",
+          "word": "keyboard",
           "definition": ""
         },
         {
-          "word": "homesick",
+          "word": "screen",
           "definition": ""
         },
         {
-          "word": "celebrity",
+          "word": "loudspeaker",
           "definition": ""
         },
         {
-          "word": "status",
+          "word": "microphone",
           "definition": ""
         },
         {
-          "word": "background",
+          "word": "cassette",
           "definition": ""
         },
         {
-          "word": "experience",
+          "word": "tape",
           "definition": ""
         },
         {
-          "word": "anecdote",
+          "word": "binary",
           "definition": ""
         },
         {
-          "word": "accident",
+          "word": "digital",
           "definition": ""
         },
         {
-          "word": "incident",
+          "word": "wireless",
           "definition": ""
         },
         {
-          "word": "thrive",
+          "word": "high-definition",
           "definition": ""
         },
         {
-          "word": "prosperity",
+          "word": "audio",
           "definition": ""
         },
         {
-          "word": "setback",
+          "word": "vision",
           "definition": ""
         },
         {
-          "word": "adversity",
+          "word": "fantasy",
+          "definition": ""
+        },
+        {
+          "word": "pump",
+          "definition": ""
+        },
+        {
+          "word": "generator",
+          "definition": ""
+        },
+        {
+          "word": "gear",
+          "definition": ""
+        },
+        {
+          "word": "pivot",
+          "definition": ""
+        },
+        {
+          "word": "hydraulic",
+          "definition": ""
+        },
+        {
+          "word": "drainage",
+          "definition": ""
+        },
+        {
+          "word": "sewage",
+          "definition": ""
+        },
+        {
+          "word": "ventilation",
+          "definition": ""
+        },
+        {
+          "word": "compress",
+          "definition": ""
+        },
+        {
+          "word": "condense",
+          "definition": ""
+        },
+        {
+          "word": "refine",
+          "definition": ""
+        },
+        {
+          "word": "simplify",
+          "definition": ""
+        },
+        {
+          "word": "purify",
+          "definition": ""
+        },
+        {
+          "word": "filter",
+          "definition": ""
+        },
+        {
+          "word": "distil",
+          "definition": ""
+        },
+        {
+          "word": "mode",
+          "definition": ""
+        },
+        {
+          "word": "mould",
+          "definition": ""
+        },
+        {
+          "word": "prototype",
+          "definition": ""
+        },
+        {
+          "word": "framework",
+          "definition": ""
+        },
+        {
+          "word": "aspect",
+          "definition": ""
+        },
+        {
+          "word": "phase",
+          "definition": ""
+        },
+        {
+          "word": "operate",
+          "definition": ""
+        },
+        {
+          "word": "facilitate",
+          "definition": ""
+        },
+        {
+          "word": "transform",
+          "definition": ""
+        },
+        {
+          "word": "convert",
+          "definition": ""
+        },
+        {
+          "word": "alter",
+          "definition": ""
+        },
+        {
+          "word": "shift",
+          "definition": ""
+        },
+        {
+          "word": "turn",
+          "definition": ""
+        },
+        {
+          "word": "adapt",
+          "definition": ""
+        },
+        {
+          "word": "adjust",
+          "definition": ""
+        },
+        {
+          "word": "pinpoint",
+          "definition": ""
+        },
+        {
+          "word": "accurate",
+          "definition": ""
+        },
+        {
+          "word": "precise",
+          "definition": ""
+        },
+        {
+          "word": "correct",
+          "definition": ""
+        },
+        {
+          "word": "error",
+          "definition": ""
+        },
+        {
+          "word": "mistake",
+          "definition": ""
+        },
+        {
+          "word": "flaw",
+          "definition": ""
+        },
+        {
+          "word": "wrong",
+          "definition": ""
+        },
+        {
+          "word": "fault",
+          "definition": ""
+        },
+        {
+          "word": "stumble",
+          "definition": ""
+        },
+        {
+          "word": "contingency",
+          "definition": ""
+        },
+        {
+          "word": "circumstance",
           "definition": ""
         }
       ]

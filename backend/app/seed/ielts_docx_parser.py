@@ -14,8 +14,16 @@ CHAPTER_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Docx still labels the split as "身心健康 - 1/2"; card titles use thematic names.
+# Docx still labels splits as "… - 1/2"; card titles use thematic names.
 TITLE_ALIASES: dict[str, str] = {
+    "学校教育-1": "学校教育",
+    "学校教育 - 1": "学校教育",
+    "学校教育–1": "学校教育",
+    "学校教育—1": "学校教育",
+    "学校教育-2": "学业研习",
+    "学校教育 - 2": "学业研习",
+    "学校教育–2": "学业研习",
+    "学校教育—2": "学业研习",
     "身心健康 - 1": "身体机能",
     "身心健康-1": "身体机能",
     "身心健康 – 1": "身体机能",
@@ -75,7 +83,7 @@ def parse_ielts_paragraphs(paras: list[str]) -> list[IeltsChapter]:
                 continue
             seen.add(key)
             unique.append(w)
-        # Document order → unique unit cards (supports Chapter 21 split into 2)
+        # Document order → unique unit cards (supports Chapter 5/21 splits)
         unit_no = len(chapters) + 1
         chapters.append(
             IeltsChapter(

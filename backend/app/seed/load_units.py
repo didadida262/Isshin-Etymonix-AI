@@ -195,7 +195,7 @@ def write_ielts_seed_from_docx(docx_path: Path) -> list[dict]:
             "word_count": len(ch.words),
             "roots": payload,
         }
-        # unit_no is unique sequential (split Chapter 21 → unit 21 + 22, …)
+        # unit_no is unique sequential (e.g. Chapter 5/21 splits → extra units)
         _write_json(IELTS_SEED_DIR / f"unit{ch.unit_no}.json", meta)
         written_nos.add(ch.unit_no)
         summaries.append(

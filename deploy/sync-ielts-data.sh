@@ -52,7 +52,7 @@ rsync -az --delete \
 
 echo "==> docker cp seed JSON into etymonix-api + force-reseed from JSON"
 # Seed from local-parsed unitN.json so remote image parser lag cannot collapse
-# split chapters (e.g. Chapter 21 → unit 21 + 22).
+# split chapters (e.g. Chapter 5/21 → extra sequential unit cards).
 ssh "${HOST}" "rm -rf '${REMOTE_SEED_TMP}' && mkdir -p '${REMOTE_SEED_TMP}' && \
   rsync -a --delete \
     --exclude '汇总.docx' --exclude '*.docx' \

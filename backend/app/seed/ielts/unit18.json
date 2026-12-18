@@ -1,8 +1,8 @@
 {
   "unit_no": 18,
-  "chapter_no": 18,
-  "title": "沙场争锋",
-  "word_count": 212,
+  "chapter_no": 17,
+  "title": "法律法规",
+  "word_count": 116,
   "roots": [
     {
       "root": "_flat",
@@ -10,851 +10,467 @@
       "rootNote": null,
       "words": [
         {
-          "word": "violence",
+          "word": "law",
           "definition": ""
         },
         {
-          "word": "conflict",
+          "word": "legal",
           "definition": ""
         },
         {
-          "word": "raid",
+          "word": "rule",
           "definition": ""
         },
         {
-          "word": "enormity",
+          "word": "regulation",
           "definition": ""
         },
         {
-          "word": "campaign",
+          "word": "item",
           "definition": ""
         },
         {
-          "word": "battle",
+          "word": "treaty",
           "definition": ""
         },
         {
-          "word": "struggle",
+          "word": "agreement",
           "definition": ""
         },
         {
-          "word": "explosion",
+          "word": "charter",
           "definition": ""
         },
         {
-          "word": "bombard",
+          "word": "protocol",
           "definition": ""
         },
         {
-          "word": "bomb",
+          "word": "norm",
           "definition": ""
         },
         {
-          "word": "blast",
+          "word": "benchmark",
           "definition": ""
         },
         {
-          "word": "burst",
+          "word": "criteria",
           "definition": ""
         },
         {
-          "word": "spark",
+          "word": "standard",
           "definition": ""
         },
         {
-          "word": "twinkle",
+          "word": "permit",
           "definition": ""
         },
         {
-          "word": "gunpowder",
+          "word": "allow",
           "definition": ""
         },
         {
-          "word": "tank",
+          "word": "admission",
           "definition": ""
         },
         {
-          "word": "cannon",
+          "word": "perform",
           "definition": ""
         },
         {
-          "word": "missile",
+          "word": "enforce",
           "definition": ""
         },
         {
-          "word": "weapon",
+          "word": "default",
           "definition": ""
         },
         {
-          "word": "pistol",
+          "word": "reject",
           "definition": ""
         },
         {
-          "word": "rifle",
+          "word": "constraint",
           "definition": ""
         },
         {
-          "word": "bullet",
+          "word": "official",
           "definition": ""
         },
         {
-          "word": "target",
+          "word": "mandatory",
           "definition": ""
         },
         {
-          "word": "deflect",
+          "word": "potent",
           "definition": ""
         },
         {
-          "word": "mission",
+          "word": "bound",
           "definition": ""
         },
         {
-          "word": "flame",
+          "word": "obligation",
           "definition": ""
         },
         {
-          "word": "flare",
+          "word": "court",
           "definition": ""
         },
         {
-          "word": "glitter",
+          "word": "supreme",
           "definition": ""
         },
         {
-          "word": "glow",
+          "word": "enact",
           "definition": ""
         },
         {
-          "word": "blade",
+          "word": "legislate",
           "definition": ""
         },
         {
-          "word": "sword",
+          "word": "equity",
           "definition": ""
         },
         {
-          "word": "ax",
+          "word": "fair",
           "definition": ""
         },
         {
-          "word": "hammer",
+          "word": "just",
           "definition": ""
         },
         {
-          "word": "bow",
+          "word": "prejudice",
           "definition": ""
         },
         {
-          "word": "arrow",
+          "word": "discrimination",
           "definition": ""
         },
         {
-          "word": "spear",
+          "word": "accuse",
           "definition": ""
         },
         {
-          "word": "helmet",
+          "word": "sue",
           "definition": ""
         },
         {
-          "word": "shield",
+          "word": "prosecute",
           "definition": ""
         },
         {
-          "word": "equip",
+          "word": "condemn",
           "definition": ""
         },
         {
-          "word": "prepare",
+          "word": "complain",
           "definition": ""
         },
         {
-          "word": "provide",
+          "word": "boycott",
           "definition": ""
         },
         {
-          "word": "deploy",
+          "word": "session",
           "definition": ""
         },
         {
-          "word": "hit",
+          "word": "mediate",
           "definition": ""
         },
         {
-          "word": "strike",
+          "word": "plea",
           "definition": ""
         },
         {
-          "word": "punch",
+          "word": "appeal",
           "definition": ""
         },
         {
-          "word": "chop",
+          "word": "contradict",
           "definition": ""
         },
         {
-          "word": "stab",
+          "word": "persuade",
           "definition": ""
         },
         {
-          "word": "dilemma",
+          "word": "controversy",
           "definition": ""
         },
         {
-          "word": "plight",
+          "word": "whisper",
           "definition": ""
         },
         {
-          "word": "pitfall",
+          "word": "mutter",
           "definition": ""
         },
         {
-          "word": "conspiracy",
+          "word": "murmur",
           "definition": ""
         },
         {
-          "word": "destitute",
+          "word": "silent",
           "definition": ""
         },
         {
-          "word": "famine",
+          "word": "mute",
           "definition": ""
         },
         {
-          "word": "starve",
+          "word": "investigate",
           "definition": ""
         },
         {
-          "word": "deprive",
+          "word": "witness",
           "definition": ""
         },
         {
-          "word": "seize",
+          "word": "justify",
           "definition": ""
         },
         {
-          "word": "pursue",
+          "word": "reasonable",
           "definition": ""
         },
         {
-          "word": "threat",
+          "word": "suitable",
           "definition": ""
         },
         {
-          "word": "offend",
+          "word": "judge",
           "definition": ""
         },
         {
-          "word": "aggressive",
+          "word": "jury",
           "definition": ""
         },
         {
-          "word": "invade",
+          "word": "trial",
           "definition": ""
         },
         {
-          "word": "trespass",
+          "word": "suspect",
           "definition": ""
         },
         {
-          "word": "intrude",
+          "word": "sentence",
           "definition": ""
         },
         {
-          "word": "violet",
+          "word": "arrest",
           "definition": ""
         },
         {
-          "word": "attack",
+          "word": "jail",
           "definition": ""
         },
         {
-          "word": "assault",
+          "word": "prison",
           "definition": ""
         },
         {
-          "word": "challenge",
+          "word": "confine",
           "definition": ""
         },
         {
-          "word": "siege",
+          "word": "supervise",
           "definition": ""
         },
         {
-          "word": "surround",
+          "word": "restrict",
           "definition": ""
         },
         {
-          "word": "enclose",
+          "word": "restrain",
           "definition": ""
         },
         {
-          "word": "pause",
+          "word": "commit",
           "definition": ""
         },
         {
-          "word": "halt",
+          "word": "sin",
           "definition": ""
         },
         {
-          "word": "cease",
+          "word": "crime",
           "definition": ""
         },
         {
-          "word": "oppose",
+          "word": "vice",
           "definition": ""
         },
         {
-          "word": "oppress",
+          "word": "bribe",
           "definition": ""
         },
         {
-          "word": "counter",
+          "word": "rob",
           "definition": ""
         },
         {
-          "word": "deter",
+          "word": "pirate",
           "definition": ""
         },
         {
-          "word": "forbid",
+          "word": "steal",
           "definition": ""
         },
         {
-          "word": "prohibit",
+          "word": "thief",
           "definition": ""
         },
         {
-          "word": "prevent",
+          "word": "murder",
           "definition": ""
         },
         {
-          "word": "revolt",
+          "word": "suicide",
           "definition": ""
         },
         {
-          "word": "betray",
+          "word": "deceive",
           "definition": ""
         },
         {
-          "word": "treason",
+          "word": "cheat",
           "definition": ""
         },
         {
-          "word": "rebel",
+          "word": "fraud",
           "definition": ""
         },
         {
-          "word": "traitor",
+          "word": "liar",
           "definition": ""
         },
         {
-          "word": "patriot",
+          "word": "trap",
           "definition": ""
         },
         {
-          "word": "blame",
+          "word": "trick",
           "definition": ""
         },
         {
-          "word": "reproach",
+          "word": "pretend",
           "definition": ""
         },
         {
-          "word": "evidence",
+          "word": "fool",
           "definition": ""
         },
         {
-          "word": "proof",
+          "word": "stigma",
           "definition": ""
         },
         {
-          "word": "terror",
+          "word": "confess",
           "definition": ""
         },
         {
-          "word": "terrible",
+          "word": "conform",
           "definition": ""
         },
         {
-          "word": "terrific",
+          "word": "reconcile",
           "definition": ""
         },
         {
-          "word": "horrible",
+          "word": "obey",
           "definition": ""
         },
         {
-          "word": "alarm",
+          "word": "succumb",
           "definition": ""
         },
         {
-          "word": "dread",
+          "word": "penalty",
           "definition": ""
         },
         {
-          "word": "frighten",
+          "word": "fine",
           "definition": ""
         },
         {
-          "word": "tension",
+          "word": "mortgage",
           "definition": ""
         },
         {
-          "word": "turbulent",
+          "word": "ownership",
           "definition": ""
         },
         {
-          "word": "turmoil",
+          "word": "copyright",
           "definition": ""
         },
         {
-          "word": "scenario",
+          "word": "privilege",
           "definition": ""
         },
         {
-          "word": "occasion",
+          "word": "accredit",
           "definition": ""
         },
         {
-          "word": "limit",
+          "word": "clue",
           "definition": ""
         },
         {
-          "word": "boundary",
+          "word": "access",
           "definition": ""
         },
         {
-          "word": "rein",
+          "word": "anonymous",
           "definition": ""
         },
         {
-          "word": "compete",
+          "word": "false",
           "definition": ""
         },
         {
-          "word": "contest",
+          "word": "genuine",
           "definition": ""
         },
         {
-          "word": "contend",
+          "word": "procedure",
           "definition": ""
         },
         {
-          "word": "rival",
+          "word": "routine",
           "definition": ""
         },
         {
-          "word": "competitor",
+          "word": "consequence",
           "definition": ""
         },
         {
-          "word": "enemy",
+          "word": "demand",
           "definition": ""
         },
         {
-          "word": "strategy",
+          "word": "request",
           "definition": ""
         },
         {
-          "word": "tactic",
+          "word": "require",
           "definition": ""
         },
         {
-          "word": "manoeuvre",
+          "word": "petition",
           "definition": ""
         },
         {
-          "word": "blueprint",
+          "word": "command",
           "definition": ""
         },
         {
-          "word": "warn",
-          "definition": ""
-        },
-        {
-          "word": "compel",
-          "definition": ""
-        },
-        {
-          "word": "oblige",
-          "definition": ""
-        },
-        {
-          "word": "order",
-          "definition": ""
-        },
-        {
-          "word": "protest",
-          "definition": ""
-        },
-        {
-          "word": "refute",
-          "definition": ""
-        },
-        {
-          "word": "might",
-          "definition": ""
-        },
-        {
-          "word": "force",
-          "definition": ""
-        },
-        {
-          "word": "reinforce",
-          "definition": ""
-        },
-        {
-          "word": "impair",
-          "definition": ""
-        },
-        {
-          "word": "mitigate",
-          "definition": ""
-        },
-        {
-          "word": "comfort",
-          "definition": ""
-        },
-        {
-          "word": "event",
-          "definition": ""
-        },
-        {
-          "word": "matter",
-          "definition": ""
-        },
-        {
-          "word": "happen",
-          "definition": ""
-        },
-        {
-          "word": "occur",
-          "definition": ""
-        },
-        {
-          "word": "savage",
-          "definition": ""
-        },
-        {
-          "word": "reckless",
-          "definition": ""
-        },
-        {
-          "word": "fierce",
-          "definition": ""
-        },
-        {
-          "word": "foul",
-          "definition": ""
-        },
-        {
-          "word": "evil",
-          "definition": ""
-        },
-        {
-          "word": "devil",
-          "definition": ""
-        },
-        {
-          "word": "punishment",
-          "definition": ""
-        },
-        {
-          "word": "execute",
-          "definition": ""
-        },
-        {
-          "word": "hang",
-          "definition": ""
-        },
-        {
-          "word": "sacrifice",
-          "definition": ""
-        },
-        {
-          "word": "casualty",
-          "definition": ""
-        },
-        {
-          "word": "bury",
-          "definition": ""
-        },
-        {
-          "word": "funeral",
-          "definition": ""
-        },
-        {
-          "word": "grave",
-          "definition": ""
-        },
-        {
-          "word": "tomb",
-          "definition": ""
-        },
-        {
-          "word": "hell",
-          "definition": ""
-        },
-        {
-          "word": "maritime",
-          "definition": ""
-        },
-        {
-          "word": "naval",
-          "definition": ""
-        },
-        {
-          "word": "fleet",
-          "definition": ""
-        },
-        {
-          "word": "troop",
-          "definition": ""
-        },
-        {
-          "word": "landing",
-          "definition": ""
-        },
-        {
-          "word": "hover",
-          "definition": ""
-        },
-        {
-          "word": "proceed",
-          "definition": ""
-        },
-        {
-          "word": "progress",
-          "definition": ""
-        },
-        {
-          "word": "military",
-          "definition": ""
-        },
-        {
-          "word": "nuclear",
-          "definition": ""
-        },
-        {
-          "word": "poison",
-          "definition": ""
-        },
-        {
-          "word": "devastate",
-          "definition": ""
-        },
-        {
-          "word": "risk",
-          "definition": ""
-        },
-        {
-          "word": "adventure",
-          "definition": ""
-        },
-        {
-          "word": "peril",
-          "definition": ""
-        },
-        {
-          "word": "catastrophe",
-          "definition": ""
-        },
-        {
-          "word": "collapse",
-          "definition": ""
-        },
-        {
-          "word": "torture",
-          "definition": ""
-        },
-        {
-          "word": "humiliate",
-          "definition": ""
-        },
-        {
-          "word": "damage",
-          "definition": ""
-        },
-        {
-          "word": "harmful",
-          "definition": ""
-        },
-        {
-          "word": "mislead",
-          "definition": ""
-        },
-        {
-          "word": "disturb",
-          "definition": ""
-        },
-        {
-          "word": "interfere",
-          "definition": ""
-        },
-        {
-          "word": "interrupt",
-          "definition": ""
-        },
-        {
-          "word": "retreat",
-          "definition": ""
-        },
-        {
-          "word": "shrink",
-          "definition": ""
-        },
-        {
-          "word": "withdraw",
-          "definition": ""
-        },
-        {
-          "word": "withstand",
-          "definition": ""
-        },
-        {
-          "word": "compromise",
-          "definition": ""
-        },
-        {
-          "word": "surrender",
-          "definition": ""
-        },
-        {
-          "word": "escape",
-          "definition": ""
-        },
-        {
-          "word": "avoid",
-          "definition": ""
-        },
-        {
-          "word": "quit",
-          "definition": ""
-        },
-        {
-          "word": "abandon",
-          "definition": ""
-        },
-        {
-          "word": "forgo",
-          "definition": ""
-        },
-        {
-          "word": "discard",
-          "definition": ""
-        },
-        {
-          "word": "rid",
-          "definition": ""
-        },
-        {
-          "word": "defend",
-          "definition": ""
-        },
-        {
-          "word": "safeguard",
-          "definition": ""
-        },
-        {
-          "word": "defeat",
-          "definition": ""
-        },
-        {
-          "word": "resist",
-          "definition": ""
-        },
-        {
-          "word": "capture",
-          "definition": ""
-        },
-        {
-          "word": "victory",
-          "definition": ""
-        },
-        {
-          "word": "triumph",
-          "definition": ""
-        },
-        {
-          "word": "conquer",
-          "definition": ""
-        },
-        {
-          "word": "monument",
-          "definition": ""
-        },
-        {
-          "word": "tablet",
-          "definition": ""
-        },
-        {
-          "word": "statue",
-          "definition": ""
-        },
-        {
-          "word": "medal",
-          "definition": ""
-        },
-        {
-          "word": "honour",
-          "definition": ""
-        },
-        {
-          "word": "glorious",
-          "definition": ""
-        },
-        {
-          "word": "contribute",
-          "definition": ""
-        },
-        {
-          "word": "devote",
-          "definition": ""
-        },
-        {
-          "word": "owe",
-          "definition": ""
-        },
-        {
-          "word": "patrol",
-          "definition": ""
-        },
-        {
-          "word": "guard",
-          "definition": ""
-        },
-        {
-          "word": "camouflage",
-          "definition": ""
-        },
-        {
-          "word": "obstacle",
-          "definition": ""
-        },
-        {
-          "word": "burrow",
-          "definition": ""
-        },
-        {
-          "word": "spy",
-          "definition": ""
-        },
-        {
-          "word": "scout",
-          "definition": ""
-        },
-        {
-          "word": "general",
-          "definition": ""
-        },
-        {
-          "word": "soldier",
-          "definition": ""
-        },
-        {
-          "word": "veteran",
+          "word": "instruct",
           "definition": ""
         }
       ]

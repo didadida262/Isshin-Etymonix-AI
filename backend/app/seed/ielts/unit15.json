@@ -1,8 +1,8 @@
 {
   "unit_no": 15,
-  "chapter_no": 15,
-  "title": "国家政府",
-  "word_count": 148,
+  "chapter_no": 14,
+  "title": "交通旅行",
+  "word_count": 133,
   "roots": [
     {
       "root": "_flat",
@@ -10,595 +10,535 @@
       "rootNote": null,
       "words": [
         {
-          "word": "republic",
+          "word": "navigate",
           "definition": ""
         },
         {
-          "word": "marxism",
+          "word": "voyage",
           "definition": ""
         },
         {
-          "word": "socialism",
+          "word": "aviation",
           "definition": ""
         },
         {
-          "word": "communism",
+          "word": "journey",
           "definition": ""
         },
         {
-          "word": "regime",
+          "word": "travel",
           "definition": ""
         },
         {
-          "word": "government",
+          "word": "safari",
           "definition": ""
         },
         {
-          "word": "authority",
+          "word": "parade",
           "definition": ""
         },
         {
-          "word": "political",
+          "word": "haunt",
           "definition": ""
         },
         {
-          "word": "hierarchy",
+          "word": "attraction",
           "definition": ""
         },
         {
-          "word": "democracy",
+          "word": "memorial",
           "definition": ""
         },
         {
-          "word": "bureaucracy",
+          "word": "pyramid",
           "definition": ""
         },
         {
-          "word": "egalitarian",
+          "word": "port",
           "definition": ""
         },
         {
-          "word": "materialism",
+          "word": "visa",
           "definition": ""
         },
         {
-          "word": "revolution",
+          "word": "traffic",
           "definition": ""
         },
         {
-          "word": "reform",
+          "word": "airline",
           "definition": ""
         },
         {
-          "word": "process",
+          "word": "airplane",
           "definition": ""
         },
         {
-          "word": "conservative",
+          "word": "helicopter",
           "definition": ""
         },
         {
-          "word": "meltdown",
+          "word": "jet",
           "definition": ""
         },
         {
-          "word": "municipal",
+          "word": "parachute",
           "definition": ""
         },
         {
-          "word": "neutral",
+          "word": "flight",
           "definition": ""
         },
         {
-          "word": "bilateral",
+          "word": "pilot",
           "definition": ""
         },
         {
-          "word": "arena",
+          "word": "passenger",
           "definition": ""
         },
         {
-          "word": "flag",
+          "word": "baggage",
           "definition": ""
         },
         {
-          "word": "banner",
+          "word": "luggage",
           "definition": ""
         },
         {
-          "word": "president",
+          "word": "suitcase",
           "definition": ""
         },
         {
-          "word": "premier",
+          "word": "carry-on",
           "definition": ""
         },
         {
-          "word": "minister",
+          "word": "rack",
           "definition": ""
         },
         {
-          "word": "secretary",
+          "word": "freight",
           "definition": ""
         },
         {
-          "word": "parliament",
+          "word": "fare",
           "definition": ""
         },
         {
-          "word": "senate",
+          "word": "atlas",
           "definition": ""
         },
         {
-          "word": "conference",
+          "word": "route",
           "definition": ""
         },
         {
-          "word": "meeting",
+          "word": "itinerary",
           "definition": ""
         },
         {
-          "word": "headquarters",
+          "word": "cross",
           "definition": ""
         },
         {
-          "word": "delegation",
+          "word": "way",
           "definition": ""
         },
         {
-          "word": "behalf",
+          "word": "path",
           "definition": ""
         },
         {
-          "word": "police",
+          "word": "lane",
           "definition": ""
         },
         {
-          "word": "statesman",
+          "word": "avenue",
           "definition": ""
         },
         {
-          "word": "mayor",
+          "word": "highway",
           "definition": ""
         },
         {
-          "word": "service",
+          "word": "curb",
           "definition": ""
         },
         {
-          "word": "office",
+          "word": "signpost",
           "definition": ""
         },
         {
-          "word": "bureau",
+          "word": "pave",
           "definition": ""
         },
         {
-          "word": "department",
+          "word": "vehicle",
           "definition": ""
         },
         {
-          "word": "administration",
+          "word": "auto",
           "definition": ""
         },
         {
-          "word": "dominate",
+          "word": "express",
           "definition": ""
         },
         {
-          "word": "power",
+          "word": "tram",
           "definition": ""
         },
         {
-          "word": "influence",
+          "word": "coach",
           "definition": ""
         },
         {
-          "word": "affect",
+          "word": "ambulance",
           "definition": ""
         },
         {
-          "word": "importance",
+          "word": "truck",
           "definition": ""
         },
         {
-          "word": "significance",
+          "word": "lorry",
           "definition": ""
         },
         {
-          "word": "organisation",
+          "word": "van",
           "definition": ""
         },
         {
-          "word": "association",
+          "word": "wagon",
           "definition": ""
         },
         {
-          "word": "union",
+          "word": "carriage",
           "definition": ""
         },
         {
-          "word": "community",
+          "word": "tractor",
           "definition": ""
         },
         {
-          "word": "consortium",
+          "word": "cart",
           "definition": ""
         },
         {
-          "word": "league",
+          "word": "pedicab",
           "definition": ""
         },
         {
-          "word": "institution",
+          "word": "cycle",
           "definition": ""
         },
         {
-          "word": "unite",
+          "word": "garage",
           "definition": ""
         },
         {
-          "word": "unique",
+          "word": "motor",
           "definition": ""
         },
         {
-          "word": "nation",
+          "word": "horsepower",
           "definition": ""
         },
         {
-          "word": "global",
+          "word": "wheel",
           "definition": ""
         },
         {
-          "word": "worldwide",
+          "word": "brake",
           "definition": ""
         },
         {
-          "word": "federal",
+          "word": "tyre",
           "definition": ""
         },
         {
-          "word": "foreign",
+          "word": "honk",
           "definition": ""
         },
         {
-          "word": "overseas",
+          "word": "crew",
           "definition": ""
         },
         {
-          "word": "abroad",
+          "word": "captain",
           "definition": ""
         },
         {
-          "word": "civil",
+          "word": "steward",
           "definition": ""
         },
         {
-          "word": "emigrate",
+          "word": "emergency",
           "definition": ""
         },
         {
-          "word": "immigrate",
+          "word": "wreck",
           "definition": ""
         },
         {
-          "word": "reign",
+          "word": "crash",
           "definition": ""
         },
         {
-          "word": "puppet",
+          "word": "crush",
           "definition": ""
         },
         {
-          "word": "throne",
+          "word": "dash",
           "definition": ""
         },
         {
-          "word": "crown",
+          "word": "vanish",
           "definition": ""
         },
         {
-          "word": "wreath",
+          "word": "disappear",
           "definition": ""
         },
         {
-          "word": "colony",
+          "word": "hazard",
           "definition": ""
         },
         {
-          "word": "liberty",
+          "word": "harbour",
           "definition": ""
         },
         {
-          "word": "independence",
+          "word": "dock",
           "definition": ""
         },
         {
-          "word": "slum",
+          "word": "anchor",
           "definition": ""
         },
         {
-          "word": "refuge",
+          "word": "submerge",
           "definition": ""
         },
         {
-          "word": "asylum",
+          "word": "sailor",
           "definition": ""
         },
         {
-          "word": "population",
+          "word": "seaman",
           "definition": ""
         },
         {
-          "word": "demographic",
+          "word": "carrier",
           "definition": ""
         },
         {
-          "word": "citizen",
+          "word": "steamer",
           "definition": ""
         },
         {
-          "word": "resident",
+          "word": "liner",
           "definition": ""
         },
         {
-          "word": "ethnic",
+          "word": "vessel",
           "definition": ""
         },
         {
-          "word": "racial",
+          "word": "ferry",
           "definition": ""
         },
         {
-          "word": "clan",
+          "word": "sail",
           "definition": ""
         },
         {
-          "word": "franchise",
+          "word": "raft",
           "definition": ""
         },
         {
-          "word": "entitle",
+          "word": "canoe",
           "definition": ""
         },
         {
-          "word": "preference",
+          "word": "oar",
           "definition": ""
         },
         {
-          "word": "vote",
+          "word": "deck",
           "definition": ""
         },
         {
-          "word": "elect",
+          "word": "turbine",
           "definition": ""
         },
         {
-          "word": "respondent",
+          "word": "propeller",
           "definition": ""
         },
         {
-          "word": "poll",
+          "word": "stern",
           "definition": ""
         },
         {
-          "word": "ambition",
+          "word": "aboard",
           "definition": ""
         },
         {
-          "word": "nominate",
+          "word": "embark",
           "definition": ""
         },
         {
-          "word": "checklist",
+          "word": "channel",
           "definition": ""
         },
         {
-          "word": "succession",
+          "word": "canal",
           "definition": ""
         },
         {
-          "word": "safety",
+          "word": "ditch",
           "definition": ""
         },
         {
-          "word": "welfare",
+          "word": "railroad",
           "definition": ""
         },
         {
-          "word": "well-being",
+          "word": "railway",
           "definition": ""
         },
         {
-          "word": "harmony",
+          "word": "locomotive",
           "definition": ""
         },
         {
-          "word": "steady",
+          "word": "subway",
           "definition": ""
         },
         {
-          "word": "flourish",
+          "word": "underground",
           "definition": ""
         },
         {
-          "word": "succeed",
+          "word": "tunnel",
           "definition": ""
         },
         {
-          "word": "prospect",
+          "word": "rail",
           "definition": ""
         },
         {
-          "word": "perspective",
+          "word": "depart",
           "definition": ""
         },
         {
-          "word": "viewpoint",
+          "word": "arrive",
           "definition": ""
         },
         {
-          "word": "standpoint",
+          "word": "destination",
           "definition": ""
         },
         {
-          "word": "outlook",
+          "word": "delay",
           "definition": ""
         },
         {
-          "word": "guideline",
+          "word": "postpone",
           "definition": ""
         },
         {
-          "word": "ethic",
+          "word": "defer",
           "definition": ""
         },
         {
-          "word": "suggest",
+          "word": "lull",
           "definition": ""
         },
         {
-          "word": "advise",
+          "word": "expire",
           "definition": ""
         },
         {
-          "word": "proposal",
+          "word": "due",
           "definition": ""
         },
         {
-          "word": "hint",
+          "word": "postage",
           "definition": ""
         },
         {
-          "word": "declare",
+          "word": "stamp",
           "definition": ""
         },
         {
-          "word": "affirm",
+          "word": "envelop",
           "definition": ""
         },
         {
-          "word": "claim",
+          "word": "mail",
           "definition": ""
         },
         {
-          "word": "proclaim",
+          "word": "packet",
           "definition": ""
         },
         {
-          "word": "state",
+          "word": "package",
           "definition": ""
         },
         {
-          "word": "announce",
+          "word": "bind",
           "definition": ""
         },
         {
-          "word": "clarify",
+          "word": "parcel",
           "definition": ""
         },
         {
-          "word": "assist",
+          "word": "load",
           "definition": ""
         },
         {
-          "word": "aid",
+          "word": "burden",
           "definition": ""
         },
         {
-          "word": "encourage",
+          "word": "transfer",
           "definition": ""
         },
         {
-          "word": "implement",
+          "word": "transmit",
           "definition": ""
         },
         {
-          "word": "monitor",
+          "word": "transist",
           "definition": ""
         },
         {
-          "word": "admit",
+          "word": "deliver",
           "definition": ""
         },
         {
-          "word": "african",
+          "word": "convey",
           "definition": ""
         },
         {
-          "word": "european",
+          "word": "speed",
           "definition": ""
         },
         {
-          "word": "latin",
+          "word": "velocity",
           "definition": ""
         },
         {
-          "word": "jewish",
+          "word": "swift",
           "definition": ""
         },
         {
-          "word": "arabian",
-          "definition": ""
-        },
-        {
-          "word": "portuguese",
-          "definition": ""
-        },
-        {
-          "word": "roman",
-          "definition": ""
-        },
-        {
-          "word": "Russian",
-          "definition": ""
-        },
-        {
-          "word": "spanish",
-          "definition": ""
-        },
-        {
-          "word": "Swiss",
-          "definition": ""
-        },
-        {
-          "word": "greek",
-          "definition": ""
-        },
-        {
-          "word": "italian",
-          "definition": ""
-        },
-        {
-          "word": "soviet",
-          "definition": ""
-        },
-        {
-          "word": "indian",
-          "definition": ""
-        },
-        {
-          "word": "australia",
-          "definition": ""
-        },
-        {
-          "word": "New zealand",
-          "definition": ""
-        },
-        {
-          "word": "canada",
-          "definition": ""
-        },
-        {
-          "word": "britain",
-          "definition": ""
-        },
-        {
-          "word": "france",
-          "definition": ""
-        },
-        {
-          "word": "germany",
+          "word": "barge",
           "definition": ""
         }
       ]

@@ -1,8 +1,8 @@
 {
   "unit_no": 10,
-  "chapter_no": 10,
-  "title": "物品材料",
-  "word_count": 153,
+  "chapter_no": 9,
+  "title": "娱乐运动",
+  "word_count": 174,
   "roots": [
     {
       "root": "_flat",
@@ -10,499 +10,535 @@
       "rootNote": null,
       "words": [
         {
-          "word": "stuff",
+          "word": "medium",
           "definition": ""
         },
         {
-          "word": "item",
+          "word": "press",
           "definition": ""
         },
         {
-          "word": "merchandise",
+          "word": "journalist",
           "definition": ""
         },
         {
-          "word": "souvenir",
+          "word": "critic",
           "definition": ""
         },
         {
-          "word": "artefact",
+          "word": "commentator",
           "definition": ""
         },
         {
-          "word": "material",
+          "word": "exponent",
           "definition": ""
         },
         {
-          "word": "raw",
+          "word": "announcer",
           "definition": ""
         },
         {
-          "word": "crude",
+          "word": "correspondent",
           "definition": ""
         },
         {
-          "word": "necessity",
+          "word": "messenger",
           "definition": ""
         },
         {
-          "word": "outfit",
+          "word": "editor",
           "definition": ""
         },
         {
-          "word": "kit",
+          "word": "typist",
           "definition": ""
         },
         {
-          "word": "utensil",
+          "word": "handout",
           "definition": ""
         },
         {
-          "word": "garbage",
+          "word": "leaflet",
           "definition": ""
         },
         {
-          "word": "rubbish",
+          "word": "propaganda",
           "definition": ""
         },
         {
-          "word": "trash",
+          "word": "publish",
           "definition": ""
         },
         {
-          "word": "recycle",
+          "word": "disseminate",
           "definition": ""
         },
         {
-          "word": "reuse",
+          "word": "foresee",
           "definition": ""
         },
         {
-          "word": "litter",
+          "word": "anticipate",
           "definition": ""
         },
         {
-          "word": "waste",
+          "word": "expect",
           "definition": ""
         },
         {
-          "word": "junk",
+          "word": "await",
           "definition": ""
         },
         {
-          "word": "landfill",
+          "word": "pastime",
           "definition": ""
         },
         {
-          "word": "sewerage",
+          "word": "entertain",
           "definition": ""
         },
         {
-          "word": "detergent",
+          "word": "recreation",
           "definition": ""
         },
         {
-          "word": "lotion",
+          "word": "amuse",
           "definition": ""
         },
         {
-          "word": "shampoo",
+          "word": "gossip",
           "definition": ""
         },
         {
-          "word": "soap",
+          "word": "rumour",
           "definition": ""
         },
         {
-          "word": "tub",
+          "word": "consensus",
           "definition": ""
         },
         {
-          "word": "plug",
+          "word": "festival",
           "definition": ""
         },
         {
-          "word": "tap",
+          "word": "feast",
           "definition": ""
         },
         {
-          "word": "pipe",
+          "word": "programme",
           "definition": ""
         },
         {
-          "word": "tube",
+          "word": "rehearsal",
           "definition": ""
         },
         {
-          "word": "mop",
+          "word": "perform",
           "definition": ""
         },
         {
-          "word": "broom",
+          "word": "imitate",
           "definition": ""
         },
         {
-          "word": "sweep",
+          "word": "mimic",
           "definition": ""
         },
         {
-          "word": "mattress",
+          "word": "simulate",
           "definition": ""
         },
         {
-          "word": "carpet",
+          "word": "circus",
           "definition": ""
         },
         {
-          "word": "rug",
+          "word": "magic",
           "definition": ""
         },
         {
-          "word": "mat",
+          "word": "drama",
           "definition": ""
         },
         {
-          "word": "cushion",
+          "word": "concert",
           "definition": ""
         },
         {
-          "word": "pad",
+          "word": "symphony",
           "definition": ""
         },
         {
-          "word": "blanket",
+          "word": "orchestra",
           "definition": ""
         },
         {
-          "word": "quilt",
+          "word": "ballet",
           "definition": ""
         },
         {
-          "word": "sheet",
+          "word": "opera",
           "definition": ""
         },
         {
-          "word": "pillow",
+          "word": "comedy",
           "definition": ""
         },
         {
-          "word": "sponge",
+          "word": "tragedy",
           "definition": ""
         },
         {
-          "word": "towel",
+          "word": "animation",
           "definition": ""
         },
         {
-          "word": "staple",
+          "word": "film",
           "definition": ""
         },
         {
-          "word": "nail",
+          "word": "movie",
           "definition": ""
         },
         {
-          "word": "razor",
+          "word": "x-rated",
           "definition": ""
         },
         {
-          "word": "shave",
+          "word": "artist",
           "definition": ""
         },
         {
-          "word": "fuse",
+          "word": "craftsman",
           "definition": ""
         },
         {
-          "word": "cable",
+          "word": "painter",
           "definition": ""
         },
         {
-          "word": "cord",
+          "word": "role",
           "definition": ""
         },
         {
-          "word": "strand",
+          "word": "scene",
           "definition": ""
         },
         {
-          "word": "match",
+          "word": "stage",
           "definition": ""
         },
         {
-          "word": "candle",
+          "word": "gallery",
           "definition": ""
         },
         {
-          "word": "wax",
+          "word": "exhibition",
           "definition": ""
         },
         {
-          "word": "portfolio",
+          "word": "aesthetic",
           "definition": ""
         },
         {
-          "word": "paperback",
+          "word": "collect",
           "definition": ""
         },
         {
-          "word": "pamphlet",
+          "word": "select",
           "definition": ""
         },
         {
-          "word": "tissue",
+          "word": "opt",
           "definition": ""
         },
         {
-          "word": "cover",
+          "word": "photograph",
           "definition": ""
         },
         {
-          "word": "Xerox",
+          "word": "portrait",
           "definition": ""
         },
         {
-          "word": "duplicate",
+          "word": "painting",
           "definition": ""
         },
         {
-          "word": "memorandum",
+          "word": "sculpture",
           "definition": ""
         },
         {
-          "word": "stationery",
+          "word": "draw",
           "definition": ""
         },
         {
-          "word": "glue",
+          "word": "depict",
           "definition": ""
         },
         {
-          "word": "ink",
+          "word": "describe",
           "definition": ""
         },
         {
-          "word": "rubber",
+          "word": "carve",
           "definition": ""
         },
         {
-          "word": "scissors",
+          "word": "improvise",
           "definition": ""
         },
         {
-          "word": "shear",
+          "word": "musical",
           "definition": ""
         },
         {
-          "word": "edge",
+          "word": "classical",
           "definition": ""
         },
         {
-          "word": "rim",
+          "word": "jazz",
           "definition": ""
         },
         {
-          "word": "element",
+          "word": "rock",
           "definition": ""
         },
         {
-          "word": "factor",
+          "word": "hip-hop",
           "definition": ""
         },
         {
-          "word": "section",
+          "word": "pop",
           "definition": ""
         },
         {
-          "word": "tag",
+          "word": "lyric",
           "definition": ""
         },
         {
-          "word": "label",
+          "word": "band",
           "definition": ""
         },
         {
-          "word": "badge",
+          "word": "solo",
           "definition": ""
         },
         {
-          "word": "bolt",
+          "word": "melody",
           "definition": ""
         },
         {
-          "word": "knob",
+          "word": "rhythm",
           "definition": ""
         },
         {
-          "word": "handle",
+          "word": "tone",
           "definition": ""
         },
         {
-          "word": "shutter",
+          "word": "tune",
           "definition": ""
         },
         {
-          "word": "curtain",
+          "word": "disc",
           "definition": ""
         },
         {
-          "word": "pane",
+          "word": "piano",
           "definition": ""
         },
         {
-          "word": "opacity",
+          "word": "violin",
           "definition": ""
         },
         {
-          "word": "jar",
+          "word": "cello",
           "definition": ""
         },
         {
-          "word": "barrel",
+          "word": "guitar",
           "definition": ""
         },
         {
-          "word": "bucket",
+          "word": "harmonica",
           "definition": ""
         },
         {
-          "word": "pail",
+          "word": "trumpet",
           "definition": ""
         },
         {
-          "word": "phone",
+          "word": "drum",
           "definition": ""
         },
         {
-          "word": "bell",
+          "word": "flute",
           "definition": ""
         },
         {
-          "word": "camera",
+          "word": "competition",
           "definition": ""
         },
         {
-          "word": "portable",
+          "word": "tournament",
           "definition": ""
         },
         {
-          "word": "spotlight",
+          "word": "Olympic",
           "definition": ""
         },
         {
-          "word": "lantern",
+          "word": "sponsor",
           "definition": ""
         },
         {
-          "word": "bulb",
+          "word": "patron",
           "definition": ""
         },
         {
-          "word": "flashlight",
+          "word": "athlete",
           "definition": ""
         },
         {
-          "word": "refrigerator",
+          "word": "champion",
           "definition": ""
         },
         {
-          "word": "fridge",
+          "word": "spectator",
           "definition": ""
         },
         {
-          "word": "vacuum",
+          "word": "volunteer",
           "definition": ""
         },
         {
-          "word": "fan",
+          "word": "famous",
           "definition": ""
         },
         {
-          "word": "switch",
+          "word": "well-known",
           "definition": ""
         },
         {
-          "word": "hurdle",
+          "word": "energetic",
           "definition": ""
         },
         {
-          "word": "fence",
+          "word": "vigorous",
           "definition": ""
         },
         {
-          "word": "pedal",
+          "word": "stadium",
           "definition": ""
         },
         {
-          "word": "shelf",
+          "word": "gym",
           "definition": ""
         },
         {
-          "word": "ladder",
+          "word": "training",
           "definition": ""
         },
         {
-          "word": "lift",
+          "word": "exercise",
           "definition": ""
         },
         {
-          "word": "stool",
+          "word": "indoor",
           "definition": ""
         },
         {
-          "word": "drawer",
+          "word": "outdoor",
           "definition": ""
         },
         {
-          "word": "umbrella",
+          "word": "motion",
           "definition": ""
         },
         {
-          "word": "raincoat",
+          "word": "mobile",
           "definition": ""
         },
         {
-          "word": "dredge",
+          "word": "movement",
           "definition": ""
         },
         {
-          "word": "can",
+          "word": "yoga",
           "definition": ""
         },
         {
-          "word": "mill",
+          "word": "sprawl",
           "definition": ""
         },
         {
-          "word": "forge",
+          "word": "stretch",
           "definition": ""
         },
         {
-          "word": "alloy",
+          "word": "strain",
           "definition": ""
         },
         {
-          "word": "metal",
+          "word": "chess",
           "definition": ""
         },
         {
-          "word": "iron",
+          "word": "badminton",
           "definition": ""
         },
         {
-          "word": "lead",
+          "word": "golf",
           "definition": ""
         },
         {
-          "word": "brass",
+          "word": "billiards",
           "definition": ""
         },
         {
-          "word": "bronze",
+          "word": "soccer",
           "definition": ""
         },
         {
-          "word": "cement",
+          "word": "tennis",
+          "definition": ""
+        },
+        {
+          "word": "volleyball",
+          "definition": ""
+        },
+        {
+          "word": "hockey",
+          "definition": ""
+        },
+        {
+          "word": "cricket",
+          "definition": ""
+        },
+        {
+          "word": "goal",
+          "definition": ""
+        },
+        {
+          "word": "bat",
+          "definition": ""
+        },
+        {
+          "word": "racket",
+          "definition": ""
+        },
+        {
+          "word": "kick",
+          "definition": ""
+        },
+        {
+          "word": "knock",
+          "definition": ""
+        },
+        {
+          "word": "flip",
           "definition": ""
         },
         {
@@ -510,115 +546,163 @@
           "definition": ""
         },
         {
-          "word": "lime",
+          "word": "throw",
           "definition": ""
         },
         {
-          "word": "plaster",
+          "word": "toss",
           "definition": ""
         },
         {
-          "word": "leather",
+          "word": "slide",
           "definition": ""
         },
         {
-          "word": "plastic",
+          "word": "slip",
           "definition": ""
         },
         {
-          "word": "fibre",
+          "word": "glide",
           "definition": ""
         },
         {
-          "word": "fabric",
+          "word": "tumble",
           "definition": ""
         },
         {
-          "word": "knit",
+          "word": "ski",
           "definition": ""
         },
         {
-          "word": "weave",
+          "word": "skate",
           "definition": ""
         },
         {
-          "word": "canvas",
+          "word": "cycling",
           "definition": ""
         },
         {
-          "word": "linen",
+          "word": "dive",
           "definition": ""
         },
         {
-          "word": "cotton",
+          "word": "drift",
           "definition": ""
         },
         {
-          "word": "nylon",
+          "word": "jump",
           "definition": ""
         },
         {
-          "word": "lumber",
+          "word": "leap",
           "definition": ""
         },
         {
-          "word": "wooden",
+          "word": "plunge",
           "definition": ""
         },
         {
-          "word": "mine",
+          "word": "hop",
           "definition": ""
         },
         {
-          "word": "pit",
+          "word": "bounce",
           "definition": ""
         },
         {
-          "word": "fuel",
+          "word": "tent",
           "definition": ""
         },
         {
-          "word": "lubricate",
+          "word": "camp",
           "definition": ""
         },
         {
-          "word": "diamond",
+          "word": "picnic",
           "definition": ""
         },
         {
-          "word": "crystal",
+          "word": "hunt",
           "definition": ""
         },
         {
-          "word": "inferior",
+          "word": "race",
           "definition": ""
         },
         {
-          "word": "counterfeit",
+          "word": "marathon",
           "definition": ""
         },
         {
-          "word": "fake",
+          "word": "pedestrian",
           "definition": ""
         },
         {
-          "word": "fragile",
+          "word": "pace",
           "definition": ""
         },
         {
-          "word": "miniature",
+          "word": "step",
           "definition": ""
         },
         {
-          "word": "available",
+          "word": "excursion",
           "definition": ""
         },
         {
-          "word": "durable",
+          "word": "cruise",
           "definition": ""
         },
         {
-          "word": "warehouse",
+          "word": "trip",
+          "definition": ""
+        },
+        {
+          "word": "vacation",
+          "definition": ""
+        },
+        {
+          "word": "hike",
+          "definition": ""
+        },
+        {
+          "word": "jog",
+          "definition": ""
+        },
+        {
+          "word": "stride",
+          "definition": ""
+        },
+        {
+          "word": "wander",
+          "definition": ""
+        },
+        {
+          "word": "linger",
+          "definition": ""
+        },
+        {
+          "word": "lag",
+          "definition": ""
+        },
+        {
+          "word": "climb",
+          "definition": ""
+        },
+        {
+          "word": "pull",
+          "definition": ""
+        },
+        {
+          "word": "drag",
+          "definition": ""
+        },
+        {
+          "word": "bend",
+          "definition": ""
+        },
+        {
+          "word": "bow",
           "definition": ""
         }
       ]
