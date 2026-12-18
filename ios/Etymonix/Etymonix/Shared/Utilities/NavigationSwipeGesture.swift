@@ -14,22 +14,19 @@ struct NavigationSwipeGesture: ViewModifier {
         content.simultaneousGesture(
             DragGesture(minimumDistance: 28, coordinateSpace: .local)
                 .onEnded { value in
-                    // Gate covers overlays + post-navigation cooldown.
                     guard !model.blocksSwipeNavigation else { return }
                     let dx = value.translation.width
                     let dy = value.translation.height
                     guard abs(dx) >= minDistance else { return }
                     guard abs(dx) >= abs(dy) * horizontalDominance else { return }
 
-                    // Prefer predicted end for flick swipes that end short.
-                    let predictedDx = value.predictedEndTranslation.width
-                    let useDx = abs(predictedDx) > abs(dx) ? predictedDx : dx
-
-                    if useDx > 0 {
-                        // 右滑 → 后退（与系统侧滑返回一致）
+                    if dx > 0 {
+                        // 右滑 → 后退
+                        guard model.canGoBack else { return }
                         _ = model.goBack()
                     } else {
                         // 左滑 → 前进
+                        guard model.canGoForward else { return }
                         _ = model.goForward()
                     }
                 }

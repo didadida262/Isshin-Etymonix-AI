@@ -5,6 +5,24 @@ enum AppRoute: Hashable {
     case home
     case units(VocabLibrary)
     case bombard(unitNo: Int, library: VocabLibrary)
+
+    /// Stable identity for view transitions / `.id(...)`.
+    var screenID: String {
+        switch self {
+        case .home:
+            return "home"
+        case .units(let library):
+            return "units-\(library.rawValue)"
+        case .bombard(let unitNo, let library):
+            return "bombard-\(library.rawValue)-\(unitNo)"
+        }
+    }
+}
+
+enum NavigationDirection {
+    case push
+    case back
+    case forward
 }
 
 @Observable
@@ -14,9 +32,16 @@ final class AppModel {
     let language = LanguageStore()
     let game = GameSessionStore()
 
-    var path: [AppRoute] = []
-    /// Routes removed by back — used for swipe-forward.
+    /// Currently visible screen. Browser-style history — not a NavigationStack path.
+    private(set) var screen: AppRoute = .home
+    /// Screens under the current one (toward home).
+    private var backStack: [AppRoute] = []
+    /// Screens removed by back — used for swipe-forward.
     private(set) var forwardStack: [AppRoute] = []
+    /// Bumped on every navigation so SwiftUI can animate / onChange reliably.
+    private(set) var navigationEpoch: Int = 0
+    private(set) var lastNavigationDirection: NavigationDirection = .push
+
     var showSettings = false
     var showStudyLog = false
     var showUserMenu = false
@@ -32,10 +57,10 @@ final class AppModel {
     /// Prefetched during units→bombard whiteout so BombardView can skip the blank wait.
     private var prefetchedUnit: (unitNo: Int, library: VocabLibrary, payload: UnitPayload)?
 
-    /// Prevents rapid swipe / system-pop races from desyncing NavigationStack.
+    /// Prevents rapid swipe from stacking navigations mid-transition.
     private var navigationGateUntil: Date?
 
-    var canGoBack: Bool { !path.isEmpty }
+    var canGoBack: Bool { !backStack.isEmpty }
     var canGoForward: Bool { !forwardStack.isEmpty }
 
     private var navigationGateOpen: Bool {
@@ -58,8 +83,21 @@ final class AppModel {
     /// Push a route (clears forward history — same as tapping a link).
     @MainActor
     func pushRoute(_ route: AppRoute) {
-        path.append(route)
+        guard route != .home else {
+            backStack.removeAll()
+            forwardStack.removeAll()
+            screen = .home
+            lastNavigationDirection = .push
+            navigationEpoch += 1
+            armNavigationGate()
+            return
+        }
+        guard route.screenID != screen.screenID else { return }
+        backStack.append(screen)
+        screen = route
         forwardStack.removeAll()
+        lastNavigationDirection = .push
+        navigationEpoch += 1
         armNavigationGate()
     }
 
@@ -69,8 +107,11 @@ final class AppModel {
     @discardableResult
     func goBack() -> Bool {
         guard canGoBack else { return false }
-        let removed = path.removeLast()
-        forwardStack.append(removed)
+        let current = screen
+        screen = backStack.removeLast()
+        forwardStack.append(current)
+        lastNavigationDirection = .back
+        navigationEpoch += 1
         armNavigationGate()
         return true
     }
@@ -80,14 +121,16 @@ final class AppModel {
     @discardableResult
     func goForward() -> Bool {
         guard canGoForward else { return false }
-        let next = forwardStack.removeLast()
-        path.append(next)
+        backStack.append(screen)
+        screen = forwardStack.removeLast()
+        lastNavigationDirection = .forward
+        navigationEpoch += 1
         armNavigationGate()
         return true
     }
 
     @MainActor
-    private func armNavigationGate(seconds: TimeInterval = 0.45) {
+    private func armNavigationGate(seconds: TimeInterval = 0.35) {
         navigationGateUntil = Date().addingTimeInterval(seconds)
     }
 
