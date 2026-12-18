@@ -69,6 +69,8 @@ struct UnitsView: View {
         .navigationBarHidden(true)
         .task { await reload() }
         .onAppear {
+            // Returning via swipe/back must never keep a stale whiteout/moving overlay.
+            resetOpenTransition()
             // Orphan keyboard from bombard dock must not survive on this page.
             model.game.releaseDockKeyboard()
             model.chatExpanded = false
@@ -76,7 +78,8 @@ struct UnitsView: View {
             DispatchQueue.main.async { KeyboardDismiss.resign() }
         }
         .onDisappear {
-            openTask?.cancel()
+            // Cancelled tasks never reach the post-push reset — clear here too.
+            resetOpenTransition()
         }
     }
 
@@ -354,11 +357,20 @@ struct UnitsView: View {
                 model.pushRoute(.bombard(unitNo: unit.unitNo, library: library))
             }
 
-            // Reset under bombard so returning to the list is clean.
-            try? await Task.sleep(nanoseconds: 350_000_000)
-            openPhase = .idle
-            selectedUnit = nil
+            // Reset immediately. Waiting after push is unsafe: onDisappear cancels
+            // this task, leaving whiteout stuck — swipe-back then shows a blank page.
+            resetOpenTransition(cancelTask: false)
         }
+    }
+
+    @MainActor
+    private func resetOpenTransition(cancelTask: Bool = true) {
+        if cancelTask {
+            openTask?.cancel()
+            openTask = nil
+        }
+        openPhase = .idle
+        selectedUnit = nil
     }
 
     @MainActor

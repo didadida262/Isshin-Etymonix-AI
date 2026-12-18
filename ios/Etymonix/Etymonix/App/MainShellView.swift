@@ -8,14 +8,18 @@ struct MainShellView: View {
         ZStack {
             NavigationStack(path: $model.path) {
                 HomeView()
+                    .disableNavigationInteractivePop()
                     .navigationDestination(for: AppRoute.self) { route in
                         switch route {
                         case .home:
                             HomeView()
+                                .disableNavigationInteractivePop()
                         case .units(let library):
                             UnitsView(library: library)
+                                .disableNavigationInteractivePop()
                         case .bombard(let unitNo, let library):
                             BombardView(unitNo: unitNo, library: library)
+                                .disableNavigationInteractivePop()
                         }
                     }
             }

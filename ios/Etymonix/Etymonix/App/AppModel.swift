@@ -32,13 +32,22 @@ final class AppModel {
     /// Prefetched during units→bombard whiteout so BombardView can skip the blank wait.
     private var prefetchedUnit: (unitNo: Int, library: VocabLibrary, payload: UnitPayload)?
 
+    /// Prevents rapid swipe / system-pop races from desyncing NavigationStack.
+    private var navigationGateUntil: Date?
+
     var canGoBack: Bool { !path.isEmpty }
     var canGoForward: Bool { !forwardStack.isEmpty }
+
+    private var navigationGateOpen: Bool {
+        guard let until = navigationGateUntil else { return true }
+        return Date() >= until
+    }
 
     /// Modal / loading overlays should block swipe navigation.
     var blocksSwipeNavigation: Bool {
         showSettings || showStudyLog || showUserMenu || bombardSessionLoading
             || (chatExpanded && !game.active)
+            || !navigationGateOpen
     }
 
     @MainActor
@@ -51,15 +60,18 @@ final class AppModel {
     func pushRoute(_ route: AppRoute) {
         path.append(route)
         forwardStack.removeAll()
+        armNavigationGate()
     }
 
     /// Pop one level (swipe right / back button).
+    /// Buttons always work; swipe is gated via `blocksSwipeNavigation`.
     @MainActor
     @discardableResult
     func goBack() -> Bool {
         guard canGoBack else { return false }
         let removed = path.removeLast()
         forwardStack.append(removed)
+        armNavigationGate()
         return true
     }
 
@@ -70,7 +82,13 @@ final class AppModel {
         guard canGoForward else { return false }
         let next = forwardStack.removeLast()
         path.append(next)
+        armNavigationGate()
         return true
+    }
+
+    @MainActor
+    private func armNavigationGate(seconds: TimeInterval = 0.45) {
+        navigationGateUntil = Date().addingTimeInterval(seconds)
     }
 
     @MainActor
