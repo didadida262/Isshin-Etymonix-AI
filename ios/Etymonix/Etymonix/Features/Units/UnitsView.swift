@@ -233,6 +233,24 @@ struct UnitsView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
+                    if library == .ielts {
+                        Text(String(format: "%02d", unit.unitNo))
+                            .font(.system(size: 11, weight: .medium).monospacedDigit())
+                            .foregroundStyle(
+                                locked
+                                    ? AppTheme.textSecondary.opacity(0.70)
+                                    : done
+                                        ? accent.opacity(0.80)
+                                        : AppTheme.textSecondary.opacity(0.90)
+                            )
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                            .accessibilityLabel(
+                                model.language.lang == .zh
+                                    ? "第\(unit.unitNo)单元"
+                                    : "Unit \(unit.unitNo)"
+                            )
+                    }
+
                     if library == .ielts && !locked {
                         Text("\(unit.wordCount) \(model.language.t("units.words"))")
                             .font(.system(size: 10, weight: .medium))
@@ -420,6 +438,12 @@ private struct SelectedUnitCenterCard: View {
             centerIcon
                 .font(.system(size: 32, weight: .semibold))
                 .foregroundStyle(AppTheme.cyan)
+
+            if library == .ielts {
+                Text(String(format: "%02d", unit.unitNo))
+                    .font(.system(size: 12, weight: .medium).monospacedDigit())
+                    .foregroundStyle(AppTheme.cyan.opacity(0.80))
+            }
 
             Text(unit.title)
                 .font(.title3.weight(.bold))

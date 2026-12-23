@@ -39,6 +39,7 @@ const TRANSLATIONS = {
     words: '词',
     completed: 'DONE',
     fullCompleted: '全通',
+    unitNo: (n: number) => `第${n}单元`,
     back: '返回首页',
     lang: 'EN',
   },
@@ -48,6 +49,7 @@ const TRANSLATIONS = {
     words: 'words',
     completed: 'Done',
     fullCompleted: 'Full',
+    unitNo: (n: number) => `Unit ${n}`,
     back: 'Back home',
     lang: '中',
   },
@@ -200,6 +202,7 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
                       index={index}
                       lockedLabel={t.locked}
                       wordsLabel={t.words}
+                      unitNoLabel={t.unitNo(unit.unitNo)}
                       completedLabel={
                         tier === 'full' ? t.fullCompleted : t.completed
                       }
@@ -229,6 +232,7 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
             >
               <SelectedCardCenter
                 unit={selectedUnit}
+                unitNoLabel={t.unitNo(selectedUnit.unitNo)}
                 isWhiteout={transitionPhase === 'whiteout'}
                 reduceMotion={!!reduceMotion}
               />
@@ -250,12 +254,18 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
   );
 }
 
+function formatUnitNo(unitNo: number): string {
+  return String(unitNo).padStart(2, '0');
+}
+
 function SelectedCardCenter({
   unit,
+  unitNoLabel,
   isWhiteout,
   reduceMotion,
 }: {
   unit: RootUnit;
+  unitNoLabel: string;
   isWhiteout: boolean;
   reduceMotion: boolean;
 }) {
@@ -266,10 +276,14 @@ function SelectedCardCenter({
       transition={{ type: 'spring', stiffness: 200, damping: 20, duration: 1 }}
       className="relative flex h-44 w-44 flex-col items-center justify-center gap-2 rounded-2xl border border-cyan-400/60 bg-gradient-to-br from-violet-900/60 via-zinc-900/90 to-cyan-900/60 px-4 shadow-[0_0_60px_-10px_rgba(34,211,238,0.5),0_0_100px_-20px_rgba(139,92,246,0.4)]"
     >
+      <span className="absolute left-3 top-2.5 text-xs font-medium tabular-nums tracking-wider text-cyan-300/80">
+        {formatUnitNo(unit.unitNo)}
+      </span>
       <FontAwesomeIcon
         icon={ieltsUnitIcon(unit.unitNo)}
         className="h-8 w-8 text-cyan-300"
       />
+      <span className="sr-only">{unitNoLabel}</span>
       <motion.span
         className="text-center text-lg font-bold leading-snug text-white md:text-xl"
         animate={
@@ -296,6 +310,7 @@ const UnitCard = React.memo(function UnitCard({
   index,
   lockedLabel,
   wordsLabel,
+  unitNoLabel,
   completedLabel,
   completionTier,
   perfectCount,
@@ -308,6 +323,7 @@ const UnitCard = React.memo(function UnitCard({
   index: number;
   lockedLabel: string;
   wordsLabel: string;
+  unitNoLabel: string;
   completedLabel: string;
   completionTier: UnitCompletionTier;
   perfectCount: number;
@@ -348,7 +364,11 @@ const UnitCard = React.memo(function UnitCard({
             CARD_MIN_H,
             'cursor-not-allowed border border-zinc-600/45 bg-gradient-to-b from-zinc-800/95 to-zinc-900/98 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
           )}
+          aria-label={`${unitNoLabel} ${unit.label}`}
         >
+          <span className="pointer-events-none absolute left-2.5 top-2 z-10 text-xs font-medium tabular-nums tracking-wider text-zinc-500">
+            {formatUnitNo(unit.unitNo)}
+          </span>
           <span className="flex h-5 w-5 items-center justify-center">
             <FontAwesomeIcon icon={faLock} className="h-5 w-5 text-zinc-500" />
           </span>
@@ -381,6 +401,7 @@ const UnitCard = React.memo(function UnitCard({
         type="button"
         onClick={onOpen}
         disabled={isTransitioning}
+        aria-label={`${unitNoLabel} ${unit.label}`}
         whileHover={
           isTransitioning
             ? undefined
@@ -403,6 +424,18 @@ const UnitCard = React.memo(function UnitCard({
           isTransitioning && 'pointer-events-none'
         )}
       >
+        <span
+          className={cn(
+            'pointer-events-none absolute left-2.5 top-2 z-10 text-xs font-medium tabular-nums tracking-wider',
+            isFull
+              ? 'text-amber-400/85'
+              : completed
+                ? 'text-emerald-500/80'
+                : 'text-zinc-500'
+          )}
+        >
+          {formatUnitNo(unit.unitNo)}
+        </span>
         {completed ? (
           <span
             className={cn(
