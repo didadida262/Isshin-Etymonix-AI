@@ -276,7 +276,7 @@ function SelectedCardCenter({
       transition={{ type: 'spring', stiffness: 200, damping: 20, duration: 1 }}
       className="relative flex h-44 w-44 flex-col items-center justify-center gap-2 rounded-2xl border border-cyan-400/60 bg-gradient-to-br from-violet-900/60 via-zinc-900/90 to-cyan-900/60 px-4 shadow-[0_0_60px_-10px_rgba(34,211,238,0.5),0_0_100px_-20px_rgba(139,92,246,0.4)]"
     >
-      <span className="absolute left-3 top-2.5 text-xs font-medium tabular-nums tracking-wider text-cyan-300/80">
+      <span className="absolute left-3 top-2.5 font-display text-sm font-bold tabular-nums tracking-[0.14em] text-cyan-200 drop-shadow-[0_0_10px_rgba(34,211,238,0.85)]">
         {formatUnitNo(unit.unitNo)}
       </span>
       <FontAwesomeIcon
@@ -366,7 +366,7 @@ const UnitCard = React.memo(function UnitCard({
           )}
           aria-label={`${unitNoLabel} ${unit.label}`}
         >
-          <span className="pointer-events-none absolute left-2.5 top-2 z-10 text-xs font-medium tabular-nums tracking-wider text-zinc-500">
+          <span className="pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.14em] text-zinc-400">
             {formatUnitNo(unit.unitNo)}
           </span>
           <span className="flex h-5 w-5 items-center justify-center">
@@ -426,12 +426,12 @@ const UnitCard = React.memo(function UnitCard({
       >
         <span
           className={cn(
-            'pointer-events-none absolute left-2.5 top-2 z-10 text-xs font-medium tabular-nums tracking-wider',
+            'pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.14em] md:text-[15px]',
             isFull
-              ? 'text-amber-400/85'
+              ? 'text-amber-200 drop-shadow-[0_0_10px_rgba(251,191,36,0.9)]'
               : completed
-                ? 'text-emerald-500/80'
-                : 'text-zinc-500'
+                ? 'text-emerald-300 drop-shadow-[0_0_10px_rgba(52,211,153,0.85)]'
+                : 'text-cyan-200 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)] group-hover:text-cyan-100'
           )}
         >
           {formatUnitNo(unit.unitNo)}

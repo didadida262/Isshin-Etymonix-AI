@@ -235,13 +235,22 @@ struct UnitsView: View {
 
                     if library == .ielts {
                         Text(String(format: "%02d", unit.unitNo))
-                            .font(.system(size: 11, weight: .medium).monospacedDigit())
+                            .font(.system(size: 14, weight: .bold).monospacedDigit())
+                            .tracking(1.2)
                             .foregroundStyle(
                                 locked
-                                    ? AppTheme.textSecondary.opacity(0.70)
+                                    ? AppTheme.textSecondary
                                     : done
-                                        ? accent.opacity(0.80)
-                                        : AppTheme.textSecondary.opacity(0.90)
+                                        ? accent
+                                        : AppTheme.cyan
+                            )
+                            .shadow(
+                                color: locked
+                                    ? .clear
+                                    : done
+                                        ? accent.opacity(0.75)
+                                        : AppTheme.cyan.opacity(0.80),
+                                radius: 6
                             )
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                             .accessibilityLabel(
@@ -441,8 +450,10 @@ private struct SelectedUnitCenterCard: View {
 
             if library == .ielts {
                 Text(String(format: "%02d", unit.unitNo))
-                    .font(.system(size: 12, weight: .medium).monospacedDigit())
-                    .foregroundStyle(AppTheme.cyan.opacity(0.80))
+                    .font(.system(size: 15, weight: .bold).monospacedDigit())
+                    .tracking(1.4)
+                    .foregroundStyle(AppTheme.cyan)
+                    .shadow(color: AppTheme.cyan.opacity(0.80), radius: 8)
             }
 
             Text(unit.title)
