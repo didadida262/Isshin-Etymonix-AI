@@ -1737,7 +1737,11 @@ export function BombardPage({
                   highlighted
                   reduceMotion={!!reduceMotion}
                   immediateDefinition={revealMiss}
-                  userNote=""
+                  userNote={
+                    revealMiss
+                      ? (wordNotes[wordNoteKey(current.word.word)] ?? '')
+                      : ''
+                  }
                   editLabel={ui.editNote}
                   canEditNote={false}
                 />
@@ -1857,7 +1861,11 @@ export function BombardPage({
                       immediateDefinition={testRevealAll || (revealMiss && isCurrent)}
                       dimmed={running && !!current && !isCurrent}
                       userNote={
-                        running ? '' : (wordNotes[wordNoteKey(word.word)] ?? '')
+                        running
+                          ? revealMiss && isCurrent
+                            ? (wordNotes[wordNoteKey(word.word)] ?? '')
+                            : ''
+                          : (wordNotes[wordNoteKey(word.word)] ?? '')
                       }
                       editLabel={ui.editNote}
                       canEditNote={isFlipped && !running}
@@ -2037,7 +2045,7 @@ const FlipCard = React.memo(
 
               <div
                 className={cn(
-                  'scrollbar-chat mt-2.5 min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pb-7 sm:mt-3',
+                  'scrollbar-chat mt-2.5 min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto pb-7 sm:mt-3',
                   !showDef && !userNote && 'pointer-events-none'
                 )}
               >
