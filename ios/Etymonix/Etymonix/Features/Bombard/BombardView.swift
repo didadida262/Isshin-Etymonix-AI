@@ -32,7 +32,8 @@ struct BombardView: View {
     @State private var flipped = false
     @State private var showDefinition = false
     @State private var previewFlipped: Set<String> = []
-    @State private var toastPayload: AppToastPayload?
+    @State private var modeBanner: PracticeMode?
+    @State private var modeBannerEpoch = 0
     /// Round 1: hold countdown until dock keyboard is actually up.
     @State private var awaitingFirstKeyboard = false
     /// Session boot gate is on AppModel/MainShell — track local arming only.
@@ -90,7 +91,34 @@ struct BombardView: View {
             }
         }
         .navigationBarHidden(true)
-        .appToast($toastPayload)
+        .overlay {
+            if let modeBanner {
+                PracticeModeBanner(
+                    mode: modeBanner,
+                    kicker: model.language.t(
+                        modeBanner == .full
+                            ? "bombard.mode.banner.full.kicker"
+                            : "bombard.mode.banner.sprint.kicker"
+                    ),
+                    title: model.language.t(
+                        modeBanner == .full ? "bombard.full" : "bombard.sprint"
+                    ),
+                    detail: model.language.t(
+                        modeBanner == .full
+                            ? "bombard.mode.banner.full.detail"
+                            : "bombard.mode.banner.sprint.detail"
+                    )
+                )
+                .transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .scale(scale: 0.92)),
+                        removal: .opacity.combined(with: .scale(scale: 1.04))
+                    )
+                )
+                .zIndex(220)
+            }
+        }
+        .animation(.spring(response: 0.34, dampingFraction: 0.82), value: modeBanner)
         .task { await loadUnit() }
         .onChange(of: game.lastVerdict) { _, verdict in
             guard let verdict, game.active else { return }
@@ -213,13 +241,8 @@ struct BombardView: View {
                 practiceMode = next
                 UserDefaults.standard.set(next.rawValue, forKey: "etymonix-practice-mode")
             }
-            let key = next == .full ? "bombard.mode.full" : "bombard.mode.sprint"
-            ToastPresenter.show(
-                model.language.t(key),
-                style: .neutral,
-                into: $toastPayload,
-                seconds: 1.6
-            )
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            showModeBanner(next)
         } label: {
             Image(systemName: isFull ? "list.number" : "bolt.fill")
                 .font(.system(size: 12, weight: .semibold))
@@ -238,6 +261,21 @@ struct BombardView: View {
         .disabled(starting || deck.isEmpty)
         .opacity(starting || deck.isEmpty ? 0.5 : 1)
         .accessibilityLabel(isFull ? model.language.t("bombard.full") : model.language.t("bombard.sprint"))
+    }
+
+    private func showModeBanner(_ mode: PracticeMode) {
+        modeBannerEpoch += 1
+        let epoch = modeBannerEpoch
+        withAnimation(.spring(response: 0.34, dampingFraction: 0.82)) {
+            modeBanner = mode
+        }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_850_000_000)
+            guard modeBannerEpoch == epoch else { return }
+            withAnimation(.easeOut(duration: 0.22)) {
+                modeBanner = nil
+            }
+        }
     }
 
     private var revealAllButton: some View {

@@ -171,21 +171,30 @@ def summary(db: Session, *, user_id: UUID) -> StatsSummary:
     )
 
 
+def _local_month_bounds(now_local: datetime) -> tuple[datetime, datetime]:
+    """客户端时区当月 [月初, 下月初)。"""
+    month_start = now_local.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    if month_start.month == 12:
+        month_end = month_start.replace(year=month_start.year + 1, month=1)
+    else:
+        month_end = month_start.replace(month=month_start.month + 1)
+    return month_start, month_end
+
+
 def today_completed_units(
     db: Session, *, user_id: UUID, tz_offset_minutes: int = 0
 ) -> TodayCompletedUnitsOut:
-    """按客户端时区「当天」：已完成且满分（正确率 100%）的单元。"""
+    """按客户端时区「当月」：已完成且满分（正确率 100%）的单元。"""
     # 与 Date.getTimezoneOffset() 相反：东八区传 +480
     offset = max(-14 * 60, min(14 * 60, int(tz_offset_minutes)))
     tz = timezone(timedelta(minutes=offset))
     now_local = datetime.now(tz)
-    day_start_local = now_local.replace(hour=0, minute=0, second=0, microsecond=0)
-    day_end_local = day_start_local + timedelta(days=1)
+    month_start_local, month_end_local = _local_month_bounds(now_local)
     by_mode = study_repo.list_perfect_units_by_mode_in_range(
         db,
         user_id=user_id,
-        range_start=day_start_local.astimezone(timezone.utc),
-        range_end=day_end_local.astimezone(timezone.utc),
+        range_start=month_start_local.astimezone(timezone.utc),
+        range_end=month_end_local.astimezone(timezone.utc),
     )
     sprint_ids = by_mode["sprint_unit_ids"]
     full_ids = by_mode["full_unit_ids"]
@@ -195,5 +204,5 @@ def today_completed_units(
         sprint_unit_ids=sprint_ids,
         full_unit_ids=full_ids,
         unit_perfect_counts={int(k): int(v) for k, v in counts.items()},
-        local_date=day_start_local.date().isoformat(),
+        local_date=now_local.date().isoformat(),
     )

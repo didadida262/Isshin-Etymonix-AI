@@ -63,7 +63,7 @@ struct TodayCompletedUnits: Codable {
     let unitIds: [Int]
     let sprintUnitIds: [Int]
     let fullUnitIds: [Int]
-    /// unit_id → today's perfect-run count (sprint + full)
+    /// unit_id → this month's perfect-run count (sprint + full)
     let unitPerfectCounts: [Int: Int]
     let localDate: String
 

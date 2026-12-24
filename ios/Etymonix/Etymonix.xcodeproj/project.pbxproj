@@ -34,6 +34,7 @@
 		695D095B3071B1552396A5EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AEA2050A48FC17D48325536A /* Assets.xcassets */; };
 		6B09723764372C42C93B7ABB /* ScoreGrade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D871B61730572505E34C8B9 /* ScoreGrade.swift */; };
 		784844F442F5F46C4E145126 /* AppToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 202D5559CFEB1F9F166FB49D /* AppToast.swift */; };
+		B7C8D9E0F1A2031425364758 /* PracticeModeBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D9E0F1A203142536475869 /* PracticeModeBanner.swift */; };
 		7A8914B4A6C3E00AEB6BA8C9 /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947A74CF61B25E3165D4EA83 /* AuthStore.swift */; };
 		81341536363C7D6089438DD7 /* logo_Isshin-Etymonix-AI.png in Resources */ = {isa = PBXBuildFile; fileRef = 17C962FEABA0944EC75FB65E /* logo_Isshin-Etymonix-AI.png */; };
 		9D07BE3370C9472D7CC94676 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD145926B6FE74BC976BD878 /* AppConfig.swift */; };
@@ -88,6 +89,7 @@
 		7E4A91C2B8D04F6E9A1C3D5F /* LoginBackdropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginBackdropView.swift; sourceTree = "<group>"; };
 		AEA2050A48FC17D48325536A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatOverlay.swift; sourceTree = "<group>"; };
+		C8D9E0F1A203142536475869 /* PracticeModeBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModeBanner.swift; sourceTree = "<group>"; };
 		B6707DFED849854C0A577597 /* DockJudgeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockJudgeTextField.swift; sourceTree = "<group>"; };
 		BFF007B471D70FB201D67DCE /* SSEClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEClient.swift; sourceTree = "<group>"; };
 		CC1BA8FF916CB9DBC6D8842C /* EtymonixApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EtymonixApp.swift; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 				798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */,
 				DC77261DD3CFD1A3FEB92155 /* JudgeScaleIcon.swift */,
 				158E5513695CF0A1AD9BB7A2 /* NeonCard.swift */,
+				C8D9E0F1A203142536475869 /* PracticeModeBanner.swift */,
 				8D871B61730572505E34C8B9 /* ScoreGrade.swift */,
 				F5CF0EEAEE144901D8162FB6 /* ToolbarChrome.swift */,
 			);
@@ -428,6 +431,7 @@
 				B3F826ECE655D47045D7D69D /* LlmSettingsStore.swift in Sources */,
 				A6206FD8812E52D7271B373E /* MainShellView.swift in Sources */,
 				E72E9A139E93FB02017BECF0 /* NeonCard.swift in Sources */,
+				B7C8D9E0F1A2031425364758 /* PracticeModeBanner.swift in Sources */,
 				BEC4AC121779597C0C8EE9B6 /* RootView.swift in Sources */,
 				5BD90AAA1E11C1834A92E2E3 /* SSEClient.swift in Sources */,
 				6B09723764372C42C93B7ABB /* ScoreGrade.swift in Sources */,

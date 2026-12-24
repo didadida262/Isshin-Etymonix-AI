@@ -127,6 +127,7 @@ def today_completed_units(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> TodayCompletedUnitsOut:
+    """路径名保持兼容；统计窗口为客户端时区当月。"""
     return study_service.today_completed_units(
         db, user_id=user.id, tz_offset_minutes=tz_offset_minutes
     )

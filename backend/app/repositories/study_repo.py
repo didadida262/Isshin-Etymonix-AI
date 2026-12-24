@@ -207,7 +207,7 @@ def list_perfect_units_by_mode_in_range(
     range_start: datetime,
     range_end: datetime,
 ) -> dict:
-    """满分单元按模式拆分，并统计当天每单元满分次数。
+    """满分单元按模式拆分，并统计时段内每单元满分次数。
 
     - sprint（max_rounds<=5）/ full（max_rounds>5）
     - unit_perfect_counts：该时段内每单元满分回合数（冲刺+全量合计）
