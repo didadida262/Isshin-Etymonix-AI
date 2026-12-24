@@ -1299,7 +1299,25 @@ export function BombardPage({
                   : 'border-rose-400/55 bg-rose-950/90 text-rose-300 shadow-rose-500/25'
               )}
             >
-              <span aria-hidden>{verdictTip.ok ? '✅' : '❌'}</span>
+              <span
+                aria-hidden
+                className={cn(
+                  'inline-flex h-4 w-4 items-center justify-center rounded-full text-zinc-950',
+                  verdictTip.ok
+                    ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]'
+                    : 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.65)]'
+                )}
+              >
+                {verdictTip.ok ? (
+                  <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="currentColor">
+                    <path d="M6.35 12.15 2.55 8.35l1.2-1.2 2.6 2.6 5.9-5.9 1.2 1.2z" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="currentColor">
+                    <path d="M4.05 3.1 8 7.05 11.95 3.1l.95.95L8.95 8l3.95 3.95-.95.95L8 8.95 4.05 12.9l-.95-.95L7.05 8 3.1 4.05z" />
+                  </svg>
+                )}
+              </span>
               <span>{verdictTip.text}</span>
             </div>
           </motion.div>

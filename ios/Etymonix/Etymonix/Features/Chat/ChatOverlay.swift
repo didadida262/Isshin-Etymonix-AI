@@ -343,13 +343,62 @@ struct ChatOverlay: View {
 
     private func bubble(_ msg: ChatMessagePayload) -> some View {
         let isUser = msg.role == "user"
-        return Text(msg.content)
-            .font(.subheadline)
-            .foregroundStyle(AppTheme.textPrimary)
-            .padding(10)
-            .background(isUser ? AppTheme.cyan.opacity(0.18) : Color.white.opacity(0.06))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-            .frame(maxWidth: .infinity, alignment: isUser ? .trailing : .leading)
+        return Group {
+            if !isUser, let parsed = Self.parseJudgeVerdict(msg.content) {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        Image(systemName: parsed.ok ? "checkmark.circle.fill" : "xmark.circle.fill")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(parsed.ok ? AppTheme.success : AppTheme.danger)
+                            .shadow(
+                                color: (parsed.ok ? AppTheme.success : AppTheme.danger).opacity(0.55),
+                                radius: 4
+                            )
+                        Text(parsed.word)
+                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .foregroundStyle(parsed.ok ? Color(red: 0.86, green: 1.0, blue: 0.92) : Color(red: 1.0, green: 0.86, blue: 0.88))
+                            .shadow(
+                                color: (parsed.ok ? AppTheme.success : AppTheme.danger).opacity(0.55),
+                                radius: 8
+                            )
+                    }
+                    if !parsed.rest.isEmpty {
+                        Text(parsed.rest)
+                            .font(.subheadline)
+                            .foregroundStyle(AppTheme.textPrimary.opacity(0.88))
+                    }
+                }
+            } else {
+                Text(msg.content)
+                    .font(.subheadline)
+                    .foregroundStyle(AppTheme.textPrimary)
+            }
+        }
+        .padding(10)
+        .background(isUser ? AppTheme.cyan.opacity(0.18) : Color.white.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .frame(maxWidth: .infinity, alignment: isUser ? .trailing : .leading)
+    }
+
+    private static func parseJudgeVerdict(_ content: String) -> (ok: Bool, word: String, rest: String)? {
+        let parts = content.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false)
+        let first = parts.first.map(String.init)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let ok: Bool
+        let word: String
+        if first.hasPrefix("✅ ") {
+            ok = true
+            word = String(first.dropFirst(2)).trimmingCharacters(in: .whitespaces)
+        } else if first.hasPrefix("❌ ") {
+            ok = false
+            word = String(first.dropFirst(2)).trimmingCharacters(in: .whitespaces)
+        } else {
+            return nil
+        }
+        guard !word.isEmpty else { return nil }
+        let rest = parts.count > 1
+            ? String(parts[1]).trimmingCharacters(in: .newlines)
+            : ""
+        return (ok, word, rest)
     }
 
     @MainActor

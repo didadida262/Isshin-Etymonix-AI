@@ -58,6 +58,76 @@ interface ChatMessage {
   content: string;
 }
 
+function parseJudgeVerdict(
+  content: string
+): { ok: boolean; word: string; rest: string } | null {
+  const nl = content.indexOf('\n');
+  const first = (nl === -1 ? content : content.slice(0, nl)).trim();
+  const match = /^(✅|❌)\s+(.+)$/.exec(first);
+  if (!match) return null;
+  return {
+    ok: match[1] === '✅',
+    word: match[2].trim(),
+    rest: nl === -1 ? '' : content.slice(nl).replace(/^\n+/, ''),
+  };
+}
+
+function VerdictMark({ ok }: { ok: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-zinc-950',
+        ok
+          ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]'
+          : 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.65)]'
+      )}
+    >
+      {ok ? (
+        <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="currentColor">
+          <path d="M6.35 12.15 2.55 8.35l1.2-1.2 2.6 2.6 5.9-5.9 1.2 1.2z" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="currentColor">
+          <path d="M4.05 3.1 8 7.05 11.95 3.1l.95.95L8.95 8l3.95 3.95-.95.95L8 8.95 4.05 12.9l-.95-.95L7.05 8 3.1 4.05z" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+function JudgeVerdictBody({ content }: { content: string }) {
+  const parsed = parseJudgeVerdict(content);
+  if (!parsed) {
+    return <p className="whitespace-pre-wrap break-words">{content}</p>;
+  }
+  return (
+    <div>
+      <div className="flex items-center gap-2">
+        <VerdictMark ok={parsed.ok} />
+        <span
+          className={cn(
+            'font-display text-[15px] font-bold tracking-wide',
+            parsed.ok ? 'text-emerald-50' : 'text-rose-50'
+          )}
+          style={{
+            textShadow: parsed.ok
+              ? '0 0 12px rgba(110,231,183,0.7), 0 0 22px rgba(16,185,129,0.35)'
+              : '0 0 12px rgba(253,164,175,0.7), 0 0 22px rgba(244,63,94,0.32)',
+          }}
+        >
+          {parsed.word}
+        </span>
+      </div>
+      {parsed.rest ? (
+        <p className="mt-2 whitespace-pre-wrap break-words text-white/85">
+          {parsed.rest}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 let idCounter = 0;
 
 export function ChatPanel() {
@@ -1070,6 +1140,8 @@ export function ChatPanel() {
                             />
                             {game?.canJudge ? t.judging : t.thinking}
                           </div>
+                        ) : msg.role === 'assistant' ? (
+                          <JudgeVerdictBody content={msg.content} />
                         ) : (
                           <p className="whitespace-pre-wrap break-words">{msg.content}</p>
                         )}
