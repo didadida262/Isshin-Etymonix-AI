@@ -7,6 +7,16 @@ function authHeaders(accessToken: string): HeadersInit {
   };
 }
 
+/** IELTS study unit_id = 1000 + unitNo, so it does not collide with 韦小绿 1..30. */
+export const IELTS_STUDY_UNIT_BASE = 1000;
+
+/** Card number shown in the UI. IELTS 1011 → 11. */
+export function displayStudyUnitNo(unitId: number): number {
+  return unitId >= IELTS_STUDY_UNIT_BASE
+    ? unitId - IELTS_STUDY_UNIT_BASE
+    : unitId;
+}
+
 export interface StudyRoundDto {
   id: string;
   unit_id: number;

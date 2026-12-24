@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct StudyLogSheet: View {
     @Environment(AppModel.self) private var model
@@ -8,6 +9,9 @@ struct StudyLogSheet: View {
     @State private var selected: StudyRound?
     @State private var answers: [AnswerLog] = []
     @State private var loadingAnswers = false
+    @State private var exportingRoundId: String?
+    @State private var exportHint: String?
+    @State private var shareFile: ShareFile?
 
     var body: some View {
         ZStack {
@@ -34,19 +38,33 @@ struct StudyLogSheet: View {
                             .padding(24)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
-                        ScrollView {
-                            LazyVStack(spacing: 10) {
-                                ForEach(rounds) { round in
-                                    StudyRoundRow(
-                                        round: round,
-                                        lang: model.language.lang
-                                    ) {
-                                        selected = round
-                                        Task { await loadAnswers(round.id) }
+                        VStack(spacing: 0) {
+                            if let exportHint {
+                                Text(exportHint)
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Color(red: 0.99, green: 0.80, blue: 0.45))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 6)
+                            }
+                            ScrollView {
+                                LazyVStack(spacing: 10) {
+                                    ForEach(rounds) { round in
+                                        StudyRoundRow(
+                                            round: round,
+                                            lang: model.language.lang,
+                                            exporting: exportingRoundId == round.id,
+                                            onOpen: {
+                                                selected = round
+                                                Task { await loadAnswers(round.id) }
+                                            },
+                                            onExport: {
+                                                Task { await exportWrong(round) }
+                                            }
+                                        )
                                     }
                                 }
+                                .padding(16)
                             }
-                            .padding(16)
                         }
                     }
                 }
@@ -81,6 +99,9 @@ struct StudyLogSheet: View {
             }
         }
         .task { await loadRounds() }
+        .sheet(item: $shareFile) { file in
+            ActivityShareSheet(items: [file.url])
+        }
     }
 
     @MainActor
@@ -106,6 +127,48 @@ struct StudyLogSheet: View {
             answers = []
         }
     }
+
+    @MainActor
+    private func exportWrong(_ round: StudyRound) async {
+        guard exportingRoundId == nil else { return }
+        if round.wrongCount <= 0 {
+            exportHint = model.language.t("studyLog.exportEmpty")
+            return
+        }
+        exportingRoundId = round.id
+        exportHint = nil
+        defer { exportingRoundId = nil }
+        do {
+            let token = try await model.auth.getAccessToken()
+            let lang = model.language.lang == .zh ? "zh" : "en"
+            guard let url = await StudyAPI.downloadWrongWordsDoc(
+                accessToken: token,
+                roundId: round.id,
+                lang: lang
+            ) else {
+                exportHint = model.language.t("studyLog.exportFailed")
+                return
+            }
+            shareFile = ShareFile(url: url)
+        } catch {
+            exportHint = model.language.t("studyLog.exportFailed")
+        }
+    }
+}
+
+private struct ShareFile: Identifiable {
+    let url: URL
+    var id: String { url.absoluteString }
+}
+
+private struct ActivityShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
 // MARK: - Round row (PC RoundRow)
@@ -114,52 +177,89 @@ private struct StudyRoundRow: View {
     @Environment(AppModel.self) private var model
     let round: StudyRound
     let lang: AppLanguage
+    let exporting: Bool
     let onOpen: () -> Void
+    let onExport: () -> Void
 
     private var total: Int { round.correctCount + round.wrongCount }
     private var accuracyPct: Int? {
         guard total > 0 else { return nil }
         return Int((Double(round.correctCount) / Double(total) * 100).rounded())
     }
+    private var canExport: Bool { round.wrongCount > 0 }
 
     var body: some View {
-        Button(action: onOpen) {
-            HStack(alignment: .center, spacing: 10) {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 6) {
+        VStack(spacing: 0) {
+            Button(action: onOpen) {
+                HStack(alignment: .center, spacing: 10) {
+                    Text("Unit \(StudyUnitID.displayNo(round.unitId))")
+                        .font(.system(size: 17, weight: .semibold, design: .rounded))
+                        .foregroundStyle(Color(red: 0.96, green: 0.96, blue: 0.97))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    scoreBlock
+
+                    if let pct = accuracyPct {
+                        accuracyBlock(pct)
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+            }
+            .buttonStyle(.plain)
+
+            HStack(spacing: 8) {
+                Button(action: onOpen) {
+                    HStack {
+                        Text("\(round.answerCount ?? total) \(model.language.t("studyLog.answers"))")
+                        Spacer(minLength: 8)
                         Text(formatTime(round.startedAt))
-                        Text("·")
-                        Text("Unit \(round.unitId)")
                     }
                     .font(.system(size: 11))
-                    .foregroundStyle(Color(red: 0.45, green: 0.45, blue: 0.48))
-                    .lineLimit(1)
-
-                    Text("\(round.answerCount ?? total) \(model.language.t("studyLog.answers"))")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Color(red: 0.45, green: 0.45, blue: 0.48))
+                    .foregroundStyle(Color(red: 0.63, green: 0.63, blue: 0.67))
+                    .padding(.leading, 14)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .buttonStyle(.plain)
 
-                scoreBlock
-
-                if let pct = accuracyPct {
-                    accuracyBlock(pct)
+                Button(action: onExport) {
+                    Group {
+                        if exporting {
+                            ProgressView()
+                                .controlSize(.mini)
+                                .tint(AppTheme.cyan)
+                        } else {
+                            Image(systemName: "arrow.down.to.line")
+                                .font(.system(size: 13, weight: .semibold))
+                        }
+                    }
+                    .foregroundStyle(Color(red: 0.55, green: 0.55, blue: 0.58))
+                    .frame(width: 28, height: 28)
                 }
-
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(Color(red: 0.45, green: 0.45, blue: 0.48))
+                .buttonStyle(.plain)
+                .disabled(!canExport || exporting)
+                .opacity(canExport ? 1 : 0.30)
+                .padding(.trailing, 8)
+                .accessibilityLabel(
+                    canExport
+                        ? model.language.t("studyLog.exportWrong")
+                        : model.language.t("studyLog.exportEmpty")
+                )
             }
-            .padding(14)
-            .background(Color.white.opacity(0.03))
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
-            )
+            .background(Color.black.opacity(0.25))
+            .overlay(alignment: .top) {
+                Rectangle()
+                    .fill(Color.white.opacity(0.08))
+                    .frame(height: 1)
+            }
         }
-        .buttonStyle(.plain)
+        .background(Color.white.opacity(0.03))
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
+        )
     }
 
     private var scoreBlock: some View {

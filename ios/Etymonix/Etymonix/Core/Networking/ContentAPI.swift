@@ -129,6 +129,11 @@ enum StudyUnitID {
         if let contentId { return contentId }
         return library == .ielts ? ieltsBase + unitNo : unitNo
     }
+
+    /// Card number shown in the UI. IELTS 1011 → 11.
+    static func displayNo(_ unitId: Int) -> Int {
+        unitId >= ieltsBase ? unitId - ieltsBase : unitId
+    }
 }
 
 enum UnitLoader {

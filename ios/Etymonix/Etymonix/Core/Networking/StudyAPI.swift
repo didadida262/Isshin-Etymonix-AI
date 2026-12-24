@@ -241,6 +241,27 @@ enum StudyAPI {
         )
     }
 
+    static func downloadWrongWordsDoc(
+        accessToken: String,
+        roundId: String,
+        lang: String
+    ) async -> URL? {
+        do {
+            let data = try await APIClient.shared.requestData(
+                "GET",
+                path: "rounds/\(roundId)/wrong-words.doc",
+                accessToken: accessToken,
+                query: [URLQueryItem(name: "lang", value: lang)]
+            )
+            let url = FileManager.default.temporaryDirectory
+                .appendingPathComponent("etymonix_wrong_\(roundId).doc")
+            try data.write(to: url, options: .atomic)
+            return url
+        } catch {
+            return nil
+        }
+    }
+
     static func fetchTodayCompletedUnits(accessToken: String) async -> TodayCompletedUnits? {
         // Match web: -Date.getTimezoneOffset() → east-of-UTC is positive (CST = +480).
         // TimeZone.secondsFromGMT is already local−UTC minutes when divided by 60.

@@ -153,6 +153,9 @@ enum L10n {
         "studyLog.correct": [.zh: "正确", .en: "Correct"],
         "studyLog.wrong": [.zh: "错误", .en: "Wrong"],
         "studyLog.detail": [.zh: "本轮详情", .en: "Round detail"],
+        "studyLog.exportWrong": [.zh: "导出错误词", .en: "Export wrong words"],
+        "studyLog.exportEmpty": [.zh: "本轮没有错误词", .en: "No wrong words in this round"],
+        "studyLog.exportFailed": [.zh: "导出失败，请稍后重试", .en: "Export failed. Please try again."],
 
         "user.signOut": [.zh: "退出登录", .en: "Sign out"],
         "user.account": [.zh: "账户", .en: "Account"],

@@ -1,7 +1,7 @@
 import {
   faChevronLeft,
-  faChevronRight,
   faClockRotateLeft,
+  faDownload,
   faFileWord,
   faSpinner,
   faXmark,
@@ -18,6 +18,7 @@ import {
   triggerBlobDownload,
 } from '../lib/exportWrongWordsDoc';
 import {
+  displayStudyUnitNo,
   downloadWrongWordsDoc,
   fetchRoundAnswers,
   fetchRounds,
@@ -103,95 +104,119 @@ function formatTime(iso: string, lang: 'zh' | 'en'): string {
 function RoundRow({
   item,
   lang,
+  exporting,
   onOpen,
+  onExport,
 }: {
   item: StudyRoundDto;
   lang: 'zh' | 'en';
+  exporting: boolean;
   onOpen: () => void;
+  onExport: () => void;
 }) {
   const t = COPY[lang];
   const answerCount = item.answer_count ?? 0;
   const total = item.correct_count + item.wrong_count;
   const accuracyPct =
     total > 0 ? Math.round((item.correct_count / total) * 100) : null;
+  const canExport = item.wrong_count > 0;
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-left transition-colors hover:border-cyan-500/25 hover:bg-white/[0.05]"
-    >
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+    <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-colors hover:border-cyan-500/25 hover:bg-white/[0.05]">
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex w-full items-center gap-3 px-2.5 py-2.5 text-left sm:px-3.5 sm:py-3"
+      >
+          <p className="min-w-0 flex-1 font-display text-base font-semibold tracking-wide text-zinc-100 sm:text-lg">
+            {t.unit(displayStudyUnitNo(item.unit_id))}
+          </p>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <div className="flex items-stretch overflow-hidden rounded-xl border border-white/10 bg-zinc-950/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-white/10 bg-emerald-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+                <span className="font-display text-lg font-bold tabular-nums leading-none text-emerald-300 sm:text-xl">
+                  {item.correct_count}
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-wide text-emerald-400/80">
+                  {t.hit}
+                </span>
+              </div>
+              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 bg-red-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+                <span className="font-display text-lg font-bold tabular-nums leading-none text-red-300 sm:text-xl">
+                  {item.wrong_count}
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-wide text-red-400/80">
+                  {t.miss}
+                </span>
+              </div>
+            </div>
+            {accuracyPct != null ? (
+              <div
+                className={cn(
+                  'hidden min-w-[3.25rem] flex-col items-center justify-center gap-0.5 self-stretch rounded-xl px-2.5 py-1.5 sm:flex sm:min-w-[3.75rem] sm:px-3',
+                  accuracyPct >= 100
+                    ? 'border border-amber-400/55 bg-gradient-to-b from-amber-400/25 to-amber-600/15 shadow-[0_0_16px_-4px_rgba(251,191,36,0.55)]'
+                    : accuracyPct < 60
+                      ? 'border border-rose-400/55 bg-gradient-to-b from-rose-500/25 to-rose-700/15 shadow-[0_0_16px_-4px_rgba(244,63,94,0.5)]'
+                      : 'border border-emerald-400/45 bg-emerald-500/15'
+                )}
+              >
+                <span
+                  className={cn(
+                    'font-display text-lg font-bold tabular-nums leading-none sm:text-xl',
+                    accuracyPct >= 100
+                      ? 'text-amber-200'
+                      : accuracyPct < 60
+                        ? 'text-rose-200'
+                        : 'text-emerald-300'
+                  )}
+                >
+                  {accuracyPct}%
+                </span>
+                <span
+                  className={cn(
+                    'whitespace-nowrap text-[10px] font-medium uppercase tracking-wide',
+                    accuracyPct >= 100
+                      ? 'text-amber-300/90'
+                      : accuracyPct < 60
+                        ? 'text-rose-300/90'
+                        : 'text-emerald-400/90'
+                  )}
+                >
+                  {t.accuracy}
+                </span>
+              </div>
+            ) : null}
+          </div>
+      </button>
+      <div className="flex items-center border-t border-white/[0.08] bg-black/25">
+        <button
+          type="button"
+          onClick={onOpen}
+          className="flex min-w-0 flex-1 items-center justify-between px-3 py-1.5 text-[11px] text-zinc-400 transition-colors hover:bg-black/20 hover:text-zinc-300 sm:px-3.5"
+        >
+          <span>{t.answers(answerCount)}</span>
           <span>{formatTime(item.started_at, lang)}</span>
-          <span>·</span>
-          <span>{t.unit(item.unit_id)}</span>
-        </div>
-        <p className="mt-1.5 text-xs text-zinc-500">{t.answers(answerCount)}</p>
+        </button>
+        <button
+          type="button"
+          disabled={!canExport || exporting}
+          onClick={(e) => {
+            e.stopPropagation();
+            onExport();
+          }}
+          title={canExport ? t.exportWrong : t.exportEmpty}
+          aria-label={canExport ? t.exportWrong : t.exportEmpty}
+          className="mr-1.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-white/5 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-30 sm:mr-2"
+        >
+          {exporting ? (
+            <FontAwesomeIcon icon={faSpinner} spin className="h-3.5 w-3.5" />
+          ) : (
+            <FontAwesomeIcon icon={faDownload} className="h-3.5 w-3.5" />
+          )}
+        </button>
       </div>
-
-      <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-        <div className="flex items-stretch overflow-hidden rounded-xl border border-white/10 bg-zinc-950/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-          <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-white/10 bg-emerald-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
-            <span className="font-display text-lg font-bold tabular-nums leading-none text-emerald-300 sm:text-xl">
-              {item.correct_count}
-            </span>
-            <span className="text-[10px] font-medium uppercase tracking-wide text-emerald-400/80">
-              {t.hit}
-            </span>
-          </div>
-          <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 bg-red-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
-            <span className="font-display text-lg font-bold tabular-nums leading-none text-red-300 sm:text-xl">
-              {item.wrong_count}
-            </span>
-            <span className="text-[10px] font-medium uppercase tracking-wide text-red-400/80">
-              {t.miss}
-            </span>
-          </div>
-        </div>
-        {accuracyPct != null ? (
-          <div
-            className={cn(
-              'hidden min-w-[3.25rem] flex-col items-center justify-center gap-0.5 self-stretch rounded-xl px-2.5 py-1.5 sm:flex sm:min-w-[3.75rem] sm:px-3',
-              accuracyPct >= 100
-                ? 'border border-amber-400/55 bg-gradient-to-b from-amber-400/25 to-amber-600/15 shadow-[0_0_16px_-4px_rgba(251,191,36,0.55)]'
-                : accuracyPct < 60
-                  ? 'border border-rose-400/55 bg-gradient-to-b from-rose-500/25 to-rose-700/15 shadow-[0_0_16px_-4px_rgba(244,63,94,0.5)]'
-                  : 'border border-emerald-400/45 bg-emerald-500/15'
-            )}
-          >
-            <span
-              className={cn(
-                'font-display text-lg font-bold tabular-nums leading-none sm:text-xl',
-                accuracyPct >= 100
-                  ? 'text-amber-200'
-                  : accuracyPct < 60
-                    ? 'text-rose-200'
-                    : 'text-emerald-300'
-              )}
-            >
-              {accuracyPct}%
-            </span>
-            <span
-              className={cn(
-                'whitespace-nowrap text-[10px] font-medium uppercase tracking-wide',
-                accuracyPct >= 100
-                  ? 'text-amber-300/90'
-                  : accuracyPct < 60
-                    ? 'text-rose-300/90'
-                    : 'text-emerald-400/90'
-              )}
-            >
-              {t.accuracy}
-            </span>
-          </div>
-        ) : null}
-        <FontAwesomeIcon
-          icon={faChevronRight}
-          className="h-3.5 w-3.5 shrink-0 text-zinc-500"
-        />
-      </div>
-    </button>
+    </div>
   );
 }
 
@@ -268,6 +293,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [error, setError] = useState('');
   const [exporting, setExporting] = useState(false);
+  const [exportingRoundId, setExportingRoundId] = useState<string | null>(null);
   const [exportHint, setExportHint] = useState('');
   const [isPc, setIsPc] = useState(false);
   /** 1 = list→detail, -1 = detail→list */
@@ -344,37 +370,35 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
     setExportHint('');
   }, []);
 
-  const exportWrong = useCallback(async () => {
-    if (!selected || exporting) return;
-    if (selected.wrong_count <= 0) {
-      setExportHint(t.exportEmpty);
-      return;
-    }
-    setExporting(true);
-    setExportHint('');
-    try {
-      const token = await getAccessToken();
-      if (!token) {
-        setExportHint(t.exportFailed);
+  const exportWrong = useCallback(
+    async (round: StudyRoundDto) => {
+      if (exporting) return;
+      if (round.wrong_count <= 0) {
+        setExportHint(t.exportEmpty);
         return;
       }
-      const file = await downloadWrongWordsDoc(token, selected.id, lang);
-      if (!file) {
-        setExportHint(t.exportFailed);
-        return;
+      setExporting(true);
+      setExportingRoundId(round.id);
+      setExportHint('');
+      try {
+        const token = await getAccessToken();
+        if (!token) {
+          setExportHint(t.exportFailed);
+          return;
+        }
+        const file = await downloadWrongWordsDoc(token, round.id, lang);
+        if (!file) {
+          setExportHint(t.exportFailed);
+          return;
+        }
+        triggerBlobDownload(file.blob, file.filename);
+      } finally {
+        setExporting(false);
+        setExportingRoundId(null);
       }
-      triggerBlobDownload(file.blob, file.filename);
-    } finally {
-      setExporting(false);
-    }
-  }, [
-    selected,
-    exporting,
-    getAccessToken,
-    lang,
-    t.exportEmpty,
-    t.exportFailed,
-  ]);
+    },
+    [exporting, getAccessToken, lang, t.exportEmpty, t.exportFailed]
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -481,7 +505,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                     ) : null}
                     {inDetail && selected ? (
                       <span className="ml-2 text-xs font-normal text-zinc-500">
-                        {t.unit(selected.unit_id)} ·{' '}
+                        {t.unit(displayStudyUnitNo(selected.unit_id))} ·{' '}
                         {t.score(selected.correct_count, selected.wrong_count)}
                       </span>
                     ) : null}
@@ -492,7 +516,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                 <button
                   type="button"
                   disabled={exporting || selected.wrong_count <= 0}
-                  onClick={() => void exportWrong()}
+                  onClick={() => selected && void exportWrong(selected)}
                   title={
                     selected.wrong_count <= 0 ? t.exportEmpty : t.exportWrong
                   }
@@ -515,7 +539,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                 <FontAwesomeIcon icon={faXmark} className="h-3.5 w-3.5" />
               </button>
             </header>
-            {exportHint && inDetail ? (
+            {exportHint ? (
               <p className="border-b border-white/[0.06] px-4 py-1.5 text-center text-[11px] text-amber-300/90">
                 {exportHint}
               </p>
@@ -578,7 +602,9 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                           key={item.id}
                           item={item}
                           lang={lang}
+                          exporting={exportingRoundId === item.id}
                           onOpen={() => void openRound(item)}
+                          onExport={() => void exportWrong(item)}
                         />
                       ))}
                     </div>
