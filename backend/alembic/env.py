@@ -13,6 +13,7 @@ from app.models import (  # noqa: F401
     RefreshToken,
     StudyRound,
     User,
+    UserWordNote,
 )
 
 config = context.config

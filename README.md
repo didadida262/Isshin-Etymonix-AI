@@ -142,3 +142,5 @@ python scripts/import_ielts_from_docx.py            # JSON + 本地 DB
 | GET | `/api/stats/summary` | Accuracy / recent rounds |
 | GET | `/api/units` | Curriculum units 1–30 with unlock flags |
 | GET | `/api/units/{id}` | Unit roots + words (404 if empty/unpublished) |
+| GET | `/api/word-notes` | Current user's personal word notes (not used for judging) |
+| PUT | `/api/word-notes` | Upsert a personal note (`word` + `explanation`; empty clears) |

@@ -6,6 +6,7 @@ import {
   faGlobe,
   faListOl,
   faPause,
+  faPen,
   faPlay,
   faSpinner,
   faStop,
@@ -19,6 +20,7 @@ import { SettingsButton } from '../components/SettingsButton';
 import { TiltLogo } from '../components/TiltLogo';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
+import { WordNoteModal } from '../components/WordNoteModal';
 import { useAuth } from '../context/AuthContext';
 import brainLogoUrl from '../assets/brain.png';
 import logoUrl from '../assets/logo_Isshin-Etymonix-AI.png';
@@ -44,6 +46,11 @@ import { APP_HEADER_INSET } from '../lib/appChrome';
 import { cn } from '../lib/cn';
 import type { VocabLibrary } from '../lib/contentApi';
 import { loadUnitData, type RootGroup, type WordItem } from '../lib/loadUnitData';
+import {
+  fetchWordNotes,
+  saveWordNote,
+  wordNoteKey,
+} from '../lib/noteApi';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
 import {
   abandonStudyRound,
@@ -370,6 +377,9 @@ const BOMBARD_UI = {
     resume: '继续',
     pauseShort: '暂停',
     resumeShort: '继续',
+    editNote: '编辑我的理解',
+    myNote: '我的理解',
+    noteSaveFailed: '笔记保存失败，请稍后重试',
   },
   en: {
     titleSuffix: 'Root Kill',
@@ -411,6 +421,9 @@ const BOMBARD_UI = {
     resume: 'Resume',
     pauseShort: 'Pause',
     resumeShort: 'Resume',
+    editNote: 'Edit my understanding',
+    myNote: 'My note',
+    noteSaveFailed: 'Could not save the note. Please try again.',
   },
 } as const;
 
@@ -495,6 +508,10 @@ export function BombardPage({
 
   /** 同一 loading 屏内文案依次切换：进入单元 → 加载词库 */
   const [loadCopyPhase, setLoadCopyPhase] = useState<'opening' | 'words'>('opening');
+  const [wordNotes, setWordNotes] = useState<Record<string, string>>({});
+  const [noteEditor, setNoteEditor] = useState<WordItem | null>(null);
+  const [noteSaving, setNoteSaving] = useState(false);
+  const [noteError, setNoteError] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -560,6 +577,71 @@ export function BombardPage({
       window.clearTimeout(phaseTimer);
     };
   }, [unitId, getAccessToken, library, isIelts, lang]);
+
+  useEffect(() => {
+    let mounted = true;
+    const loadNotes = async () => {
+      const token = await getAccessToken();
+      if (!token) {
+        if (mounted) setWordNotes({});
+        return;
+      }
+      const payload = await fetchWordNotes(token);
+      if (!mounted) return;
+      const next: Record<string, string> = {};
+      for (const item of payload?.items ?? []) {
+        const key = wordNoteKey(item.word);
+        if (key && item.explanation.trim()) next[key] = item.explanation;
+      }
+      setWordNotes(next);
+    };
+    void loadNotes();
+    return () => {
+      mounted = false;
+    };
+  }, [getAccessToken, unitId, library]);
+
+  const openNoteEditor = useCallback((item: WordItem) => {
+    setNoteError(null);
+    setNoteEditor(item);
+  }, []);
+
+  const closeNoteEditor = useCallback(() => {
+    if (noteSaving) return;
+    setNoteEditor(null);
+    setNoteError(null);
+  }, [noteSaving]);
+
+  const handleSaveNote = useCallback(
+    async (explanation: string) => {
+      if (!noteEditor) return;
+      setNoteSaving(true);
+      setNoteError(null);
+      try {
+        const token = await getAccessToken();
+        if (!token) {
+          setNoteError(ui.noteSaveFailed);
+          return;
+        }
+        const saved = await saveWordNote(token, noteEditor.word, explanation);
+        if (!saved) {
+          setNoteError(ui.noteSaveFailed);
+          return;
+        }
+        const key = wordNoteKey(noteEditor.word);
+        setWordNotes((prev) => {
+          const next = { ...prev };
+          if (saved.explanation.trim()) next[key] = saved.explanation;
+          else delete next[key];
+          return next;
+        });
+        setNoteEditor(null);
+      } finally {
+        setNoteSaving(false);
+      }
+    },
+    [getAccessToken, noteEditor, ui.noteSaveFailed]
+  );
 
   /* 翻转状态：rootIdx → wordIdx → true=正面 / false=背面 */
   const [flipped, setFlipped] = useState<Record<number, Record<number, boolean>>>({});
@@ -1580,6 +1662,10 @@ export function BombardPage({
                   highlighted
                   reduceMotion={!!reduceMotion}
                   immediateDefinition={false}
+                  userNote=""
+                  editLabel={ui.editNote}
+                  noteLabel={ui.myNote}
+                  canEditNote={false}
                 />
               </div>
             </motion.div>
@@ -1696,6 +1782,13 @@ export function BombardPage({
                       reduceMotion={!!reduceMotion}
                       immediateDefinition={testRevealAll}
                       dimmed={running && !!current && !isCurrent}
+                      userNote={
+                        running ? '' : (wordNotes[wordNoteKey(word.word)] ?? '')
+                      }
+                      editLabel={ui.editNote}
+                      noteLabel={ui.myNote}
+                      canEditNote={isFlipped && !running}
+                      onEditNote={openNoteEditor}
                     />
                   );
                 })}
@@ -1708,6 +1801,20 @@ export function BombardPage({
           </div>
         </main>
       </div>
+      <WordNoteModal
+        open={!!noteEditor}
+        word={noteEditor?.word ?? ''}
+        definition={noteEditor?.definition ?? ''}
+        initialExplanation={
+          noteEditor ? (wordNotes[wordNoteKey(noteEditor.word)] ?? '') : ''
+        }
+        saving={noteSaving}
+        error={noteError}
+        onClose={closeNoteEditor}
+        onSave={(explanation) => {
+          void handleSaveNote(explanation);
+        }}
+      />
     </div>
   );
 }
@@ -1726,6 +1833,11 @@ interface FlipCardProps {
   immediateDefinition?: boolean;
   /** 轰炸中非当前牌：压暗作背景 */
   dimmed?: boolean;
+  userNote?: string;
+  editLabel?: string;
+  noteLabel?: string;
+  canEditNote?: boolean;
+  onEditNote?: (word: WordItem) => void;
 }
 
 const FlipCard = React.memo(
@@ -1738,6 +1850,11 @@ const FlipCard = React.memo(
       reduceMotion,
       immediateDefinition = false,
       dimmed = false,
+      userNote = '',
+      editLabel = '',
+      noteLabel = '',
+      canEditNote = false,
+      onEditNote,
     },
     ref
   ) {
@@ -1865,7 +1982,37 @@ const FlipCard = React.memo(
                   </p>
                 </div>
               </motion.div>
+              {userNote ? (
+                <div className="mt-2 shrink-0 border-t border-cyan-400/15 pt-2 pr-5">
+                  <p className="text-[10px] font-medium uppercase tracking-wide text-cyan-400/70">
+                    {noteLabel}
+                  </p>
+                  <p className="mt-0.5 max-h-16 overflow-y-auto text-left text-[11px] leading-[1.55] break-words text-cyan-100/80 sm:text-xs">
+                    {userNote}
+                  </p>
+                </div>
+              ) : null}
             </div>
+            {flipped && canEditNote && onEditNote ? (
+              <button
+                type="button"
+                title={editLabel}
+                aria-label={editLabel}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onEditNote(word);
+                }}
+                onPointerDown={(e) => e.stopPropagation()}
+                className={cn(
+                  'absolute bottom-2.5 right-2.5 z-20 inline-flex h-6 w-6 items-center justify-center rounded-full border transition-[color,background-color,border-color,box-shadow] sm:bottom-3 sm:right-3',
+                  userNote
+                    ? 'border-cyan-300/70 bg-cyan-400/25 text-cyan-100 shadow-[0_0_12px_rgba(34,211,238,0.55)] hover:border-cyan-200 hover:bg-cyan-400/35 hover:text-white'
+                    : 'border-cyan-400/55 bg-cyan-500/20 text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.4)] hover:border-cyan-300/80 hover:bg-cyan-400/30 hover:text-cyan-50'
+                )}
+              >
+                <FontAwesomeIcon icon={faPen} className="h-3 w-3" />
+              </button>
+            ) : null}
           </CardFrame>
         </div>
       </motion.div>

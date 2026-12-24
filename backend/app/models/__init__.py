@@ -5,6 +5,7 @@ from app.models.content_word import ContentWord
 from app.models.refresh_token import RefreshToken
 from app.models.study_round import StudyRound
 from app.models.user import User
+from app.models.user_word_note import UserWordNote
 
 __all__ = [
     "User",
@@ -14,4 +15,5 @@ __all__ = [
     "ContentUnit",
     "ContentRoot",
     "ContentWord",
+    "UserWordNote",
 ]
