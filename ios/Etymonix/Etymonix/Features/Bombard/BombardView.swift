@@ -39,6 +39,10 @@ struct BombardView: View {
     /// Session boot gate is on AppModel/MainShell — track local arming only.
     @State private var sessionBootStartedAt: Date?
     @State private var sessionBootKeyboardReady = false
+    @State private var wordNotes: [String: String] = [:]
+    @State private var noteEditor: WordNoteDraft?
+    @State private var noteSaving = false
+    @State private var noteError: String?
 
     /// Compact mode/reveal controls — keep smaller than ChromeMenu (30).
     private let headerToolSize: CGFloat = 24
@@ -116,6 +120,26 @@ struct BombardView: View {
                     )
                 )
                 .zIndex(220)
+            }
+        }
+        .overlay {
+            if let noteEditor {
+                WordNoteSheet(
+                    draft: noteEditor,
+                    initialExplanation: wordNotes[NoteAPI.wordKey(noteEditor.word)] ?? "",
+                    saving: noteSaving,
+                    error: noteError,
+                    onClose: {
+                        if !noteSaving {
+                            self.noteEditor = nil
+                            noteError = nil
+                        }
+                    },
+                    onSave: { text in
+                        Task { await saveNote(text) }
+                    }
+                )
+                .zIndex(240)
             }
         }
         .animation(.spring(response: 0.34, dampingFraction: 0.82), value: modeBanner)
@@ -459,7 +483,17 @@ struct BombardView: View {
                                     word: word.word,
                                     definition: word.definition,
                                     flipped: previewFlipped.contains(key),
-                                    compact: true
+                                    compact: true,
+                                    userNote: wordNotes[NoteAPI.wordKey(word.word)] ?? "",
+                                    canEditNote: previewFlipped.contains(key) && !game.active,
+                                    editNoteLabel: model.language.t("note.edit"),
+                                    onEditNote: {
+                                        noteError = nil
+                                        noteEditor = WordNoteDraft(
+                                            word: word.word,
+                                            definition: word.definition
+                                        )
+                                    }
                                 )
                             }
                         }
@@ -663,9 +697,55 @@ struct BombardView: View {
                 data = try await UnitLoader.load(unitNo: unitNo, accessToken: token, library: library)
             }
             applyPayload(data)
+            await loadNotes()
         } catch {
             self.error = error.localizedDescription
         }
+    }
+
+    @MainActor
+    private func loadNotes() async {
+        guard let token = try? await model.auth.getAccessToken() else {
+            wordNotes = [:]
+            return
+        }
+        let payload = await NoteAPI.fetchNotes(accessToken: token)
+        var next: [String: String] = [:]
+        for item in payload?.items ?? [] {
+            let key = NoteAPI.wordKey(item.word)
+            let text = item.explanation.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !key.isEmpty, !text.isEmpty {
+                next[key] = item.explanation
+            }
+        }
+        wordNotes = next
+    }
+
+    @MainActor
+    private func saveNote(_ explanation: String) async {
+        guard let editor = noteEditor else { return }
+        noteSaving = true
+        noteError = nil
+        defer { noteSaving = false }
+        guard let token = try? await model.auth.getAccessToken() else {
+            noteError = model.language.t("note.saveFailed")
+            return
+        }
+        guard let saved = await NoteAPI.saveNote(
+            accessToken: token,
+            word: editor.word,
+            explanation: explanation
+        ) else {
+            noteError = model.language.t("note.saveFailed")
+            return
+        }
+        let key = NoteAPI.wordKey(editor.word)
+        if saved.explanation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            wordNotes.removeValue(forKey: key)
+        } else {
+            wordNotes[key] = saved.explanation
+        }
+        noteEditor = nil
     }
 
     @MainActor
@@ -962,6 +1042,10 @@ struct WordFlipCard: View {
     var highlighted: Bool = false
     /// Wrong-answer judge feedback — slightly warmer text + scrollable body.
     var emphasizedBody: Bool = false
+    var userNote: String = ""
+    var canEditNote: Bool = false
+    var editNoteLabel: String = "Edit note"
+    var onEditNote: (() -> Void)? = nil
 
     /// Match web FLIP_OPEN_MS / FLIP_CLOSE_MS + ease [0.4, 0, 0.2, 1]
     static func flipAnimation(opening: Bool) -> Animation {
@@ -1099,11 +1183,49 @@ struct WordFlipCard: View {
                         .lineLimit(2)
                 }
 
+                if !userNote.isEmpty {
+                    Text(userNote)
+                        .font(compact ? .system(size: 10) : .subheadline)
+                        .foregroundStyle(Color(red: 0.78, green: 0.96, blue: 1.0).opacity(0.88))
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(compact ? 4 : 8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, definition.isEmpty ? 2 : 6)
+                }
+
                 // Pin content to top — ZStack otherwise centers the VStack in the tall card.
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(compact ? 10 : 16)
+            .padding(.bottom, canEditNote ? (compact ? 18 : 22) : 0)
+
+            if flipped, canEditNote, let onEditNote {
+                VStack {
+                    Spacer(minLength: 0)
+                    HStack {
+                        Spacer(minLength: 0)
+                        Button(action: onEditNote) {
+                            Image(systemName: "pencil")
+                                .font(.system(size: compact ? 10 : 12, weight: .semibold))
+                                .foregroundStyle(Color(red: 0.82, green: 0.97, blue: 1.0))
+                                .frame(width: compact ? 22 : 26, height: compact ? 22 : 26)
+                                .background(
+                                    Circle()
+                                        .fill(AppTheme.cyan.opacity(userNote.isEmpty ? 0.20 : 0.28))
+                                )
+                                .overlay(
+                                    Circle()
+                                        .strokeBorder(AppTheme.cyan.opacity(0.60), lineWidth: 1)
+                                )
+                                .shadow(color: AppTheme.cyan.opacity(0.40), radius: 6)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(editNoteLabel)
+                    }
+                }
+                .padding(compact ? 8 : 12)
+            }
         }
     }
 }

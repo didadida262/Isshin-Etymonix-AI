@@ -48,4 +48,4 @@ ios/
 
 ## Feature parity
 
-Auth (JWT + refresh), home libraries, unit grids + month-complete, bombard (sprint/full, timer, judge SSE), persistent judge chat, study log, LLM settings + connection test, zh/en.
+Auth (JWT + refresh), home libraries, unit grids + month-complete, bombard (sprint/full, timer, judge SSE), personal word notes on flipped cards, persistent judge chat, study log, LLM settings + connection test, zh/en.

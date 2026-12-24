@@ -90,6 +90,16 @@ enum L10n {
         "bombard.reveal": [.zh: "全开", .en: "Reveal all"],
         "bombard.restore": [.zh: "还原", .en: "Restore"],
 
+        "note.title": [.zh: "我的理解", .en: "My understanding"],
+        "note.hint": [.zh: "只作为个人笔记保存，不参与任何评判。", .en: "Saved as a personal note only. It is never used for grading."],
+        "note.official": [.zh: "标准释义", .en: "Definition"],
+        "note.placeholder": [.zh: "写下你自己对这个词的理解…", .en: "Write your own understanding of this word…"],
+        "note.save": [.zh: "保存", .en: "Save"],
+        "note.saving": [.zh: "保存中…", .en: "Saving…"],
+        "note.cancel": [.zh: "取消", .en: "Cancel"],
+        "note.saveFailed": [.zh: "保存失败，请稍后重试", .en: "Could not save. Please try again."],
+        "note.edit": [.zh: "编辑我的理解", .en: "Edit my understanding"],
+
         // Judge chat — match chatUiI18n
         "chat.title": [.zh: "判官", .en: "Judge"],
         "chat.placeholder": [.zh: "输入消息，Enter 发送", .en: "Message…"],
