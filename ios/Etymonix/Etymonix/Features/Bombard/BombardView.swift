@@ -151,7 +151,7 @@ struct BombardView: View {
             timerTask = nil
             let ok = verdict == "正确"
             if !ok {
-                // Reveal judge feedback on the card (dock has no chat history).
+                // Reveal the authored word meaning on the card, not the model feedback.
                 showDefinition = true
             }
             UIImpactFeedbackGenerator(style: ok ? .medium : .rigid).impactOccurred()
@@ -692,12 +692,8 @@ struct BombardView: View {
         Group {
             if let card = game.currentCard {
                 let wrongReveal = game.judgedThisRound && game.lastVerdict == "错误"
-                let bodyText: String = {
-                    if wrongReveal, let feedback = game.lastFeedback, !feedback.isEmpty {
-                        return feedback
-                    }
-                    return showDefinition ? card.definition : ""
-                }()
+                let authoredMeaning = card.definition.trimmingCharacters(in: .whitespacesAndNewlines)
+                let bodyText = (showDefinition || wrongReveal) ? authoredMeaning : ""
                 WordFlipCard(
                     word: card.word,
                     definition: bodyText,
@@ -705,7 +701,7 @@ struct BombardView: View {
                     rootMeaning: (showDefinition || wrongReveal) ? card.rootMeaning : "",
                     flipped: flipped,
                     compact: false,
-                    emphasizedBody: wrongReveal
+                    emphasizedBody: wrongReveal && !authoredMeaning.isEmpty
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }

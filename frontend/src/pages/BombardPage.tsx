@@ -1737,7 +1737,6 @@ export function BombardPage({
                   highlighted
                   reduceMotion={!!reduceMotion}
                   immediateDefinition={revealMiss}
-                  missExplain={revealMiss ? game.lastFeedback : null}
                   userNote=""
                   editLabel={ui.editNote}
                   canEditNote={false}
@@ -1856,9 +1855,6 @@ export function BombardPage({
                       focusOffset={isIelts ? undefined : focusOffset}
                       reduceMotion={!!reduceMotion}
                       immediateDefinition={testRevealAll || (revealMiss && isCurrent)}
-                      missExplain={
-                        revealMiss && isCurrent ? game.lastFeedback : null
-                      }
                       dimmed={running && !!current && !isCurrent}
                       userNote={
                         running ? '' : (wordNotes[wordNoteKey(word.word)] ?? '')
@@ -1906,10 +1902,8 @@ interface FlipCardProps {
   highlighted: boolean;
   focusOffset?: { x: number; y: number; scale: number };
   reduceMotion: boolean;
-  /** 全开测试或答错时立即显示释义，不等待 20s */
+  /** 全开测试或答错时立即显示词库释义，不等待 20s */
   immediateDefinition?: boolean;
-  /** 答错后的判定说明 */
-  missExplain?: string | null;
   /** 轰炸中非当前牌：压暗作背景 */
   dimmed?: boolean;
   userNote?: string;
@@ -1927,7 +1921,6 @@ const FlipCard = React.memo(
       focusOffset,
       reduceMotion,
       immediateDefinition = false,
-      missExplain = null,
       dimmed = false,
       userNote = '',
       editLabel = '',
@@ -2045,10 +2038,10 @@ const FlipCard = React.memo(
               <div
                 className={cn(
                   'scrollbar-chat mt-2.5 min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pb-7 sm:mt-3',
-                  !showDef && !userNote && !missExplain && 'pointer-events-none'
+                  !showDef && !userNote && 'pointer-events-none'
                 )}
               >
-                {showDef ? (
+                {showDef && word.definition.trim() ? (
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -2061,16 +2054,6 @@ const FlipCard = React.memo(
                       {word.definition}
                     </p>
                   </motion.div>
-                ) : null}
-                {missExplain ? (
-                  <p
-                    className={cn(
-                      'text-left text-[11px] leading-[1.55] break-words text-rose-100/90 sm:text-xs',
-                      showDef && word.definition ? 'mt-2.5' : ''
-                    )}
-                  >
-                    {missExplain}
-                  </p>
                 ) : null}
                 {userNote ? (
                   <p
