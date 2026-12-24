@@ -208,9 +208,9 @@ export interface TodayCompletedUnitsDto {
   unit_ids: number[];
   /** 五词冲刺满分 */
   sprint_unit_ids?: number[];
-  /** 全量训练满分（展示优先） */
+  /** 全量训练通过（错题 ≤ 5，展示优先） */
   full_unit_ids?: number[];
-  /** 当月每单元满分次数（冲刺+全量合计；JSON key 可能是 string） */
+  /** 当月每单元通过次数（冲刺+全量合计；JSON key 可能是 string） */
   unit_perfect_counts?: Record<string, number> | Record<number, number>;
   local_date: string;
 }
@@ -251,7 +251,7 @@ export function parsePerfectCountMap(
   return map;
 }
 
-/** 当月已完成且正确率 100% 的 study unit_id 列表（按冲刺/全量拆分） */
+/** 当月已通过的 study unit_id 列表（冲刺满分 / 全量错题 ≤ 5） */
 export async function fetchTodayCompletedUnits(
   accessToken: string
 ): Promise<TodayCompletedUnitsDto | null> {
@@ -269,7 +269,7 @@ export async function fetchTodayCompletedUnits(
   }
 }
 
-/** 全量满分优先于冲刺满分 */
+/** 全量通过优先于冲刺满分 */
 export function unitCompletionTier(
   unitId: number,
   sprintIds: Set<number>,

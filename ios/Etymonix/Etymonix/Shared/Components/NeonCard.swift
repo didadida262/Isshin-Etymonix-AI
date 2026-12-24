@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Unified unit card chrome — clean dark surface, one border language.
-/// Sprint perfect = emerald; full-train perfect = amber (higher tier).
+/// Sprint perfect = emerald; full-train pass (≤5 wrong) = amber (higher tier).
 struct NeonCard<Content: View>: View {
     var locked: Bool = false
     var completed: Bool = false

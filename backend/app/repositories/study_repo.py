@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models.answer_record import AnswerRecord
@@ -181,6 +181,8 @@ def list_answers_for_round(
 
 # 五词冲刺默认 max_rounds；更大视为全量训练
 SPRINT_MAX_ROUNDS = 5
+# 全量模式允许的错题上限（含）：错 ≤ 5 仍视为全量通过
+FULL_WRONG_TOLERANCE = 5
 
 
 def list_perfect_unit_ids_in_range(
@@ -190,7 +192,7 @@ def list_perfect_unit_ids_in_range(
     range_start: datetime,
     range_end: datetime,
 ) -> list[int]:
-    """已结束回合：时间窗内、wrong_count==0 且 correct_count>0 的 distinct unit_id。"""
+    """已结束回合：时间窗内通过的 distinct unit_id（冲刺须满分，全量允许错 ≤ 5）。"""
     by_mode = list_perfect_units_by_mode_in_range(
         db,
         user_id=user_id,
@@ -207,10 +209,11 @@ def list_perfect_units_by_mode_in_range(
     range_start: datetime,
     range_end: datetime,
 ) -> dict:
-    """满分单元按模式拆分，并统计时段内每单元满分次数。
+    """通过单元按模式拆分，并统计时段内每单元通过次数。
 
-    - sprint（max_rounds<=5）/ full（max_rounds>5）
-    - unit_perfect_counts：该时段内每单元满分回合数（冲刺+全量合计）
+    - sprint（max_rounds<=5）：wrong_count == 0
+    - full（max_rounds>5）：wrong_count <= 5
+    - unit_perfect_counts：该时段内每单元通过回合数（冲刺+全量合计）
     """
     rows = list(
         db.execute(
@@ -219,8 +222,17 @@ def list_perfect_units_by_mode_in_range(
                 StudyRound.ended_at.is_not(None),
                 StudyRound.ended_at >= range_start,
                 StudyRound.ended_at < range_end,
-                StudyRound.wrong_count == 0,
                 StudyRound.correct_count > 0,
+                or_(
+                    and_(
+                        StudyRound.max_rounds <= SPRINT_MAX_ROUNDS,
+                        StudyRound.wrong_count == 0,
+                    ),
+                    and_(
+                        StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+                        StudyRound.wrong_count <= FULL_WRONG_TOLERANCE,
+                    ),
+                ),
             )
         ).all()
     )
