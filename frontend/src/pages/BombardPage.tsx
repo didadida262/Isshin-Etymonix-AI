@@ -378,7 +378,6 @@ const BOMBARD_UI = {
     pauseShort: '暂停',
     resumeShort: '继续',
     editNote: '编辑我的理解',
-    myNote: '我的理解',
     noteSaveFailed: '笔记保存失败，请稍后重试',
   },
   en: {
@@ -422,7 +421,6 @@ const BOMBARD_UI = {
     pauseShort: 'Pause',
     resumeShort: 'Resume',
     editNote: 'Edit my understanding',
-    myNote: 'My note',
     noteSaveFailed: 'Could not save the note. Please try again.',
   },
 } as const;
@@ -1664,7 +1662,6 @@ export function BombardPage({
                   immediateDefinition={false}
                   userNote=""
                   editLabel={ui.editNote}
-                  noteLabel={ui.myNote}
                   canEditNote={false}
                 />
               </div>
@@ -1786,7 +1783,6 @@ export function BombardPage({
                         running ? '' : (wordNotes[wordNoteKey(word.word)] ?? '')
                       }
                       editLabel={ui.editNote}
-                      noteLabel={ui.myNote}
                       canEditNote={isFlipped && !running}
                       onEditNote={openNoteEditor}
                     />
@@ -1835,7 +1831,6 @@ interface FlipCardProps {
   dimmed?: boolean;
   userNote?: string;
   editLabel?: string;
-  noteLabel?: string;
   canEditNote?: boolean;
   onEditNote?: (word: WordItem) => void;
 }
@@ -1852,7 +1847,6 @@ const FlipCard = React.memo(
       dimmed = false,
       userNote = '',
       editLabel = '',
-      noteLabel = '',
       canEditNote = false,
       onEditNote,
     },
@@ -1964,34 +1958,37 @@ const FlipCard = React.memo(
 
               <div className="mt-2 h-px w-full shrink-0 bg-cyan-400/20" aria-hidden />
 
-              <motion.div
-                className="mt-2.5 min-h-0 w-full flex-1 sm:mt-3"
-                initial={{ opacity: 0 }}
-                animate={showDef ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: immediateDefinition ? 0.2 : 0.4, ease: 'easeOut' }}
+              <div
+                className={cn(
+                  'scrollbar-chat mt-2.5 min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pb-7 sm:mt-3',
+                  !showDef && !userNote && 'pointer-events-none'
+                )}
               >
-                <div
-                  className={cn(
-                    'scrollbar-chat h-full overflow-x-hidden overflow-y-auto overscroll-contain',
-                    !showDef && 'pointer-events-none'
-                  )}
-                  title={word.definition}
-                >
-                  <p className="relative text-left text-[11px] leading-[1.55] break-words text-zinc-300 sm:text-xs">
-                    {word.definition}
-                  </p>
-                </div>
-              </motion.div>
-              {userNote ? (
-                <div className="mt-2 shrink-0 border-t border-cyan-400/15 pt-2 pr-5">
-                  <p className="text-[10px] font-medium uppercase tracking-wide text-cyan-400/70">
-                    {noteLabel}
-                  </p>
-                  <p className="mt-0.5 max-h-16 overflow-y-auto text-left text-[11px] leading-[1.55] break-words text-cyan-100/80 sm:text-xs">
+                {showDef ? (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: immediateDefinition ? 0.2 : 0.4, ease: 'easeOut' }}
+                  >
+                    <p
+                      className="relative text-left text-[11px] leading-[1.55] break-words text-zinc-300 sm:text-xs"
+                      title={word.definition}
+                    >
+                      {word.definition}
+                    </p>
+                  </motion.div>
+                ) : null}
+                {userNote ? (
+                  <p
+                    className={cn(
+                      'text-left text-[11px] leading-[1.55] break-words text-cyan-100/80 sm:text-xs',
+                      showDef && word.definition ? 'mt-2.5' : ''
+                    )}
+                  >
                     {userNote}
                   </p>
-                </div>
-              ) : null}
+                ) : null}
+              </div>
             </div>
             {flipped && canEditNote && onEditNote ? (
               <button
