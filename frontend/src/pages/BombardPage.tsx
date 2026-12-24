@@ -13,6 +13,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { BombardBackdrop } from '../components/BombardBackdrop';
 import { FinaleOverlay } from '../components/FinaleOverlay';
+import { PracticeModeBanner } from '../components/PracticeModeBanner';
 import { Scoreboard } from '../components/Scoreboard';
 import { SettingsButton } from '../components/SettingsButton';
 import { TiltLogo } from '../components/TiltLogo';
@@ -39,6 +40,7 @@ import {
   getFocusSafeArea,
   type CardFocusTransform,
 } from '../lib/cardFocusLayout';
+import { APP_HEADER_INSET } from '../lib/appChrome';
 import { cn } from '../lib/cn';
 import type { VocabLibrary } from '../lib/contentApi';
 import { loadUnitData, type RootGroup, type WordItem } from '../lib/loadUnitData';
@@ -353,6 +355,12 @@ const BOMBARD_UI = {
     modeFullTitle: '全量练习：按顺序练完本单元全部词',
     modeFullCount: (n: number) => `全量 · ${n}`,
     modeSwitchHint: '练习中不可切换模式',
+    modeBannerSprintKicker: '冲刺模式',
+    modeBannerFullKicker: '全量模式',
+    modeBannerSprintTitle: '五词冲刺',
+    modeBannerFullTitle: '全量练习',
+    modeBannerSprintDetail: '每轮随机 5 个词',
+    modeBannerFullDetail: '按顺序练完本单元全部词',
     tipCorrect: '回答正确',
     tipWrong: '回答错误',
     tipTimeout: '超时未答',
@@ -388,6 +396,12 @@ const BOMBARD_UI = {
     modeFullTitle: 'Full: practice every word in order',
     modeFullCount: (n: number) => `Full · ${n}`,
     modeSwitchHint: 'Cannot switch mode while running',
+    modeBannerSprintKicker: 'SPRINT',
+    modeBannerFullKicker: 'FULL RUN',
+    modeBannerSprintTitle: 'Sprint',
+    modeBannerFullTitle: 'Full',
+    modeBannerSprintDetail: '5 random words per run',
+    modeBannerFullDetail: 'Practice every word in order',
     tipCorrect: 'Correct',
     tipWrong: 'Incorrect',
     tipTimeout: 'Timed out',
@@ -443,6 +457,8 @@ export function BombardPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [practiceMode, setPracticeMode] = useState<PracticeMode>(loadPracticeMode);
+  const [modeBanner, setModeBanner] = useState<PracticeMode | null>(null);
+  const modeBannerTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     practiceModeRef.current = practiceMode;
@@ -829,14 +845,32 @@ export function BombardPage({
     ],
   );
 
+  const showModeBanner = useCallback((mode: PracticeMode) => {
+    setModeBanner(mode);
+    if (modeBannerTimerRef.current !== null) {
+      window.clearTimeout(modeBannerTimerRef.current);
+    }
+    modeBannerTimerRef.current = window.setTimeout(() => {
+      setModeBanner(null);
+      modeBannerTimerRef.current = null;
+    }, 1850);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (modeBannerTimerRef.current !== null) {
+        window.clearTimeout(modeBannerTimerRef.current);
+      }
+    };
+  }, []);
+
   const togglePracticeMode = useCallback(() => {
     if (running || starting) return;
-    setPracticeMode((prev) => {
-      const next: PracticeMode = prev === 'sprint' ? 'full' : 'sprint';
-      persistPracticeMode(next);
-      return next;
-    });
-  }, [running, starting]);
+    const next: PracticeMode = practiceMode === 'sprint' ? 'full' : 'sprint';
+    persistPracticeMode(next);
+    setPracticeMode(next);
+    showModeBanner(next);
+  }, [practiceMode, running, showModeBanner, starting]);
 
   /* ── 开始轰炸（本单元） ── */
   const startBombard = useCallback(() => {
@@ -1143,6 +1177,31 @@ export function BombardPage({
       />
 
       <AnimatePresence>
+        {modeBanner ? (
+          <PracticeModeBanner
+            key={modeBanner}
+            mode={modeBanner}
+            kicker={
+              modeBanner === 'full'
+                ? ui.modeBannerFullKicker
+                : ui.modeBannerSprintKicker
+            }
+            title={
+              modeBanner === 'full'
+                ? ui.modeBannerFullTitle
+                : ui.modeBannerSprintTitle
+            }
+            detail={
+              modeBanner === 'full'
+                ? ui.modeBannerFullDetail
+                : ui.modeBannerSprintDetail
+            }
+            reduceMotion={!!reduceMotion}
+          />
+        ) : null}
+      </AnimatePresence>
+
+      <AnimatePresence>
         {verdictTip && (
           <motion.div
             key={verdictTip.text}
@@ -1169,7 +1228,8 @@ export function BombardPage({
 
       <header
         className={cn(
-          'relative sticky top-0 z-50 flex w-full min-h-[3rem] shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/90 px-3 py-1.5 backdrop-blur-xl md:min-h-[3.5rem] md:px-6 md:py-2'
+          'relative sticky top-0 z-50 flex w-full min-h-[3rem] shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/90 py-1.5 backdrop-blur-xl md:min-h-[3.5rem] md:py-2',
+          APP_HEADER_INSET
         )}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2 md:gap-3">

@@ -7,6 +7,7 @@ import { SiteBrand } from '../components/SiteBrand';
 import { UserMenu } from '../components/UserMenu';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useSettingsModal } from '../context/SettingsModalContext';
+import { APP_HEADER_INSET } from '../lib/appChrome';
 import { cn } from '../lib/cn';
 
 const TRANSLATIONS = {
@@ -45,7 +46,7 @@ export function HomePage({ onOpenWeixiaolv, onOpenIelts }: HomePageProps) {
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
       <AmbientBackdrop />
 
-      <header className="relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 px-4 py-1.5 backdrop-blur-md md:px-6 md:py-2">
+      <header className={cn('relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 py-1.5 backdrop-blur-md md:py-2', APP_HEADER_INSET)}>
         <SiteBrand title={t.title} logoClassName="h-12 w-12 md:h-14 md:w-14" />
       </header>
 

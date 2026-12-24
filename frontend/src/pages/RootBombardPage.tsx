@@ -1,4 +1,4 @@
-import { faArrowLeft, faCircleCheck, faGlobe, faLock, faTrophy, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCheck, faCircleCheck, faGlobe, faLock, faTrophy, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react';
@@ -6,6 +6,7 @@ import React from 'react';
 import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { SettingsButton } from '../components/SettingsButton';
 import { SiteBrand } from '../components/SiteBrand';
+import { UnitCardGrid } from '../components/UnitCardGrid';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
 import { useSettingsModal } from '../context/SettingsModalContext';
@@ -13,8 +14,14 @@ import { useAuth } from '../context/AuthContext';
 import { getAvailableRootUnits } from '../data/rootUnits';
 import type { RootUnit } from '../types/rootUnit';
 import { useAppLanguage } from '../context/AppLanguageContext';
+import { APP_HEADER_INSET } from '../lib/appChrome';
 import { cn } from '../lib/cn';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
+import {
+  unitCardAccentClass,
+  unitCardShellClass,
+  unitCardTitleClass,
+} from '../lib/unitCardChrome';
 import {
   fetchTodayCompletedUnits,
   parsePerfectCountMap,
@@ -188,7 +195,7 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
       <AmbientBackdrop />
 
-      <header className="relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 px-4 py-1.5 backdrop-blur-md md:px-6 md:py-2">
+      <header className={cn('relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 py-1.5 backdrop-blur-md md:py-2', APP_HEADER_INSET)}>
         <SiteBrand title={t.title} logoClassName="h-12 w-12 md:h-14 md:w-14" />
       </header>
 
@@ -432,22 +439,23 @@ const UnitCard = React.memo(({
           type="button"
           disabled
           className={cn(
-            'group relative flex w-full flex-col items-center justify-center gap-2 rounded-xl border px-3 py-4 text-center md:py-4',
+            'group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[14px] border px-3 py-4 text-center',
             CARD_MIN_H,
-            'cursor-not-allowed border border-zinc-600/45 bg-gradient-to-b from-zinc-800/95 to-zinc-900/98 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]',
+            unitCardShellClass({ locked: true }),
           )}
         >
-          <span className="flex h-5 w-5 items-center justify-center">
+          <UnitCardGrid locked />
+          <span className="relative z-10 flex h-5 w-5 items-center justify-center">
             <FontAwesomeIcon
               icon={faLock}
               className="h-5 w-5 text-zinc-500"
               title={translations.unlocked}
             />
           </span>
-          <span className="font-display text-sm font-medium text-zinc-400">
+          <span className="relative z-10 font-display text-sm font-medium text-zinc-400">
             {unit.label}
           </span>
-          <span className="flex h-4 items-center justify-center text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+          <span className="relative z-10 flex h-4 items-center justify-center text-[10px] font-medium uppercase tracking-wider text-zinc-500">
             {translations.locked}
           </span>
         </button>
@@ -456,44 +464,21 @@ const UnitCard = React.memo(({
           type="button"
           onClick={onSelect}
           whileHover={{
-            y: -4,
-            scale: 1.04,
+            y: -2,
             transition: { type: 'spring', stiffness: 420, damping: 22 },
           }}
-          whileTap={{ scale: 0.97 }}
-          animate={
-            selected
-              ? {
-                  scale: 1.02,
-                  boxShadow: [
-                    '0 0 20px -6px rgba(34,211,238,0.3)',
-                    '0 0 32px -4px rgba(139,92,246,0.45)',
-                    '0 0 20px -6px rgba(34,211,238,0.3)',
-                  ],
-                }
-              : { scale: 1, boxShadow: '0 0 0 0 transparent' }
-          }
-          transition={
-            selected
-              ? {
-                  scale: { type: 'spring', stiffness: 300, damping: 20 },
-                  boxShadow: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' },
-                }
-              : { scale: { type: 'spring', stiffness: 300, damping: 20 } }
-          }
+          whileTap={{ scale: 0.985 }}
           className={cn(
-            'group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border px-3 py-4 text-center md:py-4',
-            'outline-none transition-all duration-500',
+            'group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[14px] border px-3 py-4 text-center',
+            'outline-none transition-[border-color,box-shadow] duration-200',
             CARD_MIN_H,
-            selected
-              ? 'border-cyan-400/60 shadow-[0_0_25px_-5px_rgba(34,211,238,0.4),inset_0_1px_0_rgba(255,255,255,0.15)] scale-[1.02]'
-              : isFull
-                ? 'border-amber-400/70 bg-amber-950/25 shadow-[0_0_36px_-6px_rgba(251,191,36,0.55),0_0_18px_-6px_rgba(245,158,11,0.4),inset_0_1px_0_rgba(255,255,255,0.16)] hover:border-amber-300/80'
-                : completed
-                  ? 'border-emerald-400/55 bg-emerald-950/20 shadow-[0_0_28px_-8px_rgba(52,211,153,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-emerald-300/70'
-                  : 'border-white/20 bg-white/[0.02] hover:border-cyan-400/40 hover:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+            unitCardShellClass({
+              tier: completionTier,
+              selected,
+            }),
           )}
         >
+          <UnitCardGrid tier={completionTier} />
           <AnimatePresence>
             {(selected || completed) && (
               <motion.div
@@ -501,113 +486,21 @@ const UnitCard = React.memo(({
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 exit={{ opacity: 0, scale: 0.5, rotate: -45 }}
                 className={cn(
-                  'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[10px] text-white shadow-lg',
+                  'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white',
                   selected
-                    ? 'bg-cyan-500 shadow-cyan-500/30'
+                    ? 'bg-cyan-500'
                     : isFull
-                      ? 'bg-gradient-to-br from-amber-400 to-orange-500 shadow-amber-500/45'
-                      : 'bg-emerald-500 shadow-emerald-500/35'
+                      ? 'bg-gradient-to-br from-[rgb(255,199,64)] to-[rgb(242,115,31)]'
+                      : 'bg-[rgb(64,242,166)]'
                 )}
                 title={selected ? undefined : doneLabel}
                 aria-label={selected ? undefined : doneLabel}
               >
-                <FontAwesomeIcon icon={selected ? faCircleCheck : isFull ? faTrophy : faCircleCheck} />
+                <FontAwesomeIcon icon={selected ? faCircleCheck : isFull ? faTrophy : faCheck} />
               </motion.div>
             )}
           </AnimatePresence>
-          <div
-            className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-xl"
-            aria-hidden
-          >
-            {/* 主色渐变底 */}
-            <div
-              className={cn(
-                'absolute inset-0 bg-gradient-to-br transition-all duration-700',
-                selected
-                  ? 'from-violet-800/40 via-zinc-900/90 to-cyan-900/40 opacity-100'
-                  : isFull
-                    ? 'from-amber-500/30 via-zinc-900/80 to-orange-600/25 opacity-80 group-hover:opacity-100'
-                    : completed
-                      ? 'from-emerald-600/25 via-zinc-900/80 to-cyan-600/20 opacity-80 group-hover:opacity-100'
-                      : 'from-violet-600/15 via-zinc-900/80 to-cyan-600/15 opacity-80 group-hover:opacity-100',
-              )}
-            />
-            {/* 斜向高光层 */}
-            <div
-              className={cn(
-                'absolute inset-0 rounded-xl opacity-80',
-                selected
-                  ? 'bg-[linear-gradient(155deg,rgba(255,255,255,0.09)_0%,transparent_38%,transparent_62%,rgba(34,211,238,0.08)_100%)]'
-                  : 'bg-[linear-gradient(155deg,rgba(255,255,255,0.06)_0%,transparent_40%,transparent_60%,rgba(139,92,246,0.06)_100%)]',
-              )}
-            />
-            {/* 角部光斑 */}
-            <div
-              className={cn(
-                'absolute -right-8 -top-10 h-28 w-28 rounded-full blur-2xl transition-opacity duration-500',
-                selected
-                  ? 'bg-cyan-400/45 opacity-100'
-                  : isFull
-                    ? 'bg-amber-400/40 opacity-60 group-hover:opacity-100'
-                    : completed
-                      ? 'bg-emerald-400/30 opacity-60 group-hover:opacity-100'
-                      : 'bg-cyan-500/22 opacity-60',
-              )}
-            />
-            <div
-              className={cn(
-                'absolute -bottom-10 -left-8 h-32 w-32 rounded-full blur-2xl transition-opacity duration-500',
-                selected
-                  ? 'bg-violet-500/50 opacity-100'
-                  : isFull
-                    ? 'bg-orange-500/30 opacity-60'
-                    : 'bg-violet-600/28 opacity-60',
-              )}
-            />
-            {/* 径向氛围 */}
-            <div
-              className={cn(
-                'absolute inset-0',
-                isFull && !selected
-                  ? 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(251,191,36,0.34),transparent_58%)]'
-                  : completed && !selected
-                    ? 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(52,211,153,0.28),transparent_58%)]'
-                    : 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(139,92,246,0.28),transparent_58%)]'
-              )}
-            />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_75%_85%,rgba(34,211,238,0.18),transparent_52%)]" />
-            {/* 微网格 */}
-            <div
-              className="absolute inset-0 opacity-[0.35] mix-blend-overlay"
-              style={{
-                backgroundImage: `linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-                  linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)`,
-                backgroundSize: '10px 10px',
-              }}
-            />
-            {/* 底边微光条 */}
-            <div
-              className={cn(
-                'absolute inset-x-3 bottom-0 h-px bg-gradient-to-r from-transparent to-transparent',
-                selected
-                  ? 'via-cyan-400/55'
-                  : isFull
-                    ? 'via-amber-300/70 group-hover:via-amber-200/80'
-                    : completed
-                      ? 'via-emerald-400/55 group-hover:via-emerald-300/65'
-                      : 'via-violet-400/40 group-hover:via-cyan-400/45',
-              )}
-            />
-            {/* hover 扫光（一次） */}
-            <div
-              className="absolute inset-0 opacity-0 bg-[length:200%_100%] bg-[linear-gradient(105deg,transparent_40%,rgba(255,255,255,0.18)_50%,transparent_60%)] group-hover:animate-sheen-sweep-once"
-            />
-          </div>
-          <motion.span
-            className="relative z-10 flex h-5 w-5 items-center justify-center will-change-transform"
-            whileHover={!isTransitioning ? { rotate: [0, -8, 8, 0], scale: 1.08 } : undefined}
-            transition={{ type: 'spring', stiffness: 400, damping: 18 }}
-          >
+          <span className="relative z-10 flex h-5 w-5 items-center justify-center">
             <FontAwesomeIcon
               icon={
                 completed && !selected
@@ -617,38 +510,28 @@ const UnitCard = React.memo(({
                   : faWandMagicSparkles
               }
               className={cn(
-                'h-5 w-5 transition-colors duration-300',
+                'h-4 w-4 transition-colors duration-200',
                 selected
                   ? 'text-cyan-300'
-                  : isFull
-                    ? 'text-amber-300'
-                    : completed
-                      ? 'text-emerald-300'
-                      : 'text-zinc-300 group-hover:text-cyan-200',
+                  : completed
+                    ? unitCardAccentClass(completionTier)
+                    : 'text-zinc-400 group-hover:text-zinc-200',
               )}
             />
-          </motion.span>
+          </span>
           <span
             className={cn(
-              'relative z-10 font-display text-sm font-semibold transition-colors duration-300',
-              selected
-                ? 'text-white'
-                : isFull
-                  ? 'text-amber-50 group-hover:text-white'
-                  : completed
-                    ? 'text-emerald-50 group-hover:text-white'
-                    : 'text-zinc-200 group-hover:text-white',
+              'relative z-10 font-display text-sm font-semibold transition-colors duration-200',
+              unitCardTitleClass(completionTier, false, selected),
             )}
           >
             {unit.label}
           </span>
           <span
             className={cn(
-              'relative z-10 flex h-5 items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-wider',
+              'relative z-10 flex h-[18px] items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-wider',
               completed && !selected
-                ? isFull
-                  ? 'text-amber-300/95'
-                  : 'text-emerald-400/90'
+                ? unitCardAccentClass(completionTier)
                 : 'pointer-events-none text-transparent select-none'
             )}
             aria-hidden={!(completed && !selected)}
@@ -659,10 +542,10 @@ const UnitCard = React.memo(({
                 {showCount ? (
                   <span
                     className={cn(
-                      'inline-flex min-w-[1.5rem] items-center justify-center rounded-md px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight normal-case shadow-sm',
+                      'inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight normal-case text-black/90',
                       isFull
-                        ? 'bg-amber-400 text-amber-950 shadow-amber-400/40'
-                        : 'bg-emerald-400 text-emerald-950 shadow-emerald-400/40'
+                        ? 'bg-[rgb(250,199,64)] shadow-[0_1px_4px_rgba(250,199,64,0.45)]'
+                        : 'bg-[rgb(64,242,166)] shadow-[0_1px_4px_rgba(64,242,166,0.45)]'
                     )}
                   >
                     ×{perfectCount}

@@ -129,14 +129,13 @@ struct AuthView: View {
                 )
             }
 
-            // Always reserve error space so show/hide doesn't reflow the button.
-            Text(model.auth.errorMessage ?? " ")
-                .font(.footnote)
-                .foregroundStyle(AppTheme.danger.opacity(0.95))
-                .frame(maxWidth: .infinity, minHeight: 36, alignment: .topLeading)
-                .lineLimit(3)
-                .opacity(model.auth.errorMessage == nil ? 0 : 1)
-                .accessibilityHidden(model.auth.errorMessage == nil)
+            if let errorMessage = model.auth.errorMessage {
+                Text(errorMessage)
+                    .font(.footnote)
+                    .foregroundStyle(AppTheme.danger.opacity(0.95))
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                    .lineLimit(3)
+            }
 
             Button {
                 Task { await submit() }
@@ -195,7 +194,6 @@ struct AuthView: View {
                 )
             }
             .disabled(!canSubmit)
-            .padding(.top, 4)
 
             Button {
                 isRegister.toggle()

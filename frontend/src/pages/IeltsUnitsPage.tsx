@@ -1,6 +1,6 @@
 import {
   faArrowLeft,
-  faCircleCheck,
+  faCheck,
   faGlobe,
   faLock,
   faTrophy,
@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { SettingsButton } from '../components/SettingsButton';
 import { SiteBrand } from '../components/SiteBrand';
+import { UnitCardGrid } from '../components/UnitCardGrid';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
 import { useAppLanguage } from '../context/AppLanguageContext';
@@ -25,7 +26,13 @@ import {
   type UnitCompletionTier,
 } from '../lib/studyApi';
 import type { RootUnit } from '../types/rootUnit';
+import { APP_HEADER_INSET } from '../lib/appChrome';
 import { cn } from '../lib/cn';
+import {
+  unitCardAccentClass,
+  unitCardShellClass,
+  unitCardTitleClass,
+} from '../lib/unitCardChrome';
 
 /** 略增高以容纳更大标题字号 */
 const CARD_MIN_H = 'min-h-[104px] sm:min-h-[118px] md:min-h-[128px] lg:min-h-[136px]';
@@ -150,7 +157,7 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
       <AmbientBackdrop />
 
-      <header className="relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 px-4 py-1.5 backdrop-blur-md md:px-6 md:py-2">
+      <header className={cn('relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 py-1.5 backdrop-blur-md md:py-2', APP_HEADER_INSET)}>
         <SiteBrand title={t.title} logoClassName="h-12 w-12 md:h-14 md:w-14" />
       </header>
 
@@ -360,22 +367,23 @@ const UnitCard = React.memo(function UnitCard({
           type="button"
           disabled
           className={cn(
-            'group relative flex w-full flex-col items-center justify-center gap-2 rounded-xl border px-3 py-4 text-center md:py-4',
+            'group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[14px] border px-3 py-4 text-center',
             CARD_MIN_H,
-            'cursor-not-allowed border border-zinc-600/45 bg-gradient-to-b from-zinc-800/95 to-zinc-900/98 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+            unitCardShellClass({ locked: true })
           )}
           aria-label={`${unitNoLabel} ${unit.label}`}
         >
-          <span className="pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.14em] text-zinc-400">
+          <UnitCardGrid locked />
+          <span className="pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.12em] text-zinc-400">
             {formatUnitNo(unit.unitNo)}
           </span>
-          <span className="flex h-5 w-5 items-center justify-center">
-            <FontAwesomeIcon icon={faLock} className="h-5 w-5 text-zinc-500" />
+          <span className="relative z-10 flex h-5 w-5 items-center justify-center">
+            <FontAwesomeIcon icon={faLock} className="h-4 w-4 text-zinc-500" />
           </span>
-          <span className="font-display text-base font-medium text-zinc-400 break-words px-1 md:text-lg">
+          <span className="relative z-10 font-display text-[15px] font-semibold text-zinc-400 break-words px-1">
             {unit.label}
           </span>
-          <span className="flex h-4 items-center justify-center text-xs font-medium uppercase tracking-wider text-zinc-500">
+          <span className="relative z-10 flex h-4 items-center justify-center text-[10px] font-medium uppercase tracking-wider text-zinc-500">
             {lockedLabel}
           </span>
         </button>
@@ -406,32 +414,26 @@ const UnitCard = React.memo(function UnitCard({
           isTransitioning
             ? undefined
             : {
-                y: -4,
-                scale: 1.04,
+                y: -2,
                 transition: { type: 'spring', stiffness: 420, damping: 22 },
               }
         }
-        whileTap={isTransitioning ? undefined : { scale: 0.97 }}
+        whileTap={isTransitioning ? undefined : { scale: 0.985 }}
         className={cn(
-          'group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border px-3 py-4 text-center md:py-4',
-          'outline-none transition-all duration-500',
+          'group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[14px] border px-3 py-4 text-center',
+          'outline-none transition-[border-color,box-shadow] duration-200',
           CARD_MIN_H,
-          isFull
-            ? 'border-amber-400/70 bg-amber-950/25 shadow-[0_0_36px_-6px_rgba(251,191,36,0.55),0_0_18px_-6px_rgba(245,158,11,0.4),inset_0_1px_0_rgba(255,255,255,0.16)] hover:border-amber-300/80'
-            : completed
-              ? 'border-emerald-400/55 bg-emerald-950/20 shadow-[0_0_28px_-8px_rgba(52,211,153,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-emerald-300/70'
-              : 'border-white/20 bg-white/[0.02] hover:border-cyan-400/40 hover:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+          unitCardShellClass({ tier: completionTier }),
           isTransitioning && 'pointer-events-none'
         )}
       >
+        <UnitCardGrid tier={completionTier} />
         <span
           className={cn(
-            'pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.14em] md:text-[15px]',
-            isFull
-              ? 'text-amber-200 drop-shadow-[0_0_10px_rgba(251,191,36,0.9)]'
-              : completed
-                ? 'text-emerald-300 drop-shadow-[0_0_10px_rgba(52,211,153,0.85)]'
-                : 'text-cyan-200 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)] group-hover:text-cyan-100'
+            'pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.12em]',
+            completed
+              ? cn(unitCardAccentClass(completionTier), 'drop-shadow-[0_0_6px_currentColor]')
+              : 'text-cyan-300 drop-shadow-[0_0_6px_rgba(34,211,238,0.8)]'
           )}
         >
           {formatUnitNo(unit.unitNo)}
@@ -439,107 +441,34 @@ const UnitCard = React.memo(function UnitCard({
         {completed ? (
           <span
             className={cn(
-              'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[10px] text-white shadow-lg',
+              'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white',
               isFull
-                ? 'bg-gradient-to-br from-amber-400 to-orange-500 shadow-amber-500/45'
-                : 'bg-emerald-500 shadow-emerald-500/35'
+                ? 'bg-gradient-to-br from-[rgb(255,199,64)] to-[rgb(242,115,31)]'
+                : 'bg-[rgb(64,242,166)]'
             )}
             title={completedLabel}
             aria-label={completedLabel}
           >
-            <FontAwesomeIcon icon={isFull ? faTrophy : faCircleCheck} />
+            <FontAwesomeIcon icon={isFull ? faTrophy : faCheck} />
           </span>
         ) : null}
 
-        <div
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-xl"
-          aria-hidden
-        >
-          <div
-            className={cn(
-              'absolute inset-0 bg-gradient-to-br opacity-80 transition-all duration-700 group-hover:opacity-100',
-              isFull
-                ? 'from-amber-500/30 via-zinc-900/80 to-orange-600/25'
-                : completed
-                  ? 'from-emerald-600/25 via-zinc-900/80 to-cyan-600/20'
-                  : 'from-violet-600/15 via-zinc-900/80 to-cyan-600/15'
-            )}
-          />
-          <div className="absolute inset-0 rounded-xl bg-[linear-gradient(155deg,rgba(255,255,255,0.06)_0%,transparent_40%,transparent_60%,rgba(139,92,246,0.06)_100%)] opacity-80" />
-          <div
-            className={cn(
-              'absolute -right-8 -top-10 h-28 w-28 rounded-full blur-2xl opacity-60 transition-opacity duration-500 group-hover:opacity-100',
-              isFull
-                ? 'bg-amber-400/40'
-                : completed
-                  ? 'bg-emerald-400/30'
-                  : 'bg-cyan-500/22'
-            )}
-          />
-          <div
-            className={cn(
-              'absolute -bottom-10 -left-8 h-32 w-32 rounded-full blur-2xl opacity-60 transition-opacity duration-500 group-hover:opacity-100',
-              isFull ? 'bg-orange-500/30' : 'bg-violet-600/28'
-            )}
-          />
-          <div
-            className={cn(
-              'absolute inset-0',
-              isFull
-                ? 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(251,191,36,0.34),transparent_58%)]'
-                : completed
-                  ? 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(52,211,153,0.28),transparent_58%)]'
-                  : 'bg-[radial-gradient(ellipse_85%_70%_at_35%_15%,rgba(139,92,246,0.28),transparent_58%)]'
-            )}
-          />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_75%_85%,rgba(34,211,238,0.18),transparent_52%)]" />
-          <div
-            className="absolute inset-0 opacity-[0.35] mix-blend-overlay"
-            style={{
-              backgroundImage: `linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)`,
-              backgroundSize: '10px 10px',
-            }}
-          />
-          <div
-            className={cn(
-              'absolute inset-x-3 bottom-0 h-px bg-gradient-to-r from-transparent to-transparent',
-              isFull
-                ? 'via-amber-300/70 group-hover:via-amber-200/80'
-                : completed
-                  ? 'via-emerald-400/55 group-hover:via-emerald-300/65'
-                  : 'via-violet-400/40 group-hover:via-cyan-400/45'
-            )}
-          />
-          <div className="absolute inset-0 opacity-0 bg-[length:200%_100%] bg-[linear-gradient(105deg,transparent_40%,rgba(255,255,255,0.18)_50%,transparent_60%)] group-hover:animate-sheen-sweep-once" />
-        </div>
-
-        <motion.span
-          className="relative z-10 flex h-5 w-5 items-center justify-center will-change-transform"
-          whileHover={{ rotate: [0, -8, 8, 0], scale: 1.08 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 18 }}
-        >
+        <span className="relative z-10 flex h-5 w-5 items-center justify-center">
           <FontAwesomeIcon
             icon={ieltsUnitIcon(unit.unitNo)}
             className={cn(
-              'h-5 w-5 transition-colors duration-300',
-              isFull
-                ? 'text-amber-300'
-                : completed
-                  ? 'text-emerald-300'
-                  : 'text-zinc-300 group-hover:text-cyan-200'
+              'h-4 w-4 transition-colors duration-200',
+              completed
+                ? unitCardAccentClass(completionTier)
+                : 'text-zinc-400 group-hover:text-zinc-200'
             )}
           />
-        </motion.span>
+        </span>
 
         <span
           className={cn(
-            'relative z-10 font-display text-base font-semibold transition-colors duration-300 md:text-lg',
-            isFull
-              ? 'text-amber-50 group-hover:text-white'
-              : completed
-                ? 'text-emerald-50 group-hover:text-white'
-                : 'text-zinc-200 group-hover:text-white'
+            'relative z-10 font-display text-[15px] font-semibold transition-colors duration-200',
+            unitCardTitleClass(completionTier)
           )}
         >
           {unit.label}
@@ -547,12 +476,10 @@ const UnitCard = React.memo(function UnitCard({
 
         <span
           className={cn(
-            'relative z-10 flex h-5 items-center justify-center gap-1.5 text-xs font-medium uppercase tracking-wider',
-            isFull
-              ? 'text-amber-300/95'
-              : completed
-                ? 'text-emerald-400/90'
-                : 'pointer-events-none text-transparent select-none'
+            'relative z-10 flex h-[18px] items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-wider',
+            completed
+              ? unitCardAccentClass(completionTier)
+              : 'pointer-events-none text-transparent select-none'
           )}
           aria-hidden={!completed}
         >
@@ -562,10 +489,10 @@ const UnitCard = React.memo(function UnitCard({
               {showCount ? (
                 <span
                   className={cn(
-                    'inline-flex min-w-[1.5rem] items-center justify-center rounded-md px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight normal-case shadow-sm',
+                    'inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight normal-case text-black/90',
                     isFull
-                      ? 'bg-amber-400 text-amber-950 shadow-amber-400/40'
-                      : 'bg-emerald-400 text-emerald-950 shadow-emerald-400/40'
+                      ? 'bg-[rgb(250,199,64)] shadow-[0_1px_4px_rgba(250,199,64,0.45)]'
+                      : 'bg-[rgb(64,242,166)] shadow-[0_1px_4px_rgba(64,242,166,0.45)]'
                   )}
                   title={`${perfectCount}`}
                 >
@@ -581,12 +508,10 @@ const UnitCard = React.memo(function UnitCard({
         {typeof unit.wordCount === 'number' ? (
           <span
             className={cn(
-              'pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs uppercase tracking-wider',
-              isFull
-                ? 'text-amber-400/85'
-                : completed
-                  ? 'text-emerald-500/80'
-                  : 'text-zinc-500'
+              'pointer-events-none absolute bottom-2 right-2.5 z-10 text-[10px] font-medium',
+              completed
+                ? cn(unitCardAccentClass(completionTier), 'opacity-75')
+                : 'text-zinc-500'
             )}
           >
             {unit.wordCount} {wordsLabel}

@@ -170,8 +170,9 @@ struct GlassCardChrome: View {
     }
 }
 
-private struct MicroGrid: View {
+struct MicroGrid: View {
     var size: CGFloat
+    var color: Color = .white.opacity(0.045)
 
     var body: some View {
         Canvas { context, canvasSize in
@@ -188,7 +189,7 @@ private struct MicroGrid: View {
                 path.addLine(to: CGPoint(x: canvasSize.width, y: y))
                 y += size
             }
-            context.stroke(path, with: .color(.white.opacity(0.045)), lineWidth: 1)
+            context.stroke(path, with: .color(color), lineWidth: 1)
         }
         .allowsHitTesting(false)
     }

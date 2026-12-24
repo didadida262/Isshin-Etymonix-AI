@@ -91,6 +91,37 @@
     mix-blend-mode: lighten;
   }
 
+  /** 单元卡格子底纹：默认 / 冲刺 / 全通 / 锁定 */
+  .unit-card-grid {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background-image:
+      linear-gradient(rgba(186, 230, 253, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(186, 230, 253, 0.035) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  .unit-card-grid--sprint {
+    background-image:
+      linear-gradient(rgba(110, 255, 196, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110, 255, 196, 0.04) 1px, transparent 1px);
+  }
+
+  .unit-card-grid--full {
+    background-image:
+      linear-gradient(rgba(255, 214, 110, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 214, 110, 0.045) 1px, transparent 1px);
+  }
+
+  .unit-card-grid--locked {
+    background-image:
+      linear-gradient(rgba(212, 212, 216, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 212, 216, 0.028) 1px, transparent 1px);
+  }
+
   .ambient-noise {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
     background-repeat: repeat;

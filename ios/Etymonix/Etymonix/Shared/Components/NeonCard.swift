@@ -23,7 +23,12 @@ struct NeonCard<Content: View>: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 16)
             .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .center)
-            .background { cardFill }
+            .background {
+                ZStack {
+                    cardFill
+                    MicroGrid(size: 14, color: gridColor)
+                }
+            }
             .clipShape(shape)
             .overlay(shape.strokeBorder(borderColor, lineWidth: showFull ? 1.2 : 1))
             .shadow(
@@ -66,6 +71,19 @@ struct NeonCard<Content: View>: View {
         } else {
             shape.fill(Color(red: 0.06, green: 0.07, blue: 0.09).opacity(0.92))
         }
+    }
+
+    private var gridColor: Color {
+        if locked {
+            return Color.white.opacity(0.028)
+        }
+        if showFull {
+            return Color(red: 1.0, green: 0.84, blue: 0.43).opacity(0.045)
+        }
+        if completed {
+            return Color(red: 0.43, green: 1.0, blue: 0.77).opacity(0.04)
+        }
+        return Color(red: 0.73, green: 0.90, blue: 0.99).opacity(0.035)
     }
 
     private var borderColor: Color {
