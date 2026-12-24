@@ -56,6 +56,7 @@ import {
   abandonStudyRound,
   createStudyRound,
   endStudyRound,
+  fullWrongTolerance,
   recordAnswer,
 } from '../lib/studyApi';
 
@@ -379,6 +380,7 @@ const BOMBARD_UI = {
     resumeShort: '继续',
     editNote: '编辑我的理解',
     noteSaveFailed: '笔记保存失败，请稍后重试',
+    tolerance: '容错',
   },
   en: {
     titleSuffix: 'Root Kill',
@@ -422,6 +424,7 @@ const BOMBARD_UI = {
     resumeShort: 'Resume',
     editNote: 'Edit my understanding',
     noteSaveFailed: 'Could not save the note. Please try again.',
+    tolerance: 'Allow',
   },
 } as const;
 
@@ -1436,7 +1439,32 @@ export function BombardPage({
           ) : null}
         </div>
 
-        <div className="pointer-events-none flex min-w-0 flex-1 items-center justify-end pl-2">
+        <div className="pointer-events-none flex min-w-0 flex-1 items-center justify-end gap-1.5 pl-2 md:gap-2">
+          {game.active && game.practiceMode === 'full' ? (
+            <span
+              className={cn(
+                'inline-flex h-11 min-w-[4.25rem] flex-col items-center justify-center rounded-xl border px-2.5 font-semibold tabular-nums tracking-wide md:h-12 md:min-w-[4.75rem] md:px-3',
+                game.wrong > fullWrongTolerance(game.maxRounds)
+                  ? 'border-rose-400/70 bg-gradient-to-b from-rose-700/80 to-rose-950/95 text-rose-50 shadow-[0_0_24px_-4px_rgba(251,113,133,0.7)]'
+                  : 'border-amber-300/70 bg-gradient-to-b from-amber-500/80 to-amber-950/95 text-amber-50 shadow-[0_0_26px_-4px_rgba(251,191,36,0.75)]'
+              )}
+              aria-label={`${ui.tolerance} ${fullWrongTolerance(game.maxRounds)}`}
+            >
+              <span
+                className={cn(
+                  'text-[9px] font-medium uppercase leading-none md:text-[10px]',
+                  game.wrong > fullWrongTolerance(game.maxRounds)
+                    ? 'text-rose-100/80'
+                    : 'text-amber-100/85'
+                )}
+              >
+                {ui.tolerance}
+              </span>
+              <span className="mt-0.5 text-sm font-bold leading-none md:text-base">
+                {fullWrongTolerance(game.maxRounds)}
+              </span>
+            </span>
+          ) : null}
           {game.active ? <Scoreboard /> : null}
         </div>
 

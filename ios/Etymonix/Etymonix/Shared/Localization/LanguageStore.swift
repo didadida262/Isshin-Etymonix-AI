@@ -66,6 +66,7 @@ enum L10n {
         "bombard.resume": [.zh: "继续", .en: "Resume"],
         "bombard.sprint": [.zh: "五词冲刺", .en: "Sprint"],
         "bombard.full": [.zh: "全量练习", .en: "Full"],
+        "bombard.tolerance": [.zh: "容错", .en: "Allow"],
         "bombard.mode.sprint": [.zh: "五词冲刺：每轮随机 5 个词", .en: "Sprint: 5 random words per run"],
         "bombard.mode.full": [.zh: "全量练习：按顺序练完本单元全部词", .en: "Full: practice every word in order"],
         "bombard.mode.banner.sprint.kicker": [.zh: "冲刺模式", .en: "SPRINT"],

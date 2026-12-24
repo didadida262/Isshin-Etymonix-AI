@@ -213,12 +213,18 @@ export async function downloadWrongWordsDoc(
 
 export type UnitCompletionTier = 'none' | 'sprint' | 'full';
 
+/** 全量容错：题数的 5%，向上取整。124 → 7 */
+export function fullWrongTolerance(questionCount: number): number {
+  if (questionCount <= 0) return 0;
+  return Math.floor((questionCount + 19) / 20);
+}
+
 export interface TodayCompletedUnitsDto {
   /** 冲刺+全量并集（兼容旧逻辑） */
   unit_ids: number[];
   /** 五词冲刺满分 */
   sprint_unit_ids?: number[];
-  /** 全量训练通过（错题 ≤ 5，展示优先） */
+  /** 全量训练通过（错题 ≤ 题数 5% 向上取整，展示优先） */
   full_unit_ids?: number[];
   /** 当月每单元通过次数（冲刺+全量合计；JSON key 可能是 string） */
   unit_perfect_counts?: Record<string, number> | Record<number, number>;
@@ -261,7 +267,7 @@ export function parsePerfectCountMap(
   return map;
 }
 
-/** 当月已通过的 study unit_id 列表（冲刺满分 / 全量错题 ≤ 5） */
+/** 当月已通过的 study unit_id 列表（冲刺满分 / 全量错题 ≤ 题数 5% 向上取整） */
 export async function fetchTodayCompletedUnits(
   accessToken: string
 ): Promise<TodayCompletedUnitsDto | null> {

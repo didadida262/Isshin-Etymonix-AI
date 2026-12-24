@@ -38,6 +38,12 @@ enum AppConfig {
         "sk-KzVGSnhI3B4xPmzQwquv3wJkM41Zyyrb0Cm0EC4GQlRgawKM"
 
     static let maxSprintRounds = 5
+
+    /// Full-mode miss allowance: 5% of question count, rounded up. 124 → 7
+    static func fullWrongTolerance(_ questionCount: Int) -> Int {
+        guard questionCount > 0 else { return 0 }
+        return (questionCount + 19) / 20
+    }
     static let revealSeconds = 30
     static let chatTimeoutSeconds: TimeInterval = 95
 }

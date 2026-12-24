@@ -181,8 +181,14 @@ def list_answers_for_round(
 
 # 五词冲刺默认 max_rounds；更大视为全量训练
 SPRINT_MAX_ROUNDS = 5
-# 全量模式允许的错题上限（含）：错 ≤ 5 仍视为全量通过
-FULL_WRONG_TOLERANCE = 5
+# 全量模式容错：题数的 5%，向上取整。例：124 题 → 6.2 → 7
+FULL_WRONG_RATIO_DEN = 20
+
+
+def full_wrong_tolerance(question_count: int) -> int:
+    if question_count <= 0:
+        return 0
+    return (question_count + FULL_WRONG_RATIO_DEN - 1) // FULL_WRONG_RATIO_DEN
 
 
 def list_perfect_unit_ids_in_range(
@@ -192,7 +198,7 @@ def list_perfect_unit_ids_in_range(
     range_start: datetime,
     range_end: datetime,
 ) -> list[int]:
-    """已结束回合：时间窗内通过的 distinct unit_id（冲刺须满分，全量允许错 ≤ 5）。"""
+    """已结束回合：时间窗内通过的 distinct unit_id（冲刺须满分，全量错题不超过题数 5% 向上取整）。"""
     by_mode = list_perfect_units_by_mode_in_range(
         db,
         user_id=user_id,
@@ -212,12 +218,16 @@ def list_perfect_units_by_mode_in_range(
     """通过单元按模式拆分，并统计时段内每单元通过次数。
 
     - sprint（max_rounds<=5）：wrong_count == 0
-    - full（max_rounds>5）：wrong_count <= 5
+    - full（max_rounds>5）：wrong_count <= ceil(max_rounds * 5%)
     - unit_perfect_counts：该时段内每单元通过回合数（冲刺+全量合计）
     """
     rows = list(
         db.execute(
-            select(StudyRound.unit_id, StudyRound.max_rounds).where(
+            select(
+                StudyRound.unit_id,
+                StudyRound.max_rounds,
+                StudyRound.wrong_count,
+            ).where(
                 StudyRound.user_id == user_id,
                 StudyRound.ended_at.is_not(None),
                 StudyRound.ended_at >= range_start,
@@ -228,10 +238,7 @@ def list_perfect_units_by_mode_in_range(
                         StudyRound.max_rounds <= SPRINT_MAX_ROUNDS,
                         StudyRound.wrong_count == 0,
                     ),
-                    and_(
-                        StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
-                        StudyRound.wrong_count <= FULL_WRONG_TOLERANCE,
-                    ),
+                    StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
                 ),
             )
         ).all()
@@ -239,10 +246,14 @@ def list_perfect_units_by_mode_in_range(
     sprint: set[int] = set()
     full: set[int] = set()
     counts: dict[int, int] = {}
-    for unit_id, max_rounds in rows:
+    for unit_id, max_rounds, wrong_count in rows:
+        rounds = int(max_rounds)
+        wrong = int(wrong_count)
+        if rounds > SPRINT_MAX_ROUNDS and wrong > full_wrong_tolerance(rounds):
+            continue
         uid = int(unit_id)
         counts[uid] = counts.get(uid, 0) + 1
-        if int(max_rounds) > SPRINT_MAX_ROUNDS:
+        if rounds > SPRINT_MAX_ROUNDS:
             full.add(uid)
         else:
             sprint.add(uid)

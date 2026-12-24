@@ -184,7 +184,7 @@ def _local_month_bounds(now_local: datetime) -> tuple[datetime, datetime]:
 def today_completed_units(
     db: Session, *, user_id: UUID, tz_offset_minutes: int = 0
 ) -> TodayCompletedUnitsOut:
-    """按客户端时区「当月」：冲刺满分，或全量错题不超过 5 个的单元。"""
+    """按客户端时区「当月」：冲刺满分，或全量错题不超过题数 5%（向上取整）的单元。"""
     # 与 Date.getTimezoneOffset() 相反：东八区传 +480
     offset = max(-14 * 60, min(14 * 60, int(tz_offset_minutes)))
     tz = timezone(timedelta(minutes=offset))

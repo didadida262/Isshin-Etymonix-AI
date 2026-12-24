@@ -205,6 +205,9 @@ struct BombardView: View {
                     .minimumScaleFactor(0.75)
                 if game.active {
                     HStack(spacing: 6) {
+                        if game.practiceMode == .full {
+                            toleranceTag(allow: AppConfig.fullWrongTolerance(game.maxRounds))
+                        }
                         scoreTag(
                             text: "\(game.correct) ✓",
                             fg: AppTheme.success,
@@ -242,6 +245,32 @@ struct BombardView: View {
         .overlay(alignment: .bottom) {
             HeaderBottomRule()
         }
+    }
+
+    private func toleranceTag(allow: Int) -> some View {
+        let over = game.wrong > allow
+        let fg = over ? AppTheme.danger : AppTheme.gold
+        return VStack(spacing: 1) {
+            Text(model.language.t("bombard.tolerance"))
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(fg.opacity(0.85))
+            Text("\(allow)")
+                .font(.system(size: 15, weight: .bold, design: .rounded))
+                .foregroundStyle(fg)
+                .monospacedDigit()
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 4)
+        .background(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(fg.opacity(0.20))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .strokeBorder(fg.opacity(0.75), lineWidth: 1)
+        )
+        .shadow(color: fg.opacity(0.45), radius: 8)
+        .accessibilityLabel("\(model.language.t("bombard.tolerance")) \(allow)")
     }
 
     private func scoreTag(text: String, fg: Color, bg: Color) -> some View {
