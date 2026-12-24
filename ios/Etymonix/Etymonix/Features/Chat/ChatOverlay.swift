@@ -357,10 +357,6 @@ struct ChatOverlay: View {
                         Text(parsed.word)
                             .font(.system(size: 16, weight: .bold, design: .rounded))
                             .foregroundStyle(parsed.ok ? Color(red: 0.86, green: 1.0, blue: 0.92) : Color(red: 1.0, green: 0.86, blue: 0.88))
-                            .shadow(
-                                color: (parsed.ok ? AppTheme.success : AppTheme.danger).opacity(0.55),
-                                radius: 8
-                            )
                     }
                     if !parsed.rest.isEmpty {
                         Text(parsed.rest)

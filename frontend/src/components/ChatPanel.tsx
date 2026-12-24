@@ -110,11 +110,6 @@ function JudgeVerdictBody({ content }: { content: string }) {
             'font-display text-[15px] font-bold tracking-wide',
             parsed.ok ? 'text-emerald-50' : 'text-rose-50'
           )}
-          style={{
-            textShadow: parsed.ok
-              ? '0 0 12px rgba(110,231,183,0.7), 0 0 22px rgba(16,185,129,0.35)'
-              : '0 0 12px rgba(253,164,175,0.7), 0 0 22px rgba(244,63,94,0.32)',
-          }}
         >
           {parsed.word}
         </span>
