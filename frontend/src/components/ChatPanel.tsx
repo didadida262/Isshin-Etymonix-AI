@@ -719,7 +719,7 @@ export function ChatPanel() {
               feedback: result.feedback,
             });
           }
-          game.recordVerdict(result.verdict);
+          game.recordVerdict(result.verdict, result.feedback);
           const verdictColor = result.verdict === '正确' ? '✅' : '❌';
           const reply = `${verdictColor} ${card.word}\n\n${result.feedback}`;
           setMessages((prev) =>

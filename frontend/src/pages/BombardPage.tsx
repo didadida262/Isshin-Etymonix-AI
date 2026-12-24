@@ -290,6 +290,8 @@ const FLIP_CLOSE_MS = 380;
 const REVEAL_SECONDS = 30;
 /** 卡片翻开后，延迟多久显示释义 */
 const DEFINITION_REVEAL_MS = 20_000;
+/** 答错后停留展示解释，再进入下一词 */
+const WRONG_REVEAL_MS = 4_000;
 
 /* ── 全量 word 索引（用于随机抽取） ── */
 interface FlatCard {
@@ -670,6 +672,9 @@ export function BombardPage({
     ok: boolean;
     text: string;
   } | null>(null);
+  /** 当前词答错：立刻在牌面展示释义/判定说明 */
+  const [revealMiss, setRevealMiss] = useState(false);
+  const missHoldTimerRef = useRef<number | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const sectionRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
@@ -1112,12 +1117,35 @@ export function BombardPage({
 
   runningRef.current = running;
 
-  const advanceAfterVerdict = useCallback(() => {
-    if (!runningRef.current) return;
-    clearTimers();
-    clearCountdownHud();
-    void nextRound(currentRef.current);
-  }, [clearCountdownHud, clearTimers, nextRound]);
+  const clearMissHold = useCallback(() => {
+    if (missHoldTimerRef.current != null) {
+      window.clearTimeout(missHoldTimerRef.current);
+      missHoldTimerRef.current = null;
+    }
+    setRevealMiss(false);
+  }, []);
+
+  const advanceAfterVerdict = useCallback(
+    (verdict: '正确' | '错误') => {
+      if (!runningRef.current) return;
+      clearTimers();
+      clearCountdownHud();
+      if (verdict === '错误') {
+        setRevealMiss(true);
+        if (missHoldTimerRef.current != null) {
+          window.clearTimeout(missHoldTimerRef.current);
+        }
+        missHoldTimerRef.current = window.setTimeout(() => {
+          missHoldTimerRef.current = null;
+          setRevealMiss(false);
+          if (runningRef.current) void nextRound(currentRef.current);
+        }, WRONG_REVEAL_MS);
+        return;
+      }
+      void nextRound(currentRef.current);
+    },
+    [clearCountdownHud, clearTimers, nextRound]
+  );
 
   useEffect(() => {
     game.registerAdvanceRound(advanceAfterVerdict);
@@ -1155,7 +1183,7 @@ export function BombardPage({
 
     await new Promise<void>((r) => setTimeout(r, 650));
     if (!gameRef.current.canJudge) return;
-    gameRef.current.recordVerdict('错误');
+    gameRef.current.recordVerdict('错误', ui.timeoutFeedback);
   }, [clearCountdownHud, clearTimers, getAccessToken, ui]);
 
   timeoutMissRef.current = () => {
@@ -1200,8 +1228,11 @@ export function BombardPage({
     if (!running) {
       clearTimers();
       clearCountdownHud();
+      clearMissHold();
     }
-  }, [clearCountdownHud, clearTimers, running]);
+  }, [clearCountdownHud, clearMissHold, clearTimers, running]);
+
+  useEffect(() => () => clearMissHold(), [clearMissHold]);
 
   const showIeltsStage = isIelts && running && !!current;
   const showFocusBackdrop =
@@ -1705,7 +1736,8 @@ export function BombardPage({
                   flipped
                   highlighted
                   reduceMotion={!!reduceMotion}
-                  immediateDefinition={false}
+                  immediateDefinition={revealMiss}
+                  missExplain={revealMiss ? game.lastFeedback : null}
                   userNote=""
                   editLabel={ui.editNote}
                   canEditNote={false}
@@ -1823,7 +1855,10 @@ export function BombardPage({
                       highlighted={isCurrent}
                       focusOffset={isIelts ? undefined : focusOffset}
                       reduceMotion={!!reduceMotion}
-                      immediateDefinition={testRevealAll}
+                      immediateDefinition={testRevealAll || (revealMiss && isCurrent)}
+                      missExplain={
+                        revealMiss && isCurrent ? game.lastFeedback : null
+                      }
                       dimmed={running && !!current && !isCurrent}
                       userNote={
                         running ? '' : (wordNotes[wordNoteKey(word.word)] ?? '')
@@ -1871,8 +1906,10 @@ interface FlipCardProps {
   highlighted: boolean;
   focusOffset?: { x: number; y: number; scale: number };
   reduceMotion: boolean;
-  /** 全开测试时立即显示释义，不等待 20s */
+  /** 全开测试或答错时立即显示释义，不等待 20s */
   immediateDefinition?: boolean;
+  /** 答错后的判定说明 */
+  missExplain?: string | null;
   /** 轰炸中非当前牌：压暗作背景 */
   dimmed?: boolean;
   userNote?: string;
@@ -1890,6 +1927,7 @@ const FlipCard = React.memo(
       focusOffset,
       reduceMotion,
       immediateDefinition = false,
+      missExplain = null,
       dimmed = false,
       userNote = '',
       editLabel = '',
@@ -2007,7 +2045,7 @@ const FlipCard = React.memo(
               <div
                 className={cn(
                   'scrollbar-chat mt-2.5 min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pb-7 sm:mt-3',
-                  !showDef && !userNote && 'pointer-events-none'
+                  !showDef && !userNote && !missExplain && 'pointer-events-none'
                 )}
               >
                 {showDef ? (
@@ -2023,6 +2061,16 @@ const FlipCard = React.memo(
                       {word.definition}
                     </p>
                   </motion.div>
+                ) : null}
+                {missExplain ? (
+                  <p
+                    className={cn(
+                      'text-left text-[11px] leading-[1.55] break-words text-rose-100/90 sm:text-xs',
+                      showDef && word.definition ? 'mt-2.5' : ''
+                    )}
+                  >
+                    {missExplain}
+                  </p>
                 ) : null}
                 {userNote ? (
                   <p
