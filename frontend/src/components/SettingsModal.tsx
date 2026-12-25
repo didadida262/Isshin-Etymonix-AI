@@ -1,10 +1,9 @@
-import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useLlmSettings, type LlmSettings } from '../context/LlmSettingsContext';
+import { AppSpinner } from './AppSpinner';
 import {
   DEFAULT_LLM_API_KEY,
   DEFAULT_LLM_BASE_URL,
@@ -296,7 +295,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               >
                 {testing ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <FontAwesomeIcon icon={faSpinner} className="animate-spin" />
+                    <AppSpinner />
                     {t.testing}
                   </span>
                 ) : (

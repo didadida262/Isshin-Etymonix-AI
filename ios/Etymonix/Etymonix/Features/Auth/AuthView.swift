@@ -142,9 +142,7 @@ struct AuthView: View {
             } label: {
                 HStack(spacing: 8) {
                     if busy {
-                        ProgressView()
-                            .controlSize(.small)
-                            .tint(Color.black.opacity(0.82))
+                        AppLoadingIndicator(size: 18, tone: .ink)
                     }
                     Text(
                         model.language.t(

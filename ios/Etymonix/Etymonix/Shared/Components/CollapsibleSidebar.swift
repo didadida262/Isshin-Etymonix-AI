@@ -34,12 +34,31 @@ struct CollapsibleSidebar: View {
                 }
                 .padding(.bottom, 6)
 
+                if let email = model.auth.user?.email {
+                    HStack(spacing: 10) {
+                        UserAvatarView(size: 32)
+                        Text(email)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(AppTheme.textSecondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            .truncationMode(.middle)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 10)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(Color.white.opacity(0.04))
+                    )
+                }
+
                 sidebarRow(
-                    icon: "person.crop.circle",
-                    title: model.language.t("sidebar.user")
+                    icon: "list.bullet.rectangle",
+                    title: model.language.t("studyLog.title")
                 ) {
                     model.showSidebar = false
-                    model.showUserMenu = true
+                    model.showStudyLog = true
                 }
                 sidebarRow(
                     icon: "gearshape",
@@ -48,20 +67,37 @@ struct CollapsibleSidebar: View {
                     model.showSidebar = false
                     model.showSettings = true
                 }
-                sidebarRow(
-                    icon: "globe",
-                    title: model.language.t("sidebar.language"),
-                    trailing: model.language.lang == .zh ? "EN" : "中"
-                ) {
-                    model.language.toggle()
-                }
 
                 Spacer(minLength: 0)
+
+                sidebarRow(
+                    icon: "rectangle.portrait.and.arrow.right",
+                    title: model.language.t("user.signOut"),
+                    tint: AppTheme.danger
+                ) {
+                    model.showSidebar = false
+                    Task { await model.auth.signOut() }
+                }
+
+                Button {
+                    model.language.toggle()
+                } label: {
+                    Image(systemName: "globe")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(AppTheme.cyan)
+                        .frame(width: 36, height: 36)
+                        .background(AppTheme.cyan.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel(model.language.t("sidebar.language"))
+                .padding(.top, 4)
             }
             .padding(.horizontal, 14)
             .padding(.top, 18)
             .padding(.bottom, 24)
-            .frame(width: 220)
+            .frame(width: 248)
             .frame(maxHeight: .infinity, alignment: .top)
             .background(
                 Color(red: 0.05, green: 0.06, blue: 0.08).opacity(0.96)
@@ -79,28 +115,19 @@ struct CollapsibleSidebar: View {
     private func sidebarRow(
         icon: String,
         title: String,
-        trailing: String? = nil,
+        tint: Color = AppTheme.cyan,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             HStack(spacing: 10) {
                 Image(systemName: icon)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(AppTheme.cyan)
+                    .foregroundStyle(tint)
                     .frame(width: 28, height: 28)
                 Text(title)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(AppTheme.textPrimary)
+                    .foregroundStyle(tint == AppTheme.danger ? AppTheme.danger : AppTheme.textPrimary)
                 Spacer(minLength: 8)
-                if let trailing {
-                    Text(trailing)
-                        .font(.caption.bold())
-                        .foregroundStyle(AppTheme.cyan)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(AppTheme.cyan.opacity(0.12))
-                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-                }
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 10)

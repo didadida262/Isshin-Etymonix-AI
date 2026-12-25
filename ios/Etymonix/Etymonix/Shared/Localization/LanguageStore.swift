@@ -43,7 +43,7 @@ enum L10n {
         "home.ielts": [.zh: "雅思核心词库", .en: "IELTS Core"],
         "home.ielts.desc": [.zh: "主题单元 · 单词轰炸", .en: "Topic units · Word bombard"],
         "home.enter": [.zh: "进入", .en: "Enter"],
-        "sidebar.open": [.zh: "打开菜单", .en: "Open menu"],
+        "sidebar.open": [.zh: "菜单", .en: "Menu"],
         "sidebar.close": [.zh: "收起菜单", .en: "Close menu"],
         "sidebar.user": [.zh: "用户", .en: "Account"],
         "user.avatar": [.zh: "用户头像", .en: "User avatar"],
@@ -61,13 +61,18 @@ enum L10n {
         "units.collected": [.zh: "收录", .en: "Collected"],
         "units.cardNo": [.zh: "单元", .en: "Unit"],
         "units.loading": [.zh: "加载中…", .en: "Loading…"],
+        "units.sync.title": [.zh: "同步词库", .en: "Syncing arsenal"],
+        "units.sync.hint": [.zh: "正在拉取单元与解锁状态…", .en: "Fetching units and unlock state…"],
         "units.empty": [.zh: "暂无单元", .en: "No units"],
 
         // Bombard — match BombardPage BOMBARD_UI + chatUiI18n
+        "bombard.unitPrefix": [.zh: "单元", .en: "Unit"],
         "bombard.start": [.zh: "开始轰炸", .en: "Start Bombard"],
         "bombard.starting": [.zh: "启动中…", .en: "Starting…"],
         "bombard.loading": [.zh: "正在进入轰炸…", .en: "Entering bombard…"],
         "bombard.loading.hint": [.zh: "准备输入与计时", .en: "Arming input & timer"],
+        "bombard.open.title": [.zh: "进入单元", .en: "Opening unit"],
+        "bombard.open.hint": [.zh: "正在加载词库…", .en: "Loading words…"],
         "bombard.stop": [.zh: "停止轰炸", .en: "Stop Bombard"],
         "bombard.stop.short": [.zh: "停止", .en: "Stop"],
         "bombard.pause": [.zh: "暂停", .en: "Pause"],
@@ -146,6 +151,8 @@ enum L10n {
         "settings.test.fail": [.zh: "连接失败", .en: "Connection failed"],
 
         // Study log — match StudyLogModal COPY
+        "studyLog.loading": [.zh: "同步记录", .en: "Syncing history"],
+        "studyLog.loading.hint": [.zh: "正在同步作答记录…", .en: "Syncing answer history…"],
         "studyLog.title": [.zh: "作答日志", .en: "Answer log"],
         "studyLog.empty": [.zh: "还没有练习轮次。开始一轮轰炸测试后会出现在这里。", .en: "No practice rounds yet. They appear after a bombard round."],
         "studyLog.emptyAnswers": [.zh: "这一轮还没有答词记录。", .en: "No answers in this round yet."],

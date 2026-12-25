@@ -8,7 +8,6 @@ import {
   faPause,
   faPen,
   faPlay,
-  faSpinner,
   faStop,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -18,6 +17,7 @@ import { PracticeModeBanner } from '../components/PracticeModeBanner';
 import { Scoreboard } from '../components/Scoreboard';
 import { SettingsButton } from '../components/SettingsButton';
 import { TiltLogo } from '../components/TiltLogo';
+import { AppSpinner } from '../components/AppSpinner';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
 import { WordNoteModal } from '../components/WordNoteModal';
@@ -1432,13 +1432,14 @@ export function BombardPage({
               starting && 'cursor-wait'
             )}
           >
-            <FontAwesomeIcon
-              icon={starting ? faSpinner : running ? faStop : faPlay}
-              className={cn(
-                'h-3.5 w-3.5 md:h-4 md:w-4',
-                starting && 'animate-spin'
-              )}
-            />
+            {starting ? (
+              <AppSpinner className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            ) : (
+              <FontAwesomeIcon
+                icon={running ? faStop : faPlay}
+                className="h-3.5 w-3.5 md:h-4 md:w-4"
+              />
+            )}
             <span className="hidden sm:inline">
               {starting
                 ? ui.starting

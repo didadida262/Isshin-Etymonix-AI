@@ -17,10 +17,12 @@ export function UnitsGridLoading({
   className,
   title,
   hint,
+  density = 'page',
 }: {
   className?: string;
   title?: string;
   hint?: string;
+  density?: 'page' | 'panel';
 }) {
   const { lang } = useAppLanguage();
   const t = COPY[lang];
@@ -31,14 +33,20 @@ export function UnitsGridLoading({
   return (
     <div
       className={cn(
-        'relative flex h-full min-h-[16rem] flex-col items-center justify-center gap-6',
+        'relative flex h-full flex-col items-center justify-center',
+        density === 'panel' ? 'min-h-[12rem] gap-4' : 'min-h-[16rem] gap-6',
         className
       )}
       role="status"
       aria-live="polite"
       aria-busy="true"
     >
-      <div className="relative flex h-28 w-28 items-center justify-center md:h-32 md:w-32">
+      <div
+        className={cn(
+          'relative flex items-center justify-center',
+          density === 'panel' ? 'h-20 w-20' : 'h-28 w-28 md:h-32 md:w-32'
+        )}
+      >
         {/* 外环 */}
         <motion.div
           className="absolute inset-0 rounded-full border border-cyan-400/25"
@@ -58,7 +66,10 @@ export function UnitsGridLoading({
         />
         {/* 中环反向 */}
         <motion.div
-          className="absolute inset-3 rounded-full border border-violet-400/20"
+          className={cn(
+            'absolute rounded-full border border-violet-400/20',
+            density === 'panel' ? 'inset-2' : 'inset-3'
+          )}
           style={{
             background:
               'conic-gradient(from 180deg, transparent 0%, rgba(167,139,250,0.5) 22%, transparent 40%, rgba(34,211,238,0.4) 65%, transparent 100%)',
@@ -75,7 +86,10 @@ export function UnitsGridLoading({
         />
         {/* 内核光晕 */}
         <motion.div
-          className="absolute inset-8 rounded-full bg-gradient-to-br from-cyan-400/25 via-violet-500/20 to-fuchsia-500/15 shadow-[0_0_40px_-8px_rgba(34,211,238,0.55)]"
+          className={cn(
+            'absolute rounded-full bg-gradient-to-br from-cyan-400/25 via-violet-500/20 to-fuchsia-500/15 shadow-[0_0_40px_-8px_rgba(34,211,238,0.55)]',
+            density === 'panel' ? 'inset-5' : 'inset-8'
+          )}
           animate={
             reduceMotion
               ? undefined

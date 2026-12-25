@@ -22,9 +22,11 @@ struct StudyLogSheet: View {
             ) {
                 Group {
                     if loading {
-                        ProgressView()
-                            .tint(AppTheme.cyan)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        AppLoadingView(
+                            title: model.language.t("studyLog.loading"),
+                            hint: model.language.t("studyLog.loading.hint"),
+                            compact: true
+                        )
                     } else if let error {
                         Text(error)
                             .foregroundStyle(AppTheme.danger)
@@ -77,9 +79,11 @@ struct StudyLogSheet: View {
                     onClose: { self.selected = nil }
                 ) {
                     if loadingAnswers {
-                        ProgressView()
-                            .tint(AppTheme.cyan)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        AppLoadingView(
+                            title: model.language.t("studyLog.loading"),
+                            hint: model.language.t("studyLog.loading.hint"),
+                            compact: true
+                        )
                     } else if answers.isEmpty {
                         Text(model.language.t("studyLog.emptyAnswers"))
                             .foregroundStyle(AppTheme.textSecondary)
@@ -230,9 +234,7 @@ private struct StudyRoundRow: View {
                 Button(action: onExport) {
                     Group {
                         if exporting {
-                            ProgressView()
-                                .controlSize(.mini)
-                                .tint(AppTheme.cyan)
+                            AppLoadingIndicator(size: 16)
                         } else {
                             Image(systemName: "arrow.down.to.line")
                                 .font(.system(size: 13, weight: .semibold))

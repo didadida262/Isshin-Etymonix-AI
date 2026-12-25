@@ -1,9 +1,10 @@
-import { faEye, faEyeSlash, faGlobe, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { faEye, faEyeSlash, faGlobe } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { AuthThemeCard } from '../components/AuthThemeCard';
 import { ParticleBackdrop } from '../components/ParticleBackdrop';
+import { AppSpinner } from '../components/AppSpinner';
 import { SiteBrand } from '../components/SiteBrand';
 import { useAppLanguage, type AppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -297,7 +298,7 @@ export function AuthPage() {
               'disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:animate-none'
             )}
           >
-            {loading && <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4 text-cyan-400" />}
+            {loading && <AppSpinner className="h-4 w-4" />}
             {mode === 'login' ? t.submitLogin : t.submitRegister}
           </button>
         </form>

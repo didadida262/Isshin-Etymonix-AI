@@ -1,7 +1,6 @@
 import {
   faClockRotateLeft,
   faRightFromBracket,
-  faSpinner,
   faUser,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -11,6 +10,7 @@ import userAvatarUrl from '../assets/user-avatar.svg';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/cn';
+import { AppSpinner } from './AppSpinner';
 import { StudyLogModal } from './StudyLogModal';
 
 interface UserMenuProps {
@@ -222,11 +222,11 @@ export function UserMenu({
               disabled={signingOut}
               className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-sm text-red-300 transition-colors hover:border-red-500/40 hover:bg-red-500/15 disabled:opacity-60"
             >
-              <FontAwesomeIcon
-                icon={signingOut ? faSpinner : faRightFromBracket}
-                spin={signingOut}
-                className="h-3.5 w-3.5"
-              />
+              {signingOut ? (
+                <AppSpinner className="h-3.5 w-3.5" />
+              ) : (
+                <FontAwesomeIcon icon={faRightFromBracket} className="h-3.5 w-3.5" />
+              )}
               {t.signOut}
             </button>
           </motion.div>

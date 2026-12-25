@@ -1,4 +1,4 @@
-import { faArrowUp, faChevronDown, faChevronUp, faScaleBalanced, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { faArrowUp, faChevronDown, faChevronUp, faScaleBalanced } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -17,6 +17,7 @@ import {
 } from '../lib/chatDockLayout';
 import { getChatUi } from '../lib/chatUiI18n';
 import { cn } from '../lib/cn';
+import { AppSpinner } from './AppSpinner';
 
 const POS_STORAGE_KEY = 'chat-panel-position';
 const HEIGHT_STORAGE_KEY = 'chat-panel-height';
@@ -1129,10 +1130,7 @@ export function ChatPanel() {
                       >
                         {isThinkingBubble ? (
                           <div className="flex items-center gap-2 text-xs text-white/45">
-                            <FontAwesomeIcon
-                              icon={faSpinner}
-                              className="animate-spin text-indigo-400"
-                            />
+                            <AppSpinner className="h-3.5 w-3.5" />
                             {game?.canJudge ? t.judging : t.thinking}
                           </div>
                         ) : msg.role === 'assistant' ? (
@@ -1223,7 +1221,7 @@ export function ChatPanel() {
                     title={t.send}
                   >
                     {loading ? (
-                      <FontAwesomeIcon icon={faSpinner} className="h-3.5 w-3.5 animate-spin text-white" />
+                      <AppSpinner className="h-3.5 w-3.5" />
                     ) : (
                       <FontAwesomeIcon icon={faArrowUp} className="h-3.5 w-3.5 text-white" />
                     )}

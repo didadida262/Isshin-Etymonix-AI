@@ -32,6 +32,7 @@
 		5BD90AAA1E11C1834A92E2E3 /* SSEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF007B471D70FB201D67DCE /* SSEClient.swift */; };
 		5D7E3A555A5E38B84960A29C /* GlassCardChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */; };
 		60BB3702356E952162F016D6 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EB6996F22844DF00889173A /* APIError.swift */; };
+		632223B9A9132CBB7D83B9F2 /* AppLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 757CC9CF51DD9A49EE0C3C0A /* AppLoadingView.swift */; };
 		637E4E862F73A8AD8D8A22FA /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21A9FE9C7E163DB062256AD /* APIClient.swift */; };
 		6768DC834392393CD3C5C0BC /* ChatOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */; };
 		695D095B3071B1552396A5EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AEA2050A48FC17D48325536A /* Assets.xcassets */; };
@@ -79,10 +80,11 @@
 		5CB974C767957226DC822BFA /* AuthBootstrapLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthBootstrapLoadingView.swift; sourceTree = "<group>"; };
 		67EB2477CF32397C0C002594 /* AuthAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthAPI.swift; sourceTree = "<group>"; };
 		6998C3E969D6B66448451ADA /* AppModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModal.swift; sourceTree = "<group>"; };
-		6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Etymonix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Etymonix.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C5A732771C37A26178B21DF /* NavigationInteractivePopDisable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationInteractivePopDisable.swift; sourceTree = "<group>"; };
 		6E198987CF487665B9B3F684 /* IeltsUnitTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitTitle.swift; sourceTree = "<group>"; };
 		71048DA0A702D697DB4B42FB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		757CC9CF51DD9A49EE0C3C0A /* AppLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLoadingView.swift; sourceTree = "<group>"; };
 		75A5191B7544B7C6A8BB39BB /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitIcon.swift; sourceTree = "<group>"; };
 		7B4F98EE98E5D11795233F92 /* NavigationSwipeGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSwipeGesture.swift; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 		BD488FF6B9959DF83086628B /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				757CC9CF51DD9A49EE0C3C0A /* AppLoadingView.swift */,
 				6998C3E969D6B66448451ADA /* AppModal.swift */,
 				202D5559CFEB1F9F166FB49D /* AppToast.swift */,
 				5CB974C767957226DC822BFA /* AuthBootstrapLoadingView.swift */,
@@ -413,6 +416,7 @@
 				637E4E862F73A8AD8D8A22FA /* APIClient.swift in Sources */,
 				60BB3702356E952162F016D6 /* APIError.swift in Sources */,
 				9D07BE3370C9472D7CC94676 /* AppConfig.swift in Sources */,
+				632223B9A9132CBB7D83B9F2 /* AppLoadingView.swift in Sources */,
 				2CABA5BBA2955DE5AA0D38AE /* AppModal.swift in Sources */,
 				3FC5846DD7A2A8CA480D907F /* AppModel.swift in Sources */,
 				A7A09756B5586FC358567E9D /* AppTheme.swift in Sources */,
@@ -471,7 +475,6 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 7A8K96L6JL;
 				INFOPLIST_FILE = Etymonix/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -613,7 +616,6 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 7A8K96L6JL;
 				INFOPLIST_FILE = Etymonix/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

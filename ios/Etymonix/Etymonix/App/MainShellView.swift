@@ -22,9 +22,6 @@ struct MainShellView: View {
             if model.showSidebar {
                 CollapsibleSidebar()
             }
-            if model.showUserMenu {
-                UserMenuSheet()
-            }
             if model.showSettings {
                 SettingsSheet()
             }

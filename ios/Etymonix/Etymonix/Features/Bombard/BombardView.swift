@@ -44,8 +44,8 @@ struct BombardView: View {
     @State private var noteSaving = false
     @State private var noteError: String?
 
-    /// Compact mode/reveal controls — keep smaller than ChromeMenu (30).
-    private let headerToolSize: CGFloat = 24
+    /// Shared header tool chip size.
+    private let headerToolSize: CGFloat = 30
 
     private var game: GameSessionStore { model.game }
 
@@ -60,9 +60,10 @@ struct BombardView: View {
             VStack(spacing: 0) {
                 header
                 if loading {
-                    Spacer()
-                    ProgressView().tint(AppTheme.cyan)
-                    Spacer()
+                    AppLoadingView(
+                        title: model.language.t("bombard.open.title"),
+                        hint: model.language.t("bombard.open.hint")
+                    )
                 } else if let error {
                     Spacer()
                     Text(error).foregroundStyle(AppTheme.danger).padding()
@@ -188,22 +189,13 @@ struct BombardView: View {
     private var header: some View {
         HStack(spacing: 8) {
             UserAvatarButton(size: 32)
-            Button {
-                stopIfNeeded()
-                _ = model.goBack()
-            } label: {
-                Image(systemName: "chevron.left")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(AppTheme.cyan)
-                    .frame(width: 28, height: 32)
-            }
 
             VStack(alignment: .leading, spacing: 6) {
-                Text(payload?.title ?? (model.language.lang == .zh ? "单元 \(unitNo)" : "Unit \(unitNo)"))
+                Text(headerTitle)
                     .font(.headline)
                     .foregroundStyle(AppTheme.textPrimary)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .minimumScaleFactor(0.7)
                 if game.active {
                     HStack(spacing: 6) {
                         if game.practiceMode == .full {
@@ -228,15 +220,15 @@ struct BombardView: View {
                 }
             }
 
+            Spacer(minLength: 8)
+
             if !game.active {
-                HStack(spacing: 4) {
+                HStack(spacing: 8) {
                     modeToggleButton
                     revealAllButton
                 }
                 .fixedSize()
             }
-
-            Spacer(minLength: 8)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -244,6 +236,13 @@ struct BombardView: View {
         .overlay(alignment: .bottom) {
             HeaderBottomRule()
         }
+    }
+
+    private var headerTitle: String {
+        let prefix = "\(model.language.t("bombard.unitPrefix")) \(unitNo)"
+        let name = payload?.title.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !name.isEmpty, name != prefix else { return prefix }
+        return "\(prefix) \(name)"
     }
 
     private func toleranceTag(allow: Int) -> some View {
@@ -296,18 +295,7 @@ struct BombardView: View {
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             showModeBanner(next)
         } label: {
-            Image(systemName: isFull ? "list.number" : "bolt.fill")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(
-                    isFull
-                        ? Color(red: 0.88, green: 0.82, blue: 1.0)
-                        : Color(red: 0.70, green: 0.94, blue: 1.0)
-                )
-                .frame(width: headerToolSize, height: headerToolSize)
-                .background(
-                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(isFull ? AppTheme.violet.opacity(0.14) : AppTheme.cyan.opacity(0.12))
-                )
+            headerToolIcon(isFull ? "list.number" : "bolt.fill", active: isFull)
         }
         .buttonStyle(.plain)
         .disabled(starting || deck.isEmpty)
@@ -341,27 +329,27 @@ struct BombardView: View {
                 }
             }
         } label: {
-            Image(systemName: allOpen ? "eye.slash.fill" : "eye.fill")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(
-                    allOpen
-                        ? Color(red: 1.0, green: 0.78, blue: 0.35)
-                        : AppTheme.textSecondary
-                )
-                .frame(width: headerToolSize, height: headerToolSize)
-                .background(
-                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(
-                            allOpen
-                                ? Color(red: 0.45, green: 0.28, blue: 0.05).opacity(0.35)
-                                : Color.clear
-                        )
-                )
+            headerToolIcon(allOpen ? "eye.slash.fill" : "eye.fill", active: allOpen)
         }
         .buttonStyle(.plain)
         .disabled(deck.isEmpty)
         .opacity(deck.isEmpty ? 0.5 : 1)
         .accessibilityLabel(allOpen ? model.language.t("bombard.restore") : model.language.t("bombard.reveal"))
+    }
+
+    private func headerToolIcon(_ name: String, active: Bool) -> some View {
+        Image(systemName: name)
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(AppTheme.cyan)
+            .frame(width: headerToolSize, height: headerToolSize)
+            .background(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(AppTheme.cyan.opacity(active ? 0.20 : 0.12))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(AppTheme.cyan.opacity(active ? 0.45 : 0.22), lineWidth: 1)
+            )
     }
 
     private var mainContent: some View {
@@ -435,8 +423,7 @@ struct BombardView: View {
         } label: {
             HStack(spacing: 8) {
                 if starting {
-                    ProgressView()
-                        .tint(Color(red: 0.85, green: 0.98, blue: 0.92))
+                    AppLoadingIndicator(size: 18)
                 } else {
                     Image(systemName: "play.fill")
                         .font(.system(size: 14, weight: .semibold))

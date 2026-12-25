@@ -173,10 +173,10 @@ struct UnitsView: View {
     @ViewBuilder
     private var content: some View {
         if loading {
-            Spacer()
-            ProgressView(model.language.t("units.loading"))
-                .tint(AppTheme.cyan)
-            Spacer()
+            AppLoadingView(
+                title: model.language.t("units.sync.title"),
+                hint: model.language.t("units.sync.hint")
+            )
         } else if let error {
             Spacer()
             VStack(spacing: 12) {
@@ -259,33 +259,18 @@ struct UnitsView: View {
                                 .textCase(.uppercase)
                                 .foregroundStyle(AppTheme.textSecondary.opacity(0.75))
                                 .frame(height: 14)
-                        } else if done {
-                            let count = perfectCount(for: unit)
-                            HStack(spacing: 6) {
-                                Text(
-                                    model.language.t(
-                                        mastered ? "units.fullCompleted" : "units.completed"
-                                    )
+                        } else if done, perfectCount(for: unit) > 1 {
+                            Text("×\(perfectCount(for: unit))")
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .foregroundStyle(Color.black.opacity(0.88))
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(
+                                    Capsule(style: .continuous)
+                                        .fill(accent)
+                                        .shadow(color: accent.opacity(0.45), radius: 4, y: 1)
                                 )
-                                .font(.system(size: 10, weight: .medium))
-                                .tracking(0.6)
-                                .textCase(.uppercase)
-                                .foregroundStyle(accent.opacity(0.90))
-
-                                if count > 1 {
-                                    Text("×\(count)")
-                                        .font(.system(size: 13, weight: .bold, design: .rounded))
-                                        .foregroundStyle(Color.black.opacity(0.88))
-                                        .padding(.horizontal, 6)
-                                        .padding(.vertical, 2)
-                                        .background(
-                                            Capsule(style: .continuous)
-                                                .fill(accent)
-                                                .shadow(color: accent.opacity(0.45), radius: 4, y: 1)
-                                        )
-                                }
-                            }
-                            .frame(height: 18)
+                                .frame(height: 18)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
@@ -353,6 +338,9 @@ struct UnitsView: View {
                             )
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                             .offset(x: 2, y: -4)
+                            .accessibilityLabel(
+                                model.language.t(mastered ? "units.fullCompleted" : "units.completed")
+                            )
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)

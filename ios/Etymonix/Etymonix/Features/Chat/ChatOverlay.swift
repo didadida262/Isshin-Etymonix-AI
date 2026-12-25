@@ -181,7 +181,7 @@ struct ChatOverlay: View {
                 } label: {
                     Group {
                         if model.chatBusy {
-                            ProgressView().tint(.white)
+                            AppLoadingIndicator(size: 18, tone: .ink)
                         } else {
                             Image(systemName: "arrow.up")
                                 .font(.system(size: 14, weight: .bold))
@@ -269,8 +269,7 @@ struct ChatOverlay: View {
                                 .id(idx)
                         }
                         if model.chatBusy {
-                            ProgressView()
-                                .tint(AppTheme.cyan)
+                            AppLoadingIndicator(size: 22)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
@@ -326,7 +325,7 @@ struct ChatOverlay: View {
             } label: {
                 Group {
                     if model.chatBusy {
-                        ProgressView().tint(.black)
+                        AppLoadingIndicator(size: 18, tone: .ink)
                     } else {
                         Image(systemName: "paperplane.fill")
                     }

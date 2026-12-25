@@ -71,7 +71,7 @@ final class AppModel {
 
     /// Modal / loading overlays should block swipe navigation.
     var blocksSwipeNavigation: Bool {
-        showSettings || showStudyLog || showUserMenu || showSidebar || bombardSessionLoading
+        showSettings || showStudyLog || showSidebar || bombardSessionLoading
             || (chatExpanded && !game.active)
             || !navigationGateOpen
     }

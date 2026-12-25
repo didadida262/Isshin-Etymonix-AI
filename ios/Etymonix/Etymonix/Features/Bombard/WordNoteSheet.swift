@@ -91,7 +91,7 @@ struct WordNoteSheet: View {
                     } label: {
                         HStack(spacing: 6) {
                             if saving {
-                                ProgressView().tint(AppTheme.cyan)
+                                AppLoadingIndicator(size: 16)
                             }
                             Text(model.language.t(saving ? "note.saving" : "note.save"))
                         }

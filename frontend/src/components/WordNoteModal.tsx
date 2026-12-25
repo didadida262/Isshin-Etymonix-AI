@@ -1,10 +1,11 @@
-import { faPen, faSpinner, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faPen, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { cn } from '../lib/cn';
+import { AppSpinner } from './AppSpinner';
 
 const COPY = {
   zh: {
@@ -184,7 +185,7 @@ export function WordNoteModal({
                 className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-2 text-sm font-medium text-cyan-100 transition hover:bg-cyan-500/25 disabled:opacity-50"
               >
                 {saving ? (
-                  <FontAwesomeIcon icon={faSpinner} className="h-3.5 w-3.5 animate-spin" />
+                  <AppSpinner className="h-3.5 w-3.5" />
                 ) : null}
                 {saving ? t.saving : t.save}
               </button>

@@ -67,7 +67,7 @@ struct SettingsSheet: View {
                         Task { await runTest() }
                     } label: {
                         HStack(spacing: 6) {
-                            if testing { ProgressView().tint(AppTheme.textPrimary) }
+                            if testing { AppLoadingIndicator(size: 16) }
                             Text(model.language.t("settings.test"))
                         }
                         .font(.subheadline.weight(.medium))

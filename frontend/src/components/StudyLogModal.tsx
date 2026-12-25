@@ -3,7 +3,6 @@ import {
   faClockRotateLeft,
   faDownload,
   faFileWord,
-  faSpinner,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -25,6 +24,8 @@ import {
   type AnswerLogDto,
   type StudyRoundDto,
 } from '../lib/studyApi';
+import { AppSpinner } from './AppSpinner';
+import { UnitsGridLoading } from './UnitsGridLoading';
 
 interface StudyLogModalProps {
   open: boolean;
@@ -38,7 +39,8 @@ const COPY = {
     empty: '还没有练习轮次。开始一轮轰炸测试后会出现在这里。',
     emptyAnswers: '这一轮还没有答词记录。',
     loadFailed: '加载失败，请稍后重试。',
-    loading: '加载中…',
+    loading: '同步记录',
+    loadingHint: '正在同步作答记录…',
     unit: (n: number) => `第${n}单元`,
     roundNo: (n: number) => `第 ${n} 题`,
     answers: (n: number) => `${n} 题`,
@@ -66,7 +68,8 @@ const COPY = {
     empty: 'No practice rounds yet. They appear after a bombard round.',
     emptyAnswers: 'No answers in this round yet.',
     loadFailed: 'Failed to load. Please try again.',
-    loading: 'Loading…',
+    loading: 'Syncing history',
+    loadingHint: 'Syncing answer history…',
     unit: (n: number) => `Unit ${n}`,
     roundNo: (n: number) => `Q${n}`,
     answers: (n: number) => `${n} answers`,
@@ -210,7 +213,7 @@ function RoundRow({
           className="mr-1.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-white/5 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-30 sm:mr-2"
         >
           {exporting ? (
-            <FontAwesomeIcon icon={faSpinner} spin className="h-3.5 w-3.5" />
+            <AppSpinner className="h-3.5 w-3.5" />
           ) : (
             <FontAwesomeIcon icon={faDownload} className="h-3.5 w-3.5" />
           )}
@@ -523,7 +526,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                   className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 px-2.5 text-xs text-zinc-300 transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {exporting ? (
-                    <FontAwesomeIcon icon={faSpinner} spin className="h-3.5 w-3.5" />
+                    <AppSpinner className="h-3.5 w-3.5" />
                   ) : (
                     <FontAwesomeIcon icon={faFileWord} className="h-3.5 w-3.5" />
                   )}
@@ -569,10 +572,12 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                 >
                   {inDetail ? (
                     loadingDetail ? (
-                      <div className="flex h-full items-center justify-center gap-2 text-sm text-zinc-400">
-                        <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4" />
-                        {t.loading}
-                      </div>
+                      <UnitsGridLoading
+                        density="panel"
+                        className="h-full min-h-0"
+                        title={t.loading}
+                        hint={t.loadingHint}
+                      />
                     ) : error ? (
                       <p className="py-12 text-center text-sm text-red-300/90">{error}</p>
                     ) : answers.length === 0 ? (
@@ -587,10 +592,12 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                       </div>
                     )
                   ) : loading ? (
-                    <div className="flex h-full items-center justify-center gap-2 text-sm text-zinc-400">
-                      <FontAwesomeIcon icon={faSpinner} spin className="h-4 w-4" />
-                      {t.loading}
-                    </div>
+                    <UnitsGridLoading
+                      density="panel"
+                      className="h-full min-h-0"
+                      title={t.loading}
+                      hint={t.loadingHint}
+                    />
                   ) : error ? (
                     <p className="py-12 text-center text-sm text-red-300/90">{error}</p>
                   ) : rounds.length === 0 ? (
@@ -623,7 +630,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                     className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-white/[0.07] disabled:opacity-60"
                   >
                     {loadingMore ? (
-                      <FontAwesomeIcon icon={faSpinner} spin className="h-3.5 w-3.5" />
+                      <AppSpinner className="h-3.5 w-3.5" />
                     ) : null}
                     {t.loadMore}
                   </button>
