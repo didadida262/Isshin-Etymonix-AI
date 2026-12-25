@@ -17,7 +17,8 @@ def get_user_by_id(db: Session, user_id: UUID) -> User | None:
 
 
 def create_user(db: Session, *, email: str, hashed_password: str) -> User:
-    user = User(email=email.lower(), hashed_password=hashed_password)
+    normalized = email.lower()
+    user = User(email=normalized, nickname=normalized, hashed_password=hashed_password)
     db.add(user)
     db.flush()
     return user

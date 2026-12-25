@@ -16,6 +16,7 @@ import { FinaleOverlay } from '../components/FinaleOverlay';
 import { PracticeModeBanner } from '../components/PracticeModeBanner';
 import { Scoreboard } from '../components/Scoreboard';
 import { SettingsButton } from '../components/SettingsButton';
+import { StudyLogButton } from '../components/StudyLogButton';
 import { TiltLogo } from '../components/TiltLogo';
 import { AppSpinner } from '../components/AppSpinner';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
@@ -1672,7 +1673,6 @@ export function BombardPage({
                   className="h-4 w-4"
                 />
               </button>
-              <UserMenu menuPlacement="right-end" />
               <SettingsButton onClick={openSettings} />
               <button
                 type="button"
@@ -1685,6 +1685,8 @@ export function BombardPage({
               >
                 <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
               </button>
+              <StudyLogButton />
+              <UserMenu menuPlacement="right-end" />
               </div>
             </>
           ) : null}

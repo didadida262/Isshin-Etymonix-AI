@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Isshin Car Relay",
+    "title": "智能小车",
     "version": "0.1.0",
     "description": "树莓派小车中转。公网入口前缀 `/car/`。HTTP 接口需要登录 Bearer；设备与手机另走 WebSocket：`/car/device`（设备 token）、`/car/ws`（用户 access_token）。"
   },

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Circular user avatar. Defaults to `DefaultAvatar` until a custom photo exists.
 struct UserAvatarView: View {
@@ -6,9 +7,17 @@ struct UserAvatarView: View {
     var size: CGFloat = 36
 
     var body: some View {
-        Image("DefaultAvatar")
-            .resizable()
-            .scaledToFill()
+        Group {
+            if let avatar = model.auth.avatarImage {
+                Image(uiImage: avatar)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Image("DefaultAvatar")
+                    .resizable()
+                    .scaledToFill()
+            }
+        }
             .frame(width: size, height: size)
             .clipShape(Circle())
             .overlay(

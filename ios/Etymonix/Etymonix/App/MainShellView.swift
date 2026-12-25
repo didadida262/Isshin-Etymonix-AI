@@ -28,6 +28,9 @@ struct MainShellView: View {
             if model.showStudyLog {
                 StudyLogSheet()
             }
+            if model.showUserMenu {
+                UserMenuSheet()
+            }
         }
         // Docked judge under the session-loading gate.
         .overlay(alignment: .bottom) {

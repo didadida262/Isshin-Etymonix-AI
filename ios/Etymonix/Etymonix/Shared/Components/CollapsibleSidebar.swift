@@ -34,25 +34,6 @@ struct CollapsibleSidebar: View {
                 }
                 .padding(.bottom, 6)
 
-                if let email = model.auth.user?.email {
-                    HStack(spacing: 10) {
-                        UserAvatarView(size: 32)
-                        Text(email)
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(AppTheme.textSecondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                            .truncationMode(.middle)
-                        Spacer(minLength: 0)
-                    }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 10)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Color.white.opacity(0.04))
-                    )
-                }
-
                 sidebarRow(
                     icon: "list.bullet.rectangle",
                     title: model.language.t("studyLog.title")
@@ -60,41 +41,62 @@ struct CollapsibleSidebar: View {
                     model.showSidebar = false
                     model.showStudyLog = true
                 }
-                sidebarRow(
-                    icon: "gearshape",
-                    title: model.language.t("sidebar.settings")
-                ) {
-                    model.showSidebar = false
-                    model.showSettings = true
-                }
 
                 Spacer(minLength: 0)
 
                 HStack(spacing: 8) {
-                    sidebarRow(
-                        icon: "rectangle.portrait.and.arrow.right",
-                        title: model.language.t("user.signOut"),
-                        tint: AppTheme.danger
+                    sidebarIconButton(
+                        icon: "gearshape",
+                        label: model.language.t("sidebar.settings")
                     ) {
                         model.showSidebar = false
-                        Task { await model.auth.signOut() }
+                        model.showSettings = true
                     }
-
-                    Button {
+                    sidebarIconButton(
+                        icon: "globe",
+                        label: model.language.t("sidebar.language")
+                    ) {
                         model.language.toggle()
+                    }
+                }
+
+                HStack(spacing: 8) {
+                    Button {
+                        model.showSidebar = false
+                        model.showUserMenu = true
                     } label: {
-                        Image(systemName: "globe")
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(AppTheme.cyan)
-                            .frame(width: 48, height: 48)
-                            .background(
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .fill(Color.white.opacity(0.04))
-                            )
+                        HStack(spacing: 8) {
+                            if let user = model.auth.user {
+                                UserAvatarView(size: 32)
+                                Text(sidebarDisplayName(user.displayName))
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(AppTheme.textSecondary)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
+                            }
+                            Spacer(minLength: 4)
+                        }
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(model.language.t("sidebar.language"))
+                    .accessibilityLabel(model.language.t("user.account"))
+                    Button {
+                        model.showSidebar = false
+                        Task { await model.auth.signOut() }
+                    } label: {
+                        Image(systemName: "rectangle.portrait.and.arrow.right")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(AppTheme.textSecondary)
+                            .frame(width: 32, height: 32)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(model.language.t("user.signOut"))
                 }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 10)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(Color.white.opacity(0.04))
+                )
             }
             .padding(.horizontal, 14)
             .padding(.top, 18)
@@ -140,5 +142,33 @@ struct CollapsibleSidebar: View {
         }
         .buttonStyle(.plain)
         .frame(maxWidth: .infinity)
+    }
+
+    private func sidebarDisplayName(_ name: String) -> String {
+        let limit = 12
+        guard name.count > limit else { return name }
+        let end = name.index(name.startIndex, offsetBy: limit)
+        return String(name[..<end]) + "…"
+    }
+
+    private func sidebarIconButton(
+        icon: String,
+        label: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(AppTheme.cyan)
+                .frame(maxWidth: .infinity)
+                .frame(height: 44)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(Color.white.opacity(0.04))
+                )
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+        .accessibilityLabel(label)
     }
 }

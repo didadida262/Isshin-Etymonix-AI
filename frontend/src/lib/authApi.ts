@@ -6,8 +6,11 @@ const REFRESH_TOKEN_KEY = 'etymonix_refresh_token';
 export interface AuthUser {
   id: string;
   email: string;
+  nickname?: string;
   created_at: string;
   last_sign_in_at: string | null;
+  has_avatar?: boolean;
+  avatar_updated_at?: string | null;
 }
 
 export interface AuthSession {
@@ -172,6 +175,56 @@ export async function logout(refreshToken: string | null): Promise<void> {
 
 export async function fetchMe(accessToken: string): Promise<AuthUser> {
   const res = await fetch(`${API_BASE}/me`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (!res.ok) throw new Error(await parseDetail(res));
+  return (await res.json()) as AuthUser;
+}
+
+export async function updateNickname(
+  accessToken: string,
+  nickname: string
+): Promise<AuthUser> {
+  const res = await fetch(`${API_BASE}/me`, {
+    method: 'PATCH',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ nickname }),
+  });
+  if (!res.ok) throw new Error(await parseDetail(res));
+  return (await res.json()) as AuthUser;
+}
+
+export async function fetchAvatarBlob(accessToken: string): Promise<Blob | null> {
+  const res = await fetch(`${API_BASE}/me/avatar`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(await parseDetail(res));
+  return await res.blob();
+}
+
+export async function uploadAvatar(
+  accessToken: string,
+  file: Blob,
+  filename = 'avatar.jpg'
+): Promise<AuthUser> {
+  const body = new FormData();
+  body.append('file', file, filename);
+  const res = await fetch(`${API_BASE}/me/avatar`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${accessToken}` },
+    body,
+  });
+  if (!res.ok) throw new Error(await parseDetail(res));
+  return (await res.json()) as AuthUser;
+}
+
+export async function deleteAvatar(accessToken: string): Promise<AuthUser> {
+  const res = await fetch(`${API_BASE}/me/avatar`, {
+    method: 'DELETE',
     headers: { Authorization: `Bearer ${accessToken}` },
   });
   if (!res.ok) throw new Error(await parseDetail(res));

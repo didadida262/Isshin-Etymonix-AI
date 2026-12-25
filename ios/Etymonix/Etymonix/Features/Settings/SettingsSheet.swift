@@ -18,48 +18,50 @@ struct SettingsSheet: View {
             title: model.language.t("settings.title"),
             maxHeight: 520,
             maxWidth: 420,
+            fitsContent: true,
             onClose: { model.showSettings = false }
         ) {
-            VStack(spacing: 0) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
                         fieldLabel("LLM")
-
-                        modalField(
-                            title: model.language.t("settings.baseUrl"),
-                            text: $baseUrl
-                        )
-
-                        HStack {
-                            Text(model.language.t("settings.apiKey"))
-                                .font(.caption)
-                                .foregroundStyle(AppTheme.textSecondary)
-                            Spacer()
-                            Text("••••••••")
-                                .foregroundStyle(AppTheme.textSecondary)
-                        }
-                        .padding(12)
-                        .background(Color.white.opacity(0.04))
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
-                        )
-
-                        modalField(
-                            title: model.language.t("settings.model"),
-                            text: $modelName
-                        )
-
-                        if let testResult {
-                            testResultBanner(testResult)
-                                .scaleEffect(resultPulse ? 1.02 : 1)
-                                .opacity(resultPulse ? 1 : 0.92)
-                                .transition(.move(edge: .top).combined(with: .opacity))
-                        }
+                        Text(model.language.t("settings.baseUrl"))
+                            .font(.caption)
+                            .foregroundStyle(AppTheme.textSecondary)
                     }
-                    .padding(16)
-                    .animation(.spring(response: 0.32, dampingFraction: 0.82), value: testResult)
+                    modalField(
+                        title: model.language.t("settings.baseUrl"),
+                        text: $baseUrl,
+                        showsTitle: false
+                    )
+                }
+
+                HStack {
+                    Text(model.language.t("settings.apiKey"))
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.textSecondary)
+                    Spacer()
+                    Text("••••••••")
+                        .foregroundStyle(AppTheme.textSecondary)
+                }
+                .padding(12)
+                .background(Color.white.opacity(0.04))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
+                )
+
+                modalField(
+                    title: model.language.t("settings.model"),
+                    text: $modelName
+                )
+
+                if let testResult {
+                    testResultBanner(testResult)
+                        .scaleEffect(resultPulse ? 1.02 : 1)
+                        .opacity(resultPulse ? 1 : 0.92)
+                        .transition(.move(edge: .top).combined(with: .opacity))
                 }
 
                 HStack(spacing: 12) {
@@ -98,8 +100,10 @@ struct SettingsSheet: View {
                     }
                     .buttonStyle(.plain)
                 }
-                .padding(16)
+                .padding(.top, 2)
             }
+            .padding(16)
+            .animation(.spring(response: 0.32, dampingFraction: 0.82), value: testResult)
         }
         .onAppear {
             baseUrl = model.llm.settings.baseUrl
@@ -139,11 +143,17 @@ struct SettingsSheet: View {
             .tracking(0.6)
     }
 
-    private func modalField(title: String, text: Binding<String>) -> some View {
+    private func modalField(
+        title: String,
+        text: Binding<String>,
+        showsTitle: Bool = true
+    ) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .font(.caption)
-                .foregroundStyle(AppTheme.textSecondary)
+            if showsTitle {
+                Text(title)
+                    .font(.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
+            }
             TextField(title, text: text)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

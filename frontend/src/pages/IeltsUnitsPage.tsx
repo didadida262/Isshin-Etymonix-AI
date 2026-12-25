@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { SettingsButton } from '../components/SettingsButton';
 import { SiteBrand } from '../components/SiteBrand';
+import { StudyLogButton } from '../components/StudyLogButton';
 import { UnitCardGrid } from '../components/UnitCardGrid';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
@@ -190,7 +191,6 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
             <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
           </button>
           <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
-            <UserMenu menuPlacement="right-end" />
             <SettingsButton onClick={openSettings} />
             <button
               type="button"
@@ -199,6 +199,8 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
             >
               <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
             </button>
+            <StudyLogButton />
+            <UserMenu menuPlacement="right-end" />
           </div>
         </aside>
 

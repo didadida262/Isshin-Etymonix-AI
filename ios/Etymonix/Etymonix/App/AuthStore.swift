@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 @Observable
 final class AuthStore {
@@ -7,6 +8,7 @@ final class AuthStore {
     /// Only true when restoring an existing session. First install skips the boot gate
     /// so the login UI can paint on the first frame (avoids long black/white launch).
     private(set) var loading: Bool
+    private(set) var avatarImage: UIImage?
     var errorMessage: String?
 
     private var refreshInFlight: Task<TokenPair, Error>?
@@ -21,6 +23,7 @@ final class AuthStore {
     func bootstrap() async {
         guard TokenStore.load() != nil else {
             user = nil
+            avatarImage = nil
             loading = false
             return
         }
@@ -31,10 +34,12 @@ final class AuthStore {
             try await withTimeout(seconds: 8) {
                 let access = try await self.ensureAccessToken()
                 self.user = try await AuthAPI.me(accessToken: access)
+                await self.refreshAvatar(accessToken: access)
             }
         } catch {
             TokenStore.clear()
             user = nil
+            avatarImage = nil
         }
     }
 
@@ -62,6 +67,7 @@ final class AuthStore {
             let tokens = try await AuthAPI.login(email: email, password: password)
             TokenStore.save(tokens)
             user = try await AuthAPI.me(accessToken: tokens.accessToken)
+            await refreshAvatar(accessToken: tokens.accessToken)
             errorMessage = nil
         } catch {
             errorMessage = Self.friendlyError(error)
@@ -74,6 +80,7 @@ final class AuthStore {
             let tokens = try await AuthAPI.register(email: email, password: password)
             TokenStore.save(tokens)
             user = try await AuthAPI.me(accessToken: tokens.accessToken)
+            await refreshAvatar(accessToken: tokens.accessToken)
             errorMessage = nil
         } catch {
             errorMessage = Self.friendlyError(error)
@@ -88,6 +95,41 @@ final class AuthStore {
         }
         TokenStore.clear()
         user = nil
+        avatarImage = nil
+    }
+
+    @MainActor
+    func updateNickname(_ nickname: String) async throws {
+        let access = try await ensureAccessToken()
+        user = try await AuthAPI.updateNickname(accessToken: access, nickname: nickname)
+    }
+
+    @MainActor
+    func uploadAvatar(_ imageData: Data) async throws {
+        let access = try await ensureAccessToken()
+        user = try await AuthAPI.uploadAvatar(accessToken: access, imageData: imageData)
+        avatarImage = UIImage(data: imageData)
+    }
+
+    @MainActor
+    func resetAvatar() async throws {
+        let access = try await ensureAccessToken()
+        user = try await AuthAPI.deleteAvatar(accessToken: access)
+        avatarImage = nil
+    }
+
+    @MainActor
+    private func refreshAvatar(accessToken: String) async {
+        guard user?.usesCustomAvatar == true else {
+            avatarImage = nil
+            return
+        }
+        do {
+            let data = try await AuthAPI.avatarData(accessToken: accessToken)
+            avatarImage = UIImage(data: data)
+        } catch {
+            avatarImage = nil
+        }
     }
 
     func getAccessToken() async throws -> String {

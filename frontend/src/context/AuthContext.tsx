@@ -35,6 +35,7 @@ interface AuthContextValue {
   }>;
   signOut: () => Promise<void>;
   getAccessToken: () => Promise<string | null>;
+  setUser: (user: AuthUser) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -167,6 +168,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(null);
   }, []);
 
+  const setUser = useCallback((user: AuthUser) => {
+    setSession((prev) => (prev ? { ...prev, user } : prev));
+  }, []);
+
   const getAccessToken = useCallback(async () => {
     const stored = loadStoredTokens();
     const access = sessionRef.current?.access_token ?? stored?.access_token ?? null;
@@ -197,8 +202,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signUp,
       signOut,
       getAccessToken,
+      setUser,
     }),
-    [session, loading, configured, signIn, signUp, signOut, getAccessToken]
+    [session, loading, configured, signIn, signUp, signOut, getAccessToken, setUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

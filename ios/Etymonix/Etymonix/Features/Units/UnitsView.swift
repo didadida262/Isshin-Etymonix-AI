@@ -367,8 +367,7 @@ struct UnitsView: View {
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(color)
         } else if library == .ielts {
-            Image(systemName: IeltsUnitIcon.systemName(for: unit.unitNo))
-                .font(.system(size: 16, weight: .semibold))
+            IeltsUnitIcon.image(for: unit.unitNo, pointSize: 16)
                 .foregroundStyle(color)
         } else {
             Image(systemName: tier == .none ? "wand.and.stars" : tier == .full ? "trophy.fill" : "checkmark.circle.fill")
@@ -597,7 +596,7 @@ private struct SelectedUnitCenterCard: View {
     @ViewBuilder
     private var centerIcon: some View {
         if library == .ielts {
-            Image(systemName: IeltsUnitIcon.systemName(for: unit.unitNo))
+            IeltsUnitIcon.image(for: unit.unitNo, pointSize: 32)
         } else {
             switch tier {
             case .full:

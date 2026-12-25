@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// SF Symbol map for IELTS unit cards — mirrors web `ieltsUnitIcons.ts`.
+/// IELTS unit card icons — mirrors web `ieltsUnitIcons.ts`.
+/// Unit 25 uses the same handshake artwork as PC.
 enum IeltsUnitIcon {
     static func systemName(for unitNo: Int) -> String {
         switch unitNo {
@@ -34,6 +35,20 @@ enum IeltsUnitIcon {
         case 28: return "cross.case.fill" // 医护诊疗
         case 29: return "calendar" // 时间日期
         default: return "wand.and.stars"
+        }
+    }
+
+    @ViewBuilder
+    static func image(for unitNo: Int, pointSize: CGFloat) -> some View {
+        if unitNo == 25 {
+            Image("IeltsUnitHandshake")
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: pointSize * 1.25, height: pointSize)
+        } else {
+            Image(systemName: systemName(for: unitNo))
+                .font(.system(size: pointSize, weight: .semibold))
         }
     }
 }

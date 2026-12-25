@@ -34,7 +34,7 @@ interface StudyLogModalProps {
 
 const COPY = {
   zh: {
-    title: '作答日志',
+    title: '挑战记录',
     detailTitle: '本轮详情',
     empty: '还没有练习轮次。开始一轮轰炸测试后会出现在这里。',
     emptyAnswers: '这一轮还没有答词记录。',
@@ -63,7 +63,7 @@ const COPY = {
     exportFailed: '导出失败，请稍后重试',
   },
   en: {
-    title: 'Answer log',
+    title: 'Challenge log',
     detailTitle: 'Round detail',
     empty: 'No practice rounds yet. They appear after a bombard round.',
     emptyAnswers: 'No answers in this round yet.',

@@ -8,6 +8,8 @@ struct AppModal<Content: View>: View {
     var maxHeight: CGFloat = 560
     var maxWidth: CGFloat? = nil
     var showsHeaderDivider: Bool = true
+    /// When true, the panel hugs its content instead of stretching to `maxHeight`.
+    var fitsContent: Bool = false
     var onClose: () -> Void
     @ViewBuilder var content: () -> Content
 
@@ -28,10 +30,15 @@ struct AppModal<Content: View>: View {
                         .frame(height: 1)
                 }
                 content()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .frame(
+                        maxWidth: .infinity,
+                        maxHeight: fitsContent ? nil : .infinity,
+                        alignment: .top
+                    )
             }
             .frame(maxWidth: maxWidth ?? .infinity)
-            .frame(maxHeight: maxHeight)
+            .fixedSize(horizontal: false, vertical: fitsContent)
+            .frame(maxHeight: fitsContent ? nil : maxHeight, alignment: .top)
             .background(panelBackground)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
