@@ -383,6 +383,13 @@ const BOMBARD_UI = {
     editNote: '编辑我的理解',
     noteSaveFailed: '笔记保存失败，请稍后重试',
     tolerance: '容错',
+    needLogin: '请先登录后再加载词库',
+    loadFailed: '加载失败',
+    loadFailedDetail: (msg: string) => `加载数据失败：${msg}`,
+    unknownError: '未知错误',
+    emptyUnit: (n: number) => `第${n}单元暂无单词数据`,
+    emptyHint: '词库暂无数据，请稍后重试',
+    noServerData: (n: number) => `第${n}单元在服务器词库中暂无数据`,
   },
   en: {
     titleSuffix: 'Root Kill',
@@ -427,6 +434,13 @@ const BOMBARD_UI = {
     editNote: 'Edit my understanding',
     noteSaveFailed: 'Could not save the note. Please try again.',
     tolerance: 'Allow',
+    needLogin: 'Sign in to load this unit',
+    loadFailed: 'Failed to load',
+    loadFailedDetail: (msg: string) => `Failed to load: ${msg}`,
+    unknownError: 'Unknown error',
+    emptyUnit: (n: number) => `Unit ${n} has no words yet`,
+    emptyHint: 'No vocabulary data yet. Please try again later.',
+    noServerData: (n: number) => `Unit ${n} has no data on the server`,
   },
 } as const;
 
@@ -469,7 +483,9 @@ export function BombardPage({
 
   // 动态加载单元数据（标题来自 /api/units）
   const [unitData, setUnitData] = useState<RootGroup[]>([]);
-  const [apiTitle, setApiTitle] = useState(`Unit ${unitId}`);
+  const [apiTitle, setApiTitle] = useState(
+    lang === 'zh' ? `单元 ${unitId}` : `Unit ${unitId}`
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [practiceMode, setPracticeMode] = useState<PracticeMode>(loadPracticeMode);
@@ -503,7 +519,7 @@ export function BombardPage({
   const chapterTitle = isIelts ? apiTitle : null;
   const unitTitle = isIelts
     ? `${lang === 'zh' ? '单元' : 'Unit'} ${unitId} · ${apiTitle}`
-    : apiTitle || `Unit ${unitId}`;
+    : apiTitle || (lang === 'zh' ? `单元 ${unitId}` : `Unit ${unitId}`);
 
   useEffect(() => {
     preloadBrainLogo();
@@ -537,30 +553,27 @@ export function BombardPage({
         if (!token) {
           if (mounted) {
             setUnitData([]);
-            setApiTitle(`Unit ${unitId}`);
-            setError('请先登录后再加载词库');
+            setApiTitle(lang === 'zh' ? `单元 ${unitId}` : `Unit ${unitId}`);
+            setError(ui.needLogin);
           }
           return;
         }
-        const payload = await loadUnitData(unitId, token, library);
+        const payload = await loadUnitData(unitId, token, library, lang);
         if (mounted) {
           setApiTitle(payload.title);
           setUnitData(payload.roots);
 
           if (payload.roots.length === 0) {
-            const label = isIelts
-              ? `${lang === 'zh' ? '单元' : 'Unit'} ${unitId} · ${payload.title}`
-              : payload.title;
-            setError(
-              isIelts
-                ? `${label} 暂无单词数据`
-                : `Unit ${unitId} 在服务器词库中暂无数据`
-            );
+            setError(isIelts ? ui.emptyUnit(unitId) : ui.noServerData(unitId));
           }
         }
       } catch (err) {
         if (mounted) {
-          setError(`加载数据失败：${err instanceof Error ? err.message : '未知错误'}`);
+          setError(
+            ui.loadFailedDetail(
+              err instanceof Error ? err.message : ui.unknownError
+            )
+          );
         }
       } finally {
         const wait = Math.max(0, MIN_LOADING_MS - (performance.now() - startedAt));
@@ -579,7 +592,7 @@ export function BombardPage({
       mounted = false;
       window.clearTimeout(phaseTimer);
     };
-  }, [unitId, getAccessToken, library, isIelts, lang]);
+  }, [unitId, getAccessToken, library, isIelts, lang, ui]);
 
   useEffect(() => {
     let mounted = true;
@@ -1785,7 +1798,7 @@ export function BombardPage({
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10">
                 <span className="text-3xl">⚠️</span>
               </div>
-              <h3 className="text-lg font-semibold text-red-400">加载失败</h3>
+              <h3 className="text-lg font-semibold text-red-400">{ui.loadFailed}</h3>
               <p className="text-sm text-zinc-400">{error}</p>
             </div>
           </div>
@@ -1795,8 +1808,8 @@ export function BombardPage({
         {!loading && !error && cardsCount === 0 && (
           <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
             <div className="flex flex-col items-center gap-4">
-              <p className="text-zinc-400">Unit {unitId} 暂无单词数据</p>
-              <p className="text-sm text-zinc-500">请运行 `npm run gen` 转换 Pages 文件</p>
+              <p className="text-zinc-400">{ui.emptyUnit(unitId)}</p>
+              <p className="text-sm text-zinc-500">{ui.emptyHint}</p>
             </div>
           </div>
         )}

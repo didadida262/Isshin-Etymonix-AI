@@ -44,7 +44,7 @@ const TRANSLATIONS = {
     title: '雅思核心词库',
     locked: '锁定',
     words: '词',
-    completed: 'DONE',
+    completed: '完成',
     fullCompleted: '全通',
     unitNo: (n: number) => `第${n}单元`,
     back: '返回首页',
@@ -97,7 +97,7 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
           return;
         }
         const [list, completed] = await Promise.all([
-          getAvailableRootUnits(token, 'ielts'),
+          getAvailableRootUnits(token, 'ielts', lang),
           fetchTodayCompletedUnits(token),
         ]);
         if (!mounted) return;
@@ -124,7 +124,7 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
     return () => {
       mounted = false;
     };
-  }, [getAccessToken]);
+  }, [getAccessToken, lang]);
 
   const openUnit = useCallback(
     (unit: RootUnit) => {
@@ -373,7 +373,6 @@ const UnitCard = React.memo(function UnitCard({
           )}
           aria-label={`${unitNoLabel} ${unit.label}`}
         >
-          <UnitCardGrid locked />
           <span className="pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.12em] text-zinc-400">
             {formatUnitNo(unit.unitNo)}
           </span>

@@ -1,25 +1,19 @@
 import type { UnitCompletionTier } from '../lib/studyApi';
 import { cn } from '../lib/cn';
 
-/** 单元卡片格子底纹，完成态跟随绿/金强调色 */
+/** 仅完成高亮（冲刺绿 / 全通金）时显示格子底纹 */
 export function UnitCardGrid({
-  locked = false,
   tier = 'none',
 }: {
-  locked?: boolean;
   tier?: UnitCompletionTier;
 }) {
+  if (tier === 'none') return null;
+
   return (
     <span
       className={cn(
         'unit-card-grid',
-        locked
-          ? 'unit-card-grid--locked'
-          : tier === 'full'
-            ? 'unit-card-grid--full'
-            : tier === 'sprint'
-              ? 'unit-card-grid--sprint'
-              : null
+        tier === 'full' ? 'unit-card-grid--full' : 'unit-card-grid--sprint'
       )}
       aria-hidden
     />

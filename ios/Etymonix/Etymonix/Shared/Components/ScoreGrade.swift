@@ -9,13 +9,14 @@ struct ScoreGrade {
     let cardColors: [Color]
     let glow: Color
 
-    static func calc(correct: Int, total: Int) -> ScoreGrade {
+    static func calc(correct: Int, total: Int, lang: AppLanguage) -> ScoreGrade {
         let score = total <= 0 ? 0 : Int(round(Double(correct) / Double(total) * 100))
+        let zh = lang == .zh
         if score >= 90 {
             return ScoreGrade(
                 score: score,
-                label: "优秀",
-                subtitle: "词根洞察如神助，判官盖章通过",
+                label: zh ? "优秀" : "Excellent",
+                subtitle: zh ? "词根洞察如神助，判官盖章通过" : "Sharp root insight — the Judge signs off.",
                 color: AppTheme.success,
                 cardColors: [
                     Color(red: 0.02, green: 0.28, blue: 0.18).opacity(0.95),
@@ -28,8 +29,8 @@ struct ScoreGrade {
         if score >= 80 {
             return ScoreGrade(
                 score: score,
-                label: "良好",
-                subtitle: "根基扎实，再斩几轮可冲击满分",
+                label: zh ? "良好" : "Good",
+                subtitle: zh ? "根基扎实，再斩几轮可冲击满分" : "Solid base — a few more rounds can reach a perfect score.",
                 color: AppTheme.cyan,
                 cardColors: [
                     Color(red: 0.02, green: 0.22, blue: 0.28).opacity(0.95),
@@ -42,8 +43,8 @@ struct ScoreGrade {
         if score >= 60 {
             return ScoreGrade(
                 score: score,
-                label: "及格",
-                subtitle: "已入门，继续强化词根联想",
+                label: zh ? "及格" : "Pass",
+                subtitle: zh ? "已入门，继续强化词根联想" : "You are in — keep strengthening root associations.",
                 color: Color(red: 1.0, green: 0.72, blue: 0.28),
                 cardColors: [
                     Color(red: 0.32, green: 0.18, blue: 0.04).opacity(0.95),
@@ -55,8 +56,8 @@ struct ScoreGrade {
         }
         return ScoreGrade(
             score: score,
-            label: "不及格",
-            subtitle: "别灰心，回炉再斩几组词根",
+            label: zh ? "不及格" : "Fail",
+            subtitle: zh ? "别灰心，回炉再斩几组词根" : "Keep going — revisit a few more root sets.",
             color: AppTheme.danger,
             cardColors: [
                 Color(red: 0.32, green: 0.06, blue: 0.10).opacity(0.95),

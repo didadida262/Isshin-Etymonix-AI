@@ -55,9 +55,9 @@ const TRANSLATIONS = {
     title: 'Isshin 英文词根斩',
     locked: '锁定',
     unlocked: '未解锁',
-    completed: 'DONE',
+    completed: '完成',
     fullCompleted: '全通',
-    toast: 'Unit 1 轰炸流程即将接入，当前为占位反馈。',
+    toast: '第 1 单元轰炸流程即将接入，当前为占位反馈。',
     lang: 'EN',
   },
   en: {
@@ -116,7 +116,7 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
               Array.from({ length: 30 }, (_, i) => ({
                 id: i + 1,
                 unitNo: i + 1,
-                label: `Unit ${i + 1}`,
+                label: lang === 'zh' ? `单元 ${i + 1}` : `Unit ${i + 1}`,
                 locked: true,
               }))
             );
@@ -127,7 +127,7 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
           return;
         }
         const [units, completed] = await Promise.all([
-          getAvailableRootUnits(token),
+          getAvailableRootUnits(token, 'weixiaolv', lang),
           fetchTodayCompletedUnits(token),
         ]);
         if (!mounted) return;
@@ -153,7 +153,7 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
     return () => {
       mounted = false;
     };
-  }, [getAccessToken]);
+  }, [getAccessToken, lang]);
 
   const unitCount = availableUnits.length;
   const gridRows = Math.ceil(unitCount / GRID_COLS);
@@ -444,7 +444,6 @@ const UnitCard = React.memo(({
             unitCardShellClass({ locked: true }),
           )}
         >
-          <UnitCardGrid locked />
           <span className="relative z-10 flex h-5 w-5 items-center justify-center">
             <FontAwesomeIcon
               icon={faLock}

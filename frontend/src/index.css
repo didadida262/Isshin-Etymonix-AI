@@ -91,7 +91,7 @@
     mix-blend-mode: lighten;
   }
 
-  /** 单元卡格子底纹：默认 / 冲刺 / 全通 / 锁定 */
+  /** 单元卡格子底纹：仅完成高亮（冲刺 / 全通） */
   .unit-card-grid {
     pointer-events: none;
     position: absolute;
@@ -114,12 +114,6 @@
     background-image:
       linear-gradient(rgba(255, 214, 110, 0.045) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 214, 110, 0.045) 1px, transparent 1px);
-  }
-
-  .unit-card-grid--locked {
-    background-image:
-      linear-gradient(rgba(212, 212, 216, 0.028) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(212, 212, 216, 0.028) 1px, transparent 1px);
   }
 
   .ambient-noise {

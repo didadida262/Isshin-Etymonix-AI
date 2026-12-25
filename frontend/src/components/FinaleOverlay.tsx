@@ -50,7 +50,7 @@ export function FinaleOverlay({
   if (!showFinale) return null;
 
   const total = maxRounds;
-  const grade = getScoreGrade(correct, total);
+  const grade = getScoreGrade(correct, total, lang);
   const title = practiceMode === 'full' ? t.titleFull : t.titleSprint;
 
   return (

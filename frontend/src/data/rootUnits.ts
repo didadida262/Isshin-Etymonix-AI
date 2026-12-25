@@ -6,9 +6,14 @@ const TOTAL_WEIXIAOLV = 30;
 /**
  * 单元列表：标题 / 解锁 / 词数均来自后端
  */
+function fallbackUnitLabel(unitNo: number, lang: 'zh' | 'en'): string {
+  return lang === 'zh' ? `单元 ${unitNo}` : `Unit ${unitNo}`;
+}
+
 export async function getAvailableRootUnits(
   accessToken: string,
-  library: VocabLibrary = 'weixiaolv'
+  library: VocabLibrary = 'weixiaolv',
+  lang: 'zh' | 'en' = 'zh'
 ): Promise<RootUnit[]> {
   const data = await fetchUnits(accessToken, library);
   if (!data) {
@@ -16,7 +21,7 @@ export async function getAvailableRootUnits(
     return Array.from({ length: TOTAL_WEIXIAOLV }, (_, i) => ({
       id: i + 1,
       unitNo: i + 1,
-      label: `Unit ${i + 1}`,
+      label: fallbackUnitLabel(i + 1, lang),
       locked: true,
     }));
   }
@@ -31,7 +36,7 @@ export async function getAvailableRootUnits(
     return {
       id: u.id,
       unitNo,
-      label: u.title?.trim() || `Unit ${unitNo}`,
+      label: u.title?.trim() || fallbackUnitLabel(unitNo, lang),
       // 雅思核心词库：全部单元开放
       locked: library === 'ielts' ? false : !u.unlocked,
       wordCount: u.word_count,

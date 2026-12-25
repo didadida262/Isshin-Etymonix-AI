@@ -1,6 +1,6 @@
 import type { UnitCompletionTier } from './studyApi';
 
-/** iOS `NeonCard` 同款：深色底 + 单层描边 + 格子底纹，完成态才加绿/金渐变。 */
+/** iOS `NeonCard` 同款：深色底 + 单层描边；完成高亮才加绿/金渐变和格子底纹。 */
 export function unitCardShellClass(opts: {
   locked?: boolean;
   tier?: UnitCompletionTier;

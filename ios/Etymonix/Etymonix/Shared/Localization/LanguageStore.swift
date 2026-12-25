@@ -49,7 +49,7 @@ enum L10n {
         "units.ielts": [.zh: "雅思核心词库", .en: "IELTS Core"],
         "units.back": [.zh: "返回", .en: "Back"],
         "units.locked": [.zh: "锁定", .en: "LOCKED"],
-        "units.completed": [.zh: "DONE", .en: "Done"],
+        "units.completed": [.zh: "完成", .en: "Done"],
         "units.fullCompleted": [.zh: "全通", .en: "Full"],
         "units.words": [.zh: "词", .en: "words"],
         "units.loading": [.zh: "加载中…", .en: "Loading…"],

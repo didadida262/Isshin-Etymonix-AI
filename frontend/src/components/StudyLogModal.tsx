@@ -39,7 +39,7 @@ const COPY = {
     emptyAnswers: '这一轮还没有答词记录。',
     loadFailed: '加载失败，请稍后重试。',
     loading: '加载中…',
-    unit: (n: number) => `Unit ${n}`,
+    unit: (n: number) => `第${n}单元`,
     roundNo: (n: number) => `第 ${n} 题`,
     answers: (n: number) => `${n} 题`,
     score: (c: number, w: number) => `${c} 对 / ${w} 错`,

@@ -246,7 +246,7 @@ export function unitPerfectCount(
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
 }
 
-/** DONE / 全通 旁附带次数（仅 >1 时显示 ×N） */
+/** 完成 / 全通 旁附带次数（仅 >1 时显示 ×N） */
 export function formatCompletedLabel(base: string, count: number): string {
   if (count > 1) return `${base} ×${count}`;
   return base;

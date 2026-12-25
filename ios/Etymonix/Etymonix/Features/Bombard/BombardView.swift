@@ -198,7 +198,7 @@ struct BombardView: View {
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                Text(payload?.title ?? "Unit \(unitNo)")
+                Text(payload?.title ?? (model.language.lang == .zh ? "单元 \(unitNo)" : "Unit \(unitNo)"))
                     .font(.headline)
                     .foregroundStyle(AppTheme.textPrimary)
                     .lineLimit(1)
@@ -721,7 +721,12 @@ struct BombardView: View {
                 data = cached
             } else {
                 let token = try await model.auth.getAccessToken()
-                data = try await UnitLoader.load(unitNo: unitNo, accessToken: token, library: library)
+                data = try await UnitLoader.load(
+                    unitNo: unitNo,
+                    accessToken: token,
+                    library: library,
+                    lang: model.language.lang
+                )
             }
             applyPayload(data)
             await loadNotes()
@@ -1357,7 +1362,7 @@ struct FinaleView: View {
     @State private var appeared = false
 
     private var grade: ScoreGrade {
-        ScoreGrade.calc(correct: correct, total: correct + wrong)
+        ScoreGrade.calc(correct: correct, total: correct + wrong, lang: model.language.lang)
     }
 
     private var cardShape: RoundedRectangle {

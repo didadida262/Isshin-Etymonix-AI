@@ -188,11 +188,15 @@ private struct StudyRoundRow: View {
     }
     private var canExport: Bool { round.wrongCount > 0 }
 
+    private func unitTitle(_ unitNo: Int) -> String {
+        lang == .zh ? "第\(unitNo)单元" : "Unit \(unitNo)"
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             Button(action: onOpen) {
                 HStack(alignment: .center, spacing: 10) {
-                    Text("Unit \(StudyUnitID.displayNo(round.unitId))")
+                    Text(unitTitle(StudyUnitID.displayNo(round.unitId)))
                         .font(.system(size: 17, weight: .semibold, design: .rounded))
                         .foregroundStyle(Color(red: 0.96, green: 0.96, blue: 0.97))
                         .frame(maxWidth: .infinity, alignment: .leading)

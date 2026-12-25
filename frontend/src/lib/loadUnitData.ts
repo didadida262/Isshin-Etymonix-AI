@@ -33,14 +33,16 @@ export async function getAvailableUnitIds(
 export async function loadUnitData(
   unitNo: number,
   accessToken: string,
-  library: VocabLibrary = 'weixiaolv'
+  library: VocabLibrary = 'weixiaolv',
+  lang: 'zh' | 'en' = 'zh'
 ): Promise<UnitPayload> {
+  const fallbackTitle = lang === 'zh' ? `单元 ${unitNo}` : `Unit ${unitNo}`;
   const detail = await fetchUnitDetail(accessToken, unitNo, library);
   if (!detail) {
-    return { title: `Unit ${unitNo}`, roots: [] };
+    return { title: fallbackTitle, roots: [] };
   }
 
-  const title = detail.title?.trim() || `Unit ${unitNo}`;
+  const title = detail.title?.trim() || fallbackTitle;
 
   if (detail.has_roots === false && detail.words?.length) {
     return {

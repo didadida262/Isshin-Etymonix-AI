@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useAppLanguage } from '../context/AppLanguageContext';
 import { useLlmSettings, type LlmSettings } from '../context/LlmSettingsContext';
 import {
   DEFAULT_LLM_API_KEY,
@@ -26,6 +27,53 @@ function SectionTitle({ children }: { children: ReactNode }) {
   );
 }
 
+const COPY = {
+  zh: {
+    title: '大模型设置',
+    sectionBase: '基础配置',
+    baseUrl: 'Base URL',
+    apiKey: 'API Key',
+    model: '模型名称',
+    needBaseUrl: '请先填写 Base URL',
+    invalidBaseUrl: 'Base URL 需为有效的 http(s) 地址',
+    needApiKey: '请先填写 API Key',
+    needModel: '请先填写模型名称',
+    needLogin: '请先登录',
+    testOk: '连接成功，模型已正常响应',
+    testOkPreview: (preview: string) => `连接成功，模型回复：${preview}`,
+    testFailed: '测试失败',
+    emptyBaseUrl: 'Base URL 不能为空',
+    emptyApiKey: 'API Key 不能为空',
+    emptyModel: '模型名称不能为空',
+    testing: '测试中',
+    test: '测试',
+    cancel: '取消',
+    save: '保存',
+  },
+  en: {
+    title: 'Model settings',
+    sectionBase: 'Connection',
+    baseUrl: 'Base URL',
+    apiKey: 'API Key',
+    model: 'Model',
+    needBaseUrl: 'Enter a Base URL first',
+    invalidBaseUrl: 'Base URL must be a valid http(s) address',
+    needApiKey: 'Enter an API Key first',
+    needModel: 'Enter a model name first',
+    needLogin: 'Sign in first',
+    testOk: 'Connected — model responded',
+    testOkPreview: (preview: string) => `Connected — reply: ${preview}`,
+    testFailed: 'Test failed',
+    emptyBaseUrl: 'Base URL is required',
+    emptyApiKey: 'API Key is required',
+    emptyModel: 'Model name is required',
+    testing: 'Testing',
+    test: 'Test',
+    cancel: 'Cancel',
+    save: 'Save',
+  },
+} as const;
+
 function isValidHttpUrl(value: string): boolean {
   try {
     const parsed = new URL(value);
@@ -37,6 +85,8 @@ function isValidHttpUrl(value: string): boolean {
 
 export function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { getAccessToken } = useAuth();
+  const { lang } = useAppLanguage();
+  const t = COPY[lang];
   const { settings, saveSettings } = useLlmSettings();
   const [draft, setDraft] = useState<LlmSettings>(settings);
   const [testing, setTesting] = useState(false);
@@ -84,19 +134,19 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
   const handleTest = useCallback(async () => {
     const baseUrl = normalizeLlmBaseUrl(draft.baseUrl);
     if (!baseUrl) {
-      setTestResult({ ok: false, message: '请先填写 BaseUrl' });
+      setTestResult({ ok: false, message: t.needBaseUrl });
       return;
     }
     if (!isValidHttpUrl(baseUrl)) {
-      setTestResult({ ok: false, message: 'BaseUrl 需为有效的 http(s) 地址' });
+      setTestResult({ ok: false, message: t.invalidBaseUrl });
       return;
     }
     if (!draft.apiKey.trim()) {
-      setTestResult({ ok: false, message: '请先填写 API Key' });
+      setTestResult({ ok: false, message: t.needApiKey });
       return;
     }
     if (!draft.model.trim()) {
-      setTestResult({ ok: false, message: '请先填写模型名称' });
+      setTestResult({ ok: false, message: t.needModel });
       return;
     }
     setTesting(true);
@@ -105,7 +155,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
     try {
       const token = await getAccessToken();
       if (!token) {
-        setTestResult({ ok: false, message: '请先登录' });
+        setTestResult({ ok: false, message: t.needLogin });
         return;
       }
       const reply = await testLlmConnection(
@@ -119,34 +169,34 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
       const preview = reply.trim().slice(0, 80);
       setTestResult({
         ok: true,
-        message: preview ? `连接成功，模型回复：${preview}` : '连接成功，模型已正常响应',
+        message: preview ? t.testOkPreview(preview) : t.testOk,
       });
     } catch (err) {
       setTestResult({
         ok: false,
-        message: err instanceof Error ? err.message : '测试失败',
+        message: err instanceof Error ? err.message : t.testFailed,
       });
     } finally {
       setTesting(false);
     }
-  }, [draft.baseUrl, draft.apiKey, draft.model, getAccessToken]);
+  }, [draft.baseUrl, draft.apiKey, draft.model, getAccessToken, t]);
 
   const handleSave = () => {
     const baseUrl = normalizeLlmBaseUrl(draft.baseUrl);
     if (!baseUrl) {
-      setError('BaseUrl 不能为空');
+      setError(t.emptyBaseUrl);
       return;
     }
     if (!isValidHttpUrl(baseUrl)) {
-      setError('BaseUrl 需为有效的 http(s) 地址');
+      setError(t.invalidBaseUrl);
       return;
     }
     if (!draft.apiKey.trim()) {
-      setError('API Key 不能为空');
+      setError(t.emptyApiKey);
       return;
     }
     if (!draft.model.trim()) {
-      setError('模型名称不能为空');
+      setError(t.emptyModel);
       return;
     }
     saveSettings({
@@ -177,13 +227,13 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="mb-5 text-center text-lg font-semibold text-white">大模型设置</h2>
+            <h2 className="mb-5 text-center text-lg font-semibold text-white">{t.title}</h2>
 
             <section className="mb-5">
-              <SectionTitle>基础配置</SectionTitle>
+              <SectionTitle>{t.sectionBase}</SectionTitle>
               <div className="space-y-3">
                 <label className="block">
-                  <span className="mb-1 block text-xs text-zinc-400">BaseUrl</span>
+                  <span className="mb-1 block text-xs text-zinc-400">{t.baseUrl}</span>
                   <input
                     type="url"
                     value={draft.baseUrl}
@@ -197,7 +247,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 </label>
 
                 <label className="block">
-                  <span className="mb-1 block text-xs text-zinc-400">API Key</span>
+                  <span className="mb-1 block text-xs text-zinc-400">{t.apiKey}</span>
                   <input
                     type="password"
                     value={draft.apiKey}
@@ -210,7 +260,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
             </section>
 
             <section className="mb-4">
-              <SectionTitle>模型名称</SectionTitle>
+              <SectionTitle>{t.model}</SectionTitle>
               <label className="block">
                 <input
                   type="text"
@@ -247,10 +297,10 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 {testing ? (
                   <span className="inline-flex items-center gap-1.5">
                     <FontAwesomeIcon icon={faSpinner} className="animate-spin" />
-                    测试中
+                    {t.testing}
                   </span>
                 ) : (
-                  '测试'
+                  t.test
                 )}
               </button>
               <div className="flex gap-2">
@@ -259,14 +309,14 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                   onClick={onClose}
                   className="rounded-lg border border-white/10 px-4 py-2 text-sm text-zinc-300 hover:bg-white/5"
                 >
-                  取消
+                  {t.cancel}
                 </button>
                 <button
                   type="button"
                   onClick={handleSave}
                   className="rounded-lg bg-gradient-to-r from-indigo-500 to-violet-600 px-4 py-2 text-sm font-medium text-white hover:opacity-90"
                 >
-                  保存
+                  {t.save}
                 </button>
               </div>
             </div>

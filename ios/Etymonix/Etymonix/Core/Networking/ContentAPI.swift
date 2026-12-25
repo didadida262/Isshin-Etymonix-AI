@@ -140,15 +140,17 @@ enum UnitLoader {
     static func load(
         unitNo: Int,
         accessToken: String,
-        library: VocabLibrary
+        library: VocabLibrary,
+        lang: AppLanguage
     ) async throws -> UnitPayload {
         let detail = try await ContentAPI.fetchUnitDetail(
             accessToken: accessToken,
             unitNo: unitNo,
             library: library
         )
+        let fallback = lang == .zh ? "单元 \(unitNo)" : "Unit \(unitNo)"
         let title = detail.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            ? "Unit \(unitNo)"
+            ? fallback
             : detail.title
 
         if detail.usesWordMode {

@@ -142,7 +142,8 @@ final class AppModel {
                 let payload = try await UnitLoader.load(
                     unitNo: unitNo,
                     accessToken: token,
-                    library: library
+                    library: library,
+                    lang: language.lang
                 )
                 prefetchedUnit = (unitNo, library, payload)
             } catch {
