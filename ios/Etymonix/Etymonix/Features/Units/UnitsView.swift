@@ -259,21 +259,23 @@ struct UnitsView: View {
                                 .textCase(.uppercase)
                                 .foregroundStyle(AppTheme.textSecondary.opacity(0.75))
                                 .frame(height: 14)
-                        } else if done, perfectCount(for: unit) > 1 {
-                            Text("×\(perfectCount(for: unit))")
-                                .font(.system(size: 13, weight: .bold, design: .rounded))
-                                .foregroundStyle(Color.black.opacity(0.88))
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(
-                                    Capsule(style: .continuous)
-                                        .fill(accent)
-                                        .shadow(color: accent.opacity(0.45), radius: 4, y: 1)
-                                )
-                                .frame(height: 18)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+
+                    if done && !locked, perfectCount(for: unit) > 1 {
+                        Text("×\(perfectCount(for: unit))")
+                            .font(.system(size: 13, weight: .bold, design: .rounded))
+                            .foregroundStyle(Color.black.opacity(0.88))
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(
+                                Capsule(style: .continuous)
+                                    .fill(accent)
+                                    .shadow(color: accent.opacity(0.45), radius: 4, y: 1)
+                            )
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                    }
 
                     if library == .ielts {
                         Text("\(model.language.t("units.cardNo")) \(String(format: "%02d", unit.unitNo))")
@@ -548,11 +550,12 @@ private struct SelectedUnitCenterCard: View {
                     )
                     : unit.title
             )
-                .font(.title3.weight(.bold))
+                .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
-                .lineLimit(3)
-                .minimumScaleFactor(0.8)
+                .lineLimit(1)
+                .minimumScaleFactor(0.72)
+                .allowsTightening(true)
                 .shadow(
                     color: isWhiteout
                         ? .white.opacity(0.95)
@@ -560,7 +563,8 @@ private struct SelectedUnitCenterCard: View {
                     radius: isWhiteout ? 24 : (pulse ? 18 : 10)
                 )
         }
-        .padding(24)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 20)
         .frame(width: 176, height: 176)
         .background {
             RoundedRectangle(cornerRadius: 20, style: .continuous)

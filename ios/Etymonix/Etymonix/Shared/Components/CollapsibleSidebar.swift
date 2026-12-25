@@ -70,29 +70,31 @@ struct CollapsibleSidebar: View {
 
                 Spacer(minLength: 0)
 
-                sidebarRow(
-                    icon: "rectangle.portrait.and.arrow.right",
-                    title: model.language.t("user.signOut"),
-                    tint: AppTheme.danger
-                ) {
-                    model.showSidebar = false
-                    Task { await model.auth.signOut() }
-                }
+                HStack(spacing: 8) {
+                    sidebarRow(
+                        icon: "rectangle.portrait.and.arrow.right",
+                        title: model.language.t("user.signOut"),
+                        tint: AppTheme.danger
+                    ) {
+                        model.showSidebar = false
+                        Task { await model.auth.signOut() }
+                    }
 
-                Button {
-                    model.language.toggle()
-                } label: {
-                    Image(systemName: "globe")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(AppTheme.cyan)
-                        .frame(width: 36, height: 36)
-                        .background(AppTheme.cyan.opacity(0.12))
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    Button {
+                        model.language.toggle()
+                    } label: {
+                        Image(systemName: "globe")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(AppTheme.cyan)
+                            .frame(width: 48, height: 48)
+                            .background(
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(Color.white.opacity(0.04))
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(model.language.t("sidebar.language"))
                 }
-                .buttonStyle(.plain)
-                .frame(maxWidth: .infinity)
-                .accessibilityLabel(model.language.t("sidebar.language"))
-                .padding(.top, 4)
             }
             .padding(.horizontal, 14)
             .padding(.top, 18)
@@ -137,5 +139,6 @@ struct CollapsibleSidebar: View {
             )
         }
         .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
     }
 }

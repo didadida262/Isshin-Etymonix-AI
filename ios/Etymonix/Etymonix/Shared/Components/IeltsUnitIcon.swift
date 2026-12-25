@@ -28,7 +28,7 @@ enum IeltsUnitIcon {
         case 22: return "medal.fill" // 军事胜负
         case 23: return "person.3.fill" // 社会角色
         case 24: return "bubble.left.and.bubble.right.fill" // 言行举止
-        case 25: return "handshake.fill" // 处事应对
+        case 25: return "hands.and.sparkles.fill" // 处事应对
         case 26: return "heart.fill" // 身体机能
         case 27: return "face.smiling.fill" // 性格情绪
         case 28: return "cross.case.fill" // 医护诊疗

@@ -1,0 +1,47 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Isshin Car Relay",
+    "version": "0.1.0",
+    "description": "树莓派小车中转。公网入口前缀 `/car/`。HTTP 接口需要登录 Bearer；设备与手机另走 WebSocket：`/car/device`（设备 token）、`/car/ws`（用户 access_token）。"
+  },
+  "servers": [{ "url": "/", "description": "Aliyun Nginx" }],
+  "paths": {
+    "/car/health": {
+      "get": {
+        "tags": ["car"],
+        "summary": "小车在线状态",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "在线状态与最近健康信息" },
+          "401": { "description": "未登录或登录已失效" }
+        }
+      }
+    },
+    "/car/snapshot": {
+      "get": {
+        "tags": ["car"],
+        "summary": "最新一帧 JPEG 画面",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "JPEG",
+            "content": { "image/jpeg": { "schema": { "type": "string", "format": "binary" } } }
+          },
+          "401": { "description": "未登录或登录已失效" },
+          "503": { "description": "设备离线或尚无画面" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Isshin Car 使用的用户登录 token（Supabase access token）"
+      }
+    }
+  }
+}

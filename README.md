@@ -109,6 +109,7 @@ python scripts/import_ielts_from_docx.py            # JSON + 本地 DB
 
 - Site: `http://<公网IP>/`（实验站，不绑业务域名）
 - API via Nginx: `/api/...`
+- Swagger: `http://<公网IP>/docs`（Etymonix + Isshin Car）
 - API debug on server only: `http://127.0.0.1:8000`
 
 ## API surface

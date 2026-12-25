@@ -144,7 +144,9 @@ struct BombardView: View {
             }
         }
         .animation(.spring(response: 0.34, dampingFraction: 0.82), value: modeBanner)
-        .task { await loadUnit() }
+        .task {
+            await loadUnit()
+        }
         .onChange(of: game.lastVerdict) { _, verdict in
             guard let verdict, game.active else { return }
             // Inline tip lives on the dock input bar (ChatOverlay) — keep keyboard up.
@@ -190,39 +192,19 @@ struct BombardView: View {
         HStack(spacing: 8) {
             UserAvatarButton(size: 32)
 
-            VStack(alignment: .leading, spacing: 6) {
-                Text(headerTitle)
-                    .font(.headline)
-                    .foregroundStyle(AppTheme.textPrimary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                if game.active {
-                    HStack(spacing: 6) {
-                        if game.practiceMode == .full {
-                            toleranceTag(allow: AppConfig.fullWrongTolerance(game.maxRounds))
-                        }
-                        scoreTag(
-                            text: "\(game.correct) ✓",
-                            fg: AppTheme.success,
-                            bg: AppTheme.success.opacity(0.16)
-                        )
-                        scoreTag(
-                            text: "\(game.wrong) ✗",
-                            fg: AppTheme.danger,
-                            bg: AppTheme.danger.opacity(0.16)
-                        )
-                        scoreTag(
-                            text: "\(game.round)/\(game.maxRounds)",
-                            fg: AppTheme.cyan,
-                            bg: AppTheme.cyan.opacity(0.14)
-                        )
-                    }
-                }
-            }
+            Text(headerTitle)
+                .font(.headline)
+                .foregroundStyle(AppTheme.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+                .layoutPriority(1)
 
-            Spacer(minLength: 8)
+            Spacer(minLength: 6)
 
-            if !game.active {
+            if game.active {
+                sessionStats
+                    .fixedSize()
+            } else {
                 HStack(spacing: 8) {
                     modeToggleButton
                     revealAllButton
@@ -238,37 +220,41 @@ struct BombardView: View {
         }
     }
 
+    private var sessionStats: some View {
+        HStack(spacing: 6) {
+            if game.practiceMode == .full {
+                let allow = AppConfig.fullWrongTolerance(game.maxRounds)
+                let over = game.wrong > allow
+                scoreTag(
+                    text: "\(model.language.t("bombard.tolerance")) \(allow)",
+                    fg: over ? AppTheme.danger : AppTheme.gold,
+                    bg: (over ? AppTheme.danger : AppTheme.gold).opacity(0.16)
+                )
+                .accessibilityLabel("\(model.language.t("bombard.tolerance")) \(allow)")
+            }
+            scoreTag(
+                text: "\(game.correct) ✓",
+                fg: AppTheme.success,
+                bg: AppTheme.success.opacity(0.16)
+            )
+            scoreTag(
+                text: "\(game.wrong) ✗",
+                fg: AppTheme.danger,
+                bg: AppTheme.danger.opacity(0.16)
+            )
+            scoreTag(
+                text: "\(game.round)/\(game.maxRounds)",
+                fg: AppTheme.cyan,
+                bg: AppTheme.cyan.opacity(0.14)
+            )
+        }
+    }
+
     private var headerTitle: String {
         let prefix = "\(model.language.t("bombard.unitPrefix")) \(unitNo)"
         let name = payload?.title.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard !name.isEmpty, name != prefix else { return prefix }
         return "\(prefix) \(name)"
-    }
-
-    private func toleranceTag(allow: Int) -> some View {
-        let over = game.wrong > allow
-        let fg = over ? AppTheme.danger : AppTheme.gold
-        return VStack(spacing: 1) {
-            Text(model.language.t("bombard.tolerance"))
-                .font(.system(size: 9, weight: .semibold))
-                .foregroundStyle(fg.opacity(0.85))
-            Text("\(allow)")
-                .font(.system(size: 15, weight: .bold, design: .rounded))
-                .foregroundStyle(fg)
-                .monospacedDigit()
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 4)
-        .background(
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(fg.opacity(0.20))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .strokeBorder(fg.opacity(0.75), lineWidth: 1)
-        )
-        .shadow(color: fg.opacity(0.45), radius: 8)
-        .accessibilityLabel("\(model.language.t("bombard.tolerance")) \(allow)")
     }
 
     private func scoreTag(text: String, fg: Color, bg: Color) -> some View {
@@ -340,15 +326,18 @@ struct BombardView: View {
     private func headerToolIcon(_ name: String, active: Bool) -> some View {
         Image(systemName: name)
             .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(AppTheme.cyan)
+            .foregroundStyle(active ? AppTheme.cyan : AppTheme.textSecondary)
             .frame(width: headerToolSize, height: headerToolSize)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(AppTheme.cyan.opacity(active ? 0.20 : 0.12))
+                    .fill(active ? AppTheme.cyan.opacity(0.20) : Color.white.opacity(0.05))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(AppTheme.cyan.opacity(active ? 0.45 : 0.22), lineWidth: 1)
+                    .strokeBorder(
+                        active ? AppTheme.cyan.opacity(0.45) : Color.white.opacity(0.10),
+                        lineWidth: 1
+                    )
             )
     }
 
@@ -863,7 +852,7 @@ struct BombardView: View {
     @MainActor
     private func dealNext(round: Int) {
         guard !deck.isEmpty else { return }
-        let card = pickRandom()
+        let card = pickCard(round: round)
         usedKeys.insert(card.key)
         let mode = library == .ielts || card.root.root.isEmpty ? "words" : "roots"
         let active = ActiveCard(
@@ -898,6 +887,15 @@ struct BombardView: View {
                 startTimer()
             }
         }
+    }
+
+    /// Full practice follows deck order, same as PC `allCards[round - 1]`.
+    private func pickCard(round: Int) -> FlatCard {
+        if game.practiceMode == .full {
+            let index = min(max(round - 1, 0), deck.count - 1)
+            return deck[index]
+        }
+        return pickRandom()
     }
 
     private func pickRandom() -> FlatCard {

@@ -1,12 +1,11 @@
 import {
   faClockRotateLeft,
   faRightFromBracket,
-  faUser,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import userAvatarUrl from '../assets/user-avatar.svg';
+import defaultAvatarUrl from '../assets/default-avatar.png';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/cn';
@@ -64,10 +63,10 @@ function UserAvatar({
 
   return (
     <img
-      src={userAvatarUrl}
+      src={defaultAvatarUrl}
       alt=""
       className={cn(
-        'shrink-0 rounded-full border border-cyan-500/25 object-cover shadow-[0_0_12px_rgba(34,211,238,0.12)]',
+        'shrink-0 rounded-full border border-cyan-400/40 object-cover shadow-[0_0_12px_rgba(34,211,238,0.12)]',
         dim,
         className
       )}
@@ -152,12 +151,11 @@ export function UserMenu({
         aria-label={t.menuLabel}
         title={email}
         className={cn(
-          'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:border-cyan-500/30 hover:bg-white/10 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400/60',
-          open &&
-            'border-cyan-500/40 bg-cyan-500/10 text-cyan-300'
+          'inline-flex h-9 w-9 items-center justify-center rounded-full transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400/60',
+          open && 'ring-2 ring-cyan-400/45'
         )}
       >
-        <FontAwesomeIcon icon={faUser} className="h-4 w-4" />
+        <UserAvatar size="sm" />
       </button>
 
       <AnimatePresence>

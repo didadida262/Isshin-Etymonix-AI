@@ -295,7 +295,7 @@ function SelectedCardCenter({
       initial={reduceMotion ? false : { scale: 0.8, opacity: 0 }}
       animate={{ scale: 1.2, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 200, damping: 20, duration: 1 }}
-      className="relative flex h-44 w-44 flex-col items-center justify-center gap-2 rounded-2xl border border-cyan-400/60 bg-gradient-to-br from-violet-900/60 via-zinc-900/90 to-cyan-900/60 px-4 shadow-[0_0_60px_-10px_rgba(34,211,238,0.5),0_0_100px_-20px_rgba(139,92,246,0.4)]"
+      className="relative flex h-44 w-44 flex-col items-center justify-center gap-2 rounded-2xl border border-cyan-400/60 bg-gradient-to-br from-violet-900/60 via-zinc-900/90 to-cyan-900/60 px-2.5 shadow-[0_0_60px_-10px_rgba(34,211,238,0.5),0_0_100px_-20px_rgba(139,92,246,0.4)]"
     >
       <span className="absolute left-3 top-2.5 font-display text-xs font-bold tabular-nums tracking-[0.06em] text-cyan-200 drop-shadow-[0_0_10px_rgba(34,211,238,0.85)]">
         {cardUnitNo}
@@ -306,7 +306,7 @@ function SelectedCardCenter({
       />
       <span className="sr-only">{unitNoLabel}</span>
       <motion.span
-        className="text-center text-lg font-bold leading-snug text-white md:text-xl"
+        className="max-w-full whitespace-nowrap text-center text-[15px] font-bold leading-none text-white"
         animate={
           !isWhiteout
             ? {
@@ -468,11 +468,11 @@ const UnitCard = React.memo(function UnitCard({
           </span>
         ) : null}
 
-        <span className="relative z-10 flex h-5 w-5 items-center justify-center">
+        <span className="relative z-10 flex h-6 w-6 items-center justify-center">
           <FontAwesomeIcon
             icon={ieltsUnitIcon(unit.unitNo)}
             className={cn(
-              'h-4 w-4 transition-colors duration-200',
+              'h-5 w-5 transition-colors duration-200',
               completed
                 ? unitCardAccentClass(completionTier)
                 : 'text-zinc-400 group-hover:text-zinc-200'
@@ -489,36 +489,19 @@ const UnitCard = React.memo(function UnitCard({
           {unit.label}
         </span>
 
-        <span
-          className={cn(
-            'relative z-10 flex h-[18px] items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-wider',
-            completed
-              ? unitCardAccentClass(completionTier)
-              : 'pointer-events-none text-transparent select-none'
-          )}
-          aria-hidden={!completed}
-        >
-          {completed ? (
-            <>
-              <span>{completedLabel}</span>
-              {showCount ? (
-                <span
-                  className={cn(
-                    'inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight normal-case text-black/90',
-                    isFull
-                      ? 'bg-[rgb(250,199,64)] shadow-[0_1px_4px_rgba(250,199,64,0.45)]'
-                      : 'bg-[rgb(64,242,166)] shadow-[0_1px_4px_rgba(64,242,166,0.45)]'
-                  )}
-                  title={`${perfectCount}`}
-                >
-                  ×{perfectCount}
-                </span>
-              ) : null}
-            </>
-          ) : (
-            lockedLabel
-          )}
-        </span>
+        {showCount ? (
+          <span
+            className={cn(
+              'pointer-events-none absolute bottom-2 left-2.5 z-10 inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight text-black/90',
+              isFull
+                ? 'bg-[rgb(250,199,64)] shadow-[0_1px_4px_rgba(250,199,64,0.45)]'
+                : 'bg-[rgb(64,242,166)] shadow-[0_1px_4px_rgba(64,242,166,0.45)]'
+            )}
+            title={`${perfectCount}`}
+          >
+            ×{perfectCount}
+          </span>
+        ) : null}
 
         {typeof unit.wordCount === 'number' ? (
           <span

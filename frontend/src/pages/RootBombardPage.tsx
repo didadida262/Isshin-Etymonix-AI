@@ -516,7 +516,7 @@ const UnitCard = React.memo(({
               </motion.div>
             )}
           </AnimatePresence>
-          <span className="relative z-10 flex h-5 w-5 items-center justify-center">
+          <span className="relative z-10 flex h-6 w-6 items-center justify-center">
             <FontAwesomeIcon
               icon={
                 completed && !selected
@@ -526,7 +526,7 @@ const UnitCard = React.memo(({
                   : faWandMagicSparkles
               }
               className={cn(
-                'h-4 w-4 transition-colors duration-200',
+                'h-5 w-5 transition-colors duration-200',
                 selected
                   ? 'text-cyan-300'
                   : completed
@@ -543,35 +543,18 @@ const UnitCard = React.memo(({
           >
             {unit.label}
           </span>
-          <span
-            className={cn(
-              'relative z-10 flex h-[18px] items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-wider',
-              completed && !selected
-                ? unitCardAccentClass(completionTier)
-                : 'pointer-events-none text-transparent select-none'
-            )}
-            aria-hidden={!(completed && !selected)}
-          >
-            {completed && !selected ? (
-              <>
-                <span>{doneLabel}</span>
-                {showCount ? (
-                  <span
-                    className={cn(
-                      'inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight normal-case text-black/90',
-                      isFull
-                        ? 'bg-[rgb(250,199,64)] shadow-[0_1px_4px_rgba(250,199,64,0.45)]'
-                        : 'bg-[rgb(64,242,166)] shadow-[0_1px_4px_rgba(64,242,166,0.45)]'
-                    )}
-                  >
-                    ×{perfectCount}
-                  </span>
-                ) : null}
-              </>
-            ) : (
-              translations.locked
-            )}
-          </span>
+          {showCount && !selected ? (
+            <span
+              className={cn(
+                'pointer-events-none absolute bottom-2 left-2.5 z-10 inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight text-black/90',
+                isFull
+                  ? 'bg-[rgb(250,199,64)] shadow-[0_1px_4px_rgba(250,199,64,0.45)]'
+                  : 'bg-[rgb(64,242,166)] shadow-[0_1px_4px_rgba(64,242,166,0.45)]'
+              )}
+            >
+              ×{perfectCount}
+            </span>
+          ) : null}
         </motion.button>
       )}
     </motion.li>

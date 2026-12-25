@@ -17,7 +17,8 @@ alembic upgrade head
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Swagger: http://127.0.0.1:8000/docs
+Swagger: http://127.0.0.1:8000/docs  
+服务器公网：http://\<公网IP\>/docs
 
 ## Import unit drafts (txt → JSON)
 
