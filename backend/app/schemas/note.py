@@ -5,7 +5,7 @@ from datetime import datetime
 from pydantic import BaseModel, Field
 
 
-NOTE_EXPLANATION_MAX = 4000
+NOTE_EXPLANATION_MAX = 50
 
 
 class WordNoteUpsert(BaseModel):

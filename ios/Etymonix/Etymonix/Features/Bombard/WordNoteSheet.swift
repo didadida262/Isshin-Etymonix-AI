@@ -18,25 +18,19 @@ struct WordNoteSheet: View {
     @State private var text: String = ""
     @FocusState private var focused: Bool
 
-    private let maxLen = 4000
+    private let maxLen = 50
 
     var body: some View {
         AppModal(
-            title: model.language.t("note.title"),
+            title: draft.word,
             maxHeight: 520,
+            fitsContent: true,
+            titleSize: 22,
             onClose: {
                 if !saving { onClose() }
             }
         ) {
             VStack(alignment: .leading, spacing: 12) {
-                Text(draft.word)
-                    .font(.headline)
-                    .foregroundStyle(AppTheme.cyan)
-
-                Text(model.language.t("note.hint"))
-                    .font(.caption)
-                    .foregroundStyle(AppTheme.textSecondary)
-
                 if !draft.definition.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(model.language.t("note.official"))
@@ -50,44 +44,62 @@ struct WordNoteSheet: View {
                     }
                 }
 
-                TextEditor(text: $text)
-                    .focused($focused)
-                    .scrollContentBackground(.hidden)
-                    .font(.body)
-                    .foregroundStyle(AppTheme.textPrimary)
-                    .padding(10)
-                    .frame(minHeight: 140)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Color.black.opacity(0.35))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
-                    )
-                    .onChange(of: text) { _, next in
-                        if next.count > maxLen {
-                            text = String(next.prefix(maxLen))
+                ZStack(alignment: .bottomTrailing) {
+                    TextEditor(text: $text)
+                        .focused($focused)
+                        .scrollContentBackground(.hidden)
+                        .font(.body)
+                        .foregroundStyle(AppTheme.textPrimary)
+                        .padding(.horizontal, 10)
+                        .padding(.top, 10)
+                        .padding(.bottom, 22)
+                        .frame(minHeight: 84)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(Color.black.opacity(0.35))
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
+                        )
+                        .onChange(of: text) { _, next in
+                            if next.count > maxLen {
+                                text = String(next.prefix(maxLen))
+                            }
                         }
-                    }
 
-                HStack {
                     Text(error ?? "\(text.trimmingCharacters(in: .whitespacesAndNewlines).count)/\(maxLen)")
                         .font(.caption2)
                         .foregroundStyle(error == nil ? AppTheme.textSecondary : AppTheme.danger)
-                    Spacer()
+                        .padding(.trailing, 10)
+                        .padding(.bottom, 8)
+                        .allowsHitTesting(false)
                 }
 
                 HStack(spacing: 10) {
                     Spacer()
-                    Button(model.language.t("note.cancel")) {
+                    Button {
                         if !saving { onClose() }
+                    } label: {
+                        Text(model.language.t("note.cancel"))
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(AppTheme.textPrimary)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .fill(Color.white.opacity(0.04))
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
+                            )
                     }
+                    .buttonStyle(.plain)
                     .disabled(saving)
-                    .foregroundStyle(AppTheme.textSecondary)
 
                     Button {
-                        onSave(text)
+                        onSave(String(text.prefix(maxLen)))
                     } label: {
                         HStack(spacing: 6) {
                             if saving {
@@ -104,13 +116,14 @@ struct WordNoteSheet: View {
                                 .fill(AppTheme.cyan.opacity(0.18))
                         )
                     }
+                    .buttonStyle(.plain)
                     .disabled(saving)
                 }
             }
             .padding(16)
         }
         .onAppear {
-            text = initialExplanation
+            text = String(initialExplanation.prefix(maxLen))
             focused = true
         }
     }

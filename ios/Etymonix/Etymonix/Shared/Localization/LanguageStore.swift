@@ -104,8 +104,6 @@ enum L10n {
         "bombard.reveal": [.zh: "全开", .en: "Reveal all"],
         "bombard.restore": [.zh: "还原", .en: "Restore"],
 
-        "note.title": [.zh: "我的理解", .en: "My understanding"],
-        "note.hint": [.zh: "只作为个人笔记保存，不参与任何评判。", .en: "Saved as a personal note only. It is never used for grading."],
         "note.official": [.zh: "标准释义", .en: "Definition"],
         "note.placeholder": [.zh: "写下你自己对这个词的理解…", .en: "Write your own understanding of this word…"],
         "note.save": [.zh: "保存", .en: "Save"],
@@ -177,6 +175,9 @@ enum L10n {
         "user.account": [.zh: "账户信息", .en: "Account"],
         "user.email": [.zh: "邮箱", .en: "Email"],
         "user.nickname": [.zh: "昵称", .en: "Nickname"],
+        "user.editNickname": [.zh: "编辑昵称", .en: "Edit nickname"],
+        "user.confirmNickname": [.zh: "确定", .en: "Confirm"],
+        "user.cancelNickname": [.zh: "取消", .en: "Cancel"],
         "user.saveNickname": [.zh: "保存昵称", .en: "Save nickname"],
         "user.nicknameFailed": [.zh: "昵称保存失败，请稍后重试", .en: "Could not save nickname. Please try again."],
         "user.registered": [.zh: "注册时间", .en: "Registered"],

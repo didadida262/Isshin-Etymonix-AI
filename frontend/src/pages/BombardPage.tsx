@@ -1673,6 +1673,7 @@ export function BombardPage({
                   className="h-4 w-4"
                 />
               </button>
+              <StudyLogButton />
               <SettingsButton onClick={openSettings} />
               <button
                 type="button"
@@ -1685,7 +1686,6 @@ export function BombardPage({
               >
                 <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
               </button>
-              <StudyLogButton />
               <UserMenu menuPlacement="right-end" />
               </div>
             </>

@@ -35,7 +35,7 @@ struct CollapsibleSidebar: View {
                 .padding(.bottom, 6)
 
                 sidebarRow(
-                    icon: "list.bullet.rectangle",
+                    icon: "clock.arrow.circlepath",
                     title: model.language.t("studyLog.title")
                 ) {
                     model.showSidebar = false

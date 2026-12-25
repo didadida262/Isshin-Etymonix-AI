@@ -10,6 +10,7 @@ struct AppModal<Content: View>: View {
     var showsHeaderDivider: Bool = true
     /// When true, the panel hugs its content instead of stretching to `maxHeight`.
     var fitsContent: Bool = false
+    var titleSize: CGFloat = 15
     var onClose: () -> Void
     @ViewBuilder var content: () -> Content
 
@@ -72,7 +73,7 @@ struct AppModal<Content: View>: View {
     private var header: some View {
         HStack(spacing: 10) {
             Text(title)
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .font(.system(size: titleSize, weight: .semibold, design: .rounded))
                 .foregroundStyle(.white)
                 .lineLimit(1)
             Spacer(minLength: 8)

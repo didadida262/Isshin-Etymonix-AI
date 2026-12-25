@@ -8,55 +8,61 @@ struct UserMenuSheet: View {
     @State private var savingAvatar = false
     @State private var avatarError: String?
     @State private var nicknameDraft = ""
+    @State private var editingNickname = false
     @State private var savingNickname = false
     @State private var nicknameError: String?
+    @FocusState private var nicknameFocused: Bool
 
     var body: some View {
         AppModal(
             title: model.language.t("user.account"),
             maxHeight: 600,
             maxWidth: 380,
+            fitsContent: true,
             onClose: { model.showUserMenu = false }
         ) {
-            ScrollView {
-                VStack(spacing: 16) {
-                    avatarBlock
+            VStack(spacing: 16) {
+                avatarBlock
 
-                    VStack(spacing: 10) {
-                        nicknameEditor
-                        detailRow(
-                            label: model.language.t("user.email"),
-                            value: model.auth.user?.email ?? "—"
-                        )
-                        detailRow(
-                            label: model.language.t("user.registered"),
-                            value: formatDate(model.auth.user?.createdAt)
-                        )
-                        detailRow(
-                            label: model.language.t("user.lastLogin"),
-                            value: formatDate(model.auth.user?.lastSignInAt)
-                        )
-                    }
-
-                    if let nicknameError {
-                        Text(nicknameError)
-                            .font(.caption)
-                            .foregroundStyle(AppTheme.danger)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-
-                    if let avatarError {
-                        Text(avatarError)
-                            .font(.caption)
-                            .foregroundStyle(AppTheme.danger)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
+                VStack(spacing: 10) {
+                    nicknameEditor
+                    detailRow(
+                        label: model.language.t("user.email"),
+                        value: model.auth.user?.email ?? "—"
+                    )
+                    detailRow(
+                        label: model.language.t("user.registered"),
+                        value: formatDate(model.auth.user?.createdAt)
+                    )
+                    detailRow(
+                        label: model.language.t("user.lastLogin"),
+                        value: formatDate(model.auth.user?.lastSignInAt)
+                    )
                 }
-                .padding(16)
+
+                if let nicknameError {
+                    Text(nicknameError)
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.danger)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
+                if let avatarError {
+                    Text(avatarError)
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.danger)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
+            .padding(16)
         }
         .onAppear {
             nicknameDraft = model.auth.user?.displayName ?? ""
+            editingNickname = false
+            nicknameError = nil
+        }
+        .onChange(of: editingNickname) { _, editing in
+            nicknameFocused = editing
         }
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
@@ -65,37 +71,69 @@ struct UserMenuSheet: View {
     }
 
     private var nicknameEditor: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(model.language.t("user.nickname"))
                 .font(.caption)
                 .foregroundStyle(AppTheme.textSecondary)
-            TextField(model.language.t("user.nickname"), text: $nicknameDraft)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .foregroundStyle(AppTheme.textPrimary)
-                .padding(12)
-                .background(Color.white.opacity(0.04))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
-                )
-            Button {
-                Task { await saveNickname() }
-            } label: {
-                HStack(spacing: 6) {
-                    if savingNickname { AppLoadingIndicator(size: 14) }
-                    Text(model.language.t("user.saveNickname"))
+
+            if editingNickname {
+                HStack(alignment: .center, spacing: 6) {
+                    TextField(model.language.t("user.nickname"), text: $nicknameDraft)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .foregroundStyle(AppTheme.textPrimary)
+                        .focused($nicknameFocused)
+                        .disabled(savingNickname)
+                        .submitLabel(.done)
+                        .onSubmit {
+                            Task { await saveNickname() }
+                        }
+                        .padding(.horizontal, 10)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 32)
+                        .background(Color.white.opacity(0.04))
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
+                        )
+
+                    nicknameIconButton(
+                        systemName: "xmark",
+                        label: model.language.t("user.cancelNickname"),
+                        filled: false
+                    ) {
+                        cancelNicknameEdit()
+                    }
+                    nicknameIconButton(
+                        systemName: "checkmark",
+                        label: model.language.t("user.confirmNickname"),
+                        filled: true,
+                        loading: savingNickname
+                    ) {
+                        Task { await saveNickname() }
+                    }
                 }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.black)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 11)
-                .background(AppTheme.cyan)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            } else {
+                HStack(alignment: .center, spacing: 8) {
+                    Text(model.auth.user?.displayName ?? "—")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(AppTheme.textPrimary)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    nicknameIconButton(
+                        systemName: "pencil",
+                        label: model.language.t("user.editNickname"),
+                        filled: false
+                    ) {
+                        nicknameDraft = model.auth.user?.displayName ?? ""
+                        nicknameError = nil
+                        editingNickname = true
+                    }
+                }
+                .frame(height: 32)
             }
-            .buttonStyle(.plain)
-            .disabled(savingNickname)
         }
         .padding(12)
         .background(Color.white.opacity(0.04))
@@ -106,6 +144,42 @@ struct UserMenuSheet: View {
         )
     }
 
+    private func nicknameIconButton(
+        systemName: String,
+        label: String,
+        filled: Bool,
+        loading: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Group {
+                if loading {
+                    AppLoadingIndicator(size: 12)
+                } else {
+                    Image(systemName: systemName)
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(filled ? .black : AppTheme.textSecondary)
+                }
+            }
+            .frame(width: 32, height: 32)
+            .background(filled ? AppTheme.cyan : Color.white.opacity(0.04))
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(Color.white.opacity(filled ? 0 : 0.10), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .disabled(savingNickname)
+        .accessibilityLabel(label)
+    }
+
+    private func cancelNicknameEdit() {
+        nicknameDraft = model.auth.user?.displayName ?? ""
+        nicknameError = nil
+        editingNickname = false
+    }
+
     private var avatarBlock: some View {
         VStack(spacing: 12) {
             ZStack(alignment: .bottomTrailing) {
@@ -113,17 +187,19 @@ struct UserMenuSheet: View {
                 PhotosPicker(selection: $pickerItem, matching: .images) {
                     Group {
                         if savingAvatar {
-                            AppLoadingIndicator(size: 12)
+                            ProgressView()
+                                .controlSize(.mini)
+                                .tint(Color.white.opacity(0.72))
                         } else {
-                            Image(systemName: "camera.fill")
-                                .font(.system(size: 11, weight: .bold))
-                                .foregroundStyle(.black)
+                            Image(systemName: "camera")
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundStyle(Color.white.opacity(0.72))
                         }
                     }
-                    .frame(width: 28, height: 28)
-                    .background(AppTheme.cyan)
+                    .frame(width: 24, height: 24)
+                    .background(Color(red: 0.08, green: 0.08, blue: 0.10).opacity(0.94))
                     .clipShape(Circle())
-                    .overlay(Circle().strokeBorder(Color.black.opacity(0.35), lineWidth: 1))
+                    .overlay(Circle().strokeBorder(Color.white.opacity(0.22), lineWidth: 1))
                 }
                 .disabled(savingAvatar)
                 .offset(x: 2, y: 2)
@@ -194,9 +270,16 @@ struct UserMenuSheet: View {
         defer { savingNickname = false }
         let next = nicknameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         let fallback = model.auth.user?.email ?? next
+        let resolved = next.isEmpty ? fallback : next
+        if resolved == (model.auth.user?.displayName ?? "") {
+            nicknameDraft = resolved
+            editingNickname = false
+            return
+        }
         do {
-            try await model.auth.updateNickname(next.isEmpty ? fallback : next)
-            nicknameDraft = model.auth.user?.displayName ?? next
+            try await model.auth.updateNickname(resolved)
+            nicknameDraft = model.auth.user?.displayName ?? resolved
+            editingNickname = false
         } catch {
             nicknameError = model.language.t("user.nicknameFailed")
         }

@@ -380,13 +380,13 @@ export function UserMenu({ className = '' }: UserMenuProps) {
                           type="button"
                           onClick={() => fileRef.current?.click()}
                           disabled={savingAvatar}
-                          className="absolute -bottom-0.5 -right-0.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-cyan-400 text-zinc-950 shadow disabled:opacity-60"
+                          className="absolute -bottom-0.5 -right-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-zinc-900/95 text-zinc-300 transition-colors hover:border-white/35 hover:text-zinc-100 disabled:opacity-60"
                           aria-label={t.changeAvatar}
                         >
                           {savingAvatar ? (
-                            <AppSpinner className="h-3.5 w-3.5" />
+                            <span className="h-3 w-3 animate-spin rounded-full border border-zinc-500 border-t-zinc-200 motion-reduce:animate-none" />
                           ) : (
-                            <FontAwesomeIcon icon={faCamera} className="h-3 w-3" />
+                            <FontAwesomeIcon icon={faCamera} className="h-2.5 w-2.5" />
                           )}
                         </button>
                       </div>
@@ -410,59 +410,54 @@ export function UserMenu({ className = '' }: UserMenuProps) {
                     </div>
 
                     <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5">
-                      <div className="flex items-center gap-2">
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[10px] text-zinc-500">{t.nickname}</p>
-                          {editingNickname ? (
-                            <input
-                              ref={nicknameInputRef}
-                              type="text"
-                              value={nicknameDraft}
-                              maxLength={320}
-                              disabled={savingNickname}
-                              onChange={(event) => setNicknameDraft(event.target.value)}
-                              onKeyDown={(event) => {
-                                if (event.key === 'Enter') {
-                                  event.preventDefault();
-                                  void handleSaveNickname();
-                                }
-                              }}
-                              className="mt-1 w-full rounded-lg border border-white/10 bg-zinc-950/70 px-3 py-1.5 text-sm text-zinc-100 outline-none focus:border-cyan-400/50 disabled:opacity-60"
-                            />
-                          ) : (
-                            <p className="mt-0.5 truncate text-sm text-zinc-200" title={nickname}>
-                              {nickname}
-                            </p>
-                          )}
+                      <p className="text-[10px] text-zinc-500">{t.nickname}</p>
+                      {editingNickname ? (
+                        <div className="mt-1 flex h-8 items-center gap-1.5">
+                          <input
+                            ref={nicknameInputRef}
+                            type="text"
+                            value={nicknameDraft}
+                            maxLength={320}
+                            disabled={savingNickname}
+                            onChange={(event) => setNicknameDraft(event.target.value)}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Enter') {
+                                event.preventDefault();
+                                void handleSaveNickname();
+                              }
+                            }}
+                            className="h-8 min-w-0 flex-1 rounded-lg border border-white/10 bg-zinc-950/70 px-3 text-sm leading-none text-zinc-100 outline-none focus:border-cyan-400/50 disabled:opacity-60"
+                          />
+                          <button
+                            type="button"
+                            onClick={cancelNicknameEdit}
+                            disabled={savingNickname}
+                            aria-label={t.cancelNickname}
+                            title={t.cancelNickname}
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200 disabled:opacity-60"
+                          >
+                            <FontAwesomeIcon icon={faXmark} className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleSaveNickname()}
+                            disabled={savingNickname}
+                            aria-label={t.confirmNickname}
+                            title={t.confirmNickname}
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-400 text-zinc-950 transition-opacity hover:opacity-90 disabled:opacity-60"
+                          >
+                            {savingNickname ? (
+                              <AppSpinner className="h-3.5 w-3.5" />
+                            ) : (
+                              <FontAwesomeIcon icon={faCheck} className="h-3.5 w-3.5" />
+                            )}
+                          </button>
                         </div>
-                        {editingNickname ? (
-                          <div className="flex shrink-0 items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={cancelNicknameEdit}
-                              disabled={savingNickname}
-                              aria-label={t.cancelNickname}
-                              title={t.cancelNickname}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200 disabled:opacity-60"
-                            >
-                              <FontAwesomeIcon icon={faXmark} className="h-3.5 w-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => void handleSaveNickname()}
-                              disabled={savingNickname}
-                              aria-label={t.confirmNickname}
-                              title={t.confirmNickname}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-400 text-zinc-950 transition-opacity hover:opacity-90 disabled:opacity-60"
-                            >
-                              {savingNickname ? (
-                                <AppSpinner className="h-3.5 w-3.5" />
-                              ) : (
-                                <FontAwesomeIcon icon={faCheck} className="h-3.5 w-3.5" />
-                              )}
-                            </button>
-                          </div>
-                        ) : (
+                      ) : (
+                        <div className="mt-0.5 flex h-8 items-center gap-2">
+                          <p className="min-w-0 flex-1 truncate text-sm text-zinc-200" title={nickname}>
+                            {nickname}
+                          </p>
                           <button
                             type="button"
                             onClick={() => {
@@ -476,8 +471,8 @@ export function UserMenu({ className = '' }: UserMenuProps) {
                           >
                             <FontAwesomeIcon icon={faPen} className="h-3.5 w-3.5" />
                           </button>
-                        )}
-                      </div>
+                        </div>
+                      )}
                       {nicknameError ? (
                         <p className="mt-2 text-xs text-red-300">{nicknameError}</p>
                       ) : null}

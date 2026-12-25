@@ -234,6 +234,7 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
             </button>
           ) : null}
           <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
+            <StudyLogButton />
             <SettingsButton onClick={openSettings} />
             <button
               type="button"
@@ -248,7 +249,6 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
             >
               <FontAwesomeIcon icon={faGlobe} className="h-4 w-4 text-cyan-400" />
             </button>
-            <StudyLogButton />
             <UserMenu menuPlacement="right-end" />
           </div>
         </aside>

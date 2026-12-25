@@ -9,8 +9,6 @@ import { AppSpinner } from './AppSpinner';
 
 const COPY = {
   zh: {
-    title: '我的理解',
-    hint: '只作为个人笔记保存，不参与任何评判。',
     official: '标准释义',
     placeholder: '写下你自己对这个词的理解…',
     save: '保存',
@@ -20,8 +18,6 @@ const COPY = {
     saveFailed: '保存失败，请稍后重试',
   },
   en: {
-    title: 'My understanding',
-    hint: 'Saved as a personal note only. It is never used for grading.',
     official: 'Definition',
     placeholder: 'Write your own understanding of this word…',
     save: 'Save',
@@ -32,7 +28,7 @@ const COPY = {
   },
 } as const;
 
-const MAX_LEN = 4000;
+const MAX_LEN = 50;
 
 interface WordNoteModalProps {
   open: boolean;
@@ -61,7 +57,7 @@ export function WordNoteModal({
   const areaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
-    if (open) setDraft(initialExplanation);
+    if (open) setDraft(initialExplanation.slice(0, MAX_LEN));
   }, [open, initialExplanation, word]);
 
   useEffect(() => {
@@ -81,7 +77,7 @@ export function WordNoteModal({
 
   const handleSave = useCallback(() => {
     if (saving) return;
-    onSave(draft);
+    onSave(draft.slice(0, MAX_LEN));
   }, [draft, onSave, saving]);
 
   if (typeof document === 'undefined') return null;
@@ -114,21 +110,17 @@ export function WordNoteModal({
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex items-start gap-3 border-b border-white/10 px-4 py-3.5 sm:px-5">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5 sm:px-5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
                 <FontAwesomeIcon icon={faPen} className="h-3.5 w-3.5" />
               </span>
               <div className="min-w-0 flex-1">
                 <h2
                   id="word-note-title"
-                  className="font-display text-base font-semibold text-cyan-50"
+                  className="truncate font-display text-xl font-semibold tracking-tight text-white"
                 >
-                  {t.title}
+                  {word}
                 </h2>
-                <p className="mt-0.5 truncate text-sm text-cyan-200/80">{word}</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
-                  {t.hint}
-                </p>
               </div>
               <button
                 type="button"
@@ -153,17 +145,22 @@ export function WordNoteModal({
                 </div>
               ) : null}
 
-              <textarea
-                ref={areaRef}
-                value={draft}
-                maxLength={MAX_LEN}
-                rows={6}
-                onChange={(e) => setDraft(e.target.value)}
-                placeholder={t.placeholder}
-                className="w-full resize-none rounded-xl border border-white/10 bg-zinc-950/80 px-3 py-2.5 text-sm leading-relaxed text-zinc-100 outline-none ring-cyan-400/0 transition placeholder:text-zinc-600 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/20"
-              />
-              <div className="flex items-center justify-between text-[11px] text-zinc-600">
-                <span className={cn(error && 'text-rose-400')}>
+              <div className="relative">
+                <textarea
+                  ref={areaRef}
+                  value={draft}
+                  maxLength={MAX_LEN}
+                  rows={3}
+                  onChange={(e) => setDraft(e.target.value.slice(0, MAX_LEN))}
+                  placeholder={t.placeholder}
+                  className="w-full resize-none rounded-xl border border-white/10 bg-zinc-950/80 px-3 pb-7 pt-2.5 text-sm leading-relaxed text-zinc-100 outline-none ring-cyan-400/0 transition placeholder:text-zinc-600 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/20"
+                />
+                <span
+                  className={cn(
+                    'pointer-events-none absolute bottom-2 right-3 text-[11px]',
+                    error ? 'text-rose-400' : 'text-zinc-600'
+                  )}
+                >
                   {error || `${draft.trim().length}/${MAX_LEN}`}
                 </span>
               </div>
