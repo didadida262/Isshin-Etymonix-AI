@@ -1,8 +1,8 @@
 {
   "unit_no": 8,
-  "chapter_no": 7,
-  "title": "文化历史",
-  "word_count": 79,
+  "chapter_no": 8,
+  "title": "论文考评",
+  "word_count": 97,
   "roots": [
     {
       "root": "_flat",
@@ -10,319 +10,391 @@
       "rootNote": null,
       "words": [
         {
-          "word": "culture",
+          "word": "print",
           "definition": ""
         },
         {
-          "word": "civilisation",
+          "word": "Thesis",
           "definition": ""
         },
         {
-          "word": "renaissance",
+          "word": "essay",
           "definition": ""
         },
         {
-          "word": "epic",
+          "word": "paper",
           "definition": ""
         },
         {
-          "word": "ideology",
+          "word": "dissertation",
           "definition": ""
         },
         {
-          "word": "tradition",
+          "word": "project",
           "definition": ""
         },
         {
-          "word": "convention",
+          "word": "heading",
           "definition": ""
         },
         {
-          "word": "custom",
+          "word": "outset",
           "definition": ""
         },
         {
-          "word": "feudalism",
+          "word": "outline",
           "definition": ""
         },
         {
-          "word": "slavery",
+          "word": "point",
           "definition": ""
         },
         {
-          "word": "ethical",
+          "word": "gist",
           "definition": ""
         },
         {
-          "word": "moral",
+          "word": "opinion",
           "definition": ""
         },
         {
-          "word": "tribe",
+          "word": "introduce",
           "definition": ""
         },
         {
-          "word": "aboriginal",
+          "word": "reference",
           "definition": ""
         },
         {
-          "word": "inhabitant",
+          "word": "cite",
           "definition": ""
         },
         {
-          "word": "native",
+          "word": "elicit",
           "definition": ""
         },
         {
-          "word": "local",
+          "word": "quote",
           "definition": ""
         },
         {
-          "word": "exotic",
+          "word": "extract",
           "definition": ""
         },
         {
-          "word": "alien",
+          "word": "abstract",
           "definition": ""
         },
         {
-          "word": "foreigner",
+          "word": "summary",
           "definition": ""
         },
         {
-          "word": "anthropologist",
+          "word": "assume",
           "definition": ""
         },
         {
-          "word": "humanitarian",
+          "word": "presume",
           "definition": ""
         },
         {
-          "word": "heritage",
+          "word": "suppose",
           "definition": ""
         },
         {
-          "word": "inherit",
+          "word": "Hypothesis",
           "definition": ""
         },
         {
-          "word": "antique",
+          "word": "postulate",
           "definition": ""
         },
         {
-          "word": "archaeology",
+          "word": "speculate",
           "definition": ""
         },
         {
-          "word": "excavate",
+          "word": "predict",
           "definition": ""
         },
         {
-          "word": "museum",
+          "word": "perceive",
           "definition": ""
         },
         {
-          "word": "pottery",
+          "word": "detect",
           "definition": ""
         },
         {
-          "word": "engrave",
+          "word": "discern",
           "definition": ""
         },
         {
-          "word": "decorate",
+          "word": "recognise",
           "definition": ""
         },
         {
-          "word": "religion",
+          "word": "Conscious",
           "definition": ""
         },
         {
-          "word": "ritual",
+          "word": "reckon",
           "definition": ""
         },
         {
-          "word": "etiquette",
+          "word": "deem",
           "definition": ""
         },
         {
-          "word": "belief",
+          "word": "imply",
           "definition": ""
         },
         {
-          "word": "soul",
+          "word": "deliberate",
           "definition": ""
         },
         {
-          "word": "spirit",
+          "word": "represent",
           "definition": ""
         },
         {
-          "word": "sacred",
+          "word": "insist",
           "definition": ""
         },
         {
-          "word": "hallowed",
+          "word": "persist",
           "definition": ""
         },
         {
-          "word": "holy",
+          "word": "understand",
           "definition": ""
         },
         {
-          "word": "pope",
+          "word": "comprehend",
           "definition": ""
         },
         {
-          "word": "bishop",
+          "word": "analyse",
           "definition": ""
         },
         {
-          "word": "missionary",
+          "word": "diagnose",
           "definition": ""
         },
         {
-          "word": "priest",
+          "word": "infer",
           "definition": ""
         },
         {
-          "word": "bible",
+          "word": "deduce",
           "definition": ""
         },
         {
-          "word": "church",
+          "word": "conclude",
           "definition": ""
         },
         {
-          "word": "cathedral",
+          "word": "analogy",
           "definition": ""
         },
         {
-          "word": "choir",
+          "word": "compare",
           "definition": ""
         },
         {
-          "word": "monk",
+          "word": "contrast",
           "definition": ""
         },
         {
-          "word": "temple",
+          "word": "overlap",
           "definition": ""
         },
         {
-          "word": "pagoda",
+          "word": "contradiction",
           "definition": ""
         },
         {
-          "word": "empire",
+          "word": "disagree",
           "definition": ""
         },
         {
-          "word": "imperial",
+          "word": "differ",
           "definition": ""
         },
         {
-          "word": "royal",
+          "word": "diverse",
           "definition": ""
         },
         {
-          "word": "dynasty",
+          "word": "nuance",
           "definition": ""
         },
         {
-          "word": "chronology",
+          "word": "inductive",
           "definition": ""
         },
         {
-          "word": "emperor",
+          "word": "detail",
           "definition": ""
         },
         {
-          "word": "king",
+          "word": "thorough",
           "definition": ""
         },
         {
-          "word": "queen",
+          "word": "example",
           "definition": ""
         },
         {
-          "word": "prince",
+          "word": "instance",
           "definition": ""
         },
         {
-          "word": "princess",
+          "word": "confirm",
           "definition": ""
         },
         {
-          "word": "majesty",
+          "word": "demonstrate",
           "definition": ""
         },
         {
-          "word": "nobility",
+          "word": "illustrate",
           "definition": ""
         },
         {
-          "word": "lord",
+          "word": "manifest",
           "definition": ""
         },
         {
-          "word": "knight",
+          "word": "prove",
           "definition": ""
         },
         {
-          "word": "guardian",
+          "word": "determine",
           "definition": ""
         },
         {
-          "word": "nostalgia",
+          "word": "decide",
           "definition": ""
         },
         {
-          "word": "homesick",
+          "word": "resolve",
           "definition": ""
         },
         {
-          "word": "celebrity",
+          "word": "survey",
           "definition": ""
         },
         {
-          "word": "status",
+          "word": "research",
           "definition": ""
         },
         {
-          "word": "background",
+          "word": "observe",
           "definition": ""
         },
         {
-          "word": "experience",
+          "word": "inquire",
           "definition": ""
         },
         {
-          "word": "anecdote",
+          "word": "query",
           "definition": ""
         },
         {
-          "word": "accident",
+          "word": "questionnaire",
           "definition": ""
         },
         {
-          "word": "incident",
+          "word": "achieve",
           "definition": ""
         },
         {
-          "word": "thrive",
+          "word": "accomplish",
           "definition": ""
         },
         {
-          "word": "prosperity",
+          "word": "attain",
           "definition": ""
         },
         {
-          "word": "setback",
+          "word": "credit",
           "definition": ""
         },
         {
-          "word": "adversity",
+          "word": "score",
+          "definition": ""
+        },
+        {
+          "word": "mark",
+          "definition": ""
+        },
+        {
+          "word": "grade",
+          "definition": ""
+        },
+        {
+          "word": "rank",
+          "definition": ""
+        },
+        {
+          "word": "row",
+          "definition": ""
+        },
+        {
+          "word": "queue",
+          "definition": ""
+        },
+        {
+          "word": "grant",
+          "definition": ""
+        },
+        {
+          "word": "praise",
+          "definition": ""
+        },
+        {
+          "word": "appreciate",
+          "definition": ""
+        },
+        {
+          "word": "feedback",
+          "definition": ""
+        },
+        {
+          "word": "underestimate",
+          "definition": ""
+        },
+        {
+          "word": "overestimate",
+          "definition": ""
+        },
+        {
+          "word": "apply",
+          "definition": ""
+        },
+        {
+          "word": "fellowship",
+          "definition": ""
+        },
+        {
+          "word": "scholarship",
+          "definition": ""
+        },
+        {
+          "word": "reward",
+          "definition": ""
+        },
+        {
+          "word": "award",
+          "definition": ""
+        },
+        {
+          "word": "prize",
+          "definition": ""
+        },
+        {
+          "word": "fee",
           "definition": ""
         }
       ]

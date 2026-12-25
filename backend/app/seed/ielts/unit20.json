@@ -1,8 +1,8 @@
 {
   "unit_no": 20,
-  "chapter_no": 19,
-  "title": "社会角色",
-  "word_count": 121,
+  "chapter_no": 20,
+  "title": "法律法规",
+  "word_count": 116,
   "roots": [
     {
       "root": "_flat",
@@ -10,487 +10,467 @@
       "rootNote": null,
       "words": [
         {
-          "word": "pioneer",
+          "word": "law",
           "definition": ""
         },
         {
-          "word": "prophet",
+          "word": "legal",
           "definition": ""
         },
         {
-          "word": "herald",
+          "word": "rule",
           "definition": ""
         },
         {
-          "word": "heir",
+          "word": "regulation",
           "definition": ""
         },
         {
-          "word": "successor",
+          "word": "item",
           "definition": ""
         },
         {
-          "word": "generation",
+          "word": "treaty",
           "definition": ""
         },
         {
-          "word": "surname",
+          "word": "agreement",
           "definition": ""
         },
         {
-          "word": "gender",
+          "word": "charter",
           "definition": ""
         },
         {
-          "word": "sex",
+          "word": "protocol",
           "definition": ""
         },
         {
-          "word": "female",
+          "word": "norm",
           "definition": ""
         },
         {
-          "word": "couple",
+          "word": "benchmark",
           "definition": ""
         },
         {
-          "word": "spouse",
+          "word": "criteria",
           "definition": ""
         },
         {
-          "word": "husband",
+          "word": "standard",
           "definition": ""
         },
         {
-          "word": "gay",
+          "word": "permit",
           "definition": ""
         },
         {
-          "word": "grandfather",
+          "word": "allow",
           "definition": ""
         },
         {
-          "word": "father-in-law",
+          "word": "admission",
           "definition": ""
         },
         {
-          "word": "sibling",
+          "word": "perform",
           "definition": ""
         },
         {
-          "word": "cousin",
+          "word": "enforce",
           "definition": ""
         },
         {
-          "word": "nephew",
+          "word": "default",
           "definition": ""
         },
         {
-          "word": "niece",
+          "word": "reject",
           "definition": ""
         },
         {
-          "word": "twin",
+          "word": "constraint",
           "definition": ""
         },
         {
-          "word": "embryo",
+          "word": "official",
           "definition": ""
         },
         {
-          "word": "infant",
+          "word": "mandatory",
           "definition": ""
         },
         {
-          "word": "orphan",
+          "word": "potent",
           "definition": ""
         },
         {
-          "word": "juvenile",
+          "word": "bound",
           "definition": ""
         },
         {
-          "word": "youngster",
+          "word": "obligation",
           "definition": ""
         },
         {
-          "word": "youth",
+          "word": "court",
           "definition": ""
         },
         {
-          "word": "gang",
+          "word": "supreme",
           "definition": ""
         },
         {
-          "word": "teenager",
+          "word": "enact",
           "definition": ""
         },
         {
-          "word": "adolescence",
+          "word": "legislate",
           "definition": ""
         },
         {
-          "word": "kin",
+          "word": "equity",
           "definition": ""
         },
         {
-          "word": "folk",
+          "word": "fair",
           "definition": ""
         },
         {
-          "word": "relative",
+          "word": "just",
           "definition": ""
         },
         {
-          "word": "intimate",
+          "word": "prejudice",
           "definition": ""
         },
         {
-          "word": "dear",
+          "word": "discrimination",
           "definition": ""
         },
         {
-          "word": "darling",
+          "word": "accuse",
           "definition": ""
         },
         {
-          "word": "lover",
+          "word": "sue",
           "definition": ""
         },
         {
-          "word": "beloved",
+          "word": "prosecute",
           "definition": ""
         },
         {
-          "word": "madam",
+          "word": "condemn",
           "definition": ""
         },
         {
-          "word": "hostess",
+          "word": "complain",
           "definition": ""
         },
         {
-          "word": "landlady",
+          "word": "boycott",
           "definition": ""
         },
         {
-          "word": "mistress",
+          "word": "session",
           "definition": ""
         },
         {
-          "word": "housewife",
+          "word": "mediate",
           "definition": ""
         },
         {
-          "word": "widow",
+          "word": "plea",
           "definition": ""
         },
         {
-          "word": "maid",
+          "word": "appeal",
           "definition": ""
         },
         {
-          "word": "maiden",
+          "word": "contradict",
           "definition": ""
         },
         {
-          "word": "household",
+          "word": "persuade",
           "definition": ""
         },
         {
-          "word": "chore",
+          "word": "controversy",
           "definition": ""
         },
         {
-          "word": "host",
+          "word": "whisper",
           "definition": ""
         },
         {
-          "word": "landlord",
+          "word": "mutter",
           "definition": ""
         },
         {
-          "word": "tenant",
+          "word": "murmur",
           "definition": ""
         },
         {
-          "word": "guest",
+          "word": "silent",
           "definition": ""
         },
         {
-          "word": "customer",
+          "word": "mute",
           "definition": ""
         },
         {
-          "word": "client",
+          "word": "investigate",
           "definition": ""
         },
         {
-          "word": "encounter",
+          "word": "witness",
           "definition": ""
         },
         {
-          "word": "chase",
+          "word": "justify",
           "definition": ""
         },
         {
-          "word": "miss",
+          "word": "reasonable",
           "definition": ""
         },
         {
-          "word": "appointment",
+          "word": "suitable",
           "definition": ""
         },
         {
-          "word": "accompany",
+          "word": "judge",
           "definition": ""
         },
         {
-          "word": "dependant",
+          "word": "jury",
           "definition": ""
         },
         {
-          "word": "propose",
+          "word": "trial",
           "definition": ""
         },
         {
-          "word": "engagement",
+          "word": "suspect",
           "definition": ""
         },
         {
-          "word": "marry",
+          "word": "sentence",
           "definition": ""
         },
         {
-          "word": "wedding",
+          "word": "arrest",
           "definition": ""
         },
         {
-          "word": "honeymoon",
+          "word": "jail",
           "definition": ""
         },
         {
-          "word": "kiss",
+          "word": "prison",
           "definition": ""
         },
         {
-          "word": "divorce",
+          "word": "confine",
           "definition": ""
         },
         {
-          "word": "separate",
+          "word": "supervise",
           "definition": ""
         },
         {
-          "word": "single",
+          "word": "restrict",
           "definition": ""
         },
         {
-          "word": "sole",
+          "word": "restrain",
           "definition": ""
         },
         {
-          "word": "respective",
+          "word": "commit",
           "definition": ""
         },
         {
-          "word": "each",
+          "word": "sin",
           "definition": ""
         },
         {
-          "word": "individual",
+          "word": "crime",
           "definition": ""
         },
         {
-          "word": "commuter",
+          "word": "vice",
           "definition": ""
         },
         {
-          "word": "neighbourhood",
+          "word": "bribe",
           "definition": ""
         },
         {
-          "word": "member",
+          "word": "rob",
           "definition": ""
         },
         {
-          "word": "boss",
+          "word": "pirate",
           "definition": ""
         },
         {
-          "word": "manager",
+          "word": "steal",
           "definition": ""
         },
         {
-          "word": "supervisor",
+          "word": "thief",
           "definition": ""
         },
         {
-          "word": "subordinate",
+          "word": "murder",
           "definition": ""
         },
         {
-          "word": "partner",
+          "word": "suicide",
           "definition": ""
         },
         {
-          "word": "mate",
+          "word": "deceive",
           "definition": ""
         },
         {
-          "word": "colleague",
+          "word": "cheat",
           "definition": ""
         },
         {
-          "word": "comrade",
+          "word": "fraud",
           "definition": ""
         },
         {
-          "word": "acquaintance",
+          "word": "liar",
           "definition": ""
         },
         {
-          "word": "friendship",
+          "word": "trap",
           "definition": ""
         },
         {
-          "word": "affection",
+          "word": "trick",
           "definition": ""
         },
         {
-          "word": "stranger",
+          "word": "pretend",
           "definition": ""
         },
         {
-          "word": "apprentice",
+          "word": "fool",
           "definition": ""
         },
         {
-          "word": "deputy",
+          "word": "stigma",
           "definition": ""
         },
         {
-          "word": "hero",
+          "word": "confess",
           "definition": ""
         },
         {
-          "word": "heroine",
+          "word": "conform",
           "definition": ""
         },
         {
-          "word": "actress",
+          "word": "reconcile",
           "definition": ""
         },
         {
-          "word": "chancellor",
+          "word": "obey",
           "definition": ""
         },
         {
-          "word": "commander",
+          "word": "succumb",
           "definition": ""
         },
         {
-          "word": "director",
+          "word": "penalty",
           "definition": ""
         },
         {
-          "word": "proponent",
+          "word": "fine",
           "definition": ""
         },
         {
-          "word": "committee",
+          "word": "mortgage",
           "definition": ""
         },
         {
-          "word": "council",
+          "word": "ownership",
           "definition": ""
         },
         {
-          "word": "delegate",
+          "word": "copyright",
           "definition": ""
         },
         {
-          "word": "specialist",
+          "word": "privilege",
           "definition": ""
         },
         {
-          "word": "consultant",
+          "word": "accredit",
           "definition": ""
         },
         {
-          "word": "veterinary",
+          "word": "clue",
           "definition": ""
         },
         {
-          "word": "counsellor",
+          "word": "access",
           "definition": ""
         },
         {
-          "word": "solicitor",
+          "word": "anonymous",
           "definition": ""
         },
         {
-          "word": "attorney",
+          "word": "false",
           "definition": ""
         },
         {
-          "word": "umpire",
+          "word": "genuine",
           "definition": ""
         },
         {
-          "word": "cashier",
+          "word": "procedure",
           "definition": ""
         },
         {
-          "word": "fireman",
+          "word": "routine",
           "definition": ""
         },
         {
-          "word": "nurse",
+          "word": "consequence",
           "definition": ""
         },
         {
-          "word": "gardener",
+          "word": "demand",
           "definition": ""
         },
         {
-          "word": "barber",
+          "word": "request",
           "definition": ""
         },
         {
-          "word": "haircut",
+          "word": "require",
           "definition": ""
         },
         {
-          "word": "fisherman",
+          "word": "petition",
           "definition": ""
         },
         {
-          "word": "butcher",
+          "word": "command",
           "definition": ""
         },
         {
-          "word": "groom",
-          "definition": ""
-        },
-        {
-          "word": "hostage",
-          "definition": ""
-        },
-        {
-          "word": "toil",
-          "definition": ""
-        },
-        {
-          "word": "beggar",
-          "definition": ""
-        },
-        {
-          "word": "slave",
-          "definition": ""
-        },
-        {
-          "word": "coward",
+          "word": "instruct",
           "definition": ""
         }
       ]

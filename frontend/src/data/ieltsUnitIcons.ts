@@ -1,20 +1,24 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
-  faBrain,
   faBuilding,
   faCalendarDays,
   faChartLine,
+  faClipboardCheck,
+  faComments,
   faCubes,
-  faFingerprint,
+  faFaceSmile,
   faFootball,
   faGavel,
   faGraduationCap,
-  faHandFist,
+  faHandshake,
+  faHeartPulse,
+  faKitMedical,
   faLandmark,
   faLanguage,
   faLeaf,
+  faMedal,
   faMicrochip,
-  faMountain,
+  faMountainSun,
   faPaw,
   faPlane,
   faRocket,
@@ -25,34 +29,40 @@ import {
   faUsers,
   faUtensils,
   faWandMagicSparkles,
+  faWater,
 } from '@fortawesome/free-solid-svg-icons';
 
-/** 雅思单元卡片主题图标（按 unitNo；含 Chapter 5/21 拆分后的序号） */
+/** 雅思单元卡片主题图标（按 unitNo；与 docs/resources/汇总.docx 的 29 单元对齐） */
 const IELTS_UNIT_ICONS: Readonly<Record<number, IconDefinition>> = {
-  1: faMountain, // 自然地理
-  2: faLeaf, // 植物研究
-  3: faPaw, // 动物保护
-  4: faRocket, // 太空探索
-  5: faGraduationCap, // 学校教育
-  6: faSquareRootVariable, // 学业研习（原 Chapter 5 后半）
-  7: faMicrochip, // 科技发明
-  8: faLandmark, // 文化历史
-  9: faLanguage, // 语言演化
-  10: faFootball, // 娱乐运动
-  11: faCubes, // 物品材料
-  12: faShirt, // 时尚潮流
-  13: faUtensils, // 饮食健康
-  14: faBuilding, // 建筑场所
-  15: faPlane, // 交通旅行
-  16: faScaleBalanced, // 国家政府
-  17: faChartLine, // 社会经济
-  18: faGavel, // 法律法规
-  19: faShieldHalved, // 沙场争锋
-  20: faUsers, // 社会角色
-  21: faHandFist, // 行为动作
-  22: faBrain, // 身体机能
-  23: faFingerprint, // 性格品质
-  24: faCalendarDays, // 时间日期
+  1: faMountainSun, // 地质气象
+  2: faWater, // 水土环境
+  3: faLeaf, // 植物研究
+  4: faPaw, // 动物保护
+  5: faRocket, // 太空探索
+  6: faGraduationCap, // 学校教育
+  7: faSquareRootVariable, // 数理课程
+  8: faClipboardCheck, // 论文考评
+  9: faMicrochip, // 科技发明
+  10: faLandmark, // 文化历史
+  11: faLanguage, // 语言演化
+  12: faFootball, // 娱乐运动
+  13: faCubes, // 物品材料
+  14: faShirt, // 时尚潮流
+  15: faUtensils, // 饮食健康
+  16: faBuilding, // 建筑场所
+  17: faPlane, // 交通旅行
+  18: faScaleBalanced, // 国家政府
+  19: faChartLine, // 社会经济
+  20: faGavel, // 法律法规
+  21: faShieldHalved, // 战争冲突
+  22: faMedal, // 军事胜负
+  23: faUsers, // 社会角色
+  24: faComments, // 言行举止
+  25: faHandshake, // 处事应对
+  26: faHeartPulse, // 身体机能
+  27: faFaceSmile, // 性格情绪
+  28: faKitMedical, // 医护诊疗
+  29: faCalendarDays, // 时间日期
 };
 
 export function ieltsUnitIcon(unitNo: number): IconDefinition {

@@ -1,8 +1,8 @@
 {
   "unit_no": 13,
-  "chapter_no": 12,
-  "title": "饮食健康",
-  "word_count": 172,
+  "chapter_no": 13,
+  "title": "物品材料",
+  "word_count": 153,
   "roots": [
     {
       "root": "_flat",
@@ -10,691 +10,615 @@
       "rootNote": null,
       "words": [
         {
-          "word": "food",
+          "word": "stuff",
           "definition": ""
         },
         {
-          "word": "diet",
+          "word": "item",
           "definition": ""
         },
         {
-          "word": "appetite",
+          "word": "merchandise",
           "definition": ""
         },
         {
-          "word": "treat",
+          "word": "souvenir",
           "definition": ""
         },
         {
-          "word": "cater",
+          "word": "artefact",
           "definition": ""
         },
         {
-          "word": "provision",
+          "word": "material",
           "definition": ""
         },
         {
-          "word": "edible",
+          "word": "raw",
           "definition": ""
         },
         {
-          "word": "recipe",
+          "word": "crude",
           "definition": ""
         },
         {
-          "word": "restaurant",
+          "word": "necessity",
           "definition": ""
         },
         {
-          "word": "refectory",
+          "word": "outfit",
           "definition": ""
         },
         {
-          "word": "bar",
+          "word": "kit",
           "definition": ""
         },
         {
-          "word": "cafeteria",
+          "word": "utensil",
           "definition": ""
         },
         {
-          "word": "buffet",
+          "word": "garbage",
           "definition": ""
         },
         {
-          "word": "barbecue",
+          "word": "rubbish",
           "definition": ""
         },
         {
-          "word": "supper",
+          "word": "trash",
           "definition": ""
         },
         {
-          "word": "banquet",
+          "word": "recycle",
           "definition": ""
         },
         {
-          "word": "refreshment",
+          "word": "reuse",
           "definition": ""
         },
         {
-          "word": "snack",
+          "word": "litter",
           "definition": ""
         },
         {
-          "word": "appetiser",
+          "word": "waste",
           "definition": ""
         },
         {
-          "word": "cuisine",
+          "word": "junk",
           "definition": ""
         },
         {
-          "word": "menu",
+          "word": "landfill",
           "definition": ""
         },
         {
-          "word": "order",
+          "word": "sewerage",
           "definition": ""
         },
         {
-          "word": "takeaway",
+          "word": "detergent",
           "definition": ""
         },
         {
-          "word": "chef",
+          "word": "lotion",
           "definition": ""
         },
         {
-          "word": "gourmet",
+          "word": "shampoo",
           "definition": ""
         },
         {
-          "word": "vegetarian",
+          "word": "soap",
           "definition": ""
         },
         {
-          "word": "cutlery",
+          "word": "tub",
           "definition": ""
         },
         {
-          "word": "silver",
+          "word": "plug",
           "definition": ""
         },
         {
-          "word": "ceramic",
+          "word": "tap",
           "definition": ""
         },
         {
-          "word": "porcelain",
+          "word": "pipe",
           "definition": ""
         },
         {
-          "word": "bowl",
+          "word": "tube",
           "definition": ""
         },
         {
-          "word": "dish",
+          "word": "mop",
           "definition": ""
         },
         {
-          "word": "saucer",
+          "word": "broom",
           "definition": ""
         },
         {
-          "word": "tray",
+          "word": "sweep",
           "definition": ""
         },
         {
-          "word": "fork",
+          "word": "mattress",
           "definition": ""
         },
         {
-          "word": "knife",
+          "word": "carpet",
           "definition": ""
         },
         {
-          "word": "spoon",
+          "word": "rug",
           "definition": ""
         },
         {
-          "word": "glass",
+          "word": "mat",
           "definition": ""
         },
         {
-          "word": "mug",
+          "word": "cushion",
           "definition": ""
         },
         {
-          "word": "kettle",
+          "word": "pad",
           "definition": ""
         },
         {
-          "word": "pan",
+          "word": "blanket",
           "definition": ""
         },
         {
-          "word": "pot",
+          "word": "quilt",
           "definition": ""
         },
         {
-          "word": "stove",
+          "word": "sheet",
           "definition": ""
         },
         {
-          "word": "furnace",
+          "word": "pillow",
           "definition": ""
         },
         {
-          "word": "oven",
+          "word": "sponge",
           "definition": ""
         },
         {
-          "word": "tin",
+          "word": "towel",
           "definition": ""
         },
         {
-          "word": "lid",
+          "word": "staple",
           "definition": ""
         },
         {
-          "word": "drink",
+          "word": "nail",
           "definition": ""
         },
         {
-          "word": "beverage",
+          "word": "razor",
           "definition": ""
         },
         {
-          "word": "juice",
+          "word": "shave",
           "definition": ""
         },
         {
-          "word": "soda",
+          "word": "fuse",
           "definition": ""
         },
         {
-          "word": "coffee",
+          "word": "cable",
           "definition": ""
         },
         {
-          "word": "alcohol",
+          "word": "cord",
           "definition": ""
         },
         {
-          "word": "liquor",
+          "word": "strand",
           "definition": ""
         },
         {
-          "word": "whisky",
+          "word": "match",
           "definition": ""
         },
         {
-          "word": "brandy",
+          "word": "candle",
           "definition": ""
         },
         {
-          "word": "drunk",
+          "word": "wax",
           "definition": ""
         },
         {
-          "word": "tobacco",
+          "word": "portfolio",
           "definition": ""
         },
         {
-          "word": "cigarette",
+          "word": "paperback",
           "definition": ""
         },
         {
-          "word": "sober",
+          "word": "pamphlet",
           "definition": ""
         },
         {
-          "word": "vegetable",
+          "word": "tissue",
           "definition": ""
         },
         {
-          "word": "tomato",
+          "word": "cover",
           "definition": ""
         },
         {
-          "word": "potato",
+          "word": "Xerox",
           "definition": ""
         },
         {
-          "word": "pea",
+          "word": "duplicate",
           "definition": ""
         },
         {
-          "word": "bean",
+          "word": "memorandum",
           "definition": ""
         },
         {
-          "word": "cucumber",
+          "word": "stationery",
           "definition": ""
         },
         {
-          "word": "cabbage",
+          "word": "glue",
           "definition": ""
         },
         {
-          "word": "onion",
+          "word": "ink",
           "definition": ""
         },
         {
-          "word": "mushroom",
+          "word": "rubber",
           "definition": ""
         },
         {
-          "word": "eggplant",
+          "word": "scissors",
           "definition": ""
         },
         {
-          "word": "carrot",
+          "word": "shear",
           "definition": ""
         },
         {
-          "word": "turnip",
+          "word": "edge",
           "definition": ""
         },
         {
-          "word": "radish",
+          "word": "rim",
           "definition": ""
         },
         {
-          "word": "fruit",
+          "word": "element",
           "definition": ""
         },
         {
-          "word": "peel",
+          "word": "factor",
           "definition": ""
         },
         {
-          "word": "strip",
+          "word": "section",
           "definition": ""
         },
         {
-          "word": "core",
+          "word": "tag",
           "definition": ""
         },
         {
-          "word": "hull",
+          "word": "label",
           "definition": ""
         },
         {
-          "word": "cherry",
+          "word": "badge",
           "definition": ""
         },
         {
-          "word": "berry",
+          "word": "bolt",
           "definition": ""
         },
         {
-          "word": "grape",
+          "word": "knob",
           "definition": ""
         },
         {
-          "word": "papaya",
+          "word": "handle",
           "definition": ""
         },
         {
-          "word": "peach",
+          "word": "shutter",
           "definition": ""
         },
         {
-          "word": "pear",
+          "word": "curtain",
           "definition": ""
         },
         {
-          "word": "plum",
+          "word": "pane",
           "definition": ""
         },
         {
-          "word": "orange",
+          "word": "opacity",
           "definition": ""
         },
         {
-          "word": "melon",
+          "word": "jar",
           "definition": ""
         },
         {
-          "word": "lemon",
+          "word": "barrel",
           "definition": ""
         },
         {
-          "word": "kiwi",
+          "word": "bucket",
           "definition": ""
         },
         {
-          "word": "crop",
+          "word": "pail",
           "definition": ""
         },
         {
-          "word": "corn",
+          "word": "phone",
           "definition": ""
         },
         {
-          "word": "grain",
+          "word": "bell",
           "definition": ""
         },
         {
-          "word": "wheat",
+          "word": "camera",
           "definition": ""
         },
         {
-          "word": "reap",
+          "word": "portable",
           "definition": ""
         },
         {
-          "word": "flour",
+          "word": "spotlight",
           "definition": ""
         },
         {
-          "word": "porridge",
+          "word": "lantern",
           "definition": ""
         },
         {
-          "word": "paste",
+          "word": "bulb",
           "definition": ""
         },
         {
-          "word": "livestock",
+          "word": "flashlight",
           "definition": ""
         },
         {
-          "word": "chicken",
+          "word": "refrigerator",
           "definition": ""
         },
         {
-          "word": "turkey",
+          "word": "fridge",
           "definition": ""
         },
         {
-          "word": "beef",
+          "word": "vacuum",
           "definition": ""
         },
         {
-          "word": "pork",
+          "word": "fan",
           "definition": ""
         },
         {
-          "word": "mutton",
+          "word": "switch",
           "definition": ""
         },
         {
-          "word": "sausage",
+          "word": "hurdle",
           "definition": ""
         },
         {
-          "word": "fish",
+          "word": "fence",
           "definition": ""
         },
         {
-          "word": "pond",
+          "word": "pedal",
           "definition": ""
         },
         {
-          "word": "rod",
+          "word": "shelf",
           "definition": ""
         },
         {
-          "word": "dairy",
+          "word": "ladder",
           "definition": ""
         },
         {
-          "word": "milk",
+          "word": "lift",
           "definition": ""
         },
         {
-          "word": "yogurt",
+          "word": "stool",
           "definition": ""
         },
         {
-          "word": "cream",
+          "word": "drawer",
           "definition": ""
         },
         {
-          "word": "cheese",
+          "word": "umbrella",
           "definition": ""
         },
         {
-          "word": "butter",
+          "word": "raincoat",
           "definition": ""
         },
         {
-          "word": "salad",
+          "word": "dredge",
           "definition": ""
         },
         {
-          "word": "sandwich",
+          "word": "can",
           "definition": ""
         },
         {
-          "word": "hamburger",
+          "word": "mill",
           "definition": ""
         },
         {
-          "word": "loaf",
+          "word": "forge",
           "definition": ""
         },
         {
-          "word": "pie",
+          "word": "alloy",
           "definition": ""
         },
         {
-          "word": "pizza",
+          "word": "metal",
           "definition": ""
         },
         {
-          "word": "pasta",
+          "word": "iron",
           "definition": ""
         },
         {
-          "word": "spaghetti",
+          "word": "lead",
           "definition": ""
         },
         {
-          "word": "soup",
+          "word": "brass",
           "definition": ""
         },
         {
-          "word": "pudding",
+          "word": "bronze",
           "definition": ""
         },
         {
-          "word": "biscuit",
+          "word": "cement",
           "definition": ""
         },
         {
-          "word": "jam",
+          "word": "pitch",
           "definition": ""
         },
         {
-          "word": "nut",
+          "word": "lime",
           "definition": ""
         },
         {
-          "word": "chocolate",
+          "word": "plaster",
           "definition": ""
         },
         {
-          "word": "ice cream",
+          "word": "leather",
           "definition": ""
         },
         {
-          "word": "vanilla",
+          "word": "plastic",
           "definition": ""
         },
         {
-          "word": "mustard",
+          "word": "fibre",
           "definition": ""
         },
         {
-          "word": "wasabi",
+          "word": "fabric",
           "definition": ""
         },
         {
-          "word": "pepper",
+          "word": "knit",
           "definition": ""
         },
         {
-          "word": "ginger",
+          "word": "weave",
           "definition": ""
         },
         {
-          "word": "garlic",
+          "word": "canvas",
           "definition": ""
         },
         {
-          "word": "scallion",
+          "word": "linen",
           "definition": ""
         },
         {
-          "word": "vinegar",
+          "word": "cotton",
           "definition": ""
         },
         {
-          "word": "salt",
+          "word": "nylon",
           "definition": ""
         },
         {
-          "word": "sugar",
+          "word": "lumber",
           "definition": ""
         },
         {
-          "word": "candy",
+          "word": "wooden",
           "definition": ""
         },
         {
-          "word": "honey",
+          "word": "mine",
           "definition": ""
         },
         {
-          "word": "flavour",
+          "word": "pit",
           "definition": ""
         },
         {
-          "word": "sour",
+          "word": "fuel",
           "definition": ""
         },
         {
-          "word": "sweet",
+          "word": "lubricate",
           "definition": ""
         },
         {
-          "word": "bitter",
+          "word": "diamond",
           "definition": ""
         },
         {
-          "word": "spicy",
+          "word": "crystal",
           "definition": ""
         },
         {
-          "word": "delicious",
+          "word": "inferior",
           "definition": ""
         },
         {
-          "word": "yummy",
+          "word": "counterfeit",
           "definition": ""
         },
         {
-          "word": "tasty",
+          "word": "fake",
           "definition": ""
         },
         {
-          "word": "hunger",
+          "word": "fragile",
           "definition": ""
         },
         {
-          "word": "thirsty",
+          "word": "miniature",
           "definition": ""
         },
         {
-          "word": "spice",
+          "word": "available",
           "definition": ""
         },
         {
-          "word": "sauce",
+          "word": "durable",
           "definition": ""
         },
         {
-          "word": "ketchup",
-          "definition": ""
-        },
-        {
-          "word": "perfume",
-          "definition": ""
-        },
-        {
-          "word": "ingredient",
-          "definition": ""
-        },
-        {
-          "word": "supplement",
-          "definition": ""
-        },
-        {
-          "word": "digest",
-          "definition": ""
-        },
-        {
-          "word": "cook",
-          "definition": ""
-        },
-        {
-          "word": "bake",
-          "definition": ""
-        },
-        {
-          "word": "fry",
-          "definition": ""
-        },
-        {
-          "word": "roast",
-          "definition": ""
-        },
-        {
-          "word": "toast",
-          "definition": ""
-        },
-        {
-          "word": "suck",
-          "definition": ""
-        },
-        {
-          "word": "swallow",
-          "definition": ""
-        },
-        {
-          "word": "lick",
-          "definition": ""
-        },
-        {
-          "word": "chew",
-          "definition": ""
-        },
-        {
-          "word": "soak",
-          "definition": ""
-        },
-        {
-          "word": "dip",
-          "definition": ""
-        },
-        {
-          "word": "squeeze",
-          "definition": ""
-        },
-        {
-          "word": "stir",
-          "definition": ""
-        },
-        {
-          "word": "grind",
-          "definition": ""
-        },
-        {
-          "word": "slice",
+          "word": "warehouse",
           "definition": ""
         }
       ]

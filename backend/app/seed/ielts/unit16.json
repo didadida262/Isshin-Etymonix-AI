@@ -1,8 +1,8 @@
 {
   "unit_no": 16,
-  "chapter_no": 15,
-  "title": "国家政府",
-  "word_count": 148,
+  "chapter_no": 16,
+  "title": "建筑场所",
+  "word_count": 133,
   "roots": [
     {
       "root": "_flat",
@@ -10,595 +10,535 @@
       "rootNote": null,
       "words": [
         {
-          "word": "republic",
+          "word": "architecture",
           "definition": ""
         },
         {
-          "word": "marxism",
+          "word": "erection",
           "definition": ""
         },
         {
-          "word": "socialism",
+          "word": "structure",
           "definition": ""
         },
         {
-          "word": "communism",
+          "word": "construct",
           "definition": ""
         },
         {
-          "word": "regime",
+          "word": "obstruct",
           "definition": ""
         },
         {
-          "word": "government",
+          "word": "establish",
           "definition": ""
         },
         {
-          "word": "authority",
+          "word": "build",
           "definition": ""
         },
         {
-          "word": "political",
+          "word": "found",
           "definition": ""
         },
         {
-          "word": "hierarchy",
+          "word": "concrete",
           "definition": ""
         },
         {
-          "word": "democracy",
+          "word": "steel",
           "definition": ""
         },
         {
-          "word": "bureaucracy",
+          "word": "stability",
           "definition": ""
         },
         {
-          "word": "egalitarian",
+          "word": "site",
           "definition": ""
         },
         {
-          "word": "materialism",
+          "word": "venue",
           "definition": ""
         },
         {
-          "word": "revolution",
+          "word": "landmark",
           "definition": ""
         },
         {
-          "word": "reform",
+          "word": "situated",
           "definition": ""
         },
         {
-          "word": "process",
+          "word": "locate",
           "definition": ""
         },
         {
-          "word": "conservative",
+          "word": "reside",
           "definition": ""
         },
         {
-          "word": "meltdown",
+          "word": "inhabit",
           "definition": ""
         },
         {
-          "word": "municipal",
+          "word": "migrate",
           "definition": ""
         },
         {
-          "word": "neutral",
+          "word": "settle",
           "definition": ""
         },
         {
-          "word": "bilateral",
+          "word": "dwelling",
           "definition": ""
         },
         {
-          "word": "arena",
+          "word": "skyscraper",
           "definition": ""
         },
         {
-          "word": "flag",
+          "word": "villa",
           "definition": ""
         },
         {
-          "word": "banner",
+          "word": "mansion",
           "definition": ""
         },
         {
-          "word": "president",
+          "word": "apartment",
           "definition": ""
         },
         {
-          "word": "premier",
+          "word": "flat",
           "definition": ""
         },
         {
-          "word": "minister",
+          "word": "hostel",
           "definition": ""
         },
         {
-          "word": "secretary",
+          "word": "lodge",
           "definition": ""
         },
         {
-          "word": "parliament",
+          "word": "hut",
           "definition": ""
         },
         {
-          "word": "senate",
+          "word": "cabin",
           "definition": ""
         },
         {
-          "word": "conference",
+          "word": "cellar",
           "definition": ""
         },
         {
-          "word": "meeting",
+          "word": "shed",
           "definition": ""
         },
         {
-          "word": "headquarters",
+          "word": "cottage",
           "definition": ""
         },
         {
-          "word": "delegation",
+          "word": "nursery",
           "definition": ""
         },
         {
-          "word": "behalf",
+          "word": "cradle",
           "definition": ""
         },
         {
-          "word": "police",
+          "word": "shelter",
           "definition": ""
         },
         {
-          "word": "statesman",
+          "word": "block",
           "definition": ""
         },
         {
-          "word": "mayor",
+          "word": "grid",
           "definition": ""
         },
         {
-          "word": "service",
+          "word": "aisle",
           "definition": ""
         },
         {
-          "word": "office",
+          "word": "porch",
           "definition": ""
         },
         {
-          "word": "bureau",
+          "word": "corridor",
           "definition": ""
         },
         {
-          "word": "department",
+          "word": "stair",
           "definition": ""
         },
         {
-          "word": "administration",
+          "word": "staircase",
           "definition": ""
         },
         {
-          "word": "dominate",
+          "word": "storey",
           "definition": ""
         },
         {
-          "word": "power",
+          "word": "layer",
           "definition": ""
         },
         {
-          "word": "influence",
+          "word": "elevator",
           "definition": ""
         },
         {
-          "word": "affect",
+          "word": "escalator",
           "definition": ""
         },
         {
-          "word": "importance",
+          "word": "handrail",
           "definition": ""
         },
         {
-          "word": "significance",
+          "word": "pillar",
           "definition": ""
         },
         {
-          "word": "organisation",
+          "word": "column",
           "definition": ""
         },
         {
-          "word": "association",
+          "word": "beam",
           "definition": ""
         },
         {
-          "word": "union",
+          "word": "vault",
           "definition": ""
         },
         {
-          "word": "community",
+          "word": "arch",
           "definition": ""
         },
         {
-          "word": "consortium",
+          "word": "ceiling",
           "definition": ""
         },
         {
-          "word": "league",
+          "word": "eaves",
           "definition": ""
         },
         {
-          "word": "institution",
+          "word": "chimney",
           "definition": ""
         },
         {
-          "word": "unite",
+          "word": "reception",
           "definition": ""
         },
         {
-          "word": "unique",
+          "word": "lobby",
           "definition": ""
         },
         {
-          "word": "nation",
+          "word": "bench",
           "definition": ""
         },
         {
-          "word": "global",
+          "word": "parlour",
           "definition": ""
         },
         {
-          "word": "worldwide",
+          "word": "fireplace",
           "definition": ""
         },
         {
-          "word": "federal",
+          "word": "radiator",
           "definition": ""
         },
         {
-          "word": "foreign",
+          "word": "living room",
           "definition": ""
         },
         {
-          "word": "overseas",
+          "word": "cabinet",
           "definition": ""
         },
         {
-          "word": "abroad",
+          "word": "balcony",
           "definition": ""
         },
         {
-          "word": "civil",
+          "word": "terrace",
           "definition": ""
         },
         {
-          "word": "emigrate",
+          "word": "kitchen",
           "definition": ""
         },
         {
-          "word": "immigrate",
+          "word": "lavatory",
           "definition": ""
         },
         {
-          "word": "reign",
+          "word": "toilet",
           "definition": ""
         },
         {
-          "word": "puppet",
+          "word": "bath",
           "definition": ""
         },
         {
-          "word": "throne",
+          "word": "basin",
           "definition": ""
         },
         {
-          "word": "crown",
+          "word": "reserve",
           "definition": ""
         },
         {
-          "word": "wreath",
+          "word": "store",
           "definition": ""
         },
         {
-          "word": "colony",
+          "word": "mall",
           "definition": ""
         },
         {
-          "word": "liberty",
+          "word": "complex",
           "definition": ""
         },
         {
-          "word": "independence",
+          "word": "supermarket",
           "definition": ""
         },
         {
-          "word": "slum",
+          "word": "booth",
           "definition": ""
         },
         {
-          "word": "refuge",
+          "word": "casino",
           "definition": ""
         },
         {
-          "word": "asylum",
+          "word": "studio",
           "definition": ""
         },
         {
-          "word": "population",
+          "word": "downtown",
           "definition": ""
         },
         {
-          "word": "demographic",
+          "word": "urban",
           "definition": ""
         },
         {
-          "word": "citizen",
+          "word": "peripheral",
           "definition": ""
         },
         {
-          "word": "resident",
+          "word": "vicinity",
           "definition": ""
         },
         {
-          "word": "ethnic",
+          "word": "room",
           "definition": ""
         },
         {
-          "word": "racial",
+          "word": "void",
           "definition": ""
         },
         {
-          "word": "clan",
+          "word": "spacious",
           "definition": ""
         },
         {
-          "word": "franchise",
+          "word": "airtight",
           "definition": ""
         },
         {
-          "word": "entitle",
+          "word": "expanse",
           "definition": ""
         },
         {
-          "word": "preference",
+          "word": "plaza",
           "definition": ""
         },
         {
-          "word": "vote",
+          "word": "castle",
           "definition": ""
         },
         {
-          "word": "elect",
+          "word": "carpenter",
           "definition": ""
         },
         {
-          "word": "respondent",
+          "word": "mason",
           "definition": ""
         },
         {
-          "word": "poll",
+          "word": "tile",
           "definition": ""
         },
         {
-          "word": "ambition",
+          "word": "brickwork",
           "definition": ""
         },
         {
-          "word": "nominate",
+          "word": "suspension",
           "definition": ""
         },
         {
-          "word": "checklist",
+          "word": "hook",
           "definition": ""
         },
         {
-          "word": "succession",
+          "word": "lever",
           "definition": ""
         },
         {
-          "word": "safety",
+          "word": "pole",
           "definition": ""
         },
         {
-          "word": "welfare",
+          "word": "scaffold",
           "definition": ""
         },
         {
-          "word": "well-being",
+          "word": "infrastructure",
           "definition": ""
         },
         {
-          "word": "harmony",
+          "word": "apparatus",
           "definition": ""
         },
         {
-          "word": "steady",
+          "word": "crane",
           "definition": ""
         },
         {
-          "word": "flourish",
+          "word": "malfunction",
           "definition": ""
         },
         {
-          "word": "succeed",
+          "word": "maintain",
           "definition": ""
         },
         {
-          "word": "prospect",
+          "word": "fix",
           "definition": ""
         },
         {
-          "word": "perspective",
+          "word": "mend",
           "definition": ""
         },
         {
-          "word": "viewpoint",
+          "word": "modify",
           "definition": ""
         },
         {
-          "word": "standpoint",
+          "word": "trim",
           "definition": ""
         },
         {
-          "word": "outlook",
+          "word": "weld",
           "definition": ""
         },
         {
-          "word": "guideline",
+          "word": "saw",
           "definition": ""
         },
         {
-          "word": "ethic",
+          "word": "screw",
           "definition": ""
         },
         {
-          "word": "suggest",
+          "word": "drill",
           "definition": ""
         },
         {
-          "word": "advise",
+          "word": "plumb",
           "definition": ""
         },
         {
-          "word": "proposal",
+          "word": "viaduct",
           "definition": ""
         },
         {
-          "word": "hint",
+          "word": "span",
           "definition": ""
         },
         {
-          "word": "declare",
+          "word": "dam",
           "definition": ""
         },
         {
-          "word": "affirm",
+          "word": "install",
           "definition": ""
         },
         {
-          "word": "claim",
+          "word": "furnish",
           "definition": ""
         },
         {
-          "word": "proclaim",
+          "word": "placement",
           "definition": ""
         },
         {
-          "word": "state",
+          "word": "layout",
           "definition": ""
         },
         {
-          "word": "announce",
+          "word": "design",
           "definition": ""
         },
         {
-          "word": "clarify",
+          "word": "entrance",
           "definition": ""
         },
         {
-          "word": "assist",
+          "word": "entry",
           "definition": ""
         },
         {
-          "word": "aid",
+          "word": "enter",
           "definition": ""
         },
         {
-          "word": "encourage",
+          "word": "exit",
           "definition": ""
         },
         {
-          "word": "implement",
+          "word": "outside",
           "definition": ""
         },
         {
-          "word": "monitor",
+          "word": "outward",
           "definition": ""
         },
         {
-          "word": "admit",
+          "word": "exterior",
           "definition": ""
         },
         {
-          "word": "african",
+          "word": "external",
           "definition": ""
         },
         {
-          "word": "european",
+          "word": "inner",
           "definition": ""
         },
         {
-          "word": "latin",
+          "word": "interior",
           "definition": ""
         },
         {
-          "word": "jewish",
+          "word": "inward",
           "definition": ""
         },
         {
-          "word": "arabian",
-          "definition": ""
-        },
-        {
-          "word": "portuguese",
-          "definition": ""
-        },
-        {
-          "word": "roman",
-          "definition": ""
-        },
-        {
-          "word": "Russian",
-          "definition": ""
-        },
-        {
-          "word": "spanish",
-          "definition": ""
-        },
-        {
-          "word": "Swiss",
-          "definition": ""
-        },
-        {
-          "word": "greek",
-          "definition": ""
-        },
-        {
-          "word": "italian",
-          "definition": ""
-        },
-        {
-          "word": "soviet",
-          "definition": ""
-        },
-        {
-          "word": "indian",
-          "definition": ""
-        },
-        {
-          "word": "australia",
-          "definition": ""
-        },
-        {
-          "word": "New zealand",
-          "definition": ""
-        },
-        {
-          "word": "canada",
-          "definition": ""
-        },
-        {
-          "word": "britain",
-          "definition": ""
-        },
-        {
-          "word": "france",
-          "definition": ""
-        },
-        {
-          "word": "germany",
+          "word": "internal",
           "definition": ""
         }
       ]

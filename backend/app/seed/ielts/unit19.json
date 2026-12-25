@@ -1,8 +1,8 @@
 {
   "unit_no": 19,
-  "chapter_no": 18,
-  "title": "沙场争锋",
-  "word_count": 212,
+  "chapter_no": 19,
+  "title": "社会经济",
+  "word_count": 170,
   "roots": [
     {
       "root": "_flat",
@@ -10,851 +10,683 @@
       "rootNote": null,
       "words": [
         {
-          "word": "violence",
+          "word": "economy",
           "definition": ""
         },
         {
-          "word": "conflict",
+          "word": "trade",
           "definition": ""
         },
         {
-          "word": "raid",
+          "word": "market",
           "definition": ""
         },
         {
-          "word": "enormity",
+          "word": "industry",
           "definition": ""
         },
         {
-          "word": "campaign",
+          "word": "merchant",
           "definition": ""
         },
         {
-          "word": "battle",
+          "word": "financial",
           "definition": ""
         },
         {
-          "word": "struggle",
+          "word": "fund",
           "definition": ""
         },
         {
-          "word": "explosion",
+          "word": "donate",
           "definition": ""
         },
         {
-          "word": "bombard",
+          "word": "endow",
           "definition": ""
         },
         {
-          "word": "bomb",
+          "word": "commercial",
           "definition": ""
         },
         {
-          "word": "blast",
+          "word": "advertise",
           "definition": ""
         },
         {
-          "word": "burst",
+          "word": "slogan",
           "definition": ""
         },
         {
-          "word": "spark",
+          "word": "purchase",
           "definition": ""
         },
         {
-          "word": "twinkle",
+          "word": "lease",
           "definition": ""
         },
         {
-          "word": "gunpowder",
+          "word": "afford",
           "definition": ""
         },
         {
-          "word": "tank",
+          "word": "retail",
           "definition": ""
         },
         {
-          "word": "cannon",
+          "word": "chain",
           "definition": ""
         },
         {
-          "word": "missile",
+          "word": "grocery",
           "definition": ""
         },
         {
-          "word": "weapon",
+          "word": "discount",
           "definition": ""
         },
         {
-          "word": "pistol",
+          "word": "promotion",
           "definition": ""
         },
         {
-          "word": "rifle",
+          "word": "voucher",
           "definition": ""
         },
         {
-          "word": "bullet",
+          "word": "coupon",
           "definition": ""
         },
         {
-          "word": "target",
+          "word": "currency",
           "definition": ""
         },
         {
-          "word": "deflect",
+          "word": "exchange",
           "definition": ""
         },
         {
-          "word": "mission",
+          "word": "swap",
           "definition": ""
         },
         {
-          "word": "flame",
+          "word": "receipt",
           "definition": ""
         },
         {
-          "word": "flare",
+          "word": "invoice",
           "definition": ""
         },
         {
-          "word": "glitter",
+          "word": "tax",
           "definition": ""
         },
         {
-          "word": "glow",
+          "word": "levy",
           "definition": ""
         },
         {
-          "word": "blade",
+          "word": "tariff",
           "definition": ""
         },
         {
-          "word": "sword",
+          "word": "duty",
           "definition": ""
         },
         {
-          "word": "ax",
+          "word": "impose",
           "definition": ""
         },
         {
-          "word": "hammer",
+          "word": "consume",
           "definition": ""
         },
         {
-          "word": "bow",
+          "word": "spend",
           "definition": ""
         },
         {
-          "word": "arrow",
+          "word": "cost",
           "definition": ""
         },
         {
-          "word": "spear",
+          "word": "expense",
           "definition": ""
         },
         {
-          "word": "helmet",
+          "word": "revenue",
           "definition": ""
         },
         {
-          "word": "shield",
+          "word": "gross",
           "definition": ""
         },
         {
-          "word": "equip",
+          "word": "recession",
           "definition": ""
         },
         {
-          "word": "prepare",
+          "word": "depression",
           "definition": ""
         },
         {
-          "word": "provide",
+          "word": "crisis",
           "definition": ""
         },
         {
-          "word": "deploy",
+          "word": "security",
           "definition": ""
         },
         {
-          "word": "hit",
+          "word": "bond",
           "definition": ""
         },
         {
-          "word": "strike",
+          "word": "debt",
           "definition": ""
         },
         {
-          "word": "punch",
+          "word": "deficit",
           "definition": ""
         },
         {
-          "word": "chop",
+          "word": "inflation",
           "definition": ""
         },
         {
-          "word": "stab",
+          "word": "deflation",
           "definition": ""
         },
         {
-          "word": "dilemma",
+          "word": "dwindle",
           "definition": ""
         },
         {
-          "word": "plight",
+          "word": "decrease",
           "definition": ""
         },
         {
-          "word": "pitfall",
+          "word": "decline",
           "definition": ""
         },
         {
-          "word": "conspiracy",
+          "word": "diminish",
           "definition": ""
         },
         {
-          "word": "destitute",
+          "word": "reduce",
           "definition": ""
         },
         {
-          "word": "famine",
+          "word": "increase",
           "definition": ""
         },
         {
-          "word": "starve",
+          "word": "increment",
           "definition": ""
         },
         {
-          "word": "deprive",
+          "word": "growth",
           "definition": ""
         },
         {
-          "word": "seize",
+          "word": "escalate",
           "definition": ""
         },
         {
-          "word": "pursue",
+          "word": "expand",
           "definition": ""
         },
         {
-          "word": "threat",
+          "word": "influx",
           "definition": ""
         },
         {
-          "word": "offend",
+          "word": "affluent",
           "definition": ""
         },
         {
-          "word": "aggressive",
+          "word": "enrich",
           "definition": ""
         },
         {
-          "word": "invade",
+          "word": "sufficient",
           "definition": ""
         },
         {
-          "word": "trespass",
+          "word": "adequate",
           "definition": ""
         },
         {
-          "word": "intrude",
+          "word": "spare",
           "definition": ""
         },
         {
-          "word": "violet",
+          "word": "saving",
           "definition": ""
         },
         {
-          "word": "attack",
+          "word": "redundant",
           "definition": ""
         },
         {
-          "word": "assault",
+          "word": "lack",
           "definition": ""
         },
         {
-          "word": "challenge",
+          "word": "company",
           "definition": ""
         },
         {
-          "word": "siege",
+          "word": "firm",
           "definition": ""
         },
         {
-          "word": "surround",
+          "word": "enterprise",
           "definition": ""
         },
         {
-          "word": "enclose",
+          "word": "agent",
           "definition": ""
         },
         {
-          "word": "pause",
+          "word": "entity",
           "definition": ""
         },
         {
-          "word": "halt",
+          "word": "invest",
           "definition": ""
         },
         {
-          "word": "cease",
+          "word": "input",
           "definition": ""
         },
         {
-          "word": "oppose",
+          "word": "product",
           "definition": ""
         },
         {
-          "word": "oppress",
+          "word": "acquisition",
           "definition": ""
         },
         {
-          "word": "counter",
+          "word": "goods",
           "definition": ""
         },
         {
-          "word": "deter",
+          "word": "cargo",
           "definition": ""
         },
         {
-          "word": "forbid",
+          "word": "insure",
           "definition": ""
         },
         {
-          "word": "prohibit",
+          "word": "guarantee",
           "definition": ""
         },
         {
-          "word": "prevent",
+          "word": "reliable",
           "definition": ""
         },
         {
-          "word": "revolt",
+          "word": "negotiation",
           "definition": ""
         },
         {
-          "word": "betray",
+          "word": "attend",
           "definition": ""
         },
         {
-          "word": "treason",
+          "word": "absent",
           "definition": ""
         },
         {
-          "word": "rebel",
+          "word": "sale",
           "definition": ""
         },
         {
-          "word": "traitor",
+          "word": "wholesale",
           "definition": ""
         },
         {
-          "word": "patriot",
+          "word": "auction",
           "definition": ""
         },
         {
-          "word": "blame",
+          "word": "bid",
           "definition": ""
         },
         {
-          "word": "reproach",
+          "word": "deal",
           "definition": ""
         },
         {
-          "word": "evidence",
+          "word": "transaction",
           "definition": ""
         },
         {
-          "word": "proof",
+          "word": "turnover",
           "definition": ""
         },
         {
-          "word": "terror",
+          "word": "dump",
           "definition": ""
         },
         {
-          "word": "terrible",
+          "word": "export",
           "definition": ""
         },
         {
-          "word": "terrific",
+          "word": "import",
           "definition": ""
         },
         {
-          "word": "horrible",
+          "word": "quota",
           "definition": ""
         },
         {
-          "word": "alarm",
+          "word": "share",
           "definition": ""
         },
         {
-          "word": "dread",
+          "word": "benefit",
           "definition": ""
         },
         {
-          "word": "frighten",
+          "word": "interest",
           "definition": ""
         },
         {
-          "word": "tension",
+          "word": "dividend",
           "definition": ""
         },
         {
-          "word": "turbulent",
+          "word": "stock",
           "definition": ""
         },
         {
-          "word": "turmoil",
+          "word": "account",
           "definition": ""
         },
         {
-          "word": "scenario",
+          "word": "deposit",
           "definition": ""
         },
         {
-          "word": "occasion",
+          "word": "instalment",
           "definition": ""
         },
         {
-          "word": "limit",
+          "word": "cheque",
           "definition": ""
         },
         {
-          "word": "boundary",
+          "word": "cash",
           "definition": ""
         },
         {
-          "word": "rein",
+          "word": "coin",
           "definition": ""
         },
         {
-          "word": "compete",
+          "word": "shilling",
           "definition": ""
         },
         {
-          "word": "contest",
+          "word": "copper",
           "definition": ""
         },
         {
-          "word": "contend",
+          "word": "treasure",
           "definition": ""
         },
         {
-          "word": "rival",
+          "word": "wealth",
           "definition": ""
         },
         {
-          "word": "competitor",
+          "word": "estate",
           "definition": ""
         },
         {
-          "word": "enemy",
+          "word": "possess",
           "definition": ""
         },
         {
-          "word": "strategy",
+          "word": "legacy",
           "definition": ""
         },
         {
-          "word": "tactic",
+          "word": "descend",
           "definition": ""
         },
         {
-          "word": "manoeuvre",
+          "word": "worthy",
           "definition": ""
         },
         {
-          "word": "blueprint",
+          "word": "valuable",
           "definition": ""
         },
         {
-          "word": "warn",
+          "word": "cheap",
           "definition": ""
         },
         {
-          "word": "compel",
+          "word": "incentive",
           "definition": ""
         },
         {
-          "word": "oblige",
+          "word": "accelerate",
           "definition": ""
         },
         {
-          "word": "order",
+          "word": "prompt",
           "definition": ""
         },
         {
-          "word": "protest",
+          "word": "salary",
           "definition": ""
         },
         {
-          "word": "refute",
+          "word": "income",
           "definition": ""
         },
         {
-          "word": "might",
+          "word": "wage",
           "definition": ""
         },
         {
-          "word": "force",
+          "word": "payment",
           "definition": ""
         },
         {
-          "word": "reinforce",
+          "word": "refund",
           "definition": ""
         },
         {
-          "word": "impair",
+          "word": "reimburse",
           "definition": ""
         },
         {
-          "word": "mitigate",
+          "word": "payroll",
           "definition": ""
         },
         {
-          "word": "comfort",
+          "word": "remuneration",
           "definition": ""
         },
         {
-          "word": "event",
+          "word": "subsidy",
           "definition": ""
         },
         {
-          "word": "matter",
+          "word": "earn",
           "definition": ""
         },
         {
-          "word": "happen",
+          "word": "undertaking",
           "definition": ""
         },
         {
-          "word": "occur",
+          "word": "career",
           "definition": ""
         },
         {
-          "word": "savage",
+          "word": "profession",
           "definition": ""
         },
         {
-          "word": "reckless",
+          "word": "occupation",
           "definition": ""
         },
         {
-          "word": "fierce",
+          "word": "job",
           "definition": ""
         },
         {
-          "word": "foul",
+          "word": "vocation",
           "definition": ""
         },
         {
-          "word": "evil",
+          "word": "labour",
           "definition": ""
         },
         {
-          "word": "devil",
+          "word": "workforce",
           "definition": ""
         },
         {
-          "word": "punishment",
+          "word": "workaholic",
           "definition": ""
         },
         {
-          "word": "execute",
+          "word": "personnel",
           "definition": ""
         },
         {
-          "word": "hang",
+          "word": "clerk",
           "definition": ""
         },
         {
-          "word": "sacrifice",
+          "word": "interview",
           "definition": ""
         },
         {
-          "word": "casualty",
+          "word": "resume",
           "definition": ""
         },
         {
-          "word": "bury",
+          "word": "recommend",
           "definition": ""
         },
         {
-          "word": "funeral",
+          "word": "employ",
           "definition": ""
         },
         {
-          "word": "grave",
+          "word": "hire",
           "definition": ""
         },
         {
-          "word": "tomb",
+          "word": "fire",
           "definition": ""
         },
         {
-          "word": "hell",
+          "word": "lay-off",
           "definition": ""
         },
         {
-          "word": "maritime",
+          "word": "dismiss",
           "definition": ""
         },
         {
-          "word": "naval",
+          "word": "discharge",
           "definition": ""
         },
         {
-          "word": "fleet",
+          "word": "resign",
           "definition": ""
         },
         {
-          "word": "troop",
+          "word": "sack",
           "definition": ""
         },
         {
-          "word": "landing",
+          "word": "retire",
           "definition": ""
         },
         {
-          "word": "hover",
+          "word": "result",
           "definition": ""
         },
         {
-          "word": "proceed",
+          "word": "failure",
           "definition": ""
         },
         {
-          "word": "progress",
+          "word": "abortion",
           "definition": ""
         },
         {
-          "word": "military",
+          "word": "loss",
           "definition": ""
         },
         {
-          "word": "nuclear",
+          "word": "opportunity",
           "definition": ""
         },
         {
-          "word": "poison",
+          "word": "chance",
           "definition": ""
         },
         {
-          "word": "devastate",
+          "word": "choose",
           "definition": ""
         },
         {
-          "word": "risk",
+          "word": "change",
           "definition": ""
         },
         {
-          "word": "adventure",
+          "word": "solve",
           "definition": ""
         },
         {
-          "word": "peril",
+          "word": "develop",
           "definition": ""
         },
         {
-          "word": "catastrophe",
+          "word": "sustainable",
           "definition": ""
         },
         {
-          "word": "collapse",
+          "word": "improve",
           "definition": ""
         },
         {
-          "word": "torture",
+          "word": "manage",
           "definition": ""
         },
         {
-          "word": "humiliate",
+          "word": "regulate",
           "definition": ""
         },
         {
-          "word": "damage",
+          "word": "sanction",
           "definition": ""
         },
         {
-          "word": "harmful",
+          "word": "coordinate",
           "definition": ""
         },
         {
-          "word": "mislead",
+          "word": "cooperate",
           "definition": ""
         },
         {
-          "word": "disturb",
-          "definition": ""
-        },
-        {
-          "word": "interfere",
-          "definition": ""
-        },
-        {
-          "word": "interrupt",
-          "definition": ""
-        },
-        {
-          "word": "retreat",
-          "definition": ""
-        },
-        {
-          "word": "shrink",
-          "definition": ""
-        },
-        {
-          "word": "withdraw",
-          "definition": ""
-        },
-        {
-          "word": "withstand",
-          "definition": ""
-        },
-        {
-          "word": "compromise",
-          "definition": ""
-        },
-        {
-          "word": "surrender",
-          "definition": ""
-        },
-        {
-          "word": "escape",
-          "definition": ""
-        },
-        {
-          "word": "avoid",
-          "definition": ""
-        },
-        {
-          "word": "quit",
-          "definition": ""
-        },
-        {
-          "word": "abandon",
-          "definition": ""
-        },
-        {
-          "word": "forgo",
-          "definition": ""
-        },
-        {
-          "word": "discard",
-          "definition": ""
-        },
-        {
-          "word": "rid",
-          "definition": ""
-        },
-        {
-          "word": "defend",
-          "definition": ""
-        },
-        {
-          "word": "safeguard",
-          "definition": ""
-        },
-        {
-          "word": "defeat",
-          "definition": ""
-        },
-        {
-          "word": "resist",
-          "definition": ""
-        },
-        {
-          "word": "capture",
-          "definition": ""
-        },
-        {
-          "word": "victory",
-          "definition": ""
-        },
-        {
-          "word": "triumph",
-          "definition": ""
-        },
-        {
-          "word": "conquer",
-          "definition": ""
-        },
-        {
-          "word": "monument",
-          "definition": ""
-        },
-        {
-          "word": "tablet",
-          "definition": ""
-        },
-        {
-          "word": "statue",
-          "definition": ""
-        },
-        {
-          "word": "medal",
-          "definition": ""
-        },
-        {
-          "word": "honour",
-          "definition": ""
-        },
-        {
-          "word": "glorious",
-          "definition": ""
-        },
-        {
-          "word": "contribute",
-          "definition": ""
-        },
-        {
-          "word": "devote",
-          "definition": ""
-        },
-        {
-          "word": "owe",
-          "definition": ""
-        },
-        {
-          "word": "patrol",
-          "definition": ""
-        },
-        {
-          "word": "guard",
-          "definition": ""
-        },
-        {
-          "word": "camouflage",
-          "definition": ""
-        },
-        {
-          "word": "obstacle",
-          "definition": ""
-        },
-        {
-          "word": "burrow",
-          "definition": ""
-        },
-        {
-          "word": "spy",
-          "definition": ""
-        },
-        {
-          "word": "scout",
-          "definition": ""
-        },
-        {
-          "word": "general",
-          "definition": ""
-        },
-        {
-          "word": "soldier",
-          "definition": ""
-        },
-        {
-          "word": "veteran",
+          "word": "collaborate",
           "definition": ""
         }
       ]

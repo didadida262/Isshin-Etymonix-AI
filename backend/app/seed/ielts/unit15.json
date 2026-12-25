@@ -1,8 +1,8 @@
 {
   "unit_no": 15,
-  "chapter_no": 14,
-  "title": "交通旅行",
-  "word_count": 133,
+  "chapter_no": 15,
+  "title": "饮食健康",
+  "word_count": 172,
   "roots": [
     {
       "root": "_flat",
@@ -10,535 +10,691 @@
       "rootNote": null,
       "words": [
         {
-          "word": "navigate",
+          "word": "food",
           "definition": ""
         },
         {
-          "word": "voyage",
+          "word": "diet",
           "definition": ""
         },
         {
-          "word": "aviation",
+          "word": "appetite",
           "definition": ""
         },
         {
-          "word": "journey",
+          "word": "treat",
           "definition": ""
         },
         {
-          "word": "travel",
+          "word": "cater",
           "definition": ""
         },
         {
-          "word": "safari",
+          "word": "provision",
           "definition": ""
         },
         {
-          "word": "parade",
+          "word": "edible",
           "definition": ""
         },
         {
-          "word": "haunt",
+          "word": "recipe",
           "definition": ""
         },
         {
-          "word": "attraction",
+          "word": "restaurant",
           "definition": ""
         },
         {
-          "word": "memorial",
+          "word": "refectory",
           "definition": ""
         },
         {
-          "word": "pyramid",
+          "word": "bar",
           "definition": ""
         },
         {
-          "word": "port",
+          "word": "cafeteria",
           "definition": ""
         },
         {
-          "word": "visa",
+          "word": "buffet",
           "definition": ""
         },
         {
-          "word": "traffic",
+          "word": "barbecue",
           "definition": ""
         },
         {
-          "word": "airline",
+          "word": "supper",
           "definition": ""
         },
         {
-          "word": "airplane",
+          "word": "banquet",
           "definition": ""
         },
         {
-          "word": "helicopter",
+          "word": "refreshment",
           "definition": ""
         },
         {
-          "word": "jet",
+          "word": "snack",
           "definition": ""
         },
         {
-          "word": "parachute",
+          "word": "appetiser",
           "definition": ""
         },
         {
-          "word": "flight",
+          "word": "cuisine",
           "definition": ""
         },
         {
-          "word": "pilot",
+          "word": "menu",
           "definition": ""
         },
         {
-          "word": "passenger",
+          "word": "order",
           "definition": ""
         },
         {
-          "word": "baggage",
+          "word": "takeaway",
           "definition": ""
         },
         {
-          "word": "luggage",
+          "word": "chef",
           "definition": ""
         },
         {
-          "word": "suitcase",
+          "word": "gourmet",
           "definition": ""
         },
         {
-          "word": "carry-on",
+          "word": "vegetarian",
           "definition": ""
         },
         {
-          "word": "rack",
+          "word": "cutlery",
           "definition": ""
         },
         {
-          "word": "freight",
+          "word": "silver",
           "definition": ""
         },
         {
-          "word": "fare",
+          "word": "ceramic",
           "definition": ""
         },
         {
-          "word": "atlas",
+          "word": "porcelain",
           "definition": ""
         },
         {
-          "word": "route",
+          "word": "bowl",
           "definition": ""
         },
         {
-          "word": "itinerary",
+          "word": "dish",
           "definition": ""
         },
         {
-          "word": "cross",
+          "word": "saucer",
           "definition": ""
         },
         {
-          "word": "way",
+          "word": "tray",
           "definition": ""
         },
         {
-          "word": "path",
+          "word": "fork",
           "definition": ""
         },
         {
-          "word": "lane",
+          "word": "knife",
           "definition": ""
         },
         {
-          "word": "avenue",
+          "word": "spoon",
           "definition": ""
         },
         {
-          "word": "highway",
+          "word": "glass",
           "definition": ""
         },
         {
-          "word": "curb",
+          "word": "mug",
           "definition": ""
         },
         {
-          "word": "signpost",
+          "word": "kettle",
           "definition": ""
         },
         {
-          "word": "pave",
+          "word": "pan",
           "definition": ""
         },
         {
-          "word": "vehicle",
+          "word": "pot",
           "definition": ""
         },
         {
-          "word": "auto",
+          "word": "stove",
           "definition": ""
         },
         {
-          "word": "express",
+          "word": "furnace",
           "definition": ""
         },
         {
-          "word": "tram",
+          "word": "oven",
           "definition": ""
         },
         {
-          "word": "coach",
+          "word": "tin",
           "definition": ""
         },
         {
-          "word": "ambulance",
+          "word": "lid",
           "definition": ""
         },
         {
-          "word": "truck",
+          "word": "drink",
           "definition": ""
         },
         {
-          "word": "lorry",
+          "word": "beverage",
           "definition": ""
         },
         {
-          "word": "van",
+          "word": "juice",
           "definition": ""
         },
         {
-          "word": "wagon",
+          "word": "soda",
           "definition": ""
         },
         {
-          "word": "carriage",
+          "word": "coffee",
           "definition": ""
         },
         {
-          "word": "tractor",
+          "word": "alcohol",
           "definition": ""
         },
         {
-          "word": "cart",
+          "word": "liquor",
           "definition": ""
         },
         {
-          "word": "pedicab",
+          "word": "whisky",
           "definition": ""
         },
         {
-          "word": "cycle",
+          "word": "brandy",
           "definition": ""
         },
         {
-          "word": "garage",
+          "word": "drunk",
           "definition": ""
         },
         {
-          "word": "motor",
+          "word": "tobacco",
           "definition": ""
         },
         {
-          "word": "horsepower",
+          "word": "cigarette",
           "definition": ""
         },
         {
-          "word": "wheel",
+          "word": "sober",
           "definition": ""
         },
         {
-          "word": "brake",
+          "word": "vegetable",
           "definition": ""
         },
         {
-          "word": "tyre",
+          "word": "tomato",
           "definition": ""
         },
         {
-          "word": "honk",
+          "word": "potato",
           "definition": ""
         },
         {
-          "word": "crew",
+          "word": "pea",
           "definition": ""
         },
         {
-          "word": "captain",
+          "word": "bean",
           "definition": ""
         },
         {
-          "word": "steward",
+          "word": "cucumber",
           "definition": ""
         },
         {
-          "word": "emergency",
+          "word": "cabbage",
           "definition": ""
         },
         {
-          "word": "wreck",
+          "word": "onion",
           "definition": ""
         },
         {
-          "word": "crash",
+          "word": "mushroom",
           "definition": ""
         },
         {
-          "word": "crush",
+          "word": "eggplant",
           "definition": ""
         },
         {
-          "word": "dash",
+          "word": "carrot",
           "definition": ""
         },
         {
-          "word": "vanish",
+          "word": "turnip",
           "definition": ""
         },
         {
-          "word": "disappear",
+          "word": "radish",
           "definition": ""
         },
         {
-          "word": "hazard",
+          "word": "fruit",
           "definition": ""
         },
         {
-          "word": "harbour",
+          "word": "peel",
           "definition": ""
         },
         {
-          "word": "dock",
+          "word": "strip",
           "definition": ""
         },
         {
-          "word": "anchor",
+          "word": "core",
           "definition": ""
         },
         {
-          "word": "submerge",
+          "word": "hull",
           "definition": ""
         },
         {
-          "word": "sailor",
+          "word": "cherry",
           "definition": ""
         },
         {
-          "word": "seaman",
+          "word": "berry",
           "definition": ""
         },
         {
-          "word": "carrier",
+          "word": "grape",
           "definition": ""
         },
         {
-          "word": "steamer",
+          "word": "papaya",
           "definition": ""
         },
         {
-          "word": "liner",
+          "word": "peach",
           "definition": ""
         },
         {
-          "word": "vessel",
+          "word": "pear",
           "definition": ""
         },
         {
-          "word": "ferry",
+          "word": "plum",
           "definition": ""
         },
         {
-          "word": "sail",
+          "word": "orange",
           "definition": ""
         },
         {
-          "word": "raft",
+          "word": "melon",
           "definition": ""
         },
         {
-          "word": "canoe",
+          "word": "lemon",
           "definition": ""
         },
         {
-          "word": "oar",
+          "word": "kiwi",
           "definition": ""
         },
         {
-          "word": "deck",
+          "word": "crop",
           "definition": ""
         },
         {
-          "word": "turbine",
+          "word": "corn",
           "definition": ""
         },
         {
-          "word": "propeller",
+          "word": "grain",
           "definition": ""
         },
         {
-          "word": "stern",
+          "word": "wheat",
           "definition": ""
         },
         {
-          "word": "aboard",
+          "word": "reap",
           "definition": ""
         },
         {
-          "word": "embark",
+          "word": "flour",
           "definition": ""
         },
         {
-          "word": "channel",
+          "word": "porridge",
           "definition": ""
         },
         {
-          "word": "canal",
+          "word": "paste",
           "definition": ""
         },
         {
-          "word": "ditch",
+          "word": "livestock",
           "definition": ""
         },
         {
-          "word": "railroad",
+          "word": "chicken",
           "definition": ""
         },
         {
-          "word": "railway",
+          "word": "turkey",
           "definition": ""
         },
         {
-          "word": "locomotive",
+          "word": "beef",
           "definition": ""
         },
         {
-          "word": "subway",
+          "word": "pork",
           "definition": ""
         },
         {
-          "word": "underground",
+          "word": "mutton",
           "definition": ""
         },
         {
-          "word": "tunnel",
+          "word": "sausage",
           "definition": ""
         },
         {
-          "word": "rail",
+          "word": "fish",
           "definition": ""
         },
         {
-          "word": "depart",
+          "word": "pond",
           "definition": ""
         },
         {
-          "word": "arrive",
+          "word": "rod",
           "definition": ""
         },
         {
-          "word": "destination",
+          "word": "dairy",
           "definition": ""
         },
         {
-          "word": "delay",
+          "word": "milk",
           "definition": ""
         },
         {
-          "word": "postpone",
+          "word": "yogurt",
           "definition": ""
         },
         {
-          "word": "defer",
+          "word": "cream",
           "definition": ""
         },
         {
-          "word": "lull",
+          "word": "cheese",
           "definition": ""
         },
         {
-          "word": "expire",
+          "word": "butter",
           "definition": ""
         },
         {
-          "word": "due",
+          "word": "salad",
           "definition": ""
         },
         {
-          "word": "postage",
+          "word": "sandwich",
           "definition": ""
         },
         {
-          "word": "stamp",
+          "word": "hamburger",
           "definition": ""
         },
         {
-          "word": "envelop",
+          "word": "loaf",
           "definition": ""
         },
         {
-          "word": "mail",
+          "word": "pie",
           "definition": ""
         },
         {
-          "word": "packet",
+          "word": "pizza",
           "definition": ""
         },
         {
-          "word": "package",
+          "word": "pasta",
           "definition": ""
         },
         {
-          "word": "bind",
+          "word": "spaghetti",
           "definition": ""
         },
         {
-          "word": "parcel",
+          "word": "soup",
           "definition": ""
         },
         {
-          "word": "load",
+          "word": "pudding",
           "definition": ""
         },
         {
-          "word": "burden",
+          "word": "biscuit",
           "definition": ""
         },
         {
-          "word": "transfer",
+          "word": "jam",
           "definition": ""
         },
         {
-          "word": "transmit",
+          "word": "nut",
           "definition": ""
         },
         {
-          "word": "transist",
+          "word": "chocolate",
           "definition": ""
         },
         {
-          "word": "deliver",
+          "word": "ice cream",
           "definition": ""
         },
         {
-          "word": "convey",
+          "word": "vanilla",
           "definition": ""
         },
         {
-          "word": "speed",
+          "word": "mustard",
           "definition": ""
         },
         {
-          "word": "velocity",
+          "word": "wasabi",
           "definition": ""
         },
         {
-          "word": "swift",
+          "word": "pepper",
           "definition": ""
         },
         {
-          "word": "barge",
+          "word": "ginger",
+          "definition": ""
+        },
+        {
+          "word": "garlic",
+          "definition": ""
+        },
+        {
+          "word": "scallion",
+          "definition": ""
+        },
+        {
+          "word": "vinegar",
+          "definition": ""
+        },
+        {
+          "word": "salt",
+          "definition": ""
+        },
+        {
+          "word": "sugar",
+          "definition": ""
+        },
+        {
+          "word": "candy",
+          "definition": ""
+        },
+        {
+          "word": "honey",
+          "definition": ""
+        },
+        {
+          "word": "flavour",
+          "definition": ""
+        },
+        {
+          "word": "sour",
+          "definition": ""
+        },
+        {
+          "word": "sweet",
+          "definition": ""
+        },
+        {
+          "word": "bitter",
+          "definition": ""
+        },
+        {
+          "word": "spicy",
+          "definition": ""
+        },
+        {
+          "word": "delicious",
+          "definition": ""
+        },
+        {
+          "word": "yummy",
+          "definition": ""
+        },
+        {
+          "word": "tasty",
+          "definition": ""
+        },
+        {
+          "word": "hunger",
+          "definition": ""
+        },
+        {
+          "word": "thirsty",
+          "definition": ""
+        },
+        {
+          "word": "spice",
+          "definition": ""
+        },
+        {
+          "word": "sauce",
+          "definition": ""
+        },
+        {
+          "word": "ketchup",
+          "definition": ""
+        },
+        {
+          "word": "perfume",
+          "definition": ""
+        },
+        {
+          "word": "ingredient",
+          "definition": ""
+        },
+        {
+          "word": "supplement",
+          "definition": ""
+        },
+        {
+          "word": "digest",
+          "definition": ""
+        },
+        {
+          "word": "cook",
+          "definition": ""
+        },
+        {
+          "word": "bake",
+          "definition": ""
+        },
+        {
+          "word": "fry",
+          "definition": ""
+        },
+        {
+          "word": "roast",
+          "definition": ""
+        },
+        {
+          "word": "toast",
+          "definition": ""
+        },
+        {
+          "word": "suck",
+          "definition": ""
+        },
+        {
+          "word": "swallow",
+          "definition": ""
+        },
+        {
+          "word": "lick",
+          "definition": ""
+        },
+        {
+          "word": "chew",
+          "definition": ""
+        },
+        {
+          "word": "soak",
+          "definition": ""
+        },
+        {
+          "word": "dip",
+          "definition": ""
+        },
+        {
+          "word": "squeeze",
+          "definition": ""
+        },
+        {
+          "word": "stir",
+          "definition": ""
+        },
+        {
+          "word": "grind",
+          "definition": ""
+        },
+        {
+          "word": "slice",
           "definition": ""
         }
       ]

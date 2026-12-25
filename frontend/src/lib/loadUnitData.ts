@@ -2,6 +2,7 @@
  * 单元词库：从后端 API 加载
  */
 
+import { ieltsUnitTitle } from '../data/ieltsUnitTitles';
 import { fetchUnitDetail, fetchUnits, type VocabLibrary } from './contentApi';
 
 export interface WordItem {
@@ -42,7 +43,9 @@ export async function loadUnitData(
     return { title: fallbackTitle, roots: [] };
   }
 
-  const title = detail.title?.trim() || fallbackTitle;
+  const rawTitle = detail.title?.trim() || fallbackTitle;
+  const title =
+    library === 'ielts' ? ieltsUnitTitle(unitNo, rawTitle, lang) : rawTitle;
 
   if (detail.has_roots === false && detail.words?.length) {
     return {

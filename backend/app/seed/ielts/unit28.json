@@ -1,0 +1,527 @@
+{
+  "unit_no": 28,
+  "chapter_no": 28,
+  "title": "医护诊疗",
+  "word_count": 128,
+  "roots": [
+    {
+      "root": "_flat",
+      "rootMeaning": "",
+      "rootNote": null,
+      "words": [
+        {
+          "word": "headache",
+          "definition": ""
+        },
+        {
+          "word": "swell",
+          "definition": ""
+        },
+        {
+          "word": "choke",
+          "definition": ""
+        },
+        {
+          "word": "injure",
+          "definition": ""
+        },
+        {
+          "word": "injury",
+          "definition": ""
+        },
+        {
+          "word": "hurt",
+          "definition": ""
+        },
+        {
+          "word": "bleed",
+          "definition": ""
+        },
+        {
+          "word": "bruise",
+          "definition": ""
+        },
+        {
+          "word": "scar",
+          "definition": ""
+        },
+        {
+          "word": "wound",
+          "definition": ""
+        },
+        {
+          "word": "trauma",
+          "definition": ""
+        },
+        {
+          "word": "lump",
+          "definition": ""
+        },
+        {
+          "word": "pain",
+          "definition": ""
+        },
+        {
+          "word": "death",
+          "definition": ""
+        },
+        {
+          "word": "mortal",
+          "definition": ""
+        },
+        {
+          "word": "demise",
+          "definition": ""
+        },
+        {
+          "word": "doom",
+          "definition": ""
+        },
+        {
+          "word": "fatal",
+          "definition": ""
+        },
+        {
+          "word": "lethal",
+          "definition": ""
+        },
+        {
+          "word": "corpus",
+          "definition": ""
+        },
+        {
+          "word": "overwork",
+          "definition": ""
+        },
+        {
+          "word": "tire",
+          "definition": ""
+        },
+        {
+          "word": "exhaust",
+          "definition": ""
+        },
+        {
+          "word": "fatigue",
+          "definition": ""
+        },
+        {
+          "word": "faint",
+          "definition": ""
+        },
+        {
+          "word": "feeble",
+          "definition": ""
+        },
+        {
+          "word": "weary",
+          "definition": ""
+        },
+        {
+          "word": "weaken",
+          "definition": ""
+        },
+        {
+          "word": "uncomfortable",
+          "definition": ""
+        },
+        {
+          "word": "unconscious",
+          "definition": ""
+        },
+        {
+          "word": "chronic",
+          "definition": ""
+        },
+        {
+          "word": "acute",
+          "definition": ""
+        },
+        {
+          "word": "sore",
+          "definition": ""
+        },
+        {
+          "word": "sorrow",
+          "definition": ""
+        },
+        {
+          "word": "suffering",
+          "definition": ""
+        },
+        {
+          "word": "lament",
+          "definition": ""
+        },
+        {
+          "word": "hospital",
+          "definition": ""
+        },
+        {
+          "word": "therapy",
+          "definition": ""
+        },
+        {
+          "word": "health care",
+          "definition": ""
+        },
+        {
+          "word": "sanitary",
+          "definition": ""
+        },
+        {
+          "word": "medical",
+          "definition": ""
+        },
+        {
+          "word": "curative",
+          "definition": ""
+        },
+        {
+          "word": "hygiene",
+          "definition": ""
+        },
+        {
+          "word": "fitness",
+          "definition": ""
+        },
+        {
+          "word": "clinic",
+          "definition": ""
+        },
+        {
+          "word": "physician",
+          "definition": ""
+        },
+        {
+          "word": "surgeon",
+          "definition": ""
+        },
+        {
+          "word": "operation",
+          "definition": ""
+        },
+        {
+          "word": "cure",
+          "definition": ""
+        },
+        {
+          "word": "heal",
+          "definition": ""
+        },
+        {
+          "word": "treatment",
+          "definition": ""
+        },
+        {
+          "word": "check",
+          "definition": ""
+        },
+        {
+          "word": "prescription",
+          "definition": ""
+        },
+        {
+          "word": "transplant",
+          "definition": ""
+        },
+        {
+          "word": "x-ray",
+          "definition": ""
+        },
+        {
+          "word": "injection",
+          "definition": ""
+        },
+        {
+          "word": "precaution",
+          "definition": ""
+        },
+        {
+          "word": "vaccinate",
+          "definition": ""
+        },
+        {
+          "word": "quarantine",
+          "definition": ""
+        },
+        {
+          "word": "segregate",
+          "definition": ""
+        },
+        {
+          "word": "isolate",
+          "definition": ""
+        },
+        {
+          "word": "pharmacy",
+          "definition": ""
+        },
+        {
+          "word": "medicine",
+          "definition": ""
+        },
+        {
+          "word": "remedy",
+          "definition": ""
+        },
+        {
+          "word": "drug",
+          "definition": ""
+        },
+        {
+          "word": "pill",
+          "definition": ""
+        },
+        {
+          "word": "antibiotic",
+          "definition": ""
+        },
+        {
+          "word": "acupuncture",
+          "definition": ""
+        },
+        {
+          "word": "penicillin",
+          "definition": ""
+        },
+        {
+          "word": "morphine",
+          "definition": ""
+        },
+        {
+          "word": "dose",
+          "definition": ""
+        },
+        {
+          "word": "recovery",
+          "definition": ""
+        },
+        {
+          "word": "refresh",
+          "definition": ""
+        },
+        {
+          "word": "relief",
+          "definition": ""
+        },
+        {
+          "word": "relieve",
+          "definition": ""
+        },
+        {
+          "word": "alleviate",
+          "definition": ""
+        },
+        {
+          "word": "resume",
+          "definition": ""
+        },
+        {
+          "word": "ease",
+          "definition": ""
+        },
+        {
+          "word": "relax",
+          "definition": ""
+        },
+        {
+          "word": "normal",
+          "definition": ""
+        },
+        {
+          "word": "common",
+          "definition": ""
+        },
+        {
+          "word": "usual",
+          "definition": ""
+        },
+        {
+          "word": "optimistic",
+          "definition": ""
+        },
+        {
+          "word": "pessimistic",
+          "definition": ""
+        },
+        {
+          "word": "positive",
+          "definition": ""
+        },
+        {
+          "word": "negative",
+          "definition": ""
+        },
+        {
+          "word": "passive",
+          "definition": ""
+        },
+        {
+          "word": "enthusiastic",
+          "definition": ""
+        },
+        {
+          "word": "indifferent",
+          "definition": ""
+        },
+        {
+          "word": "apathetic",
+          "definition": ""
+        },
+        {
+          "word": "negligible",
+          "definition": ""
+        },
+        {
+          "word": "happiness",
+          "definition": ""
+        },
+        {
+          "word": "delight",
+          "definition": ""
+        },
+        {
+          "word": "merry",
+          "definition": ""
+        },
+        {
+          "word": "fun",
+          "definition": ""
+        },
+        {
+          "word": "joke",
+          "definition": ""
+        },
+        {
+          "word": "laughter",
+          "definition": ""
+        },
+        {
+          "word": "joy",
+          "definition": ""
+        },
+        {
+          "word": "please",
+          "definition": ""
+        },
+        {
+          "word": "rejoice",
+          "definition": ""
+        },
+        {
+          "word": "thrill",
+          "definition": ""
+        },
+        {
+          "word": "cheer",
+          "definition": ""
+        },
+        {
+          "word": "pleasure",
+          "definition": ""
+        },
+        {
+          "word": "agreeable",
+          "definition": ""
+        },
+        {
+          "word": "exhilarate",
+          "definition": ""
+        },
+        {
+          "word": "satisfactory",
+          "definition": ""
+        },
+        {
+          "word": "desirable",
+          "definition": ""
+        },
+        {
+          "word": "exciting",
+          "definition": ""
+        },
+        {
+          "word": "keen",
+          "definition": ""
+        },
+        {
+          "word": "zeal",
+          "definition": ""
+        },
+        {
+          "word": "lively",
+          "definition": ""
+        },
+        {
+          "word": "lovely",
+          "definition": ""
+        },
+        {
+          "word": "fond",
+          "definition": ""
+        },
+        {
+          "word": "favour / favor（美）",
+          "definition": ""
+        },
+        {
+          "word": "surprising",
+          "definition": ""
+        },
+        {
+          "word": "startle",
+          "definition": ""
+        },
+        {
+          "word": "amazing",
+          "definition": ""
+        },
+        {
+          "word": "astound",
+          "definition": ""
+        },
+        {
+          "word": "hectic",
+          "definition": ""
+        },
+        {
+          "word": "liberal",
+          "definition": ""
+        },
+        {
+          "word": "generous",
+          "definition": ""
+        },
+        {
+          "word": "gentle",
+          "definition": ""
+        },
+        {
+          "word": "humble",
+          "definition": ""
+        },
+        {
+          "word": "modest",
+          "definition": ""
+        },
+        {
+          "word": "humorous",
+          "definition": ""
+        },
+        {
+          "word": "polite",
+          "definition": ""
+        },
+        {
+          "word": "frank",
+          "definition": ""
+        },
+        {
+          "word": "mysterious",
+          "definition": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import type { RootUnit } from '../types/rootUnit';
 import { fetchUnits, type VocabLibrary } from '../lib/contentApi';
+import { ieltsUnitTitle } from './ieltsUnitTitles';
 
 const TOTAL_WEIXIAOLV = 30;
 
@@ -33,10 +34,14 @@ export async function getAvailableRootUnits(
         : library === 'ielts' && u.id > 1000
           ? u.id - 1000
           : u.id;
+    const rawTitle = u.title?.trim() || fallbackUnitLabel(unitNo, lang);
     return {
       id: u.id,
       unitNo,
-      label: u.title?.trim() || fallbackUnitLabel(unitNo, lang),
+      label:
+        library === 'ielts'
+          ? ieltsUnitTitle(unitNo, rawTitle, lang)
+          : rawTitle,
       // 雅思核心词库：全部单元开放
       locked: library === 'ielts' ? false : !u.unlocked,
       wordCount: u.word_count,

@@ -1,8 +1,8 @@
 {
   "unit_no": 9,
-  "chapter_no": 8,
-  "title": "语言演化",
-  "word_count": 67,
+  "chapter_no": 9,
+  "title": "科技发明",
+  "word_count": 121,
   "roots": [
     {
       "root": "_flat",
@@ -10,271 +10,487 @@
       "rootNote": null,
       "words": [
         {
-          "word": "language",
+          "word": "technology",
           "definition": ""
         },
         {
-          "word": "symbol",
+          "word": "technique",
           "definition": ""
         },
         {
-          "word": "sign",
+          "word": "polytechnic",
           "definition": ""
         },
         {
-          "word": "gesture",
+          "word": "engineer",
           "definition": ""
         },
         {
-          "word": "handwriting",
+          "word": "mechanic",
           "definition": ""
         },
         {
-          "word": "pictograph",
+          "word": "advance",
           "definition": ""
         },
         {
-          "word": "wedge",
+          "word": "innovate",
           "definition": ""
         },
         {
-          "word": "knot",
+          "word": "breakthrough",
           "definition": ""
         },
         {
-          "word": "linguistic",
+          "word": "gizmo",
           "definition": ""
         },
         {
-          "word": "semantic",
+          "word": "patent",
           "definition": ""
         },
         {
-          "word": "syntax",
+          "word": "devise",
           "definition": ""
         },
         {
-          "word": "grammar",
+          "word": "invent",
           "definition": ""
         },
         {
-          "word": "phonetics",
+          "word": "discover",
           "definition": ""
         },
         {
-          "word": "pronounce",
+          "word": "disclose",
           "definition": ""
         },
         {
-          "word": "intonation",
+          "word": "reveal",
           "definition": ""
         },
         {
-          "word": "inflection",
+          "word": "uncover",
           "definition": ""
         },
         {
-          "word": "dialect",
+          "word": "expose",
           "definition": ""
         },
         {
-          "word": "accent",
+          "word": "domain",
           "definition": ""
         },
         {
-          "word": "utterance",
+          "word": "field",
           "definition": ""
         },
         {
-          "word": "oral",
+          "word": "realm",
           "definition": ""
         },
         {
-          "word": "verbal",
+          "word": "foundation",
           "definition": ""
         },
         {
-          "word": "syllable",
+          "word": "specialise",
           "definition": ""
         },
         {
-          "word": "phoneme",
+          "word": "absorb",
           "definition": ""
         },
         {
-          "word": "vowel",
+          "word": "concentrate",
           "definition": ""
         },
         {
-          "word": "consonant",
+          "word": "focus",
           "definition": ""
         },
         {
-          "word": "alphabet",
+          "word": "utilise",
           "definition": ""
         },
         {
-          "word": "logogram",
+          "word": "usage",
           "definition": ""
         },
         {
-          "word": "vocabulary",
+          "word": "tester",
           "definition": ""
         },
         {
-          "word": "dictionary",
+          "word": "apply",
           "definition": ""
         },
         {
-          "word": "idiom",
+          "word": "device",
           "definition": ""
         },
         {
-          "word": "phrase",
+          "word": "appliance",
           "definition": ""
         },
         {
-          "word": "clause",
+          "word": "facility",
           "definition": ""
         },
         {
-          "word": "expression",
+          "word": "equipment",
           "definition": ""
         },
         {
-          "word": "tense",
+          "word": "instrument",
           "definition": ""
         },
         {
-          "word": "root",
+          "word": "tool",
           "definition": ""
         },
         {
-          "word": "prefix",
+          "word": "gauge",
           "definition": ""
         },
         {
-          "word": "suffix",
+          "word": "measure",
           "definition": ""
         },
         {
-          "word": "abbreviation",
+          "word": "calculate",
           "definition": ""
         },
         {
-          "word": "antonym",
+          "word": "compute",
           "definition": ""
         },
         {
-          "word": "noun",
+          "word": "count",
           "definition": ""
         },
         {
-          "word": "singular",
+          "word": "estimate",
           "definition": ""
         },
         {
-          "word": "plural",
+          "word": "assess",
           "definition": ""
         },
         {
-          "word": "pronoun",
+          "word": "evaluate",
           "definition": ""
         },
         {
-          "word": "verb",
+          "word": "accessory",
           "definition": ""
         },
         {
-          "word": "adjective",
+          "word": "byproduct",
           "definition": ""
         },
         {
-          "word": "adverb",
+          "word": "auxiliary",
           "definition": ""
         },
         {
-          "word": "preposition",
+          "word": "versatile",
           "definition": ""
         },
         {
-          "word": "conjunction",
+          "word": "add",
           "definition": ""
         },
         {
-          "word": "consistent",
+          "word": "accumulate",
           "definition": ""
         },
         {
-          "word": "complicated",
+          "word": "assemble",
           "definition": ""
         },
         {
-          "word": "complex",
+          "word": "gather",
           "definition": ""
         },
         {
-          "word": "compile",
+          "word": "attach",
           "definition": ""
         },
         {
-          "word": "version",
+          "word": "belong",
           "definition": ""
         },
         {
-          "word": "translate",
+          "word": "optics",
           "definition": ""
         },
         {
-          "word": "paraphrase",
+          "word": "microscope",
           "definition": ""
         },
         {
-          "word": "interpret",
+          "word": "lens",
           "definition": ""
         },
         {
-          "word": "narrate",
+          "word": "radar",
           "definition": ""
         },
         {
-          "word": "illuminate",
+          "word": "echo",
           "definition": ""
         },
         {
-          "word": "decipher",
+          "word": "sensor",
           "definition": ""
         },
         {
-          "word": "eloquence",
+          "word": "multimedia",
           "definition": ""
         },
         {
-          "word": "communicate",
+          "word": "network",
           "definition": ""
         },
         {
-          "word": "discussion",
+          "word": "browser",
           "definition": ""
         },
         {
-          "word": "brainstorm",
+          "word": "dial",
           "definition": ""
         },
         {
-          "word": "debate",
+          "word": "microcomputer",
           "definition": ""
         },
         {
-          "word": "commentary",
+          "word": "laptop",
           "definition": ""
         },
         {
-          "word": "negotiate",
+          "word": "software",
           "definition": ""
         },
         {
-          "word": "contention",
+          "word": "keyboard",
+          "definition": ""
+        },
+        {
+          "word": "screen",
+          "definition": ""
+        },
+        {
+          "word": "loudspeaker",
+          "definition": ""
+        },
+        {
+          "word": "microphone",
+          "definition": ""
+        },
+        {
+          "word": "cassette",
+          "definition": ""
+        },
+        {
+          "word": "tape",
+          "definition": ""
+        },
+        {
+          "word": "binary",
+          "definition": ""
+        },
+        {
+          "word": "digital",
+          "definition": ""
+        },
+        {
+          "word": "wireless",
+          "definition": ""
+        },
+        {
+          "word": "high-definition",
+          "definition": ""
+        },
+        {
+          "word": "audio",
+          "definition": ""
+        },
+        {
+          "word": "vision",
+          "definition": ""
+        },
+        {
+          "word": "fantasy",
+          "definition": ""
+        },
+        {
+          "word": "pump",
+          "definition": ""
+        },
+        {
+          "word": "generator",
+          "definition": ""
+        },
+        {
+          "word": "gear",
+          "definition": ""
+        },
+        {
+          "word": "pivot",
+          "definition": ""
+        },
+        {
+          "word": "hydraulic",
+          "definition": ""
+        },
+        {
+          "word": "drainage",
+          "definition": ""
+        },
+        {
+          "word": "sewage",
+          "definition": ""
+        },
+        {
+          "word": "ventilation",
+          "definition": ""
+        },
+        {
+          "word": "compress",
+          "definition": ""
+        },
+        {
+          "word": "condense",
+          "definition": ""
+        },
+        {
+          "word": "refine",
+          "definition": ""
+        },
+        {
+          "word": "simplify",
+          "definition": ""
+        },
+        {
+          "word": "purify",
+          "definition": ""
+        },
+        {
+          "word": "filter",
+          "definition": ""
+        },
+        {
+          "word": "distil",
+          "definition": ""
+        },
+        {
+          "word": "mode",
+          "definition": ""
+        },
+        {
+          "word": "mould",
+          "definition": ""
+        },
+        {
+          "word": "prototype",
+          "definition": ""
+        },
+        {
+          "word": "framework",
+          "definition": ""
+        },
+        {
+          "word": "aspect",
+          "definition": ""
+        },
+        {
+          "word": "phase",
+          "definition": ""
+        },
+        {
+          "word": "operate",
+          "definition": ""
+        },
+        {
+          "word": "facilitate",
+          "definition": ""
+        },
+        {
+          "word": "transform",
+          "definition": ""
+        },
+        {
+          "word": "convert",
+          "definition": ""
+        },
+        {
+          "word": "alter",
+          "definition": ""
+        },
+        {
+          "word": "shift",
+          "definition": ""
+        },
+        {
+          "word": "turn",
+          "definition": ""
+        },
+        {
+          "word": "adapt",
+          "definition": ""
+        },
+        {
+          "word": "adjust",
+          "definition": ""
+        },
+        {
+          "word": "pinpoint",
+          "definition": ""
+        },
+        {
+          "word": "accurate",
+          "definition": ""
+        },
+        {
+          "word": "precise",
+          "definition": ""
+        },
+        {
+          "word": "correct",
+          "definition": ""
+        },
+        {
+          "word": "error",
+          "definition": ""
+        },
+        {
+          "word": "mistake",
+          "definition": ""
+        },
+        {
+          "word": "flaw",
+          "definition": ""
+        },
+        {
+          "word": "wrong",
+          "definition": ""
+        },
+        {
+          "word": "fault",
+          "definition": ""
+        },
+        {
+          "word": "stumble",
+          "definition": ""
+        },
+        {
+          "word": "contingency",
+          "definition": ""
+        },
+        {
+          "word": "circumstance",
           "definition": ""
         }
       ]

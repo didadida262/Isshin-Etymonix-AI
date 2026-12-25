@@ -1,8 +1,8 @@
 {
   "unit_no": 17,
-  "chapter_no": 16,
-  "title": "社会经济",
-  "word_count": 170,
+  "chapter_no": 17,
+  "title": "交通旅行",
+  "word_count": 133,
   "roots": [
     {
       "root": "_flat",
@@ -10,683 +10,535 @@
       "rootNote": null,
       "words": [
         {
-          "word": "economy",
+          "word": "navigate",
           "definition": ""
         },
         {
-          "word": "trade",
+          "word": "voyage",
           "definition": ""
         },
         {
-          "word": "market",
+          "word": "aviation",
           "definition": ""
         },
         {
-          "word": "industry",
+          "word": "journey",
           "definition": ""
         },
         {
-          "word": "merchant",
+          "word": "travel",
           "definition": ""
         },
         {
-          "word": "financial",
+          "word": "safari",
           "definition": ""
         },
         {
-          "word": "fund",
+          "word": "parade",
           "definition": ""
         },
         {
-          "word": "donate",
+          "word": "haunt",
           "definition": ""
         },
         {
-          "word": "endow",
+          "word": "attraction",
           "definition": ""
         },
         {
-          "word": "commercial",
+          "word": "memorial",
           "definition": ""
         },
         {
-          "word": "advertise",
+          "word": "pyramid",
           "definition": ""
         },
         {
-          "word": "slogan",
+          "word": "port",
           "definition": ""
         },
         {
-          "word": "purchase",
+          "word": "visa",
           "definition": ""
         },
         {
-          "word": "lease",
+          "word": "traffic",
           "definition": ""
         },
         {
-          "word": "afford",
+          "word": "airline",
           "definition": ""
         },
         {
-          "word": "retail",
+          "word": "airplane",
           "definition": ""
         },
         {
-          "word": "chain",
+          "word": "helicopter",
           "definition": ""
         },
         {
-          "word": "grocery",
+          "word": "jet",
           "definition": ""
         },
         {
-          "word": "discount",
+          "word": "parachute",
           "definition": ""
         },
         {
-          "word": "promotion",
+          "word": "flight",
           "definition": ""
         },
         {
-          "word": "voucher",
+          "word": "pilot",
           "definition": ""
         },
         {
-          "word": "coupon",
+          "word": "passenger",
           "definition": ""
         },
         {
-          "word": "currency",
+          "word": "baggage",
           "definition": ""
         },
         {
-          "word": "exchange",
+          "word": "luggage",
           "definition": ""
         },
         {
-          "word": "swap",
+          "word": "suitcase",
           "definition": ""
         },
         {
-          "word": "receipt",
+          "word": "carry-on",
           "definition": ""
         },
         {
-          "word": "invoice",
+          "word": "rack",
           "definition": ""
         },
         {
-          "word": "tax",
+          "word": "freight",
           "definition": ""
         },
         {
-          "word": "levy",
+          "word": "fare",
           "definition": ""
         },
         {
-          "word": "tariff",
+          "word": "atlas",
           "definition": ""
         },
         {
-          "word": "duty",
+          "word": "route",
           "definition": ""
         },
         {
-          "word": "impose",
+          "word": "itinerary",
           "definition": ""
         },
         {
-          "word": "consume",
+          "word": "cross",
           "definition": ""
         },
         {
-          "word": "spend",
+          "word": "way",
           "definition": ""
         },
         {
-          "word": "cost",
+          "word": "path",
           "definition": ""
         },
         {
-          "word": "expense",
+          "word": "lane",
           "definition": ""
         },
         {
-          "word": "revenue",
+          "word": "avenue",
           "definition": ""
         },
         {
-          "word": "gross",
+          "word": "highway",
           "definition": ""
         },
         {
-          "word": "recession",
+          "word": "curb",
           "definition": ""
         },
         {
-          "word": "depression",
+          "word": "signpost",
           "definition": ""
         },
         {
-          "word": "crisis",
+          "word": "pave",
           "definition": ""
         },
         {
-          "word": "security",
+          "word": "vehicle",
           "definition": ""
         },
         {
-          "word": "bond",
+          "word": "auto",
           "definition": ""
         },
         {
-          "word": "debt",
+          "word": "express",
           "definition": ""
         },
         {
-          "word": "deficit",
+          "word": "tram",
           "definition": ""
         },
         {
-          "word": "inflation",
+          "word": "coach",
           "definition": ""
         },
         {
-          "word": "deflation",
+          "word": "ambulance",
           "definition": ""
         },
         {
-          "word": "dwindle",
+          "word": "truck",
           "definition": ""
         },
         {
-          "word": "decrease",
+          "word": "lorry",
           "definition": ""
         },
         {
-          "word": "decline",
+          "word": "van",
           "definition": ""
         },
         {
-          "word": "diminish",
+          "word": "wagon",
           "definition": ""
         },
         {
-          "word": "reduce",
+          "word": "carriage",
           "definition": ""
         },
         {
-          "word": "increase",
+          "word": "tractor",
           "definition": ""
         },
         {
-          "word": "increment",
+          "word": "cart",
           "definition": ""
         },
         {
-          "word": "growth",
+          "word": "pedicab",
           "definition": ""
         },
         {
-          "word": "escalate",
+          "word": "cycle",
           "definition": ""
         },
         {
-          "word": "expand",
+          "word": "garage",
           "definition": ""
         },
         {
-          "word": "influx",
+          "word": "motor",
           "definition": ""
         },
         {
-          "word": "affluent",
+          "word": "horsepower",
           "definition": ""
         },
         {
-          "word": "enrich",
+          "word": "wheel",
           "definition": ""
         },
         {
-          "word": "sufficient",
+          "word": "brake",
           "definition": ""
         },
         {
-          "word": "adequate",
+          "word": "tyre",
           "definition": ""
         },
         {
-          "word": "spare",
+          "word": "honk",
           "definition": ""
         },
         {
-          "word": "saving",
+          "word": "crew",
           "definition": ""
         },
         {
-          "word": "redundant",
+          "word": "captain",
           "definition": ""
         },
         {
-          "word": "lack",
+          "word": "steward",
           "definition": ""
         },
         {
-          "word": "company",
+          "word": "emergency",
           "definition": ""
         },
         {
-          "word": "firm",
+          "word": "wreck",
           "definition": ""
         },
         {
-          "word": "enterprise",
+          "word": "crash",
           "definition": ""
         },
         {
-          "word": "agent",
+          "word": "crush",
           "definition": ""
         },
         {
-          "word": "entity",
+          "word": "dash",
           "definition": ""
         },
         {
-          "word": "invest",
+          "word": "vanish",
           "definition": ""
         },
         {
-          "word": "input",
+          "word": "disappear",
           "definition": ""
         },
         {
-          "word": "product",
+          "word": "hazard",
           "definition": ""
         },
         {
-          "word": "acquisition",
+          "word": "harbour",
           "definition": ""
         },
         {
-          "word": "goods",
+          "word": "dock",
           "definition": ""
         },
         {
-          "word": "cargo",
+          "word": "anchor",
           "definition": ""
         },
         {
-          "word": "insure",
+          "word": "submerge",
           "definition": ""
         },
         {
-          "word": "guarantee",
+          "word": "sailor",
           "definition": ""
         },
         {
-          "word": "reliable",
+          "word": "seaman",
           "definition": ""
         },
         {
-          "word": "negotiation",
+          "word": "carrier",
           "definition": ""
         },
         {
-          "word": "attend",
+          "word": "steamer",
           "definition": ""
         },
         {
-          "word": "absent",
+          "word": "liner",
           "definition": ""
         },
         {
-          "word": "sale",
+          "word": "vessel",
           "definition": ""
         },
         {
-          "word": "wholesale",
+          "word": "ferry",
           "definition": ""
         },
         {
-          "word": "auction",
+          "word": "sail",
           "definition": ""
         },
         {
-          "word": "bid",
+          "word": "raft",
           "definition": ""
         },
         {
-          "word": "deal",
+          "word": "canoe",
           "definition": ""
         },
         {
-          "word": "transaction",
+          "word": "oar",
           "definition": ""
         },
         {
-          "word": "turnover",
+          "word": "deck",
           "definition": ""
         },
         {
-          "word": "dump",
+          "word": "turbine",
           "definition": ""
         },
         {
-          "word": "export",
+          "word": "propeller",
           "definition": ""
         },
         {
-          "word": "import",
+          "word": "stern",
           "definition": ""
         },
         {
-          "word": "quota",
+          "word": "aboard",
           "definition": ""
         },
         {
-          "word": "share",
+          "word": "embark",
           "definition": ""
         },
         {
-          "word": "benefit",
+          "word": "channel",
           "definition": ""
         },
         {
-          "word": "interest",
+          "word": "canal",
           "definition": ""
         },
         {
-          "word": "dividend",
+          "word": "ditch",
           "definition": ""
         },
         {
-          "word": "stock",
+          "word": "railroad",
           "definition": ""
         },
         {
-          "word": "account",
+          "word": "railway",
           "definition": ""
         },
         {
-          "word": "deposit",
+          "word": "locomotive",
           "definition": ""
         },
         {
-          "word": "instalment",
+          "word": "subway",
           "definition": ""
         },
         {
-          "word": "cheque",
+          "word": "underground",
           "definition": ""
         },
         {
-          "word": "cash",
+          "word": "tunnel",
           "definition": ""
         },
         {
-          "word": "coin",
+          "word": "rail",
           "definition": ""
         },
         {
-          "word": "shilling",
+          "word": "depart",
           "definition": ""
         },
         {
-          "word": "copper",
+          "word": "arrive",
           "definition": ""
         },
         {
-          "word": "treasure",
+          "word": "destination",
           "definition": ""
         },
         {
-          "word": "wealth",
+          "word": "delay",
           "definition": ""
         },
         {
-          "word": "estate",
+          "word": "postpone",
           "definition": ""
         },
         {
-          "word": "possess",
+          "word": "defer",
           "definition": ""
         },
         {
-          "word": "legacy",
+          "word": "lull",
           "definition": ""
         },
         {
-          "word": "descend",
+          "word": "expire",
           "definition": ""
         },
         {
-          "word": "worthy",
+          "word": "due",
           "definition": ""
         },
         {
-          "word": "valuable",
+          "word": "postage",
           "definition": ""
         },
         {
-          "word": "cheap",
+          "word": "stamp",
           "definition": ""
         },
         {
-          "word": "incentive",
+          "word": "envelop",
           "definition": ""
         },
         {
-          "word": "accelerate",
+          "word": "mail",
           "definition": ""
         },
         {
-          "word": "prompt",
+          "word": "packet",
           "definition": ""
         },
         {
-          "word": "salary",
+          "word": "package",
           "definition": ""
         },
         {
-          "word": "income",
+          "word": "bind",
           "definition": ""
         },
         {
-          "word": "wage",
+          "word": "parcel",
           "definition": ""
         },
         {
-          "word": "payment",
+          "word": "load",
           "definition": ""
         },
         {
-          "word": "refund",
+          "word": "burden",
           "definition": ""
         },
         {
-          "word": "reimburse",
+          "word": "transfer",
           "definition": ""
         },
         {
-          "word": "payroll",
+          "word": "transmit",
           "definition": ""
         },
         {
-          "word": "remuneration",
+          "word": "transist",
           "definition": ""
         },
         {
-          "word": "subsidy",
+          "word": "deliver",
           "definition": ""
         },
         {
-          "word": "earn",
+          "word": "convey",
           "definition": ""
         },
         {
-          "word": "undertaking",
+          "word": "speed",
           "definition": ""
         },
         {
-          "word": "career",
+          "word": "velocity",
           "definition": ""
         },
         {
-          "word": "profession",
+          "word": "swift",
           "definition": ""
         },
         {
-          "word": "occupation",
-          "definition": ""
-        },
-        {
-          "word": "job",
-          "definition": ""
-        },
-        {
-          "word": "vocation",
-          "definition": ""
-        },
-        {
-          "word": "labour",
-          "definition": ""
-        },
-        {
-          "word": "workforce",
-          "definition": ""
-        },
-        {
-          "word": "workaholic",
-          "definition": ""
-        },
-        {
-          "word": "personnel",
-          "definition": ""
-        },
-        {
-          "word": "clerk",
-          "definition": ""
-        },
-        {
-          "word": "interview",
-          "definition": ""
-        },
-        {
-          "word": "resume",
-          "definition": ""
-        },
-        {
-          "word": "recommend",
-          "definition": ""
-        },
-        {
-          "word": "employ",
-          "definition": ""
-        },
-        {
-          "word": "hire",
-          "definition": ""
-        },
-        {
-          "word": "fire",
-          "definition": ""
-        },
-        {
-          "word": "lay-off",
-          "definition": ""
-        },
-        {
-          "word": "dismiss",
-          "definition": ""
-        },
-        {
-          "word": "discharge",
-          "definition": ""
-        },
-        {
-          "word": "resign",
-          "definition": ""
-        },
-        {
-          "word": "sack",
-          "definition": ""
-        },
-        {
-          "word": "retire",
-          "definition": ""
-        },
-        {
-          "word": "result",
-          "definition": ""
-        },
-        {
-          "word": "failure",
-          "definition": ""
-        },
-        {
-          "word": "abortion",
-          "definition": ""
-        },
-        {
-          "word": "loss",
-          "definition": ""
-        },
-        {
-          "word": "opportunity",
-          "definition": ""
-        },
-        {
-          "word": "chance",
-          "definition": ""
-        },
-        {
-          "word": "choose",
-          "definition": ""
-        },
-        {
-          "word": "change",
-          "definition": ""
-        },
-        {
-          "word": "solve",
-          "definition": ""
-        },
-        {
-          "word": "develop",
-          "definition": ""
-        },
-        {
-          "word": "sustainable",
-          "definition": ""
-        },
-        {
-          "word": "improve",
-          "definition": ""
-        },
-        {
-          "word": "manage",
-          "definition": ""
-        },
-        {
-          "word": "regulate",
-          "definition": ""
-        },
-        {
-          "word": "sanction",
-          "definition": ""
-        },
-        {
-          "word": "coordinate",
-          "definition": ""
-        },
-        {
-          "word": "cooperate",
-          "definition": ""
-        },
-        {
-          "word": "collaborate",
+          "word": "barge",
           "definition": ""
         }
       ]

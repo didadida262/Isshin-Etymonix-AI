@@ -1,8 +1,8 @@
 {
   "unit_no": 24,
-  "chapter_no": 22,
-  "title": "时间日期",
-  "word_count": 51,
+  "chapter_no": 24,
+  "title": "言行举止",
+  "word_count": 127,
   "roots": [
     {
       "root": "_flat",
@@ -10,207 +10,511 @@
       "rootNote": null,
       "words": [
         {
-          "word": "daily",
+          "word": "act",
           "definition": ""
         },
         {
-          "word": "monthly",
+          "word": "behave",
           "definition": ""
         },
         {
-          "word": "quarterly",
+          "word": "deed",
           "definition": ""
         },
         {
-          "word": "annual",
+          "word": "accustom",
           "definition": ""
         },
         {
-          "word": "yearly",
+          "word": "react",
           "definition": ""
         },
         {
-          "word": "anniversary",
+          "word": "respond",
           "definition": ""
         },
         {
-          "word": "era",
+          "word": "reflect",
           "definition": ""
         },
         {
-          "word": "present",
+          "word": "bear",
           "definition": ""
         },
         {
-          "word": "contemporary",
+          "word": "adopt",
           "definition": ""
         },
         {
-          "word": "medieval",
+          "word": "nourish",
           "definition": ""
         },
         {
-          "word": "century",
+          "word": "mow",
           "definition": ""
         },
         {
-          "word": "millennium",
+          "word": "support",
           "definition": ""
         },
         {
-          "word": "million",
+          "word": "exhale",
           "definition": ""
         },
         {
-          "word": "billion",
+          "word": "intake",
           "definition": ""
         },
         {
-          "word": "dozen",
+          "word": "revive",
           "definition": ""
         },
         {
-          "word": "dawn",
+          "word": "survive",
           "definition": ""
         },
         {
-          "word": "midday",
+          "word": "glare",
           "definition": ""
         },
         {
-          "word": "midnight",
+          "word": "glimpse",
           "definition": ""
         },
         {
-          "word": "overnight",
+          "word": "glance",
           "definition": ""
         },
         {
-          "word": "night",
+          "word": "peep",
           "definition": ""
         },
         {
-          "word": "modern",
+          "word": "gaze",
           "definition": ""
         },
         {
-          "word": "recent",
+          "word": "peer",
           "definition": ""
         },
         {
-          "word": "up-to-date",
+          "word": "stare",
           "definition": ""
         },
         {
-          "word": "first",
+          "word": "contemplate",
           "definition": ""
         },
         {
-          "word": "finally",
+          "word": "vow",
           "definition": ""
         },
         {
-          "word": "finish",
+          "word": "oath",
           "definition": ""
         },
         {
-          "word": "immediately",
+          "word": "pledge",
           "definition": ""
         },
         {
-          "word": "instant",
+          "word": "whistle",
           "definition": ""
         },
         {
-          "word": "moment",
+          "word": "reply",
           "definition": ""
         },
         {
-          "word": "minute",
+          "word": "notify",
           "definition": ""
         },
         {
-          "word": "prior",
+          "word": "assert",
           "definition": ""
         },
         {
-          "word": "former",
+          "word": "explain",
           "definition": ""
         },
         {
-          "word": "preceding",
+          "word": "quarrel",
           "definition": ""
         },
         {
-          "word": "precedent",
+          "word": "dispute",
           "definition": ""
         },
         {
-          "word": "foremost",
+          "word": "argument",
           "definition": ""
         },
         {
-          "word": "opening",
+          "word": "mention",
           "definition": ""
         },
         {
-          "word": "initially",
+          "word": "hurry",
           "definition": ""
         },
         {
-          "word": "intermediate",
+          "word": "hasten",
           "definition": ""
         },
         {
-          "word": "midst",
+          "word": "urge",
           "definition": ""
         },
         {
-          "word": "meantime",
+          "word": "scold",
           "definition": ""
         },
         {
-          "word": "meanwhile",
+          "word": "curse",
           "definition": ""
         },
         {
-          "word": "simultaneous",
+          "word": "swear",
           "definition": ""
         },
         {
-          "word": "ongoing",
+          "word": "provoke",
           "definition": ""
         },
         {
-          "word": "everlasting",
+          "word": "preach",
           "definition": ""
         },
         {
-          "word": "permanent",
+          "word": "boast",
           "definition": ""
         },
         {
-          "word": "punctual",
+          "word": "tease",
           "definition": ""
         },
         {
-          "word": "duration",
+          "word": "mock",
           "definition": ""
         },
         {
-          "word": "consecutive",
+          "word": "touch",
           "definition": ""
         },
         {
-          "word": "periodically",
+          "word": "hug",
           "definition": ""
         },
         {
-          "word": "imminent",
+          "word": "tap",
           "definition": ""
         },
         {
-          "word": "incidentally",
+          "word": "clap",
+          "definition": ""
+        },
+        {
+          "word": "applaud",
+          "definition": ""
+        },
+        {
+          "word": "kneel",
+          "definition": ""
+        },
+        {
+          "word": "catch",
+          "definition": ""
+        },
+        {
+          "word": "snatch",
+          "definition": ""
+        },
+        {
+          "word": "grab",
+          "definition": ""
+        },
+        {
+          "word": "grasp",
+          "definition": ""
+        },
+        {
+          "word": "overtake",
+          "definition": ""
+        },
+        {
+          "word": "follow",
+          "definition": ""
+        },
+        {
+          "word": "grip",
+          "definition": ""
+        },
+        {
+          "word": "mess",
+          "definition": ""
+        },
+        {
+          "word": "twist",
+          "definition": ""
+        },
+        {
+          "word": "scatter",
+          "definition": ""
+        },
+        {
+          "word": "fold",
+          "definition": ""
+        },
+        {
+          "word": "fasten",
+          "definition": ""
+        },
+        {
+          "word": "loosen",
+          "definition": ""
+        },
+        {
+          "word": "smash",
+          "definition": ""
+        },
+        {
+          "word": "scratch",
+          "definition": ""
+        },
+        {
+          "word": "wipe",
+          "definition": ""
+        },
+        {
+          "word": "scrape",
+          "definition": ""
+        },
+        {
+          "word": "polish",
+          "definition": ""
+        },
+        {
+          "word": "peel",
+          "definition": ""
+        },
+        {
+          "word": "split",
+          "definition": ""
+        },
+        {
+          "word": "sway",
+          "definition": ""
+        },
+        {
+          "word": "shake",
+          "definition": ""
+        },
+        {
+          "word": "vibrate",
+          "definition": ""
+        },
+        {
+          "word": "whirl",
+          "definition": ""
+        },
+        {
+          "word": "rotate",
+          "definition": ""
+        },
+        {
+          "word": "reel",
+          "definition": ""
+        },
+        {
+          "word": "shuffle",
+          "definition": ""
+        },
+        {
+          "word": "collide",
+          "definition": ""
+        },
+        {
+          "word": "contact",
+          "definition": ""
+        },
+        {
+          "word": "connect",
+          "definition": ""
+        },
+        {
+          "word": "combine",
+          "definition": ""
+        },
+        {
+          "word": "bond",
+          "definition": ""
+        },
+        {
+          "word": "integrate",
+          "definition": ""
+        },
+        {
+          "word": "wrap",
+          "definition": ""
+        },
+        {
+          "word": "penetrate",
+          "definition": ""
+        },
+        {
+          "word": "pierce",
+          "definition": ""
+        },
+        {
+          "word": "insert",
+          "definition": ""
+        },
+        {
+          "word": "tilt",
+          "definition": ""
+        },
+        {
+          "word": "tow",
+          "definition": ""
+        },
+        {
+          "word": "trail",
+          "definition": ""
+        },
+        {
+          "word": "arrange",
+          "definition": ""
+        },
+        {
+          "word": "manipulate",
+          "definition": ""
+        },
+        {
+          "word": "steer",
+          "definition": ""
+        },
+        {
+          "word": "baptise",
+          "definition": ""
+        },
+        {
+          "word": "bet",
+          "definition": ""
+        },
+        {
+          "word": "stake",
+          "definition": ""
+        },
+        {
+          "word": "gamble",
+          "definition": ""
+        },
+        {
+          "word": "promise",
+          "definition": ""
+        },
+        {
+          "word": "attract",
+          "definition": ""
+        },
+        {
+          "word": "obsess",
+          "definition": ""
+        },
+        {
+          "word": "mesmerise",
+          "definition": ""
+        },
+        {
+          "word": "nightmare",
+          "definition": ""
+        },
+        {
+          "word": "amaze",
+          "definition": ""
+        },
+        {
+          "word": "marvel",
+          "definition": ""
+        },
+        {
+          "word": "astonish",
+          "definition": ""
+        },
+        {
+          "word": "involve",
+          "definition": ""
+        },
+        {
+          "word": "annoy",
+          "definition": ""
+        },
+        {
+          "word": "upset",
+          "definition": ""
+        },
+        {
+          "word": "bewilder",
+          "definition": ""
+        },
+        {
+          "word": "irony",
+          "definition": ""
+        },
+        {
+          "word": "indignity",
+          "definition": ""
+        },
+        {
+          "word": "contempt",
+          "definition": ""
+        },
+        {
+          "word": "negelect",
+          "definition": ""
+        },
+        {
+          "word": "disregard",
+          "definition": ""
+        },
+        {
+          "word": "ignorance",
+          "definition": ""
+        },
+        {
+          "word": "bias",
+          "definition": ""
+        },
+        {
+          "word": "deviate",
+          "definition": ""
+        },
+        {
+          "word": "expel",
+          "definition": ""
+        },
+        {
+          "word": "flee",
+          "definition": ""
+        },
+        {
+          "word": "bully",
+          "definition": ""
+        },
+        {
+          "word": "panic",
+          "definition": ""
+        },
+        {
+          "word": "terrify",
+          "definition": ""
+        },
+        {
+          "word": "revenge",
+          "definition": ""
+        },
+        {
+          "word": "kidnap",
           "definition": ""
         }
       ]

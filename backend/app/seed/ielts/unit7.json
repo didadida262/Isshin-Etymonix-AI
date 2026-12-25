@@ -1,8 +1,8 @@
 {
   "unit_no": 7,
-  "chapter_no": 6,
-  "title": "科技发明",
-  "word_count": 121,
+  "chapter_no": 7,
+  "title": "数理课程",
+  "word_count": 129,
   "roots": [
     {
       "root": "_flat",
@@ -10,487 +10,519 @@
       "rootNote": null,
       "words": [
         {
-          "word": "technology",
+          "word": "calculus",
           "definition": ""
         },
         {
-          "word": "technique",
+          "word": "plus",
           "definition": ""
         },
         {
-          "word": "polytechnic",
+          "word": "sum",
           "definition": ""
         },
         {
-          "word": "engineer",
+          "word": "total",
           "definition": ""
         },
         {
-          "word": "mechanic",
+          "word": "merger",
           "definition": ""
         },
         {
-          "word": "advance",
+          "word": "equation",
           "definition": ""
         },
         {
-          "word": "innovate",
+          "word": "identical",
           "definition": ""
         },
         {
-          "word": "breakthrough",
+          "word": "minus",
           "definition": ""
         },
         {
-          "word": "gizmo",
+          "word": "subtract",
           "definition": ""
         },
         {
-          "word": "patent",
+          "word": "multiply",
           "definition": ""
         },
         {
-          "word": "devise",
+          "word": "divide",
           "definition": ""
         },
         {
-          "word": "invent",
+          "word": "dividend",
           "definition": ""
         },
         {
-          "word": "discover",
+          "word": "remainder",
           "definition": ""
         },
         {
-          "word": "disclose",
+          "word": "rational",
           "definition": ""
         },
         {
-          "word": "reveal",
+          "word": "parameter",
           "definition": ""
         },
         {
-          "word": "uncover",
+          "word": "variable",
           "definition": ""
         },
         {
-          "word": "expose",
+          "word": "even",
           "definition": ""
         },
         {
-          "word": "domain",
+          "word": "odd",
           "definition": ""
         },
         {
-          "word": "field",
+          "word": "mean",
           "definition": ""
         },
         {
-          "word": "realm",
+          "word": "double",
           "definition": ""
         },
         {
-          "word": "foundation",
+          "word": "triple",
           "definition": ""
         },
         {
-          "word": "specialise",
+          "word": "quadruple",
           "definition": ""
         },
         {
-          "word": "absorb",
+          "word": "multiple",
           "definition": ""
         },
         {
-          "word": "concentrate",
+          "word": "maximum",
           "definition": ""
         },
         {
-          "word": "focus",
+          "word": "minimum",
           "definition": ""
         },
         {
-          "word": "utilise",
+          "word": "approximately",
           "definition": ""
         },
         {
-          "word": "usage",
+          "word": "chart",
           "definition": ""
         },
         {
-          "word": "tester",
+          "word": "graph",
           "definition": ""
         },
         {
-          "word": "apply",
+          "word": "diagram",
           "definition": ""
         },
         {
-          "word": "device",
+          "word": "table",
           "definition": ""
         },
         {
-          "word": "appliance",
+          "word": "matrix",
           "definition": ""
         },
         {
-          "word": "facility",
+          "word": "rectangle",
           "definition": ""
         },
         {
-          "word": "equipment",
+          "word": "cube",
           "definition": ""
         },
         {
-          "word": "instrument",
+          "word": "angle",
           "definition": ""
         },
         {
-          "word": "tool",
+          "word": "triangle",
           "definition": ""
         },
         {
-          "word": "gauge",
+          "word": "diagonal",
           "definition": ""
         },
         {
-          "word": "measure",
+          "word": "straight",
           "definition": ""
         },
         {
-          "word": "calculate",
+          "word": "circle",
           "definition": ""
         },
         {
-          "word": "compute",
+          "word": "round",
           "definition": ""
         },
         {
-          "word": "count",
+          "word": "dot",
           "definition": ""
         },
         {
-          "word": "estimate",
+          "word": "sphere",
           "definition": ""
         },
         {
-          "word": "assess",
+          "word": "cone",
           "definition": ""
         },
         {
-          "word": "evaluate",
+          "word": "extent",
           "definition": ""
         },
         {
-          "word": "accessory",
+          "word": "width",
           "definition": ""
         },
         {
-          "word": "byproduct",
+          "word": "length",
           "definition": ""
         },
         {
-          "word": "auxiliary",
+          "word": "decimal",
           "definition": ""
         },
         {
-          "word": "versatile",
+          "word": "per cent",
           "definition": ""
         },
         {
-          "word": "add",
+          "word": "proportion",
           "definition": ""
         },
         {
-          "word": "accumulate",
+          "word": "rate",
           "definition": ""
         },
         {
-          "word": "assemble",
+          "word": "ratio",
           "definition": ""
         },
         {
-          "word": "gather",
+          "word": "fraction",
           "definition": ""
         },
         {
-          "word": "attach",
+          "word": "scale",
           "definition": ""
         },
         {
-          "word": "belong",
+          "word": "ounce",
           "definition": ""
         },
         {
-          "word": "optics",
+          "word": "density",
           "definition": ""
         },
         {
-          "word": "microscope",
+          "word": "fahrenheit",
           "definition": ""
         },
         {
-          "word": "lens",
+          "word": "mercury",
           "definition": ""
         },
         {
-          "word": "radar",
+          "word": "volt",
           "definition": ""
         },
         {
-          "word": "echo",
+          "word": "radiate",
           "definition": ""
         },
         {
-          "word": "sensor",
+          "word": "emit",
           "definition": ""
         },
         {
-          "word": "multimedia",
+          "word": "transparent",
           "definition": ""
         },
         {
-          "word": "network",
+          "word": "hollow",
           "definition": ""
         },
         {
-          "word": "browser",
+          "word": "ozone",
           "definition": ""
         },
         {
-          "word": "dial",
+          "word": "gravity",
           "definition": ""
         },
         {
-          "word": "microcomputer",
+          "word": "friction",
           "definition": ""
         },
         {
-          "word": "laptop",
+          "word": "eccentric",
           "definition": ""
         },
         {
-          "word": "software",
+          "word": "displace",
           "definition": ""
         },
         {
-          "word": "keyboard",
+          "word": "boil",
           "definition": ""
         },
         {
-          "word": "screen",
+          "word": "melt",
           "definition": ""
         },
         {
-          "word": "loudspeaker",
+          "word": "dissolve",
           "definition": ""
         },
         {
-          "word": "microphone",
+          "word": "rust",
           "definition": ""
         },
         {
-          "word": "cassette",
+          "word": "ferment",
           "definition": ""
         },
         {
-          "word": "tape",
+          "word": "dilute",
           "definition": ""
         },
         {
-          "word": "binary",
+          "word": "acid",
           "definition": ""
         },
         {
-          "word": "digital",
+          "word": "noxious",
           "definition": ""
         },
         {
-          "word": "wireless",
+          "word": "static",
           "definition": ""
         },
         {
-          "word": "high-definition",
+          "word": "inert",
           "definition": ""
         },
         {
-          "word": "audio",
+          "word": "inherent",
           "definition": ""
         },
         {
-          "word": "vision",
+          "word": "formula",
           "definition": ""
         },
         {
-          "word": "fantasy",
+          "word": "component",
           "definition": ""
         },
         {
-          "word": "pump",
+          "word": "compose",
           "definition": ""
         },
         {
-          "word": "generator",
+          "word": "mixture",
           "definition": ""
         },
         {
-          "word": "gear",
+          "word": "blend",
           "definition": ""
         },
         {
-          "word": "pivot",
+          "word": "theory",
           "definition": ""
         },
         {
-          "word": "hydraulic",
+          "word": "empirical",
           "definition": ""
         },
         {
-          "word": "drainage",
+          "word": "practical",
           "definition": ""
         },
         {
-          "word": "sewage",
+          "word": "doctrine",
           "definition": ""
         },
         {
-          "word": "ventilation",
+          "word": "principle",
           "definition": ""
         },
         {
-          "word": "compress",
+          "word": "discipline",
           "definition": ""
         },
         {
-          "word": "condense",
+          "word": "term",
           "definition": ""
         },
         {
-          "word": "refine",
+          "word": "semester",
           "definition": ""
         },
         {
-          "word": "simplify",
+          "word": "timetable",
           "definition": ""
         },
         {
-          "word": "purify",
+          "word": "schedule",
           "definition": ""
         },
         {
-          "word": "filter",
+          "word": "deadline",
           "definition": ""
         },
         {
-          "word": "distil",
+          "word": "course",
           "definition": ""
         },
         {
-          "word": "mode",
+          "word": "lesson",
           "definition": ""
         },
         {
-          "word": "mould",
+          "word": "curriculum",
           "definition": ""
         },
         {
-          "word": "prototype",
+          "word": "seminar",
           "definition": ""
         },
         {
-          "word": "framework",
+          "word": "forum",
           "definition": ""
         },
         {
-          "word": "aspect",
+          "word": "syllabus",
           "definition": ""
         },
         {
-          "word": "phase",
+          "word": "system",
           "definition": ""
         },
         {
-          "word": "operate",
+          "word": "rudimentary",
           "definition": ""
         },
         {
-          "word": "facilitate",
+          "word": "basic",
           "definition": ""
         },
         {
-          "word": "transform",
+          "word": "fundamental",
           "definition": ""
         },
         {
-          "word": "convert",
+          "word": "elementary",
           "definition": ""
         },
         {
-          "word": "alter",
+          "word": "profound",
           "definition": ""
         },
         {
-          "word": "shift",
+          "word": "superficial",
           "definition": ""
         },
         {
-          "word": "turn",
+          "word": "surface",
           "definition": ""
         },
         {
-          "word": "adapt",
+          "word": "compulsory",
           "definition": ""
         },
         {
-          "word": "adjust",
+          "word": "prerequisite",
           "definition": ""
         },
         {
-          "word": "pinpoint",
+          "word": "selective",
           "definition": ""
         },
         {
-          "word": "accurate",
+          "word": "elective",
           "definition": ""
         },
         {
-          "word": "precise",
+          "word": "assignment",
           "definition": ""
         },
         {
-          "word": "correct",
+          "word": "submit",
           "definition": ""
         },
         {
-          "word": "error",
+          "word": "preview",
           "definition": ""
         },
         {
-          "word": "mistake",
+          "word": "review",
           "definition": ""
         },
         {
-          "word": "flaw",
+          "word": "revise",
           "definition": ""
         },
         {
-          "word": "wrong",
+          "word": "inspect",
           "definition": ""
         },
         {
-          "word": "fault",
+          "word": "consult",
           "definition": ""
         },
         {
-          "word": "stumble",
+          "word": "skim",
           "definition": ""
         },
         {
-          "word": "contingency",
+          "word": "scan",
           "definition": ""
         },
         {
-          "word": "circumstance",
+          "word": "scrutinise（英）/scrutinize（美）",
+          "definition": ""
+        },
+        {
+          "word": "recite",
+          "definition": ""
+        },
+        {
+          "word": "dictate",
+          "definition": ""
+        },
+        {
+          "word": "examination",
+          "definition": ""
+        },
+        {
+          "word": "test",
+          "definition": ""
+        },
+        {
+          "word": "quiz",
+          "definition": ""
+        },
+        {
+          "word": "presentation",
+          "definition": ""
+        },
+        {
+          "word": "plagiarise（英）/plagiarize（美）",
+          "definition": ""
+        },
+        {
+          "word": "copy",
           "definition": ""
         }
       ]

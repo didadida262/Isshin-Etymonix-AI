@@ -149,9 +149,12 @@ enum UnitLoader {
             library: library
         )
         let fallback = lang == .zh ? "单元 \(unitNo)" : "Unit \(unitNo)"
-        let title = detail.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let rawTitle = detail.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             ? fallback
             : detail.title
+        let title = library == .ielts
+            ? IeltsUnitTitle.display(unitNo: unitNo, fallback: rawTitle, lang: lang)
+            : rawTitle
 
         if detail.usesWordMode {
             return UnitPayload(

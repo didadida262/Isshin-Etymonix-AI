@@ -47,6 +47,7 @@ const TRANSLATIONS = {
     completed: '完成',
     fullCompleted: '全通',
     unitNo: (n: number) => `第${n}单元`,
+    cardUnitNo: (n: number) => `单元 ${String(n).padStart(2, '0')}`,
     back: '返回首页',
     lang: 'EN',
   },
@@ -57,6 +58,7 @@ const TRANSLATIONS = {
     completed: 'Done',
     fullCompleted: 'Full',
     unitNo: (n: number) => `Unit ${n}`,
+    cardUnitNo: (n: number) => `Unit ${String(n).padStart(2, '0')}`,
     back: 'Back home',
     lang: '中',
   },
@@ -210,6 +212,7 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
                       lockedLabel={t.locked}
                       wordsLabel={t.words}
                       unitNoLabel={t.unitNo(unit.unitNo)}
+                      cardUnitNo={t.cardUnitNo(unit.unitNo)}
                       completedLabel={
                         tier === 'full' ? t.fullCompleted : t.completed
                       }
@@ -240,6 +243,7 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
               <SelectedCardCenter
                 unit={selectedUnit}
                 unitNoLabel={t.unitNo(selectedUnit.unitNo)}
+                cardUnitNo={t.cardUnitNo(selectedUnit.unitNo)}
                 isWhiteout={transitionPhase === 'whiteout'}
                 reduceMotion={!!reduceMotion}
               />
@@ -261,18 +265,16 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
   );
 }
 
-function formatUnitNo(unitNo: number): string {
-  return String(unitNo).padStart(2, '0');
-}
-
 function SelectedCardCenter({
   unit,
   unitNoLabel,
+  cardUnitNo,
   isWhiteout,
   reduceMotion,
 }: {
   unit: RootUnit;
   unitNoLabel: string;
+  cardUnitNo: string;
   isWhiteout: boolean;
   reduceMotion: boolean;
 }) {
@@ -283,8 +285,8 @@ function SelectedCardCenter({
       transition={{ type: 'spring', stiffness: 200, damping: 20, duration: 1 }}
       className="relative flex h-44 w-44 flex-col items-center justify-center gap-2 rounded-2xl border border-cyan-400/60 bg-gradient-to-br from-violet-900/60 via-zinc-900/90 to-cyan-900/60 px-4 shadow-[0_0_60px_-10px_rgba(34,211,238,0.5),0_0_100px_-20px_rgba(139,92,246,0.4)]"
     >
-      <span className="absolute left-3 top-2.5 font-display text-sm font-bold tabular-nums tracking-[0.14em] text-cyan-200 drop-shadow-[0_0_10px_rgba(34,211,238,0.85)]">
-        {formatUnitNo(unit.unitNo)}
+      <span className="absolute left-3 top-2.5 font-display text-xs font-bold tabular-nums tracking-[0.06em] text-cyan-200 drop-shadow-[0_0_10px_rgba(34,211,238,0.85)]">
+        {cardUnitNo}
       </span>
       <FontAwesomeIcon
         icon={ieltsUnitIcon(unit.unitNo)}
@@ -318,6 +320,7 @@ const UnitCard = React.memo(function UnitCard({
   lockedLabel,
   wordsLabel,
   unitNoLabel,
+  cardUnitNo,
   completedLabel,
   completionTier,
   perfectCount,
@@ -331,6 +334,7 @@ const UnitCard = React.memo(function UnitCard({
   lockedLabel: string;
   wordsLabel: string;
   unitNoLabel: string;
+  cardUnitNo: string;
   completedLabel: string;
   completionTier: UnitCompletionTier;
   perfectCount: number;
@@ -373,8 +377,8 @@ const UnitCard = React.memo(function UnitCard({
           )}
           aria-label={`${unitNoLabel} ${unit.label}`}
         >
-          <span className="pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.12em] text-zinc-400">
-            {formatUnitNo(unit.unitNo)}
+          <span className="pointer-events-none absolute left-2.5 top-2 z-10 font-display text-[11px] font-bold tabular-nums tracking-[0.04em] text-zinc-400 sm:text-xs">
+            {cardUnitNo}
           </span>
           <span className="relative z-10 flex h-5 w-5 items-center justify-center">
             <FontAwesomeIcon icon={faLock} className="h-4 w-4 text-zinc-500" />
@@ -429,13 +433,13 @@ const UnitCard = React.memo(function UnitCard({
         <UnitCardGrid tier={completionTier} />
         <span
           className={cn(
-            'pointer-events-none absolute left-2.5 top-2 z-10 font-display text-sm font-bold tabular-nums tracking-[0.12em]',
+            'pointer-events-none absolute left-2.5 top-2 z-10 font-display text-[11px] font-bold tabular-nums tracking-[0.04em] sm:text-xs',
             completed
               ? cn(unitCardAccentClass(completionTier), 'drop-shadow-[0_0_6px_currentColor]')
               : 'text-cyan-300 drop-shadow-[0_0_6px_rgba(34,211,238,0.8)]'
           )}
         >
-          {formatUnitNo(unit.unitNo)}
+          {cardUnitNo}
         </span>
         {completed ? (
           <span
@@ -466,7 +470,7 @@ const UnitCard = React.memo(function UnitCard({
 
         <span
           className={cn(
-            'relative z-10 font-display text-[15px] font-semibold transition-colors duration-200',
+            'relative z-10 px-1 text-center font-display text-[15px] font-semibold leading-snug break-words transition-colors duration-200',
             unitCardTitleClass(completionTier)
           )}
         >

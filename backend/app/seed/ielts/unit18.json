@@ -1,8 +1,8 @@
 {
   "unit_no": 18,
-  "chapter_no": 17,
-  "title": "法律法规",
-  "word_count": 116,
+  "chapter_no": 18,
+  "title": "国家政府",
+  "word_count": 148,
   "roots": [
     {
       "root": "_flat",
@@ -10,467 +10,595 @@
       "rootNote": null,
       "words": [
         {
-          "word": "law",
+          "word": "republic",
           "definition": ""
         },
         {
-          "word": "legal",
+          "word": "marxism",
           "definition": ""
         },
         {
-          "word": "rule",
+          "word": "socialism",
           "definition": ""
         },
         {
-          "word": "regulation",
+          "word": "communism",
           "definition": ""
         },
         {
-          "word": "item",
+          "word": "regime",
           "definition": ""
         },
         {
-          "word": "treaty",
+          "word": "government",
           "definition": ""
         },
         {
-          "word": "agreement",
+          "word": "authority",
           "definition": ""
         },
         {
-          "word": "charter",
+          "word": "political",
           "definition": ""
         },
         {
-          "word": "protocol",
+          "word": "hierarchy",
           "definition": ""
         },
         {
-          "word": "norm",
+          "word": "democracy",
           "definition": ""
         },
         {
-          "word": "benchmark",
+          "word": "bureaucracy",
           "definition": ""
         },
         {
-          "word": "criteria",
+          "word": "egalitarian",
           "definition": ""
         },
         {
-          "word": "standard",
+          "word": "materialism",
           "definition": ""
         },
         {
-          "word": "permit",
+          "word": "revolution",
           "definition": ""
         },
         {
-          "word": "allow",
+          "word": "reform",
           "definition": ""
         },
         {
-          "word": "admission",
+          "word": "process",
           "definition": ""
         },
         {
-          "word": "perform",
+          "word": "conservative",
           "definition": ""
         },
         {
-          "word": "enforce",
+          "word": "meltdown",
           "definition": ""
         },
         {
-          "word": "default",
+          "word": "municipal",
           "definition": ""
         },
         {
-          "word": "reject",
+          "word": "neutral",
           "definition": ""
         },
         {
-          "word": "constraint",
+          "word": "bilateral",
           "definition": ""
         },
         {
-          "word": "official",
+          "word": "arena",
           "definition": ""
         },
         {
-          "word": "mandatory",
+          "word": "flag",
           "definition": ""
         },
         {
-          "word": "potent",
+          "word": "banner",
           "definition": ""
         },
         {
-          "word": "bound",
+          "word": "president",
           "definition": ""
         },
         {
-          "word": "obligation",
+          "word": "premier",
           "definition": ""
         },
         {
-          "word": "court",
+          "word": "minister",
           "definition": ""
         },
         {
-          "word": "supreme",
+          "word": "secretary",
           "definition": ""
         },
         {
-          "word": "enact",
+          "word": "parliament",
           "definition": ""
         },
         {
-          "word": "legislate",
+          "word": "senate",
           "definition": ""
         },
         {
-          "word": "equity",
+          "word": "conference",
           "definition": ""
         },
         {
-          "word": "fair",
+          "word": "meeting",
           "definition": ""
         },
         {
-          "word": "just",
+          "word": "headquarters",
           "definition": ""
         },
         {
-          "word": "prejudice",
+          "word": "delegation",
           "definition": ""
         },
         {
-          "word": "discrimination",
+          "word": "behalf",
           "definition": ""
         },
         {
-          "word": "accuse",
+          "word": "police",
           "definition": ""
         },
         {
-          "word": "sue",
+          "word": "statesman",
           "definition": ""
         },
         {
-          "word": "prosecute",
+          "word": "mayor",
           "definition": ""
         },
         {
-          "word": "condemn",
+          "word": "service",
           "definition": ""
         },
         {
-          "word": "complain",
+          "word": "office",
           "definition": ""
         },
         {
-          "word": "boycott",
+          "word": "bureau",
           "definition": ""
         },
         {
-          "word": "session",
+          "word": "department",
           "definition": ""
         },
         {
-          "word": "mediate",
+          "word": "administration",
           "definition": ""
         },
         {
-          "word": "plea",
+          "word": "dominate",
           "definition": ""
         },
         {
-          "word": "appeal",
+          "word": "power",
           "definition": ""
         },
         {
-          "word": "contradict",
+          "word": "influence",
           "definition": ""
         },
         {
-          "word": "persuade",
+          "word": "affect",
           "definition": ""
         },
         {
-          "word": "controversy",
+          "word": "importance",
           "definition": ""
         },
         {
-          "word": "whisper",
+          "word": "significance",
           "definition": ""
         },
         {
-          "word": "mutter",
+          "word": "organisation",
           "definition": ""
         },
         {
-          "word": "murmur",
+          "word": "association",
           "definition": ""
         },
         {
-          "word": "silent",
+          "word": "union",
           "definition": ""
         },
         {
-          "word": "mute",
+          "word": "community",
           "definition": ""
         },
         {
-          "word": "investigate",
+          "word": "consortium",
           "definition": ""
         },
         {
-          "word": "witness",
+          "word": "league",
           "definition": ""
         },
         {
-          "word": "justify",
+          "word": "institution",
           "definition": ""
         },
         {
-          "word": "reasonable",
+          "word": "unite",
           "definition": ""
         },
         {
-          "word": "suitable",
+          "word": "unique",
           "definition": ""
         },
         {
-          "word": "judge",
+          "word": "nation",
           "definition": ""
         },
         {
-          "word": "jury",
+          "word": "global",
           "definition": ""
         },
         {
-          "word": "trial",
+          "word": "worldwide",
           "definition": ""
         },
         {
-          "word": "suspect",
+          "word": "federal",
           "definition": ""
         },
         {
-          "word": "sentence",
+          "word": "foreign",
           "definition": ""
         },
         {
-          "word": "arrest",
+          "word": "overseas",
           "definition": ""
         },
         {
-          "word": "jail",
+          "word": "abroad",
           "definition": ""
         },
         {
-          "word": "prison",
+          "word": "civil",
           "definition": ""
         },
         {
-          "word": "confine",
+          "word": "emigrate",
           "definition": ""
         },
         {
-          "word": "supervise",
+          "word": "immigrate",
           "definition": ""
         },
         {
-          "word": "restrict",
+          "word": "reign",
           "definition": ""
         },
         {
-          "word": "restrain",
+          "word": "puppet",
           "definition": ""
         },
         {
-          "word": "commit",
+          "word": "throne",
           "definition": ""
         },
         {
-          "word": "sin",
+          "word": "crown",
           "definition": ""
         },
         {
-          "word": "crime",
+          "word": "wreath",
           "definition": ""
         },
         {
-          "word": "vice",
+          "word": "colony",
           "definition": ""
         },
         {
-          "word": "bribe",
+          "word": "liberty",
           "definition": ""
         },
         {
-          "word": "rob",
+          "word": "independence",
           "definition": ""
         },
         {
-          "word": "pirate",
+          "word": "slum",
           "definition": ""
         },
         {
-          "word": "steal",
+          "word": "refuge",
           "definition": ""
         },
         {
-          "word": "thief",
+          "word": "asylum",
           "definition": ""
         },
         {
-          "word": "murder",
+          "word": "population",
           "definition": ""
         },
         {
-          "word": "suicide",
+          "word": "demographic",
           "definition": ""
         },
         {
-          "word": "deceive",
+          "word": "citizen",
           "definition": ""
         },
         {
-          "word": "cheat",
+          "word": "resident",
           "definition": ""
         },
         {
-          "word": "fraud",
+          "word": "ethnic",
           "definition": ""
         },
         {
-          "word": "liar",
+          "word": "racial",
           "definition": ""
         },
         {
-          "word": "trap",
+          "word": "clan",
           "definition": ""
         },
         {
-          "word": "trick",
+          "word": "franchise",
           "definition": ""
         },
         {
-          "word": "pretend",
+          "word": "entitle",
           "definition": ""
         },
         {
-          "word": "fool",
+          "word": "preference",
           "definition": ""
         },
         {
-          "word": "stigma",
+          "word": "vote",
           "definition": ""
         },
         {
-          "word": "confess",
+          "word": "elect",
           "definition": ""
         },
         {
-          "word": "conform",
+          "word": "respondent",
           "definition": ""
         },
         {
-          "word": "reconcile",
+          "word": "poll",
           "definition": ""
         },
         {
-          "word": "obey",
+          "word": "ambition",
           "definition": ""
         },
         {
-          "word": "succumb",
+          "word": "nominate",
           "definition": ""
         },
         {
-          "word": "penalty",
+          "word": "checklist",
           "definition": ""
         },
         {
-          "word": "fine",
+          "word": "succession",
           "definition": ""
         },
         {
-          "word": "mortgage",
+          "word": "safety",
           "definition": ""
         },
         {
-          "word": "ownership",
+          "word": "welfare",
           "definition": ""
         },
         {
-          "word": "copyright",
+          "word": "well-being",
           "definition": ""
         },
         {
-          "word": "privilege",
+          "word": "harmony",
           "definition": ""
         },
         {
-          "word": "accredit",
+          "word": "steady",
           "definition": ""
         },
         {
-          "word": "clue",
+          "word": "flourish",
           "definition": ""
         },
         {
-          "word": "access",
+          "word": "succeed",
           "definition": ""
         },
         {
-          "word": "anonymous",
+          "word": "prospect",
           "definition": ""
         },
         {
-          "word": "false",
+          "word": "perspective",
           "definition": ""
         },
         {
-          "word": "genuine",
+          "word": "viewpoint",
           "definition": ""
         },
         {
-          "word": "procedure",
+          "word": "standpoint",
           "definition": ""
         },
         {
-          "word": "routine",
+          "word": "outlook",
           "definition": ""
         },
         {
-          "word": "consequence",
+          "word": "guideline",
           "definition": ""
         },
         {
-          "word": "demand",
+          "word": "ethic",
           "definition": ""
         },
         {
-          "word": "request",
+          "word": "suggest",
           "definition": ""
         },
         {
-          "word": "require",
+          "word": "advise",
           "definition": ""
         },
         {
-          "word": "petition",
+          "word": "proposal",
           "definition": ""
         },
         {
-          "word": "command",
+          "word": "hint",
           "definition": ""
         },
         {
-          "word": "instruct",
+          "word": "declare",
+          "definition": ""
+        },
+        {
+          "word": "affirm",
+          "definition": ""
+        },
+        {
+          "word": "claim",
+          "definition": ""
+        },
+        {
+          "word": "proclaim",
+          "definition": ""
+        },
+        {
+          "word": "state",
+          "definition": ""
+        },
+        {
+          "word": "announce",
+          "definition": ""
+        },
+        {
+          "word": "clarify",
+          "definition": ""
+        },
+        {
+          "word": "assist",
+          "definition": ""
+        },
+        {
+          "word": "aid",
+          "definition": ""
+        },
+        {
+          "word": "encourage",
+          "definition": ""
+        },
+        {
+          "word": "implement",
+          "definition": ""
+        },
+        {
+          "word": "monitor",
+          "definition": ""
+        },
+        {
+          "word": "admit",
+          "definition": ""
+        },
+        {
+          "word": "african",
+          "definition": ""
+        },
+        {
+          "word": "european",
+          "definition": ""
+        },
+        {
+          "word": "latin",
+          "definition": ""
+        },
+        {
+          "word": "jewish",
+          "definition": ""
+        },
+        {
+          "word": "arabian",
+          "definition": ""
+        },
+        {
+          "word": "portuguese",
+          "definition": ""
+        },
+        {
+          "word": "roman",
+          "definition": ""
+        },
+        {
+          "word": "Russian",
+          "definition": ""
+        },
+        {
+          "word": "spanish",
+          "definition": ""
+        },
+        {
+          "word": "Swiss",
+          "definition": ""
+        },
+        {
+          "word": "greek",
+          "definition": ""
+        },
+        {
+          "word": "italian",
+          "definition": ""
+        },
+        {
+          "word": "soviet",
+          "definition": ""
+        },
+        {
+          "word": "indian",
+          "definition": ""
+        },
+        {
+          "word": "australia",
+          "definition": ""
+        },
+        {
+          "word": "New zealand",
+          "definition": ""
+        },
+        {
+          "word": "canada",
+          "definition": ""
+        },
+        {
+          "word": "britain",
+          "definition": ""
+        },
+        {
+          "word": "france",
+          "definition": ""
+        },
+        {
+          "word": "germany",
           "definition": ""
         }
       ]

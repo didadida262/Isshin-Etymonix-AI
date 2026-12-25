@@ -1,8 +1,8 @@
 {
   "unit_no": 14,
-  "chapter_no": 13,
-  "title": "建筑场所",
-  "word_count": 133,
+  "chapter_no": 14,
+  "title": "时尚潮流",
+  "word_count": 115,
   "roots": [
     {
       "root": "_flat",
@@ -10,535 +10,463 @@
       "rootNote": null,
       "words": [
         {
-          "word": "architecture",
+          "word": "fashion",
           "definition": ""
         },
         {
-          "word": "erection",
+          "word": "style",
           "definition": ""
         },
         {
-          "word": "structure",
+          "word": "trend",
           "definition": ""
         },
         {
-          "word": "construct",
+          "word": "tendency",
           "definition": ""
         },
         {
-          "word": "obstruct",
+          "word": "current",
           "definition": ""
         },
         {
-          "word": "establish",
+          "word": "popularity",
           "definition": ""
         },
         {
-          "word": "build",
+          "word": "vogue",
           "definition": ""
         },
         {
-          "word": "found",
+          "word": "prevail",
           "definition": ""
         },
         {
-          "word": "concrete",
+          "word": "model",
           "definition": ""
         },
         {
-          "word": "steel",
+          "word": "icon",
           "definition": ""
         },
         {
-          "word": "stability",
+          "word": "idol",
           "definition": ""
         },
         {
-          "word": "site",
+          "word": "luxury",
           "definition": ""
         },
         {
-          "word": "venue",
+          "word": "extravagant",
           "definition": ""
         },
         {
-          "word": "landmark",
+          "word": "jewellery",
           "definition": ""
         },
         {
-          "word": "situated",
+          "word": "jewel",
           "definition": ""
         },
         {
-          "word": "locate",
+          "word": "gem",
           "definition": ""
         },
         {
-          "word": "reside",
+          "word": "jade",
           "definition": ""
         },
         {
-          "word": "inhabit",
+          "word": "adorn",
           "definition": ""
         },
         {
-          "word": "migrate",
+          "word": "ornament",
           "definition": ""
         },
         {
-          "word": "settle",
+          "word": "embellish",
           "definition": ""
         },
         {
-          "word": "dwelling",
+          "word": "embroider",
           "definition": ""
         },
         {
-          "word": "skyscraper",
+          "word": "hairdressing",
           "definition": ""
         },
         {
-          "word": "villa",
+          "word": "pigment",
           "definition": ""
         },
         {
-          "word": "mansion",
+          "word": "dye",
           "definition": ""
         },
         {
-          "word": "apartment",
+          "word": "masquerade",
           "definition": ""
         },
         {
-          "word": "flat",
+          "word": "veil",
           "definition": ""
         },
         {
-          "word": "hostel",
+          "word": "costume",
           "definition": ""
         },
         {
-          "word": "lodge",
+          "word": "fascinate",
           "definition": ""
         },
         {
-          "word": "hut",
+          "word": "decent",
           "definition": ""
         },
         {
-          "word": "cabin",
+          "word": "exquisite",
           "definition": ""
         },
         {
-          "word": "cellar",
+          "word": "grace",
           "definition": ""
         },
         {
-          "word": "shed",
+          "word": "elegance",
           "definition": ""
         },
         {
-          "word": "cottage",
+          "word": "perfect",
           "definition": ""
         },
         {
-          "word": "nursery",
+          "word": "appearance",
           "definition": ""
         },
         {
-          "word": "cradle",
+          "word": "cosmetics",
           "definition": ""
         },
         {
-          "word": "shelter",
+          "word": "make-up",
           "definition": ""
         },
         {
-          "word": "block",
+          "word": "handsome",
           "definition": ""
         },
         {
-          "word": "grid",
+          "word": "charming",
           "definition": ""
         },
         {
-          "word": "aisle",
+          "word": "pretty",
           "definition": ""
         },
         {
-          "word": "porch",
+          "word": "beautiful",
           "definition": ""
         },
         {
-          "word": "corridor",
+          "word": "ugly",
           "definition": ""
         },
         {
-          "word": "stair",
+          "word": "dress",
           "definition": ""
         },
         {
-          "word": "staircase",
+          "word": "clothe",
           "definition": ""
         },
         {
-          "word": "storey",
+          "word": "uniform",
           "definition": ""
         },
         {
-          "word": "layer",
+          "word": "garment",
           "definition": ""
         },
         {
-          "word": "elevator",
+          "word": "laundry",
           "definition": ""
         },
         {
-          "word": "escalator",
+          "word": "wardrobe",
           "definition": ""
         },
         {
-          "word": "handrail",
+          "word": "overall",
           "definition": ""
         },
         {
-          "word": "pillar",
+          "word": "overcoat",
           "definition": ""
         },
         {
-          "word": "column",
+          "word": "robe",
           "definition": ""
         },
         {
-          "word": "beam",
+          "word": "gown",
           "definition": ""
         },
         {
-          "word": "vault",
+          "word": "sweater",
           "definition": ""
         },
         {
-          "word": "arch",
+          "word": "jacket",
           "definition": ""
         },
         {
-          "word": "ceiling",
+          "word": "skirt",
           "definition": ""
         },
         {
-          "word": "eaves",
+          "word": "jeans",
           "definition": ""
         },
         {
-          "word": "chimney",
+          "word": "trousers",
           "definition": ""
         },
         {
-          "word": "reception",
+          "word": "clasp",
           "definition": ""
         },
         {
-          "word": "lobby",
+          "word": "button",
           "definition": ""
         },
         {
-          "word": "bench",
+          "word": "glove",
           "definition": ""
         },
         {
-          "word": "parlour",
+          "word": "hat",
           "definition": ""
         },
         {
-          "word": "fireplace",
+          "word": "cap",
           "definition": ""
         },
         {
-          "word": "radiator",
+          "word": "brim",
           "definition": ""
         },
         {
-          "word": "living room",
+          "word": "scarf",
           "definition": ""
         },
         {
-          "word": "cabinet",
+          "word": "handkerchief",
           "definition": ""
         },
         {
-          "word": "balcony",
+          "word": "purse",
           "definition": ""
         },
         {
-          "word": "terrace",
+          "word": "wallet",
           "definition": ""
         },
         {
-          "word": "kitchen",
+          "word": "vest",
           "definition": ""
         },
         {
-          "word": "lavatory",
+          "word": "wrap",
           "definition": ""
         },
         {
-          "word": "toilet",
+          "word": "cloak",
           "definition": ""
         },
         {
-          "word": "bath",
+          "word": "collar",
           "definition": ""
         },
         {
-          "word": "basin",
+          "word": "sleeve",
           "definition": ""
         },
         {
-          "word": "reserve",
+          "word": "sock",
           "definition": ""
         },
         {
-          "word": "store",
+          "word": "stocking",
           "definition": ""
         },
         {
-          "word": "mall",
+          "word": "slipper",
           "definition": ""
         },
         {
-          "word": "complex",
+          "word": "boot",
           "definition": ""
         },
         {
-          "word": "supermarket",
+          "word": "lace",
           "definition": ""
         },
         {
-          "word": "booth",
+          "word": "tailor",
           "definition": ""
         },
         {
-          "word": "casino",
+          "word": "sew",
           "definition": ""
         },
         {
-          "word": "studio",
+          "word": "spin",
           "definition": ""
         },
         {
-          "word": "downtown",
+          "word": "stitch",
           "definition": ""
         },
         {
-          "word": "urban",
+          "word": "needle",
           "definition": ""
         },
         {
-          "word": "peripheral",
+          "word": "pin",
           "definition": ""
         },
         {
-          "word": "vicinity",
+          "word": "string",
           "definition": ""
         },
         {
-          "word": "room",
+          "word": "thread",
           "definition": ""
         },
         {
-          "word": "void",
+          "word": "strap",
           "definition": ""
         },
         {
-          "word": "spacious",
+          "word": "stripe",
           "definition": ""
         },
         {
-          "word": "airtight",
+          "word": "ribbon",
           "definition": ""
         },
         {
-          "word": "expanse",
+          "word": "belt",
           "definition": ""
         },
         {
-          "word": "plaza",
+          "word": "chain",
           "definition": ""
         },
         {
-          "word": "castle",
+          "word": "bracelet",
           "definition": ""
         },
         {
-          "word": "carpenter",
+          "word": "necklace",
           "definition": ""
         },
         {
-          "word": "mason",
+          "word": "bead",
           "definition": ""
         },
         {
-          "word": "tile",
+          "word": "textile",
           "definition": ""
         },
         {
-          "word": "brickwork",
+          "word": "velvet",
           "definition": ""
         },
         {
-          "word": "suspension",
+          "word": "wool",
           "definition": ""
         },
         {
-          "word": "hook",
+          "word": "patch",
           "definition": ""
         },
         {
-          "word": "lever",
+          "word": "rag",
           "definition": ""
         },
         {
-          "word": "pole",
+          "word": "shabby",
           "definition": ""
         },
         {
-          "word": "scaffold",
+          "word": "tight",
           "definition": ""
         },
         {
-          "word": "infrastructure",
+          "word": "colour",
           "definition": ""
         },
         {
-          "word": "apparatus",
+          "word": "white",
           "definition": ""
         },
         {
-          "word": "crane",
+          "word": "brown",
           "definition": ""
         },
         {
-          "word": "malfunction",
+          "word": "grey",
           "definition": ""
         },
         {
-          "word": "maintain",
+          "word": "pink",
           "definition": ""
         },
         {
-          "word": "fix",
+          "word": "purple",
           "definition": ""
         },
         {
-          "word": "mend",
+          "word": "tan",
           "definition": ""
         },
         {
-          "word": "modify",
+          "word": "fade",
           "definition": ""
         },
         {
-          "word": "trim",
+          "word": "stain",
           "definition": ""
         },
         {
-          "word": "weld",
+          "word": "blot",
           "definition": ""
         },
         {
-          "word": "saw",
+          "word": "figure",
           "definition": ""
         },
         {
-          "word": "screw",
+          "word": "slender",
           "definition": ""
         },
         {
-          "word": "drill",
+          "word": "slight",
           "definition": ""
         },
         {
-          "word": "plumb",
+          "word": "apron",
           "definition": ""
         },
         {
-          "word": "viaduct",
+          "word": "kiln",
           "definition": ""
         },
         {
-          "word": "span",
-          "definition": ""
-        },
-        {
-          "word": "dam",
-          "definition": ""
-        },
-        {
-          "word": "install",
-          "definition": ""
-        },
-        {
-          "word": "furnish",
-          "definition": ""
-        },
-        {
-          "word": "placement",
-          "definition": ""
-        },
-        {
-          "word": "layout",
-          "definition": ""
-        },
-        {
-          "word": "design",
-          "definition": ""
-        },
-        {
-          "word": "entrance",
-          "definition": ""
-        },
-        {
-          "word": "entry",
-          "definition": ""
-        },
-        {
-          "word": "enter",
-          "definition": ""
-        },
-        {
-          "word": "exit",
-          "definition": ""
-        },
-        {
-          "word": "outside",
-          "definition": ""
-        },
-        {
-          "word": "outward",
-          "definition": ""
-        },
-        {
-          "word": "exterior",
-          "definition": ""
-        },
-        {
-          "word": "external",
-          "definition": ""
-        },
-        {
-          "word": "inner",
-          "definition": ""
-        },
-        {
-          "word": "interior",
-          "definition": ""
-        },
-        {
-          "word": "inward",
-          "definition": ""
-        },
-        {
-          "word": "internal",
+          "word": "bear in mind",
           "definition": ""
         }
       ]

@@ -1,8 +1,8 @@
 {
   "unit_no": 6,
-  "chapter_no": 5,
-  "title": "学业研习",
-  "word_count": 226,
+  "chapter_no": 6,
+  "title": "学校教育",
+  "word_count": 174,
   "roots": [
     {
       "root": "_flat",
@@ -10,907 +10,699 @@
       "rootNote": null,
       "words": [
         {
-          "word": "calculus",
+          "word": "education",
           "definition": ""
         },
         {
-          "word": "plus",
+          "word": "primary",
           "definition": ""
         },
         {
-          "word": "sum",
+          "word": "secondary",
           "definition": ""
         },
         {
-          "word": "total",
+          "word": "university",
           "definition": ""
         },
         {
-          "word": "merger",
+          "word": "college",
           "definition": ""
         },
         {
-          "word": "equation",
+          "word": "institute",
           "definition": ""
         },
         {
-          "word": "identical",
+          "word": "academy",
           "definition": ""
         },
         {
-          "word": "minus",
+          "word": "learn",
           "definition": ""
         },
         {
-          "word": "subtract",
+          "word": "study",
           "definition": ""
         },
         {
-          "word": "multiply",
+          "word": "acquire",
           "definition": ""
         },
         {
-          "word": "divide",
+          "word": "knowledge",
           "definition": ""
         },
         {
-          "word": "dividend",
+          "word": "expertise",
           "definition": ""
         },
         {
-          "word": "remainder",
+          "word": "novice",
           "definition": ""
         },
         {
-          "word": "rational",
+          "word": "recruit",
           "definition": ""
         },
         {
-          "word": "parameter",
+          "word": "literate",
           "definition": ""
         },
         {
-          "word": "variable",
+          "word": "illiteracy",
           "definition": ""
         },
         {
-          "word": "even",
+          "word": "numerate",
           "definition": ""
         },
         {
-          "word": "odd",
+          "word": "problem",
           "definition": ""
         },
         {
-          "word": "mean",
+          "word": "issue",
           "definition": ""
         },
         {
-          "word": "double",
+          "word": "affair",
           "definition": ""
         },
         {
-          "word": "triple",
+          "word": "controversial",
           "definition": ""
         },
         {
-          "word": "quadruple",
+          "word": "puzzle",
           "definition": ""
         },
         {
-          "word": "multiple",
+          "word": "riddle",
           "definition": ""
         },
         {
-          "word": "maximum",
+          "word": "obscure",
           "definition": ""
         },
         {
-          "word": "minimum",
+          "word": "instill",
           "definition": ""
         },
         {
-          "word": "approximately",
+          "word": "cram",
           "definition": ""
         },
         {
-          "word": "chart",
+          "word": "emphasise(英)/emphasize（美）",
           "definition": ""
         },
         {
-          "word": "graph",
+          "word": "enhance",
           "definition": ""
         },
         {
-          "word": "diagram",
+          "word": "enable",
           "definition": ""
         },
         {
-          "word": "table",
+          "word": "inspire",
           "definition": ""
         },
         {
-          "word": "matrix",
+          "word": "motive",
           "definition": ""
         },
         {
-          "word": "rectangle",
+          "word": "motivate",
           "definition": ""
         },
         {
-          "word": "cube",
+          "word": "stimulate",
           "definition": ""
         },
         {
-          "word": "angle",
+          "word": "spur",
           "definition": ""
         },
         {
-          "word": "triangle",
+          "word": "Impetus",
           "definition": ""
         },
         {
-          "word": "diagonal",
+          "word": "indulge",
           "definition": ""
         },
         {
-          "word": "straight",
+          "word": "spoil",
           "definition": ""
         },
         {
-          "word": "circle",
+          "word": "abuse",
           "definition": ""
         },
         {
-          "word": "round",
+          "word": "intelligent",
           "definition": ""
         },
         {
-          "word": "dot",
+          "word": "clever",
           "definition": ""
         },
         {
-          "word": "sphere",
+          "word": "smart",
           "definition": ""
         },
         {
-          "word": "cone",
+          "word": "all-round",
           "definition": ""
         },
         {
-          "word": "extent",
+          "word": "genius",
           "definition": ""
         },
         {
-          "word": "width",
+          "word": "elite",
           "definition": ""
         },
         {
-          "word": "length",
+          "word": "idiot",
           "definition": ""
         },
         {
-          "word": "decimal",
+          "word": "wisdom",
           "definition": ""
         },
         {
-          "word": "per cent",
+          "word": "wit",
           "definition": ""
         },
         {
-          "word": "proportion",
+          "word": "aptitude",
           "definition": ""
         },
         {
-          "word": "rate",
+          "word": "capable",
           "definition": ""
         },
         {
-          "word": "ratio",
+          "word": "excellent",
           "definition": ""
         },
         {
-          "word": "fraction",
+          "word": "outstanding",
           "definition": ""
         },
         {
-          "word": "scale",
+          "word": "brilliant",
           "definition": ""
         },
         {
-          "word": "ounce",
+          "word": "prestige",
           "definition": ""
         },
         {
-          "word": "density",
+          "word": "reputation",
           "definition": ""
         },
         {
-          "word": "fahrenheit",
+          "word": "eminent",
           "definition": ""
         },
         {
-          "word": "mercury",
+          "word": "notorious",
           "definition": ""
         },
         {
-          "word": "volt",
+          "word": "esteem",
           "definition": ""
         },
         {
-          "word": "radiate",
+          "word": "respect",
           "definition": ""
         },
         {
-          "word": "emit",
+          "word": "diligent",
           "definition": ""
         },
         {
-          "word": "transparent",
+          "word": "painstaking",
           "definition": ""
         },
         {
-          "word": "hollow",
+          "word": "skill",
           "definition": ""
         },
         {
-          "word": "ozone",
+          "word": "approach",
           "definition": ""
         },
         {
-          "word": "gravity",
+          "word": "scheme",
           "definition": ""
         },
         {
-          "word": "friction",
+          "word": "headmaster",
           "definition": ""
         },
         {
-          "word": "eccentric",
+          "word": "principal",
           "definition": ""
         },
         {
-          "word": "displace",
+          "word": "dean",
           "definition": ""
         },
         {
-          "word": "boil",
+          "word": "faculty",
           "definition": ""
         },
         {
-          "word": "melt",
+          "word": "professor",
           "definition": ""
         },
         {
-          "word": "dissolve",
+          "word": "scholar",
           "definition": ""
         },
         {
-          "word": "rust",
+          "word": "scientist",
           "definition": ""
         },
         {
-          "word": "ferment",
+          "word": "mentor",
           "definition": ""
         },
         {
-          "word": "dilute",
+          "word": "tutor",
           "definition": ""
         },
         {
-          "word": "acid",
+          "word": "lecturer",
           "definition": ""
         },
         {
-          "word": "noxious",
+          "word": "assistant",
           "definition": ""
         },
         {
-          "word": "static",
+          "word": "candidate",
           "definition": ""
         },
         {
-          "word": "inert",
+          "word": "degree",
           "definition": ""
         },
         {
-          "word": "inherent",
+          "word": "qualify",
           "definition": ""
         },
         {
-          "word": "formula",
+          "word": "certify",
           "definition": ""
         },
         {
-          "word": "component",
+          "word": "license",
           "definition": ""
         },
         {
-          "word": "compose",
+          "word": "permit",
           "definition": ""
         },
         {
-          "word": "mixture",
+          "word": "diploma",
           "definition": ""
         },
         {
-          "word": "blend",
+          "word": "diplomat",
           "definition": ""
         },
         {
-          "word": "theory",
+          "word": "ambassador",
           "definition": ""
         },
         {
-          "word": "empirical",
+          "word": "pupil",
           "definition": ""
         },
         {
-          "word": "practical",
+          "word": "graduate",
           "definition": ""
         },
         {
-          "word": "doctrine",
+          "word": "ceremony",
           "definition": ""
         },
         {
-          "word": "principle",
+          "word": "bachelor",
           "definition": ""
         },
         {
-          "word": "discipline",
+          "word": "master",
           "definition": ""
         },
         {
-          "word": "term",
+          "word": "doctor",
           "definition": ""
         },
         {
-          "word": "semester",
+          "word": "fresher",
           "definition": ""
         },
         {
-          "word": "timetable",
+          "word": "sophomore",
           "definition": ""
         },
         {
-          "word": "schedule",
+          "word": "junior",
           "definition": ""
         },
         {
-          "word": "deadline",
+          "word": "senior",
           "definition": ""
         },
         {
-          "word": "course",
+          "word": "alumni",
           "definition": ""
         },
         {
-          "word": "lesson",
+          "word": "campus",
           "definition": ""
         },
         {
-          "word": "curriculum",
+          "word": "orientation",
           "definition": ""
         },
         {
-          "word": "seminar",
+          "word": "platform",
           "definition": ""
         },
         {
-          "word": "forum",
+          "word": "coed",
           "definition": ""
         },
         {
-          "word": "syllabus",
+          "word": "register",
           "definition": ""
         },
         {
-          "word": "system",
+          "word": "roster",
           "definition": ""
         },
         {
-          "word": "rudimentary",
+          "word": "enrol(英国)/enroll(美)",
           "definition": ""
         },
         {
-          "word": "basic",
+          "word": "matriculation",
           "definition": ""
         },
         {
-          "word": "fundamental",
+          "word": "accommodation",
           "definition": ""
         },
         {
-          "word": "elementary",
+          "word": "dorm",
           "definition": ""
         },
         {
-          "word": "profound",
+          "word": "dining hall",
           "definition": ""
         },
         {
-          "word": "superficial",
+          "word": "canteen",
           "definition": ""
         },
         {
-          "word": "surface",
+          "word": "laboratory",
           "definition": ""
         },
         {
-          "word": "compulsory",
+          "word": "experiment",
           "definition": ""
         },
         {
-          "word": "prerequisite",
+          "word": "data",
           "definition": ""
         },
         {
-          "word": "selective",
+          "word": "quantity",
           "definition": ""
         },
         {
-          "word": "elective",
+          "word": "quality",
           "definition": ""
         },
         {
-          "word": "assignment",
+          "word": "library",
           "definition": ""
         },
         {
-          "word": "submit",
+          "word": "literature",
           "definition": ""
         },
         {
-          "word": "preview",
+          "word": "article",
           "definition": ""
         },
         {
-          "word": "review",
+          "word": "author",
           "definition": ""
         },
         {
-          "word": "revise",
+          "word": "tale",
           "definition": ""
         },
         {
-          "word": "inspect",
+          "word": "fiction",
           "definition": ""
         },
         {
-          "word": "consult",
+          "word": "story",
           "definition": ""
         },
         {
-          "word": "skim",
+          "word": "diary",
           "definition": ""
         },
         {
-          "word": "scan",
+          "word": "poetry",
           "definition": ""
         },
         {
-          "word": "scrutinise（英）/scrutinize（美）",
+          "word": "magazine",
           "definition": ""
         },
         {
-          "word": "recite",
+          "word": "journal",
           "definition": ""
         },
         {
-          "word": "dictate",
+          "word": "coverage",
           "definition": ""
         },
         {
-          "word": "examination",
+          "word": "bibliography",
           "definition": ""
         },
         {
-          "word": "test",
+          "word": "encyclopedia",
           "definition": ""
         },
         {
-          "word": "quiz",
+          "word": "biography",
           "definition": ""
         },
         {
-          "word": "presentation",
+          "word": "documentary",
           "definition": ""
         },
         {
-          "word": "plagiarise（英）/plagiarize（美）",
+          "word": "Series",
           "definition": ""
         },
         {
-          "word": "copy",
+          "word": "record",
           "definition": ""
         },
         {
-          "word": "print",
+          "word": "file",
           "definition": ""
         },
         {
-          "word": "Thesis",
+          "word": "profile",
           "definition": ""
         },
         {
-          "word": "essay",
+          "word": "draft",
           "definition": ""
         },
         {
-          "word": "paper",
+          "word": "sketch",
           "definition": ""
         },
         {
-          "word": "dissertation",
+          "word": "brochure",
           "definition": ""
         },
         {
-          "word": "project",
+          "word": "manual",
           "definition": ""
         },
         {
-          "word": "heading",
+          "word": "frame",
           "definition": ""
         },
         {
-          "word": "outset",
+          "word": "index",
           "definition": ""
         },
         {
-          "word": "outline",
+          "word": "catalogue",
           "definition": ""
         },
         {
-          "word": "point",
+          "word": "category",
           "definition": ""
         },
         {
-          "word": "gist",
+          "word": "inventory",
           "definition": ""
         },
         {
-          "word": "opinion",
+          "word": "content",
           "definition": ""
         },
         {
-          "word": "introduce",
+          "word": "context",
           "definition": ""
         },
         {
-          "word": "reference",
+          "word": "list",
           "definition": ""
         },
         {
-          "word": "cite",
+          "word": "chapter",
           "definition": ""
         },
         {
-          "word": "elicit",
+          "word": "volume",
           "definition": ""
         },
         {
-          "word": "quote",
+          "word": "reel",
           "definition": ""
         },
         {
-          "word": "extract",
+          "word": "subject",
           "definition": ""
         },
         {
-          "word": "abstract",
+          "word": "object",
           "definition": ""
         },
         {
-          "word": "summary",
+          "word": "major",
           "definition": ""
         },
         {
-          "word": "assume",
+          "word": "minor",
           "definition": ""
         },
         {
-          "word": "presume",
+          "word": "sociology",
           "definition": ""
         },
         {
-          "word": "suppose",
+          "word": "politics",
           "definition": ""
         },
         {
-          "word": "Hypothesis",
+          "word": "economics",
           "definition": ""
         },
         {
-          "word": "postulate",
+          "word": "marketing",
           "definition": ""
         },
         {
-          "word": "speculate",
+          "word": "accounting",
           "definition": ""
         },
         {
-          "word": "predict",
+          "word": "audit",
           "definition": ""
         },
         {
-          "word": "perceive",
+          "word": "statistics",
           "definition": ""
         },
         {
-          "word": "detect",
+          "word": "psychology",
           "definition": ""
         },
         {
-          "word": "discern",
+          "word": "philosophy",
           "definition": ""
         },
         {
-          "word": "recognise",
+          "word": "logic",
           "definition": ""
         },
         {
-          "word": "Conscious",
+          "word": "biology",
           "definition": ""
         },
         {
-          "word": "reckon",
+          "word": "physics",
           "definition": ""
         },
         {
-          "word": "deem",
+          "word": "chemistry",
           "definition": ""
         },
         {
-          "word": "imply",
+          "word": "agriculture",
           "definition": ""
         },
         {
-          "word": "deliberate",
+          "word": "logistics",
           "definition": ""
         },
         {
-          "word": "represent",
+          "word": "geography",
           "definition": ""
         },
         {
-          "word": "insist",
+          "word": "history",
           "definition": ""
         },
         {
-          "word": "persist",
+          "word": "engineering",
           "definition": ""
         },
         {
-          "word": "understand",
+          "word": "mechanics",
           "definition": ""
         },
         {
-          "word": "comprehend",
+          "word": "electronics",
           "definition": ""
         },
         {
-          "word": "analyse",
+          "word": "maths",
           "definition": ""
         },
         {
-          "word": "diagnose",
+          "word": "arithmetic",
           "definition": ""
         },
         {
-          "word": "infer",
+          "word": "geometry",
           "definition": ""
         },
         {
-          "word": "deduce",
-          "definition": ""
-        },
-        {
-          "word": "conclude",
-          "definition": ""
-        },
-        {
-          "word": "analogy",
-          "definition": ""
-        },
-        {
-          "word": "compare",
-          "definition": ""
-        },
-        {
-          "word": "contrast",
-          "definition": ""
-        },
-        {
-          "word": "overlap",
-          "definition": ""
-        },
-        {
-          "word": "contradiction",
-          "definition": ""
-        },
-        {
-          "word": "disagree",
-          "definition": ""
-        },
-        {
-          "word": "differ",
-          "definition": ""
-        },
-        {
-          "word": "diverse",
-          "definition": ""
-        },
-        {
-          "word": "nuance",
-          "definition": ""
-        },
-        {
-          "word": "inductive",
-          "definition": ""
-        },
-        {
-          "word": "detail",
-          "definition": ""
-        },
-        {
-          "word": "thorough",
-          "definition": ""
-        },
-        {
-          "word": "example",
-          "definition": ""
-        },
-        {
-          "word": "instance",
-          "definition": ""
-        },
-        {
-          "word": "confirm",
-          "definition": ""
-        },
-        {
-          "word": "demonstrate",
-          "definition": ""
-        },
-        {
-          "word": "illustrate",
-          "definition": ""
-        },
-        {
-          "word": "manifest",
-          "definition": ""
-        },
-        {
-          "word": "prove",
-          "definition": ""
-        },
-        {
-          "word": "determine",
-          "definition": ""
-        },
-        {
-          "word": "decide",
-          "definition": ""
-        },
-        {
-          "word": "resolve",
-          "definition": ""
-        },
-        {
-          "word": "survey",
-          "definition": ""
-        },
-        {
-          "word": "research",
-          "definition": ""
-        },
-        {
-          "word": "observe",
-          "definition": ""
-        },
-        {
-          "word": "inquire",
-          "definition": ""
-        },
-        {
-          "word": "query",
-          "definition": ""
-        },
-        {
-          "word": "questionnaire",
-          "definition": ""
-        },
-        {
-          "word": "achieve",
-          "definition": ""
-        },
-        {
-          "word": "accomplish",
-          "definition": ""
-        },
-        {
-          "word": "attain",
-          "definition": ""
-        },
-        {
-          "word": "credit",
-          "definition": ""
-        },
-        {
-          "word": "score",
-          "definition": ""
-        },
-        {
-          "word": "mark",
-          "definition": ""
-        },
-        {
-          "word": "grade",
-          "definition": ""
-        },
-        {
-          "word": "rank",
-          "definition": ""
-        },
-        {
-          "word": "row",
-          "definition": ""
-        },
-        {
-          "word": "queue",
-          "definition": ""
-        },
-        {
-          "word": "grant",
-          "definition": ""
-        },
-        {
-          "word": "praise",
-          "definition": ""
-        },
-        {
-          "word": "appreciate",
-          "definition": ""
-        },
-        {
-          "word": "feedback",
-          "definition": ""
-        },
-        {
-          "word": "underestimate",
-          "definition": ""
-        },
-        {
-          "word": "overestimate",
-          "definition": ""
-        },
-        {
-          "word": "apply",
-          "definition": ""
-        },
-        {
-          "word": "fellowship",
-          "definition": ""
-        },
-        {
-          "word": "scholarship",
-          "definition": ""
-        },
-        {
-          "word": "reward",
-          "definition": ""
-        },
-        {
-          "word": "award",
-          "definition": ""
-        },
-        {
-          "word": "prize",
-          "definition": ""
-        },
-        {
-          "word": "fee",
+          "word": "algebra",
           "definition": ""
         }
       ]

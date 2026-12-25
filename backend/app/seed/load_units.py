@@ -242,6 +242,22 @@ def seed_ielts_unit(
     )
 
 
+def prune_stale_ielts_units(db: Session, keep_nos: set[int]) -> list[int]:
+    """Drop IELTS cards whose unit_no is no longer in the current seed."""
+    rows = db.scalars(
+        select(ContentUnit).where(ContentUnit.library == LIBRARY_IELTS)
+    ).all()
+    removed: list[int] = []
+    for unit in rows:
+        if unit.unit_no in keep_nos:
+            continue
+        removed.append(unit.unit_no)
+        db.delete(unit)
+    if removed:
+        db.flush()
+    return removed
+
+
 def seed_ielts_from_json(
     db: Session, *, force: bool = False, batch_size: int = IELTS_BATCH_SIZE
 ) -> list[int]:
@@ -267,6 +283,7 @@ def seed_ielts_from_json(
         )
         if changed:
             seeded.append(unit_no)
+    prune_stale_ielts_units(db, set(nos))
     try:
         db.commit()
     except Exception:

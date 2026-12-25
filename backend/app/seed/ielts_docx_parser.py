@@ -14,7 +14,8 @@ CHAPTER_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Docx still labels splits as "… - 1/2"; card titles use thematic names.
+# Older docx drafts labeled splits as "… - 1/2"; current 汇总.docx already
+# uses thematic titles. Keep aliases so a leftover numbered header still maps.
 TITLE_ALIASES: dict[str, str] = {
     "学校教育-1": "学校教育",
     "学校教育 - 1": "学校教育",
@@ -114,7 +115,7 @@ def parse_ielts_paragraphs(paras: list[str]) -> list[IeltsChapter]:
         word = line.strip()
         if not word:
             continue
-        # bare "chapter" is a vocab word in Ch5, not a header
+        # bare "chapter" is a vocab word in 学校教育, not a header
         current_words.append(word)
 
     flush()

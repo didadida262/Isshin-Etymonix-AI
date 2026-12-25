@@ -1,8 +1,8 @@
 {
   "unit_no": 2,
   "chapter_no": 2,
-  "title": "植物研究",
-  "word_count": 130,
+  "title": "水土环境",
+  "word_count": 102,
   "roots": [
     {
       "root": "_flat",
@@ -10,403 +10,359 @@
       "rootNote": null,
       "words": [
         {
-          "word": "photosynthesis",
+          "word": "sprinkle",
           "definition": ""
         },
         {
-          "word": "respire",
+          "word": "rainbow",
           "definition": ""
         },
         {
-          "word": "dioxide",
+          "word": "shower",
           "definition": ""
         },
         {
-          "word": "vegetation",
+          "word": "celsius",
           "definition": ""
         },
         {
-          "word": "herb",
+          "word": "temperature",
           "definition": ""
         },
         {
-          "word": "perennial",
+          "word": "forecast",
           "definition": ""
         },
         {
-          "word": "botany",
+          "word": "peak",
           "definition": ""
         },
         {
-          "word": "ecology",
+          "word": "mount",
           "definition": ""
         },
         {
-          "word": "ecosystem",
+          "word": "mountain",
           "definition": ""
         },
         {
-          "word": "eco-friendly",
+          "word": "range",
           "definition": ""
         },
         {
-          "word": "horticulture",
+          "word": "ridge",
           "definition": ""
         },
         {
-          "word": "organism",
+          "word": "slope",
           "definition": ""
         },
         {
-          "word": "genetics",
+          "word": "valley",
           "definition": ""
         },
         {
-          "word": "mutation",
+          "word": "hillside",
           "definition": ""
         },
         {
-          "word": "variation",
+          "word": "overlook",
           "definition": ""
         },
         {
-          "word": "diversity",
+          "word": "oriental",
           "definition": ""
         },
         {
-          "word": "hybridisation（英）/hybridization（美）",
+          "word": "inevitable",
           "definition": ""
         },
         {
-          "word": "classify",
+          "word": "irreversible",
           "definition": ""
         },
         {
-          "word": "reproduce",
+          "word": "irregularly",
           "definition": ""
         },
         {
-          "word": "evolve",
+          "word": "inappropriate",
           "definition": ""
         },
         {
-          "word": "fluctuate",
+          "word": "abnormal",
           "definition": ""
         },
         {
-          "word": "reclaim",
+          "word": "sediment",
           "definition": ""
         },
         {
-          "word": "cultivate",
+          "word": "silt",
           "definition": ""
         },
         {
-          "word": "sow",
+          "word": "muddy",
           "definition": ""
         },
         {
-          "word": "harvest",
+          "word": "clay",
           "definition": ""
         },
         {
-          "word": "pluck",
+          "word": "dirt",
           "definition": ""
         },
         {
-          "word": "pick",
+          "word": "rural",
           "definition": ""
         },
         {
-          "word": "yield",
+          "word": "suburb",
           "definition": ""
         },
         {
-          "word": "rear",
+          "word": "outskirts",
           "definition": ""
         },
         {
-          "word": "arable",
+          "word": "remote",
           "definition": ""
         },
         {
-          "word": "plough",
+          "word": "desolate",
           "definition": ""
         },
         {
-          "word": "spade",
+          "word": "distant",
           "definition": ""
         },
         {
-          "word": "rake",
+          "word": "adjacent",
           "definition": ""
         },
         {
-          "word": "stack",
+          "word": "toxic",
           "definition": ""
         },
         {
-          "word": "heap",
+          "word": "pollution",
           "definition": ""
         },
         {
-          "word": "bundle",
+          "word": "pollutant",
           "definition": ""
         },
         {
-          "word": "bunch",
+          "word": "contaminate",
           "definition": ""
         },
         {
-          "word": "vase",
+          "word": "geology",
           "definition": ""
         },
         {
-          "word": "sunlight",
+          "word": "fringe",
           "definition": ""
         },
         {
-          "word": "short-day",
+          "word": "plate",
           "definition": ""
         },
         {
-          "word": "shade-tolerant",
+          "word": "debris",
           "definition": ""
         },
         {
-          "word": "fungus",
+          "word": "crack",
           "definition": ""
         },
         {
-          "word": "mould",
+          "word": "gap",
           "definition": ""
         },
         {
-          "word": "pollen",
+          "word": "splendid",
           "definition": ""
         },
         {
-          "word": "germinate",
+          "word": "grand",
           "definition": ""
         },
         {
-          "word": "seed",
+          "word": "magnificent",
           "definition": ""
         },
         {
-          "word": "burgeon",
+          "word": "super",
           "definition": ""
         },
         {
-          "word": "bud",
+          "word": "dramatic",
           "definition": ""
         },
         {
-          "word": "flower",
+          "word": "wildness",
           "definition": ""
         },
         {
-          "word": "blossom",
+          "word": "desert",
           "definition": ""
         },
         {
-          "word": "bloom",
+          "word": "deforest",
           "definition": ""
         },
         {
-          "word": "scent",
+          "word": "barren",
           "definition": ""
         },
         {
-          "word": "aromatic",
+          "word": "fertile",
           "definition": ""
         },
         {
-          "word": "ripen",
+          "word": "fertilise",
           "definition": ""
         },
         {
-          "word": "wither",
+          "word": "solar",
           "definition": ""
         },
         {
-          "word": "fruit",
+          "word": "lunar",
           "definition": ""
         },
         {
-          "word": "decompose",
+          "word": "calendar",
           "definition": ""
         },
         {
-          "word": "rot",
+          "word": "sunrise",
           "definition": ""
         },
         {
-          "word": "decay",
+          "word": "sunset",
           "definition": ""
         },
         {
-          "word": "stale",
+          "word": "eclipse",
           "definition": ""
         },
         {
-          "word": "rainforest",
+          "word": "dusk",
           "definition": ""
         },
         {
-          "word": "jungle",
+          "word": "heaven",
           "definition": ""
         },
         {
-          "word": "plantation",
+          "word": "paradise",
           "definition": ""
         },
         {
-          "word": "field",
+          "word": "sunshine",
           "definition": ""
         },
         {
-          "word": "terrace",
+          "word": "shade",
           "definition": ""
         },
         {
-          "word": "timber",
+          "word": "shadow",
           "definition": ""
         },
         {
-          "word": "charcoal",
+          "word": "vapour（英）/vapor（美）",
           "definition": ""
         },
         {
-          "word": "log",
+          "word": "evaporate",
           "definition": ""
         },
         {
-          "word": "logo",
+          "word": "circulate",
           "definition": ""
         },
         {
-          "word": "forestry",
+          "word": "precipitate",
           "definition": ""
         },
         {
-          "word": "branch",
+          "word": "reservoir",
           "definition": ""
         },
         {
-          "word": "trunk",
+          "word": "waterfall",
           "definition": ""
         },
         {
-          "word": "bough",
+          "word": "fountain",
           "definition": ""
         },
         {
-          "word": "root",
+          "word": "spring",
           "definition": ""
         },
         {
-          "word": "hay",
+          "word": "dew",
           "definition": ""
         },
         {
-          "word": "straw",
+          "word": "pour",
           "definition": ""
         },
         {
-          "word": "reed",
+          "word": "drain",
           "definition": ""
         },
         {
-          "word": "thorn",
+          "word": "drip",
           "definition": ""
         },
         {
-          "word": "weed",
+          "word": "drown",
           "definition": ""
         },
         {
-          "word": "grass",
+          "word": "blow",
           "definition": ""
         },
         {
-          "word": "meadow",
+          "word": "puff",
           "definition": ""
         },
         {
-          "word": "lawn",
+          "word": "gush",
           "definition": ""
         },
         {
-          "word": "olive",
+          "word": "dense",
           "definition": ""
         },
         {
-          "word": "pine",
+          "word": "intensity",
           "definition": ""
         },
         {
-          "word": "vine",
+          "word": "intensive",
           "definition": ""
         },
         {
-          "word": "violet",
+          "word": "emerge",
           "definition": ""
         },
         {
-          "word": "tulip",
+          "word": "flash",
           "definition": ""
         },
         {
-          "word": "mint",
+          "word": "float",
           "definition": ""
         },
         {
-          "word": "reef",
-          "definition": ""
-        },
-        {
-          "word": "alga",
-          "definition": ""
-        },
-        {
-          "word": "enzyme",
-          "definition": ""
-        },
-        {
-          "word": "catalyst",
-          "definition": ""
-        },
-        {
-          "word": "release",
-          "definition": ""
-        },
-        {
-          "word": "emission",
-          "definition": ""
-        },
-        {
-          "word": "absorb",
-          "definition": ""
-        },
-        {
-          "word": "circulation",
-          "definition": ""
-        },
-        {
-          "word": "exceed",
-          "definition": ""
-        },
-        {
-          "word": "uptake",
-          "definition": ""
-        },
-        {
-          "word": "nutrient",
-          "definition": ""
-        },
-        {
-          "word": "energy",
+          "word": "environment",
           "definition": ""
         },
         {
@@ -414,119 +370,51 @@
           "definition": ""
         },
         {
-          "word": "mechanism",
+          "word": "condition",
           "definition": ""
         },
         {
-          "word": "counterbalance",
+          "word": "situation",
           "definition": ""
         },
         {
-          "word": "protect",
+          "word": "nature",
           "definition": ""
         },
         {
-          "word": "preserve",
+          "word": "natural",
           "definition": ""
         },
         {
-          "word": "conservation",
+          "word": "artificial",
           "definition": ""
         },
         {
-          "word": "bush fire",
+          "word": "synthetic",
           "definition": ""
         },
         {
-          "word": "extinguish",
+          "word": "petrol",
           "definition": ""
         },
         {
-          "word": "destruct",
+          "word": "gas",
           "definition": ""
         },
         {
-          "word": "ruin",
+          "word": "gasoline",
           "definition": ""
         },
         {
-          "word": "perish",
+          "word": "petroleum",
           "definition": ""
         },
         {
-          "word": "demolish",
+          "word": "revitalise",
           "definition": ""
         },
         {
-          "word": "infringe",
-          "definition": ""
-        },
-        {
-          "word": "undermine",
-          "definition": ""
-        },
-        {
-          "word": "extinction",
-          "definition": ""
-        },
-        {
-          "word": "pattern",
-          "definition": ""
-        },
-        {
-          "word": "outcome",
-          "definition": ""
-        },
-        {
-          "word": "impact",
-          "definition": ""
-        },
-        {
-          "word": "seasonal",
-          "definition": ""
-        },
-        {
-          "word": "experimental",
-          "definition": ""
-        },
-        {
-          "word": "favourable(英)/favorable(美)",
-          "definition": ""
-        },
-        {
-          "word": "productive",
-          "definition": ""
-        },
-        {
-          "word": "effective",
-          "definition": ""
-        },
-        {
-          "word": "efficient",
-          "definition": ""
-        },
-        {
-          "word": "considerable",
-          "definition": ""
-        },
-        {
-          "word": "massive",
-          "definition": ""
-        },
-        {
-          "word": "immense",
-          "definition": ""
-        },
-        {
-          "word": "optimal",
-          "definition": ""
-        },
-        {
-          "word": "maximal",
-          "definition": ""
-        },
-        {
-          "word": "minimal",
+          "word": "regain",
           "definition": ""
         }
       ]

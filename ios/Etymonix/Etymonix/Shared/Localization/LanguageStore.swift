@@ -52,6 +52,7 @@ enum L10n {
         "units.completed": [.zh: "完成", .en: "Done"],
         "units.fullCompleted": [.zh: "全通", .en: "Full"],
         "units.words": [.zh: "词", .en: "words"],
+        "units.cardNo": [.zh: "单元", .en: "Unit"],
         "units.loading": [.zh: "加载中…", .en: "Loading…"],
         "units.empty": [.zh: "暂无单元", .en: "No units"],
 

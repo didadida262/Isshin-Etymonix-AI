@@ -41,6 +41,7 @@
 		81341536363C7D6089438DD7 /* logo_Isshin-Etymonix-AI.png in Resources */ = {isa = PBXBuildFile; fileRef = 17C962FEABA0944EC75FB65E /* logo_Isshin-Etymonix-AI.png */; };
 		9D07BE3370C9472D7CC94676 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD145926B6FE74BC976BD878 /* AppConfig.swift */; };
 		9F1895A04415D8AFC05D7C1F /* IeltsUnitIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */; };
+		C4E8A91B7D2F4065A1B3C5D7 /* IeltsUnitTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F1A2B3C4D5E6F708192A3B /* IeltsUnitTitle.swift */; };
 		A575E8E73A523820D9FFD0FC /* UserMenuSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2ADA723CF0FA4353B1ABB2D /* UserMenuSheet.swift */; };
 		A6206FD8812E52D7271B373E /* MainShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BC2F0BE937BEA044CEBBF74 /* MainShellView.swift */; };
 		A7A09756B5586FC358567E9D /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A5191B7544B7C6A8BB39BB /* AppTheme.swift */; };
@@ -82,6 +83,7 @@
 		71048DA0A702D697DB4B42FB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		75A5191B7544B7C6A8BB39BB /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitIcon.swift; sourceTree = "<group>"; };
+		E7F1A2B3C4D5E6F708192A3B /* IeltsUnitTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitTitle.swift; sourceTree = "<group>"; };
 		7B4F98EE98E5D11795233F92 /* NavigationSwipeGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSwipeGesture.swift; sourceTree = "<group>"; };
 		7BC2F0BE937BEA044CEBBF74 /* MainShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainShellView.swift; sourceTree = "<group>"; };
 		83FAC49B2850F94754EA32BD /* StudyLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyLogSheet.swift; sourceTree = "<group>"; };
@@ -273,6 +275,7 @@
 				391B09350C99B3093683E365 /* DraggableJudgeFab.swift */,
 				4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */,
 				798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */,
+				E7F1A2B3C4D5E6F708192A3B /* IeltsUnitTitle.swift */,
 				DC77261DD3CFD1A3FEB92155 /* JudgeScaleIcon.swift */,
 				3C3122D20CE0042B521FB154 /* LoginBackdropView.swift */,
 				158E5513695CF0A1AD9BB7A2 /* NeonCard.swift */,
@@ -426,6 +429,7 @@
 				5D7E3A555A5E38B84960A29C /* GlassCardChrome.swift in Sources */,
 				483159F3A52F75454C5ED95D /* HomeView.swift in Sources */,
 				9F1895A04415D8AFC05D7C1F /* IeltsUnitIcon.swift in Sources */,
+				C4E8A91B7D2F4065A1B3C5D7 /* IeltsUnitTitle.swift in Sources */,
 				23DBE20E4F45CFB11AA86122 /* JudgeScaleIcon.swift in Sources */,
 				0766DAF5509B36DBD6919520 /* KeyboardDismiss.swift in Sources */,
 				3949EEC74AF718C99CB4B282 /* KeychainStore.swift in Sources */,

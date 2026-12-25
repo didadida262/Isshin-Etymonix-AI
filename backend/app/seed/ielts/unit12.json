@@ -1,8 +1,8 @@
 {
   "unit_no": 12,
-  "chapter_no": 11,
-  "title": "时尚潮流",
-  "word_count": 115,
+  "chapter_no": 12,
+  "title": "娱乐运动",
+  "word_count": 174,
   "roots": [
     {
       "root": "_flat",
@@ -10,463 +10,699 @@
       "rootNote": null,
       "words": [
         {
-          "word": "fashion",
+          "word": "medium",
           "definition": ""
         },
         {
-          "word": "style",
+          "word": "press",
           "definition": ""
         },
         {
-          "word": "trend",
+          "word": "journalist",
           "definition": ""
         },
         {
-          "word": "tendency",
+          "word": "critic",
           "definition": ""
         },
         {
-          "word": "current",
+          "word": "commentator",
           "definition": ""
         },
         {
-          "word": "popularity",
+          "word": "exponent",
           "definition": ""
         },
         {
-          "word": "vogue",
+          "word": "announcer",
           "definition": ""
         },
         {
-          "word": "prevail",
+          "word": "correspondent",
           "definition": ""
         },
         {
-          "word": "model",
+          "word": "messenger",
           "definition": ""
         },
         {
-          "word": "icon",
+          "word": "editor",
           "definition": ""
         },
         {
-          "word": "idol",
+          "word": "typist",
           "definition": ""
         },
         {
-          "word": "luxury",
+          "word": "handout",
           "definition": ""
         },
         {
-          "word": "extravagant",
+          "word": "leaflet",
           "definition": ""
         },
         {
-          "word": "jewellery",
+          "word": "propaganda",
           "definition": ""
         },
         {
-          "word": "jewel",
+          "word": "publish",
           "definition": ""
         },
         {
-          "word": "gem",
+          "word": "disseminate",
           "definition": ""
         },
         {
-          "word": "jade",
+          "word": "foresee",
           "definition": ""
         },
         {
-          "word": "adorn",
+          "word": "anticipate",
           "definition": ""
         },
         {
-          "word": "ornament",
+          "word": "expect",
           "definition": ""
         },
         {
-          "word": "embellish",
+          "word": "await",
           "definition": ""
         },
         {
-          "word": "embroider",
+          "word": "pastime",
           "definition": ""
         },
         {
-          "word": "hairdressing",
+          "word": "entertain",
           "definition": ""
         },
         {
-          "word": "pigment",
+          "word": "recreation",
           "definition": ""
         },
         {
-          "word": "dye",
+          "word": "amuse",
           "definition": ""
         },
         {
-          "word": "masquerade",
+          "word": "gossip",
           "definition": ""
         },
         {
-          "word": "veil",
+          "word": "rumour",
           "definition": ""
         },
         {
-          "word": "costume",
+          "word": "consensus",
           "definition": ""
         },
         {
-          "word": "fascinate",
+          "word": "festival",
           "definition": ""
         },
         {
-          "word": "decent",
+          "word": "feast",
           "definition": ""
         },
         {
-          "word": "exquisite",
+          "word": "programme",
           "definition": ""
         },
         {
-          "word": "grace",
+          "word": "rehearsal",
           "definition": ""
         },
         {
-          "word": "elegance",
+          "word": "perform",
           "definition": ""
         },
         {
-          "word": "perfect",
+          "word": "imitate",
           "definition": ""
         },
         {
-          "word": "appearance",
+          "word": "mimic",
           "definition": ""
         },
         {
-          "word": "cosmetics",
+          "word": "simulate",
           "definition": ""
         },
         {
-          "word": "make-up",
+          "word": "circus",
           "definition": ""
         },
         {
-          "word": "handsome",
+          "word": "magic",
           "definition": ""
         },
         {
-          "word": "charming",
+          "word": "drama",
           "definition": ""
         },
         {
-          "word": "pretty",
+          "word": "concert",
           "definition": ""
         },
         {
-          "word": "beautiful",
+          "word": "symphony",
           "definition": ""
         },
         {
-          "word": "ugly",
+          "word": "orchestra",
           "definition": ""
         },
         {
-          "word": "dress",
+          "word": "ballet",
           "definition": ""
         },
         {
-          "word": "clothe",
+          "word": "opera",
           "definition": ""
         },
         {
-          "word": "uniform",
+          "word": "comedy",
           "definition": ""
         },
         {
-          "word": "garment",
+          "word": "tragedy",
           "definition": ""
         },
         {
-          "word": "laundry",
+          "word": "animation",
           "definition": ""
         },
         {
-          "word": "wardrobe",
+          "word": "film",
           "definition": ""
         },
         {
-          "word": "overall",
+          "word": "movie",
           "definition": ""
         },
         {
-          "word": "overcoat",
+          "word": "x-rated",
           "definition": ""
         },
         {
-          "word": "robe",
+          "word": "artist",
           "definition": ""
         },
         {
-          "word": "gown",
+          "word": "craftsman",
           "definition": ""
         },
         {
-          "word": "sweater",
+          "word": "painter",
           "definition": ""
         },
         {
-          "word": "jacket",
+          "word": "role",
           "definition": ""
         },
         {
-          "word": "skirt",
+          "word": "scene",
           "definition": ""
         },
         {
-          "word": "jeans",
+          "word": "stage",
           "definition": ""
         },
         {
-          "word": "trousers",
+          "word": "gallery",
           "definition": ""
         },
         {
-          "word": "clasp",
+          "word": "exhibition",
           "definition": ""
         },
         {
-          "word": "button",
+          "word": "aesthetic",
           "definition": ""
         },
         {
-          "word": "glove",
+          "word": "collect",
           "definition": ""
         },
         {
-          "word": "hat",
+          "word": "select",
           "definition": ""
         },
         {
-          "word": "cap",
+          "word": "opt",
           "definition": ""
         },
         {
-          "word": "brim",
+          "word": "photograph",
           "definition": ""
         },
         {
-          "word": "scarf",
+          "word": "portrait",
           "definition": ""
         },
         {
-          "word": "handkerchief",
+          "word": "painting",
           "definition": ""
         },
         {
-          "word": "purse",
+          "word": "sculpture",
           "definition": ""
         },
         {
-          "word": "wallet",
+          "word": "draw",
           "definition": ""
         },
         {
-          "word": "vest",
+          "word": "depict",
           "definition": ""
         },
         {
-          "word": "wrap",
+          "word": "describe",
           "definition": ""
         },
         {
-          "word": "cloak",
+          "word": "carve",
           "definition": ""
         },
         {
-          "word": "collar",
+          "word": "improvise",
           "definition": ""
         },
         {
-          "word": "sleeve",
+          "word": "musical",
           "definition": ""
         },
         {
-          "word": "sock",
+          "word": "classical",
           "definition": ""
         },
         {
-          "word": "stocking",
+          "word": "jazz",
           "definition": ""
         },
         {
-          "word": "slipper",
+          "word": "rock",
           "definition": ""
         },
         {
-          "word": "boot",
+          "word": "hip-hop",
           "definition": ""
         },
         {
-          "word": "lace",
+          "word": "pop",
           "definition": ""
         },
         {
-          "word": "tailor",
+          "word": "lyric",
           "definition": ""
         },
         {
-          "word": "sew",
+          "word": "band",
           "definition": ""
         },
         {
-          "word": "spin",
+          "word": "solo",
           "definition": ""
         },
         {
-          "word": "stitch",
+          "word": "melody",
           "definition": ""
         },
         {
-          "word": "needle",
+          "word": "rhythm",
           "definition": ""
         },
         {
-          "word": "pin",
+          "word": "tone",
           "definition": ""
         },
         {
-          "word": "string",
+          "word": "tune",
           "definition": ""
         },
         {
-          "word": "thread",
+          "word": "disc",
           "definition": ""
         },
         {
-          "word": "strap",
+          "word": "piano",
           "definition": ""
         },
         {
-          "word": "stripe",
+          "word": "violin",
           "definition": ""
         },
         {
-          "word": "ribbon",
+          "word": "cello",
           "definition": ""
         },
         {
-          "word": "belt",
+          "word": "guitar",
           "definition": ""
         },
         {
-          "word": "chain",
+          "word": "harmonica",
           "definition": ""
         },
         {
-          "word": "bracelet",
+          "word": "trumpet",
           "definition": ""
         },
         {
-          "word": "necklace",
+          "word": "drum",
           "definition": ""
         },
         {
-          "word": "bead",
+          "word": "flute",
           "definition": ""
         },
         {
-          "word": "textile",
+          "word": "competition",
           "definition": ""
         },
         {
-          "word": "velvet",
+          "word": "tournament",
           "definition": ""
         },
         {
-          "word": "wool",
+          "word": "Olympic",
           "definition": ""
         },
         {
-          "word": "patch",
+          "word": "sponsor",
           "definition": ""
         },
         {
-          "word": "rag",
+          "word": "patron",
           "definition": ""
         },
         {
-          "word": "shabby",
+          "word": "athlete",
           "definition": ""
         },
         {
-          "word": "tight",
+          "word": "champion",
           "definition": ""
         },
         {
-          "word": "colour",
+          "word": "spectator",
           "definition": ""
         },
         {
-          "word": "white",
+          "word": "volunteer",
           "definition": ""
         },
         {
-          "word": "brown",
+          "word": "famous",
           "definition": ""
         },
         {
-          "word": "grey",
+          "word": "well-known",
           "definition": ""
         },
         {
-          "word": "pink",
+          "word": "energetic",
           "definition": ""
         },
         {
-          "word": "purple",
+          "word": "vigorous",
           "definition": ""
         },
         {
-          "word": "tan",
+          "word": "stadium",
           "definition": ""
         },
         {
-          "word": "fade",
+          "word": "gym",
           "definition": ""
         },
         {
-          "word": "stain",
+          "word": "training",
           "definition": ""
         },
         {
-          "word": "blot",
+          "word": "exercise",
           "definition": ""
         },
         {
-          "word": "figure",
+          "word": "indoor",
           "definition": ""
         },
         {
-          "word": "slender",
+          "word": "outdoor",
           "definition": ""
         },
         {
-          "word": "slight",
+          "word": "motion",
           "definition": ""
         },
         {
-          "word": "apron",
+          "word": "mobile",
           "definition": ""
         },
         {
-          "word": "kiln",
+          "word": "movement",
           "definition": ""
         },
         {
-          "word": "bear in mind",
+          "word": "yoga",
+          "definition": ""
+        },
+        {
+          "word": "sprawl",
+          "definition": ""
+        },
+        {
+          "word": "stretch",
+          "definition": ""
+        },
+        {
+          "word": "strain",
+          "definition": ""
+        },
+        {
+          "word": "chess",
+          "definition": ""
+        },
+        {
+          "word": "badminton",
+          "definition": ""
+        },
+        {
+          "word": "golf",
+          "definition": ""
+        },
+        {
+          "word": "billiards",
+          "definition": ""
+        },
+        {
+          "word": "soccer",
+          "definition": ""
+        },
+        {
+          "word": "tennis",
+          "definition": ""
+        },
+        {
+          "word": "volleyball",
+          "definition": ""
+        },
+        {
+          "word": "hockey",
+          "definition": ""
+        },
+        {
+          "word": "cricket",
+          "definition": ""
+        },
+        {
+          "word": "goal",
+          "definition": ""
+        },
+        {
+          "word": "bat",
+          "definition": ""
+        },
+        {
+          "word": "racket",
+          "definition": ""
+        },
+        {
+          "word": "kick",
+          "definition": ""
+        },
+        {
+          "word": "knock",
+          "definition": ""
+        },
+        {
+          "word": "flip",
+          "definition": ""
+        },
+        {
+          "word": "pitch",
+          "definition": ""
+        },
+        {
+          "word": "throw",
+          "definition": ""
+        },
+        {
+          "word": "toss",
+          "definition": ""
+        },
+        {
+          "word": "slide",
+          "definition": ""
+        },
+        {
+          "word": "slip",
+          "definition": ""
+        },
+        {
+          "word": "glide",
+          "definition": ""
+        },
+        {
+          "word": "tumble",
+          "definition": ""
+        },
+        {
+          "word": "ski",
+          "definition": ""
+        },
+        {
+          "word": "skate",
+          "definition": ""
+        },
+        {
+          "word": "cycling",
+          "definition": ""
+        },
+        {
+          "word": "dive",
+          "definition": ""
+        },
+        {
+          "word": "drift",
+          "definition": ""
+        },
+        {
+          "word": "jump",
+          "definition": ""
+        },
+        {
+          "word": "leap",
+          "definition": ""
+        },
+        {
+          "word": "plunge",
+          "definition": ""
+        },
+        {
+          "word": "hop",
+          "definition": ""
+        },
+        {
+          "word": "bounce",
+          "definition": ""
+        },
+        {
+          "word": "tent",
+          "definition": ""
+        },
+        {
+          "word": "camp",
+          "definition": ""
+        },
+        {
+          "word": "picnic",
+          "definition": ""
+        },
+        {
+          "word": "hunt",
+          "definition": ""
+        },
+        {
+          "word": "race",
+          "definition": ""
+        },
+        {
+          "word": "marathon",
+          "definition": ""
+        },
+        {
+          "word": "pedestrian",
+          "definition": ""
+        },
+        {
+          "word": "pace",
+          "definition": ""
+        },
+        {
+          "word": "step",
+          "definition": ""
+        },
+        {
+          "word": "excursion",
+          "definition": ""
+        },
+        {
+          "word": "cruise",
+          "definition": ""
+        },
+        {
+          "word": "trip",
+          "definition": ""
+        },
+        {
+          "word": "vacation",
+          "definition": ""
+        },
+        {
+          "word": "hike",
+          "definition": ""
+        },
+        {
+          "word": "jog",
+          "definition": ""
+        },
+        {
+          "word": "stride",
+          "definition": ""
+        },
+        {
+          "word": "wander",
+          "definition": ""
+        },
+        {
+          "word": "linger",
+          "definition": ""
+        },
+        {
+          "word": "lag",
+          "definition": ""
+        },
+        {
+          "word": "climb",
+          "definition": ""
+        },
+        {
+          "word": "pull",
+          "definition": ""
+        },
+        {
+          "word": "drag",
+          "definition": ""
+        },
+        {
+          "word": "bend",
+          "definition": ""
+        },
+        {
+          "word": "bow",
           "definition": ""
         }
       ]

@@ -1,8 +1,8 @@
 {
   "unit_no": 11,
-  "chapter_no": 10,
-  "title": "物品材料",
-  "word_count": 153,
+  "chapter_no": 11,
+  "title": "语言演化",
+  "word_count": 67,
   "roots": [
     {
       "root": "_flat",
@@ -10,615 +10,271 @@
       "rootNote": null,
       "words": [
         {
-          "word": "stuff",
+          "word": "language",
           "definition": ""
         },
         {
-          "word": "item",
+          "word": "symbol",
           "definition": ""
         },
         {
-          "word": "merchandise",
+          "word": "sign",
           "definition": ""
         },
         {
-          "word": "souvenir",
+          "word": "gesture",
           "definition": ""
         },
         {
-          "word": "artefact",
+          "word": "handwriting",
           "definition": ""
         },
         {
-          "word": "material",
+          "word": "pictograph",
           "definition": ""
         },
         {
-          "word": "raw",
+          "word": "wedge",
           "definition": ""
         },
         {
-          "word": "crude",
+          "word": "knot",
           "definition": ""
         },
         {
-          "word": "necessity",
+          "word": "linguistic",
           "definition": ""
         },
         {
-          "word": "outfit",
+          "word": "semantic",
           "definition": ""
         },
         {
-          "word": "kit",
+          "word": "syntax",
           "definition": ""
         },
         {
-          "word": "utensil",
+          "word": "grammar",
           "definition": ""
         },
         {
-          "word": "garbage",
+          "word": "phonetics",
           "definition": ""
         },
         {
-          "word": "rubbish",
+          "word": "pronounce",
           "definition": ""
         },
         {
-          "word": "trash",
+          "word": "intonation",
           "definition": ""
         },
         {
-          "word": "recycle",
+          "word": "inflection",
           "definition": ""
         },
         {
-          "word": "reuse",
+          "word": "dialect",
           "definition": ""
         },
         {
-          "word": "litter",
+          "word": "accent",
           "definition": ""
         },
         {
-          "word": "waste",
+          "word": "utterance",
           "definition": ""
         },
         {
-          "word": "junk",
+          "word": "oral",
           "definition": ""
         },
         {
-          "word": "landfill",
+          "word": "verbal",
           "definition": ""
         },
         {
-          "word": "sewerage",
+          "word": "syllable",
           "definition": ""
         },
         {
-          "word": "detergent",
+          "word": "phoneme",
           "definition": ""
         },
         {
-          "word": "lotion",
+          "word": "vowel",
           "definition": ""
         },
         {
-          "word": "shampoo",
+          "word": "consonant",
           "definition": ""
         },
         {
-          "word": "soap",
+          "word": "alphabet",
           "definition": ""
         },
         {
-          "word": "tub",
+          "word": "logogram",
           "definition": ""
         },
         {
-          "word": "plug",
+          "word": "vocabulary",
           "definition": ""
         },
         {
-          "word": "tap",
+          "word": "dictionary",
           "definition": ""
         },
         {
-          "word": "pipe",
+          "word": "idiom",
           "definition": ""
         },
         {
-          "word": "tube",
+          "word": "phrase",
           "definition": ""
         },
         {
-          "word": "mop",
+          "word": "clause",
           "definition": ""
         },
         {
-          "word": "broom",
+          "word": "expression",
           "definition": ""
         },
         {
-          "word": "sweep",
+          "word": "tense",
           "definition": ""
         },
         {
-          "word": "mattress",
+          "word": "root",
           "definition": ""
         },
         {
-          "word": "carpet",
+          "word": "prefix",
           "definition": ""
         },
         {
-          "word": "rug",
+          "word": "suffix",
           "definition": ""
         },
         {
-          "word": "mat",
+          "word": "abbreviation",
           "definition": ""
         },
         {
-          "word": "cushion",
+          "word": "antonym",
           "definition": ""
         },
         {
-          "word": "pad",
+          "word": "noun",
           "definition": ""
         },
         {
-          "word": "blanket",
+          "word": "singular",
           "definition": ""
         },
         {
-          "word": "quilt",
+          "word": "plural",
           "definition": ""
         },
         {
-          "word": "sheet",
+          "word": "pronoun",
           "definition": ""
         },
         {
-          "word": "pillow",
+          "word": "verb",
           "definition": ""
         },
         {
-          "word": "sponge",
+          "word": "adjective",
           "definition": ""
         },
         {
-          "word": "towel",
+          "word": "adverb",
           "definition": ""
         },
         {
-          "word": "staple",
+          "word": "preposition",
           "definition": ""
         },
         {
-          "word": "nail",
+          "word": "conjunction",
           "definition": ""
         },
         {
-          "word": "razor",
+          "word": "consistent",
           "definition": ""
         },
         {
-          "word": "shave",
+          "word": "complicated",
           "definition": ""
         },
         {
-          "word": "fuse",
+          "word": "complex",
           "definition": ""
         },
         {
-          "word": "cable",
+          "word": "compile",
           "definition": ""
         },
         {
-          "word": "cord",
+          "word": "version",
           "definition": ""
         },
         {
-          "word": "strand",
+          "word": "translate",
           "definition": ""
         },
         {
-          "word": "match",
+          "word": "paraphrase",
           "definition": ""
         },
         {
-          "word": "candle",
+          "word": "interpret",
           "definition": ""
         },
         {
-          "word": "wax",
+          "word": "narrate",
           "definition": ""
         },
         {
-          "word": "portfolio",
+          "word": "illuminate",
           "definition": ""
         },
         {
-          "word": "paperback",
+          "word": "decipher",
           "definition": ""
         },
         {
-          "word": "pamphlet",
+          "word": "eloquence",
           "definition": ""
         },
         {
-          "word": "tissue",
+          "word": "communicate",
           "definition": ""
         },
         {
-          "word": "cover",
+          "word": "discussion",
           "definition": ""
         },
         {
-          "word": "Xerox",
+          "word": "brainstorm",
           "definition": ""
         },
         {
-          "word": "duplicate",
+          "word": "debate",
           "definition": ""
         },
         {
-          "word": "memorandum",
+          "word": "commentary",
           "definition": ""
         },
         {
-          "word": "stationery",
+          "word": "negotiate",
           "definition": ""
         },
         {
-          "word": "glue",
-          "definition": ""
-        },
-        {
-          "word": "ink",
-          "definition": ""
-        },
-        {
-          "word": "rubber",
-          "definition": ""
-        },
-        {
-          "word": "scissors",
-          "definition": ""
-        },
-        {
-          "word": "shear",
-          "definition": ""
-        },
-        {
-          "word": "edge",
-          "definition": ""
-        },
-        {
-          "word": "rim",
-          "definition": ""
-        },
-        {
-          "word": "element",
-          "definition": ""
-        },
-        {
-          "word": "factor",
-          "definition": ""
-        },
-        {
-          "word": "section",
-          "definition": ""
-        },
-        {
-          "word": "tag",
-          "definition": ""
-        },
-        {
-          "word": "label",
-          "definition": ""
-        },
-        {
-          "word": "badge",
-          "definition": ""
-        },
-        {
-          "word": "bolt",
-          "definition": ""
-        },
-        {
-          "word": "knob",
-          "definition": ""
-        },
-        {
-          "word": "handle",
-          "definition": ""
-        },
-        {
-          "word": "shutter",
-          "definition": ""
-        },
-        {
-          "word": "curtain",
-          "definition": ""
-        },
-        {
-          "word": "pane",
-          "definition": ""
-        },
-        {
-          "word": "opacity",
-          "definition": ""
-        },
-        {
-          "word": "jar",
-          "definition": ""
-        },
-        {
-          "word": "barrel",
-          "definition": ""
-        },
-        {
-          "word": "bucket",
-          "definition": ""
-        },
-        {
-          "word": "pail",
-          "definition": ""
-        },
-        {
-          "word": "phone",
-          "definition": ""
-        },
-        {
-          "word": "bell",
-          "definition": ""
-        },
-        {
-          "word": "camera",
-          "definition": ""
-        },
-        {
-          "word": "portable",
-          "definition": ""
-        },
-        {
-          "word": "spotlight",
-          "definition": ""
-        },
-        {
-          "word": "lantern",
-          "definition": ""
-        },
-        {
-          "word": "bulb",
-          "definition": ""
-        },
-        {
-          "word": "flashlight",
-          "definition": ""
-        },
-        {
-          "word": "refrigerator",
-          "definition": ""
-        },
-        {
-          "word": "fridge",
-          "definition": ""
-        },
-        {
-          "word": "vacuum",
-          "definition": ""
-        },
-        {
-          "word": "fan",
-          "definition": ""
-        },
-        {
-          "word": "switch",
-          "definition": ""
-        },
-        {
-          "word": "hurdle",
-          "definition": ""
-        },
-        {
-          "word": "fence",
-          "definition": ""
-        },
-        {
-          "word": "pedal",
-          "definition": ""
-        },
-        {
-          "word": "shelf",
-          "definition": ""
-        },
-        {
-          "word": "ladder",
-          "definition": ""
-        },
-        {
-          "word": "lift",
-          "definition": ""
-        },
-        {
-          "word": "stool",
-          "definition": ""
-        },
-        {
-          "word": "drawer",
-          "definition": ""
-        },
-        {
-          "word": "umbrella",
-          "definition": ""
-        },
-        {
-          "word": "raincoat",
-          "definition": ""
-        },
-        {
-          "word": "dredge",
-          "definition": ""
-        },
-        {
-          "word": "can",
-          "definition": ""
-        },
-        {
-          "word": "mill",
-          "definition": ""
-        },
-        {
-          "word": "forge",
-          "definition": ""
-        },
-        {
-          "word": "alloy",
-          "definition": ""
-        },
-        {
-          "word": "metal",
-          "definition": ""
-        },
-        {
-          "word": "iron",
-          "definition": ""
-        },
-        {
-          "word": "lead",
-          "definition": ""
-        },
-        {
-          "word": "brass",
-          "definition": ""
-        },
-        {
-          "word": "bronze",
-          "definition": ""
-        },
-        {
-          "word": "cement",
-          "definition": ""
-        },
-        {
-          "word": "pitch",
-          "definition": ""
-        },
-        {
-          "word": "lime",
-          "definition": ""
-        },
-        {
-          "word": "plaster",
-          "definition": ""
-        },
-        {
-          "word": "leather",
-          "definition": ""
-        },
-        {
-          "word": "plastic",
-          "definition": ""
-        },
-        {
-          "word": "fibre",
-          "definition": ""
-        },
-        {
-          "word": "fabric",
-          "definition": ""
-        },
-        {
-          "word": "knit",
-          "definition": ""
-        },
-        {
-          "word": "weave",
-          "definition": ""
-        },
-        {
-          "word": "canvas",
-          "definition": ""
-        },
-        {
-          "word": "linen",
-          "definition": ""
-        },
-        {
-          "word": "cotton",
-          "definition": ""
-        },
-        {
-          "word": "nylon",
-          "definition": ""
-        },
-        {
-          "word": "lumber",
-          "definition": ""
-        },
-        {
-          "word": "wooden",
-          "definition": ""
-        },
-        {
-          "word": "mine",
-          "definition": ""
-        },
-        {
-          "word": "pit",
-          "definition": ""
-        },
-        {
-          "word": "fuel",
-          "definition": ""
-        },
-        {
-          "word": "lubricate",
-          "definition": ""
-        },
-        {
-          "word": "diamond",
-          "definition": ""
-        },
-        {
-          "word": "crystal",
-          "definition": ""
-        },
-        {
-          "word": "inferior",
-          "definition": ""
-        },
-        {
-          "word": "counterfeit",
-          "definition": ""
-        },
-        {
-          "word": "fake",
-          "definition": ""
-        },
-        {
-          "word": "fragile",
-          "definition": ""
-        },
-        {
-          "word": "miniature",
-          "definition": ""
-        },
-        {
-          "word": "available",
-          "definition": ""
-        },
-        {
-          "word": "durable",
-          "definition": ""
-        },
-        {
-          "word": "warehouse",
+          "word": "contention",
           "definition": ""
         }
       ]

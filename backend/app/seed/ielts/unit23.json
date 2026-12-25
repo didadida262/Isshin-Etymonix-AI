@@ -1,8 +1,8 @@
 {
   "unit_no": 23,
-  "chapter_no": 21,
-  "title": "性格品质",
-  "word_count": 161,
+  "chapter_no": 23,
+  "title": "社会角色",
+  "word_count": 121,
   "roots": [
     {
       "root": "_flat",
@@ -10,647 +10,487 @@
       "rootNote": null,
       "words": [
         {
-          "word": "curious",
+          "word": "pioneer",
           "definition": ""
         },
         {
-          "word": "daring",
+          "word": "prophet",
           "definition": ""
         },
         {
-          "word": "manly",
+          "word": "herald",
           "definition": ""
         },
         {
-          "word": "direct",
+          "word": "heir",
           "definition": ""
         },
         {
-          "word": "earnest",
+          "word": "successor",
           "definition": ""
         },
         {
-          "word": "honesty",
+          "word": "generation",
           "definition": ""
         },
         {
-          "word": "proud",
+          "word": "surname",
           "definition": ""
         },
         {
-          "word": "rational",
+          "word": "gender",
           "definition": ""
         },
         {
-          "word": "seriously",
+          "word": "sex",
           "definition": ""
         },
         {
-          "word": "stern",
+          "word": "female",
           "definition": ""
         },
         {
-          "word": "friendly",
+          "word": "couple",
           "definition": ""
         },
         {
-          "word": "hospitable",
+          "word": "spouse",
           "definition": ""
         },
         {
-          "word": "romantic",
+          "word": "husband",
           "definition": ""
         },
         {
-          "word": "freedom",
+          "word": "gay",
           "definition": ""
         },
         {
-          "word": "careful",
+          "word": "grandfather",
           "definition": ""
         },
         {
-          "word": "concern",
+          "word": "father-in-law",
           "definition": ""
         },
         {
-          "word": "confidence",
+          "word": "sibling",
           "definition": ""
         },
         {
-          "word": "considerate",
+          "word": "cousin",
           "definition": ""
         },
         {
-          "word": "thoughtful",
+          "word": "nephew",
           "definition": ""
         },
         {
-          "word": "sympathetic",
+          "word": "niece",
           "definition": ""
         },
         {
-          "word": "ready",
+          "word": "twin",
           "definition": ""
         },
         {
-          "word": "apologise",
+          "word": "embryo",
           "definition": ""
         },
         {
-          "word": "apology",
+          "word": "infant",
           "definition": ""
         },
         {
-          "word": "mercy",
+          "word": "orphan",
           "definition": ""
         },
         {
-          "word": "admire",
+          "word": "juvenile",
           "definition": ""
         },
         {
-          "word": "remarkable",
+          "word": "youngster",
           "definition": ""
         },
         {
-          "word": "grateful",
+          "word": "youth",
           "definition": ""
         },
         {
-          "word": "gratitude",
+          "word": "gang",
           "definition": ""
         },
         {
-          "word": "eager",
+          "word": "teenager",
           "definition": ""
         },
         {
-          "word": "sound",
+          "word": "adolescence",
           "definition": ""
         },
         {
-          "word": "picturesque",
+          "word": "kin",
           "definition": ""
         },
         {
-          "word": "prominent",
+          "word": "folk",
           "definition": ""
         },
         {
-          "word": "awesome",
+          "word": "relative",
           "definition": ""
         },
         {
-          "word": "arduous",
+          "word": "intimate",
           "definition": ""
         },
         {
-          "word": "tough",
+          "word": "dear",
           "definition": ""
         },
         {
-          "word": "robust",
+          "word": "darling",
           "definition": ""
         },
         {
-          "word": "sturdy",
+          "word": "lover",
           "definition": ""
         },
         {
-          "word": "steadfast",
+          "word": "beloved",
           "definition": ""
         },
         {
-          "word": "tender",
+          "word": "madam",
           "definition": ""
         },
         {
-          "word": "temperate",
+          "word": "hostess",
           "definition": ""
         },
         {
-          "word": "delicate",
+          "word": "landlady",
           "definition": ""
         },
         {
-          "word": "mundane",
+          "word": "mistress",
           "definition": ""
         },
         {
-          "word": "naive",
+          "word": "housewife",
           "definition": ""
         },
         {
-          "word": "childish",
+          "word": "widow",
           "definition": ""
         },
         {
-          "word": "sincere",
+          "word": "maid",
           "definition": ""
         },
         {
-          "word": "liable",
+          "word": "maiden",
           "definition": ""
         },
         {
-          "word": "trustworthy",
+          "word": "household",
           "definition": ""
         },
         {
-          "word": "enterprising",
+          "word": "chore",
           "definition": ""
         },
         {
-          "word": "sane",
+          "word": "host",
           "definition": ""
         },
         {
-          "word": "strenuous",
+          "word": "landlord",
           "definition": ""
         },
         {
-          "word": "rigorous",
+          "word": "tenant",
           "definition": ""
         },
         {
-          "word": "strict",
+          "word": "guest",
           "definition": ""
         },
         {
-          "word": "severe",
+          "word": "customer",
           "definition": ""
         },
         {
-          "word": "mutual",
+          "word": "client",
           "definition": ""
         },
         {
-          "word": "resemble",
+          "word": "encounter",
           "definition": ""
         },
         {
-          "word": "similar",
+          "word": "chase",
           "definition": ""
         },
         {
-          "word": "familiar",
+          "word": "miss",
           "definition": ""
         },
         {
-          "word": "naked",
+          "word": "appointment",
           "definition": ""
         },
         {
-          "word": "bare",
+          "word": "accompany",
           "definition": ""
         },
         {
-          "word": "private",
+          "word": "dependant",
           "definition": ""
         },
         {
-          "word": "intuition",
+          "word": "propose",
           "definition": ""
         },
         {
-          "word": "spontaneous",
+          "word": "engagement",
           "definition": ""
         },
         {
-          "word": "implicit",
+          "word": "marry",
           "definition": ""
         },
         {
-          "word": "illusion",
+          "word": "wedding",
           "definition": ""
         },
         {
-          "word": "imaginary",
+          "word": "honeymoon",
           "definition": ""
         },
         {
-          "word": "fancy",
+          "word": "kiss",
           "definition": ""
         },
         {
-          "word": "fate",
+          "word": "divorce",
           "definition": ""
         },
         {
-          "word": "fortune",
+          "word": "separate",
           "definition": ""
         },
         {
-          "word": "agony",
+          "word": "single",
           "definition": ""
         },
         {
-          "word": "grief",
+          "word": "sole",
           "definition": ""
         },
         {
-          "word": "grieve",
+          "word": "respective",
           "definition": ""
         },
         {
-          "word": "miserable",
+          "word": "each",
           "definition": ""
         },
         {
-          "word": "distress",
+          "word": "individual",
           "definition": ""
         },
         {
-          "word": "sadness",
+          "word": "commuter",
           "definition": ""
         },
         {
-          "word": "gloomy",
+          "word": "neighbourhood",
           "definition": ""
         },
         {
-          "word": "disappoint",
+          "word": "member",
           "definition": ""
         },
         {
-          "word": "discourage",
+          "word": "boss",
           "definition": ""
         },
         {
-          "word": "wretched",
+          "word": "manager",
           "definition": ""
         },
         {
-          "word": "frustrating",
+          "word": "supervisor",
           "definition": ""
         },
         {
-          "word": "mourn",
+          "word": "subordinate",
           "definition": ""
         },
         {
-          "word": "anger",
+          "word": "partner",
           "definition": ""
         },
         {
-          "word": "furious",
+          "word": "mate",
           "definition": ""
         },
         {
-          "word": "frown",
+          "word": "colleague",
           "definition": ""
         },
         {
-          "word": "rage",
+          "word": "comrade",
           "definition": ""
         },
         {
-          "word": "irritate",
+          "word": "acquaintance",
           "definition": ""
         },
         {
-          "word": "hate",
+          "word": "friendship",
           "definition": ""
         },
         {
-          "word": "hatred",
+          "word": "affection",
           "definition": ""
         },
         {
-          "word": "nuisance",
+          "word": "stranger",
           "definition": ""
         },
         {
-          "word": "disgust",
+          "word": "apprentice",
           "definition": ""
         },
         {
-          "word": "vex",
+          "word": "deputy",
           "definition": ""
         },
         {
-          "word": "harass",
+          "word": "hero",
           "definition": ""
         },
         {
-          "word": "bore",
+          "word": "heroine",
           "definition": ""
         },
         {
-          "word": "bother",
+          "word": "actress",
           "definition": ""
         },
         {
-          "word": "troublesome",
+          "word": "chancellor",
           "definition": ""
         },
         {
-          "word": "awful",
+          "word": "commander",
           "definition": ""
         },
         {
-          "word": "unpleasant",
+          "word": "director",
           "definition": ""
         },
         {
-          "word": "adverse",
+          "word": "proponent",
           "definition": ""
         },
         {
-          "word": "hostile",
+          "word": "committee",
           "definition": ""
         },
         {
-          "word": "indignant",
+          "word": "council",
           "definition": ""
         },
         {
-          "word": "radical",
+          "word": "delegate",
           "definition": ""
         },
         {
-          "word": "mad",
+          "word": "specialist",
           "definition": ""
         },
         {
-          "word": "crazy",
+          "word": "consultant",
           "definition": ""
         },
         {
-          "word": "wicked",
+          "word": "veterinary",
           "definition": ""
         },
         {
-          "word": "vicious",
+          "word": "counsellor",
           "definition": ""
         },
         {
-          "word": "vulgar",
+          "word": "solicitor",
           "definition": ""
         },
         {
-          "word": "mean",
+          "word": "attorney",
           "definition": ""
         },
         {
-          "word": "ego",
+          "word": "umpire",
           "definition": ""
         },
         {
-          "word": "selfish",
+          "word": "cashier",
           "definition": ""
         },
         {
-          "word": "nasty",
+          "word": "fireman",
           "definition": ""
         },
         {
-          "word": "rash",
+          "word": "nurse",
           "definition": ""
         },
         {
-          "word": "volatile",
+          "word": "gardener",
           "definition": ""
         },
         {
-          "word": "weird",
+          "word": "barber",
           "definition": ""
         },
         {
-          "word": "excessive",
+          "word": "haircut",
           "definition": ""
         },
         {
-          "word": "anxiety",
+          "word": "fisherman",
           "definition": ""
         },
         {
-          "word": "restless",
+          "word": "butcher",
           "definition": ""
         },
         {
-          "word": "uneasy",
+          "word": "groom",
           "definition": ""
         },
         {
-          "word": "fear",
+          "word": "hostage",
           "definition": ""
         },
         {
-          "word": "timid",
+          "word": "toil",
           "definition": ""
         },
         {
-          "word": "fuss",
+          "word": "beggar",
           "definition": ""
         },
         {
-          "word": "insult",
+          "word": "slave",
           "definition": ""
         },
         {
-          "word": "unkind",
-          "definition": ""
-        },
-        {
-          "word": "envy",
-          "definition": ""
-        },
-        {
-          "word": "jealous",
-          "definition": ""
-        },
-        {
-          "word": "doubt",
-          "definition": ""
-        },
-        {
-          "word": "suspicion",
-          "definition": ""
-        },
-        {
-          "word": "sceptical",
-          "definition": ""
-        },
-        {
-          "word": "unsatisfactory",
-          "definition": ""
-        },
-        {
-          "word": "unstable",
-          "definition": ""
-        },
-        {
-          "word": "unsuitable",
-          "definition": ""
-        },
-        {
-          "word": "unwilling",
-          "definition": ""
-        },
-        {
-          "word": "reluctant",
-          "definition": ""
-        },
-        {
-          "word": "hesitate",
-          "definition": ""
-        },
-        {
-          "word": "confuse",
-          "definition": ""
-        },
-        {
-          "word": "guilty",
-          "definition": ""
-        },
-        {
-          "word": "embarrass",
-          "definition": ""
-        },
-        {
-          "word": "regret",
-          "definition": ""
-        },
-        {
-          "word": "repent",
-          "definition": ""
-        },
-        {
-          "word": "ashamed",
-          "definition": ""
-        },
-        {
-          "word": "sigh",
-          "definition": ""
-        },
-        {
-          "word": "weep",
-          "definition": ""
-        },
-        {
-          "word": "tolerance",
-          "definition": ""
-        },
-        {
-          "word": "ignorant",
-          "definition": ""
-        },
-        {
-          "word": "endure",
-          "definition": ""
-        },
-        {
-          "word": "sly",
-          "definition": ""
-        },
-        {
-          "word": "cunning",
-          "definition": ""
-        },
-        {
-          "word": "arbitrary",
-          "definition": ""
-        },
-        {
-          "word": "ridiculous",
-          "definition": ""
-        },
-        {
-          "word": "stupid",
-          "definition": ""
-        },
-        {
-          "word": "awkward",
-          "definition": ""
-        },
-        {
-          "word": "clumsy",
-          "definition": ""
-        },
-        {
-          "word": "careless",
-          "definition": ""
-        },
-        {
-          "word": "oblivious",
-          "definition": ""
-        },
-        {
-          "word": "naughty",
-          "definition": ""
-        },
-        {
-          "word": "greedy",
-          "definition": ""
-        },
-        {
-          "word": "obtrusive",
-          "definition": ""
-        },
-        {
-          "word": "slothful",
-          "definition": ""
-        },
-        {
-          "word": "sluggish",
-          "definition": ""
-        },
-        {
-          "word": "impulse",
-          "definition": ""
-        },
-        {
-          "word": "rigid",
-          "definition": ""
-        },
-        {
-          "word": "stubborn",
-          "definition": ""
-        },
-        {
-          "word": "stereotype",
+          "word": "coward",
           "definition": ""
         }
       ]

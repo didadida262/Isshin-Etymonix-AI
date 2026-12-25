@@ -176,7 +176,7 @@ struct UnitsView: View {
                         unitIcon(unit: unit, locked: locked, tier: tier)
                             .frame(height: 22)
 
-                        Text(unit.title)
+                        Text(displayTitle(unit))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(
                                 locked
@@ -234,9 +234,9 @@ struct UnitsView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
                     if library == .ielts {
-                        Text(String(format: "%02d", unit.unitNo))
-                            .font(.system(size: 14, weight: .bold).monospacedDigit())
-                            .tracking(1.2)
+                        Text("\(model.language.t("units.cardNo")) \(String(format: "%02d", unit.unitNo))")
+                            .font(.system(size: 12, weight: .bold).monospacedDigit())
+                            .tracking(0.4)
                             .foregroundStyle(
                                 locked
                                     ? AppTheme.textSecondary
@@ -327,6 +327,15 @@ struct UnitsView: View {
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(color)
         }
+    }
+
+    private func displayTitle(_ unit: UnitSummary) -> String {
+        guard library == .ielts else { return unit.title }
+        return IeltsUnitTitle.display(
+            unitNo: unit.unitNo,
+            fallback: unit.title,
+            lang: model.language.lang
+        )
     }
 
     private func idsContain(_ set: Set<Int>, unit: UnitSummary) -> Bool {
@@ -440,6 +449,7 @@ private struct SelectedUnitCenterCard: View {
     let tier: UnitCompletionTier
     let isWhiteout: Bool
 
+    @Environment(AppModel.self) private var model
     @State private var pulse = false
 
     var body: some View {
@@ -449,14 +459,22 @@ private struct SelectedUnitCenterCard: View {
                 .foregroundStyle(AppTheme.cyan)
 
             if library == .ielts {
-                Text(String(format: "%02d", unit.unitNo))
-                    .font(.system(size: 15, weight: .bold).monospacedDigit())
-                    .tracking(1.4)
+                Text("\(model.language.t("units.cardNo")) \(String(format: "%02d", unit.unitNo))")
+                    .font(.system(size: 13, weight: .bold).monospacedDigit())
+                    .tracking(0.4)
                     .foregroundStyle(AppTheme.cyan)
                     .shadow(color: AppTheme.cyan.opacity(0.80), radius: 8)
             }
 
-            Text(unit.title)
+            Text(
+                library == .ielts
+                    ? IeltsUnitTitle.display(
+                        unitNo: unit.unitNo,
+                        fallback: unit.title,
+                        lang: model.language.lang
+                    )
+                    : unit.title
+            )
                 .font(.title3.weight(.bold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)

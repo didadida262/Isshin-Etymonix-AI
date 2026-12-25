@@ -1,0 +1,523 @@
+{
+  "unit_no": 26,
+  "chapter_no": 26,
+  "title": "身体机能",
+  "word_count": 127,
+  "roots": [
+    {
+      "root": "_flat",
+      "rootMeaning": "",
+      "rootNote": null,
+      "words": [
+        {
+          "word": "feel",
+          "definition": ""
+        },
+        {
+          "word": "mood",
+          "definition": ""
+        },
+        {
+          "word": "emotion",
+          "definition": ""
+        },
+        {
+          "word": "temper",
+          "definition": ""
+        },
+        {
+          "word": "manner",
+          "definition": ""
+        },
+        {
+          "word": "attitude",
+          "definition": ""
+        },
+        {
+          "word": "character",
+          "definition": ""
+        },
+        {
+          "word": "personality",
+          "definition": ""
+        },
+        {
+          "word": "trait",
+          "definition": ""
+        },
+        {
+          "word": "virtue",
+          "definition": ""
+        },
+        {
+          "word": "feature",
+          "definition": ""
+        },
+        {
+          "word": "stature",
+          "definition": ""
+        },
+        {
+          "word": "flesh",
+          "definition": ""
+        },
+        {
+          "word": "mankind",
+          "definition": ""
+        },
+        {
+          "word": "human",
+          "definition": ""
+        },
+        {
+          "word": "bone",
+          "definition": ""
+        },
+        {
+          "word": "backbone",
+          "definition": ""
+        },
+        {
+          "word": "skeleton",
+          "definition": ""
+        },
+        {
+          "word": "skull",
+          "definition": ""
+        },
+        {
+          "word": "brain",
+          "definition": ""
+        },
+        {
+          "word": "mind",
+          "definition": ""
+        },
+        {
+          "word": "physical",
+          "definition": ""
+        },
+        {
+          "word": "mental",
+          "definition": ""
+        },
+        {
+          "word": "cheek",
+          "definition": ""
+        },
+        {
+          "word": "forehead",
+          "definition": ""
+        },
+        {
+          "word": "brow",
+          "definition": ""
+        },
+        {
+          "word": "eyelash",
+          "definition": ""
+        },
+        {
+          "word": "lip",
+          "definition": ""
+        },
+        {
+          "word": "mouth",
+          "definition": ""
+        },
+        {
+          "word": "tongue",
+          "definition": ""
+        },
+        {
+          "word": "throat",
+          "definition": ""
+        },
+        {
+          "word": "gorge",
+          "definition": ""
+        },
+        {
+          "word": "chin",
+          "definition": ""
+        },
+        {
+          "word": "jaw",
+          "definition": ""
+        },
+        {
+          "word": "neck",
+          "definition": ""
+        },
+        {
+          "word": "beard",
+          "definition": ""
+        },
+        {
+          "word": "shoulder",
+          "definition": ""
+        },
+        {
+          "word": "limb",
+          "definition": ""
+        },
+        {
+          "word": "elbow",
+          "definition": ""
+        },
+        {
+          "word": "wrist",
+          "definition": ""
+        },
+        {
+          "word": "thumb",
+          "definition": ""
+        },
+        {
+          "word": "palm",
+          "definition": ""
+        },
+        {
+          "word": "finger",
+          "definition": ""
+        },
+        {
+          "word": "fist",
+          "definition": ""
+        },
+        {
+          "word": "chest",
+          "definition": ""
+        },
+        {
+          "word": "abdomen",
+          "definition": ""
+        },
+        {
+          "word": "rib",
+          "definition": ""
+        },
+        {
+          "word": "waist",
+          "definition": ""
+        },
+        {
+          "word": "organ",
+          "definition": ""
+        },
+        {
+          "word": "liver",
+          "definition": ""
+        },
+        {
+          "word": "stomach",
+          "definition": ""
+        },
+        {
+          "word": "womb",
+          "definition": ""
+        },
+        {
+          "word": "kidney",
+          "definition": ""
+        },
+        {
+          "word": "lung",
+          "definition": ""
+        },
+        {
+          "word": "gland",
+          "definition": ""
+        },
+        {
+          "word": "chamber",
+          "definition": ""
+        },
+        {
+          "word": "intestine",
+          "definition": ""
+        },
+        {
+          "word": "thigh",
+          "definition": ""
+        },
+        {
+          "word": "joint",
+          "definition": ""
+        },
+        {
+          "word": "knee",
+          "definition": ""
+        },
+        {
+          "word": "lap",
+          "definition": ""
+        },
+        {
+          "word": "ankle",
+          "definition": ""
+        },
+        {
+          "word": "heel",
+          "definition": ""
+        },
+        {
+          "word": "toe",
+          "definition": ""
+        },
+        {
+          "word": "muscle",
+          "definition": ""
+        },
+        {
+          "word": "pore",
+          "definition": ""
+        },
+        {
+          "word": "pulse",
+          "definition": ""
+        },
+        {
+          "word": "artery",
+          "definition": ""
+        },
+        {
+          "word": "nerve",
+          "definition": ""
+        },
+        {
+          "word": "hormone",
+          "definition": ""
+        },
+        {
+          "word": "immune",
+          "definition": ""
+        },
+        {
+          "word": "stimulus",
+          "definition": ""
+        },
+        {
+          "word": "biorhythm",
+          "definition": ""
+        },
+        {
+          "word": "lifestyle",
+          "definition": ""
+        },
+        {
+          "word": "habit",
+          "definition": ""
+        },
+        {
+          "word": "sense",
+          "definition": ""
+        },
+        {
+          "word": "sight",
+          "definition": ""
+        },
+        {
+          "word": "eyesight",
+          "definition": ""
+        },
+        {
+          "word": "view",
+          "definition": ""
+        },
+        {
+          "word": "visual",
+          "definition": ""
+        },
+        {
+          "word": "visible",
+          "definition": ""
+        },
+        {
+          "word": "vague",
+          "definition": ""
+        },
+        {
+          "word": "blind",
+          "definition": ""
+        },
+        {
+          "word": "dumb",
+          "definition": ""
+        },
+        {
+          "word": "aural",
+          "definition": ""
+        },
+        {
+          "word": "dental",
+          "definition": ""
+        },
+        {
+          "word": "awake",
+          "definition": ""
+        },
+        {
+          "word": "yawn",
+          "definition": ""
+        },
+        {
+          "word": "nap",
+          "definition": ""
+        },
+        {
+          "word": "doze",
+          "definition": ""
+        },
+        {
+          "word": "quiet",
+          "definition": ""
+        },
+        {
+          "word": "asleep",
+          "definition": ""
+        },
+        {
+          "word": "cripple",
+          "definition": ""
+        },
+        {
+          "word": "lame",
+          "definition": ""
+        },
+        {
+          "word": "dwarf",
+          "definition": ""
+        },
+        {
+          "word": "pregnancy",
+          "definition": ""
+        },
+        {
+          "word": "born",
+          "definition": ""
+        },
+        {
+          "word": "condom",
+          "definition": ""
+        },
+        {
+          "word": "clone",
+          "definition": ""
+        },
+        {
+          "word": "symptom",
+          "definition": ""
+        },
+        {
+          "word": "disease",
+          "definition": ""
+        },
+        {
+          "word": "illness",
+          "definition": ""
+        },
+        {
+          "word": "moan",
+          "definition": ""
+        },
+        {
+          "word": "infection",
+          "definition": ""
+        },
+        {
+          "word": "detriment",
+          "definition": ""
+        },
+        {
+          "word": "broken",
+          "definition": ""
+        },
+        {
+          "word": "disable",
+          "definition": ""
+        },
+        {
+          "word": "invalid",
+          "definition": ""
+        },
+        {
+          "word": "patient",
+          "definition": ""
+        },
+        {
+          "word": "dysfunction",
+          "definition": ""
+        },
+        {
+          "word": "diabetes",
+          "definition": ""
+        },
+        {
+          "word": "obesity",
+          "definition": ""
+        },
+        {
+          "word": "overweight",
+          "definition": ""
+        },
+        {
+          "word": "hypertension",
+          "definition": ""
+        },
+        {
+          "word": "paralyse",
+          "definition": ""
+        },
+        {
+          "word": "dizzy",
+          "definition": ""
+        },
+        {
+          "word": "insane",
+          "definition": ""
+        },
+        {
+          "word": "insomnia",
+          "definition": ""
+        },
+        {
+          "word": "allergy",
+          "definition": ""
+        },
+        {
+          "word": "heartattack",
+          "definition": ""
+        },
+        {
+          "word": "cancer",
+          "definition": ""
+        },
+        {
+          "word": "arthritis",
+          "definition": ""
+        },
+        {
+          "word": "pimple",
+          "definition": ""
+        },
+        {
+          "word": "stroke",
+          "definition": ""
+        },
+        {
+          "word": "plague",
+          "definition": ""
+        },
+        {
+          "word": "flu",
+          "definition": ""
+        },
+        {
+          "word": "fever",
+          "definition": ""
+        }
+      ]
+    }
+  ]
+}
