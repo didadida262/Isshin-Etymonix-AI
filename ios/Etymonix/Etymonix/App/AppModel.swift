@@ -45,6 +45,7 @@ final class AppModel {
     var showSettings = false
     var showStudyLog = false
     var showUserMenu = false
+    var showSidebar = false
     var chatExpanded = false
     /// Full-screen boot gate after Start Bombard (lives on MainShell above the dock).
     var bombardSessionLoading = false
@@ -70,7 +71,7 @@ final class AppModel {
 
     /// Modal / loading overlays should block swipe navigation.
     var blocksSwipeNavigation: Bool {
-        showSettings || showStudyLog || showUserMenu || bombardSessionLoading
+        showSettings || showStudyLog || showUserMenu || showSidebar || bombardSessionLoading
             || (chatExpanded && !game.active)
             || !navigationGateOpen
     }
@@ -84,6 +85,7 @@ final class AppModel {
     @MainActor
     func pushRoute(_ route: AppRoute) {
         guard route != .home else {
+            showSidebar = false
             backStack.removeAll()
             forwardStack.removeAll()
             screen = .home
@@ -93,6 +95,7 @@ final class AppModel {
             return
         }
         guard route.screenID != screen.screenID else { return }
+        showSidebar = false
         backStack.append(screen)
         screen = route
         forwardStack.removeAll()
@@ -107,6 +110,7 @@ final class AppModel {
     @discardableResult
     func goBack() -> Bool {
         guard canGoBack else { return false }
+        showSidebar = false
         let current = screen
         screen = backStack.removeLast()
         forwardStack.append(current)
@@ -121,6 +125,7 @@ final class AppModel {
     @discardableResult
     func goForward() -> Bool {
         guard canGoForward else { return false }
+        showSidebar = false
         backStack.append(screen)
         screen = forwardStack.removeLast()
         lastNavigationDirection = .forward

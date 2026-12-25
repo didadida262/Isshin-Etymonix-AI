@@ -187,6 +187,7 @@ struct BombardView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
+            UserAvatarButton(size: 32)
             Button {
                 stopIfNeeded()
                 _ = model.goBack()
@@ -236,8 +237,6 @@ struct BombardView: View {
             }
 
             Spacer(minLength: 8)
-
-            ChromeMenu()
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)

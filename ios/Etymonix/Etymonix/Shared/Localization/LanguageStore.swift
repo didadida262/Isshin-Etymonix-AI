@@ -43,6 +43,12 @@ enum L10n {
         "home.ielts": [.zh: "雅思核心词库", .en: "IELTS Core"],
         "home.ielts.desc": [.zh: "主题单元 · 单词轰炸", .en: "Topic units · Word bombard"],
         "home.enter": [.zh: "进入", .en: "Enter"],
+        "sidebar.open": [.zh: "打开菜单", .en: "Open menu"],
+        "sidebar.close": [.zh: "收起菜单", .en: "Close menu"],
+        "sidebar.user": [.zh: "用户", .en: "Account"],
+        "user.avatar": [.zh: "用户头像", .en: "User avatar"],
+        "sidebar.settings": [.zh: "设置", .en: "Settings"],
+        "sidebar.language": [.zh: "语言", .en: "Language"],
 
         // Units list headers — match RootBombardPage / IeltsUnitsPage
         "units.weixiaolv": [.zh: "Isshin 英文词根斩", .en: "Isshin English Root Kill"],

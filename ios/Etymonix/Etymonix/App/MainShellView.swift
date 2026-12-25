@@ -19,6 +19,9 @@ struct MainShellView: View {
                 ChatOverlay()
             }
 
+            if model.showSidebar {
+                CollapsibleSidebar()
+            }
             if model.showUserMenu {
                 UserMenuSheet()
             }

@@ -13,9 +13,7 @@ struct UserMenuSheet: View {
             VStack(spacing: 10) {
                 if let email = model.auth.user?.email {
                     HStack(spacing: 12) {
-                        Image(systemName: "person.crop.circle.fill")
-                            .font(.title2)
-                            .foregroundStyle(AppTheme.cyan)
+                        UserAvatarView(size: 36)
                         Text(email)
                             .font(.subheadline)
                             .foregroundStyle(AppTheme.textSecondary)

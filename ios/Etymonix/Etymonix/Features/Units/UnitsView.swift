@@ -112,23 +112,11 @@ struct UnitsView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Button {
-                guard !isTransitioning else { return }
-                _ = model.goBack()
-            } label: {
-                Image(systemName: "chevron.left")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(AppTheme.cyan)
-                    .frame(width: 28, height: 32)
-            }
-            .disabled(isTransitioning)
-
             BrandHeader(title: title, logoSize: 36)
             Spacer(minLength: 8)
             if !loading && totalWords > 0 {
                 wordTotalBadge
             }
-            ChromeMenu()
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -141,24 +129,22 @@ struct UnitsView: View {
 
     private var wordTotalBadge: some View {
         HStack(alignment: .firstTextBaseline, spacing: 5) {
-            Text(model.language.t("units.collected"))
-                .font(.system(size: 10, weight: .semibold))
-                .tracking(1.1)
-                .textCase(.uppercase)
-                .foregroundStyle(AppTheme.cyan.opacity(0.80))
             Text(displayedTotalLabel)
                 .font(.system(size: 22, weight: .bold, design: .rounded).monospacedDigit())
                 .foregroundStyle(Color(red: 1.0, green: 0.84, blue: 0.25))
                 .shadow(color: Color(red: 1.0, green: 0.77, blue: 0.19).opacity(0.95), radius: 8)
                 .contentTransition(.numericText())
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
             Text(model.language.t("units.words"))
                 .font(.system(size: 10, weight: .semibold))
                 .tracking(0.8)
                 .textCase(.uppercase)
-                .foregroundStyle(AppTheme.cyan.opacity(0.75))
+                .foregroundStyle(AppTheme.cyan.opacity(0.78))
+                .lineLimit(1)
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 5)
+        .padding(.vertical, 6)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .fill(
@@ -178,6 +164,7 @@ struct UnitsView: View {
                 .strokeBorder(AppTheme.cyan.opacity(0.38), lineWidth: 1)
         )
         .shadow(color: AppTheme.cyan.opacity(0.28), radius: 10)
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityLabel(
             "\(model.language.t("units.collected")) \(totalWordsLabel) \(model.language.t("units.words"))"
         )
@@ -299,10 +286,6 @@ struct UnitsView: View {
                                 }
                             }
                             .frame(height: 18)
-                        } else {
-                            Text(" ")
-                                .font(.system(size: 10, weight: .medium))
-                                .frame(height: 18)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
@@ -372,6 +355,7 @@ struct UnitsView: View {
                             .offset(x: 2, y: -4)
                     }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             }
         }
         .buttonStyle(PressScaleButtonStyle())

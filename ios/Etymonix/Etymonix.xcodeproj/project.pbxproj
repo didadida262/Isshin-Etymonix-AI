@@ -28,6 +28,7 @@
 		4A58903E2C5A9D96A760B053 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3CBCDA2547B125CE71273CA /* AuthView.swift */; };
 		4CA78E2E70C812F2A03E4198 /* StudyLogSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FAC49B2850F94754EA32BD /* StudyLogSheet.swift */; };
 		51A73F1D831873611D80B147 /* DockJudgeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6707DFED849854C0A577597 /* DockJudgeTextField.swift */; };
+		544E75F903B546C21DC4A016 /* IeltsUnitTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E198987CF487665B9B3F684 /* IeltsUnitTitle.swift */; };
 		5BD90AAA1E11C1834A92E2E3 /* SSEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF007B471D70FB201D67DCE /* SSEClient.swift */; };
 		5D7E3A555A5E38B84960A29C /* GlassCardChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */; };
 		60BB3702356E952162F016D6 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EB6996F22844DF00889173A /* APIError.swift */; };
@@ -41,7 +42,6 @@
 		81341536363C7D6089438DD7 /* logo_Isshin-Etymonix-AI.png in Resources */ = {isa = PBXBuildFile; fileRef = 17C962FEABA0944EC75FB65E /* logo_Isshin-Etymonix-AI.png */; };
 		9D07BE3370C9472D7CC94676 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD145926B6FE74BC976BD878 /* AppConfig.swift */; };
 		9F1895A04415D8AFC05D7C1F /* IeltsUnitIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */; };
-		C4E8A91B7D2F4065A1B3C5D7 /* IeltsUnitTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F1A2B3C4D5E6F708192A3B /* IeltsUnitTitle.swift */; };
 		A575E8E73A523820D9FFD0FC /* UserMenuSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2ADA723CF0FA4353B1ABB2D /* UserMenuSheet.swift */; };
 		A6206FD8812E52D7271B373E /* MainShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BC2F0BE937BEA044CEBBF74 /* MainShellView.swift */; };
 		A7A09756B5586FC358567E9D /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A5191B7544B7C6A8BB39BB /* AppTheme.swift */; };
@@ -54,6 +54,7 @@
 		BEC4AC121779597C0C8EE9B6 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E33C30B01C2EB11ABA0ACB /* RootView.swift */; };
 		CBDE59708F9E562E72ED73A0 /* LanguageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853939233A5701A0830EDED3 /* LanguageStore.swift */; };
 		CCD8AB3A01F3D65CFE3954B7 /* BombardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB16740F105AD2E74416D1A3 /* BombardView.swift */; };
+		E0A98F043DEBB9F7734F1E0A /* CollapsibleSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93BD5E43B7CE79030E4FE0D /* CollapsibleSidebar.swift */; };
 		E237403CB774DBEE34A43DCB /* ContentAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 260F83B935992DFA17F1906E /* ContentAPI.swift */; };
 		E72E9A139E93FB02017BECF0 /* NeonCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 158E5513695CF0A1AD9BB7A2 /* NeonCard.swift */; };
 		ECAA42EAEE21B731CAC0DE5B /* brain.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F9435298EE06EED4241570F /* brain.png */; };
@@ -80,10 +81,10 @@
 		6998C3E969D6B66448451ADA /* AppModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModal.swift; sourceTree = "<group>"; };
 		6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Etymonix.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C5A732771C37A26178B21DF /* NavigationInteractivePopDisable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationInteractivePopDisable.swift; sourceTree = "<group>"; };
+		6E198987CF487665B9B3F684 /* IeltsUnitTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitTitle.swift; sourceTree = "<group>"; };
 		71048DA0A702D697DB4B42FB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		75A5191B7544B7C6A8BB39BB /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitIcon.swift; sourceTree = "<group>"; };
-		E7F1A2B3C4D5E6F708192A3B /* IeltsUnitTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitTitle.swift; sourceTree = "<group>"; };
 		7B4F98EE98E5D11795233F92 /* NavigationSwipeGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSwipeGesture.swift; sourceTree = "<group>"; };
 		7BC2F0BE937BEA044CEBBF74 /* MainShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainShellView.swift; sourceTree = "<group>"; };
 		83FAC49B2850F94754EA32BD /* StudyLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyLogSheet.swift; sourceTree = "<group>"; };
@@ -98,6 +99,7 @@
 		AEA2050A48FC17D48325536A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B635CA2E62B40C3A115F7A4E /* ChatOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatOverlay.swift; sourceTree = "<group>"; };
 		B6707DFED849854C0A577597 /* DockJudgeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockJudgeTextField.swift; sourceTree = "<group>"; };
+		B93BD5E43B7CE79030E4FE0D /* CollapsibleSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleSidebar.swift; sourceTree = "<group>"; };
 		BFF007B471D70FB201D67DCE /* SSEClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEClient.swift; sourceTree = "<group>"; };
 		CC1BA8FF916CB9DBC6D8842C /* EtymonixApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EtymonixApp.swift; sourceTree = "<group>"; };
 		CCE5EFEBC28A33BF4E852A17 /* StudyAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyAPI.swift; sourceTree = "<group>"; };
@@ -271,11 +273,12 @@
 				202D5559CFEB1F9F166FB49D /* AppToast.swift */,
 				5CB974C767957226DC822BFA /* AuthBootstrapLoadingView.swift */,
 				A7F445BE991F596CCFF440B0 /* BombardSessionLoadingView.swift */,
+				B93BD5E43B7CE79030E4FE0D /* CollapsibleSidebar.swift */,
 				B6707DFED849854C0A577597 /* DockJudgeTextField.swift */,
 				391B09350C99B3093683E365 /* DraggableJudgeFab.swift */,
 				4CC95E5132A4CA16AF15A85B /* GlassCardChrome.swift */,
 				798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */,
-				E7F1A2B3C4D5E6F708192A3B /* IeltsUnitTitle.swift */,
+				6E198987CF487665B9B3F684 /* IeltsUnitTitle.swift */,
 				DC77261DD3CFD1A3FEB92155 /* JudgeScaleIcon.swift */,
 				3C3122D20CE0042B521FB154 /* LoginBackdropView.swift */,
 				158E5513695CF0A1AD9BB7A2 /* NeonCard.swift */,
@@ -421,6 +424,7 @@
 				032EAABC0EB2FD1320163D7A /* BombardSessionLoadingView.swift in Sources */,
 				CCD8AB3A01F3D65CFE3954B7 /* BombardView.swift in Sources */,
 				6768DC834392393CD3C5C0BC /* ChatOverlay.swift in Sources */,
+				E0A98F043DEBB9F7734F1E0A /* CollapsibleSidebar.swift in Sources */,
 				E237403CB774DBEE34A43DCB /* ContentAPI.swift in Sources */,
 				51A73F1D831873611D80B147 /* DockJudgeTextField.swift in Sources */,
 				F7F2B3557FD846B1D2938A38 /* DraggableJudgeFab.swift in Sources */,
@@ -429,7 +433,7 @@
 				5D7E3A555A5E38B84960A29C /* GlassCardChrome.swift in Sources */,
 				483159F3A52F75454C5ED95D /* HomeView.swift in Sources */,
 				9F1895A04415D8AFC05D7C1F /* IeltsUnitIcon.swift in Sources */,
-				C4E8A91B7D2F4065A1B3C5D7 /* IeltsUnitTitle.swift in Sources */,
+				544E75F903B546C21DC4A016 /* IeltsUnitTitle.swift in Sources */,
 				23DBE20E4F45CFB11AA86122 /* JudgeScaleIcon.swift in Sources */,
 				0766DAF5509B36DBD6919520 /* KeyboardDismiss.swift in Sources */,
 				3949EEC74AF718C99CB4B282 /* KeychainStore.swift in Sources */,

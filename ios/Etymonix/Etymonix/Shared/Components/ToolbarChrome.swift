@@ -1,23 +1,52 @@
 import SwiftUI
 
-/// Logo + title clustered like web `SiteBrand`.
+/// Circular user avatar. Defaults to `DefaultAvatar` until a custom photo exists.
+struct UserAvatarView: View {
+    @Environment(AppModel.self) private var model
+    var size: CGFloat = 36
+
+    var body: some View {
+        Image("DefaultAvatar")
+            .resizable()
+            .scaledToFill()
+            .frame(width: size, height: size)
+            .clipShape(Circle())
+            .overlay(
+                Circle()
+                    .strokeBorder(AppTheme.cyan.opacity(0.38), lineWidth: 1)
+            )
+            .accessibilityLabel(model.language.t("user.avatar"))
+    }
+}
+
+/// Tappable avatar that opens / closes the left action rail.
+struct UserAvatarButton: View {
+    @Environment(AppModel.self) private var model
+    var size: CGFloat = 36
+
+    var body: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.22)) {
+                model.showSidebar.toggle()
+            }
+        } label: {
+            UserAvatarView(size: size)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(
+            model.language.t(model.showSidebar ? "sidebar.close" : "sidebar.open")
+        )
+    }
+}
+
+/// Avatar + title for signed-in headers.
 struct BrandHeader: View {
     let title: String
     var logoSize: CGFloat = 40
 
     var body: some View {
         HStack(spacing: 8) {
-            Image("BrandLogo")
-                .resizable()
-                .scaledToFit()
-                .padding(logoSize * 0.06)
-                .frame(width: logoSize, height: logoSize)
-                .background(Color.black)
-                .clipShape(RoundedRectangle(cornerRadius: logoSize * 0.22, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: logoSize * 0.22, style: .continuous)
-                        .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
-                )
+            UserAvatarButton(size: logoSize)
 
             Text(title)
                 .font(.title3.weight(.semibold))

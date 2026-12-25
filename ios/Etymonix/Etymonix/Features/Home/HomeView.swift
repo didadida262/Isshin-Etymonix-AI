@@ -19,7 +19,6 @@ struct HomeView: View {
         HStack(spacing: 10) {
             BrandHeader(title: model.language.t("app.title"), logoSize: 44)
             Spacer(minLength: 8)
-            ChromeMenu()
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 16)

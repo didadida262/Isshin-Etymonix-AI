@@ -22,7 +22,7 @@ struct NeonCard<Content: View>: View {
         content()
             .padding(.horizontal, 12)
             .padding(.vertical, 16)
-            .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .center)
+            .frame(maxWidth: .infinity, minHeight: minHeight, maxHeight: .infinity, alignment: .center)
             .background {
                 ZStack {
                     cardFill
