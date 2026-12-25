@@ -23,6 +23,8 @@ struct UnitsView: View {
     @State private var selectedUnit: UnitSummary?
     @State private var openPhase: UnitOpenPhase = .idle
     @State private var openTask: Task<Void, Never>?
+    @State private var displayedTotal = 0
+    @State private var countTask: Task<Void, Never>?
 
     private var isTransitioning: Bool { openPhase != .idle }
 
@@ -30,6 +32,25 @@ struct UnitsView: View {
         library == .ielts
             ? model.language.t("units.ielts")
             : model.language.t("units.weixiaolv")
+    }
+
+    private var totalWords: Int {
+        units.reduce(0) { $0 + $1.wordCount }
+    }
+
+    private var totalWordsLabel: String {
+        formatWordCount(totalWords)
+    }
+
+    private var displayedTotalLabel: String {
+        formatWordCount(displayedTotal)
+    }
+
+    private func formatWordCount(_ value: Int) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.locale = Locale(identifier: model.language.lang == .zh ? "zh_CN" : "en_US")
+        return formatter.string(from: NSNumber(value: value)) ?? "\(value)"
     }
 
     var body: some View {
@@ -68,9 +89,13 @@ struct UnitsView: View {
         .animation(.easeInOut(duration: 1.2), value: openPhase == .whiteout)
         .navigationBarHidden(true)
         .task { await reload() }
+        .onChange(of: loading) { _, isLoading in
+            if !isLoading { startTotalCountAnimation() }
+        }
         .onAppear {
             // Returning via swipe/back must never keep a stale whiteout/moving overlay.
             resetOpenTransition()
+            if !loading { startTotalCountAnimation() }
             // Orphan keyboard from bombard dock must not survive on this page.
             model.game.releaseDockKeyboard()
             model.chatExpanded = false
@@ -80,6 +105,8 @@ struct UnitsView: View {
         .onDisappear {
             // Cancelled tasks never reach the post-push reset — clear here too.
             resetOpenTransition()
+            countTask?.cancel()
+            countTask = nil
         }
     }
 
@@ -98,6 +125,9 @@ struct UnitsView: View {
 
             BrandHeader(title: title, logoSize: 36)
             Spacer(minLength: 8)
+            if !loading && totalWords > 0 {
+                wordTotalBadge
+            }
             ChromeMenu()
         }
         .padding(.horizontal, 16)
@@ -107,6 +137,50 @@ struct UnitsView: View {
             HeaderBottomRule()
         }
         .opacity(openPhase == .whiteout ? 0 : 1)
+    }
+
+    private var wordTotalBadge: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Text(model.language.t("units.collected"))
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(1.1)
+                .textCase(.uppercase)
+                .foregroundStyle(AppTheme.cyan.opacity(0.80))
+            Text(displayedTotalLabel)
+                .font(.system(size: 22, weight: .bold, design: .rounded).monospacedDigit())
+                .foregroundStyle(Color(red: 1.0, green: 0.84, blue: 0.25))
+                .shadow(color: Color(red: 1.0, green: 0.77, blue: 0.19).opacity(0.95), radius: 8)
+                .contentTransition(.numericText())
+            Text(model.language.t("units.words"))
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(0.8)
+                .textCase(.uppercase)
+                .foregroundStyle(AppTheme.cyan.opacity(0.75))
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [
+                            AppTheme.cyan.opacity(0.16),
+                            Color.black.opacity(0.55),
+                            AppTheme.violet.opacity(0.16),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(AppTheme.cyan.opacity(0.38), lineWidth: 1)
+        )
+        .shadow(color: AppTheme.cyan.opacity(0.28), radius: 10)
+        .accessibilityLabel(
+            "\(model.language.t("units.collected")) \(totalWordsLabel) \(model.language.t("units.words"))"
+        )
     }
 
     @ViewBuilder
@@ -438,6 +512,33 @@ struct UnitsView: View {
             }
         } catch {
             self.error = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func startTotalCountAnimation() {
+        countTask?.cancel()
+        let target = totalWords
+        guard target > 0 else {
+            displayedTotal = 0
+            return
+        }
+        if reduceMotion {
+            displayedTotal = target
+            return
+        }
+        displayedTotal = 0
+        countTask = Task { @MainActor in
+            let steps = 42
+            let stepNs: UInt64 = 1_400_000_000 / UInt64(steps)
+            for step in 1...steps {
+                try? await Task.sleep(nanoseconds: stepNs)
+                if Task.isCancelled { return }
+                let t = Double(step) / Double(steps)
+                let eased = 1 - pow(1 - t, 3)
+                displayedTotal = Int((Double(target) * eased).rounded())
+            }
+            displayedTotal = target
         }
     }
 }

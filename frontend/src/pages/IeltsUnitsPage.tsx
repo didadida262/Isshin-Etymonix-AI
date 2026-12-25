@@ -14,6 +14,7 @@ import { SiteBrand } from '../components/SiteBrand';
 import { UnitCardGrid } from '../components/UnitCardGrid';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
+import { WordTotalBadge } from '../components/WordTotalBadge';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useSettingsModal } from '../context/SettingsModalContext';
@@ -44,6 +45,7 @@ const TRANSLATIONS = {
     title: '雅思核心词库',
     locked: '锁定',
     words: '词',
+    collected: '收录',
     completed: '完成',
     fullCompleted: '全通',
     unitNo: (n: number) => `第${n}单元`,
@@ -55,6 +57,7 @@ const TRANSLATIONS = {
     title: 'IELTS Core',
     locked: 'LOCKED',
     words: 'words',
+    collected: 'Collected',
     completed: 'Done',
     fullCompleted: 'Full',
     unitNo: (n: number) => `Unit ${n}`,
@@ -154,13 +157,22 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
     selectedId === null
       ? undefined
       : units.find((u) => u.id === selectedId);
+  const totalWords = units.reduce((sum, unit) => sum + (unit.wordCount ?? 0), 0);
 
   return (
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
       <AmbientBackdrop />
 
-      <header className={cn('relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 py-1.5 backdrop-blur-md md:py-2', APP_HEADER_INSET)}>
+      <header className={cn('relative z-20 flex w-full shrink-0 items-center gap-3 border-b border-white/[0.08] bg-zinc-950/20 py-1.5 backdrop-blur-md md:py-2', APP_HEADER_INSET)}>
         <SiteBrand title={t.title} logoClassName="h-12 w-12 md:h-14 md:w-14" />
+        {!unitsLoading ? (
+          <WordTotalBadge
+            total={totalWords}
+            collectedLabel={t.collected}
+            wordsLabel={t.words}
+            locale={lang === 'zh' ? 'zh-CN' : 'en-US'}
+          />
+        ) : null}
       </header>
 
       <div className="relative z-10 flex min-h-0 min-w-0 flex-1">

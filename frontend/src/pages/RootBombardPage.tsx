@@ -9,6 +9,7 @@ import { SiteBrand } from '../components/SiteBrand';
 import { UnitCardGrid } from '../components/UnitCardGrid';
 import { UnitsGridLoading } from '../components/UnitsGridLoading';
 import { UserMenu } from '../components/UserMenu';
+import { WordTotalBadge } from '../components/WordTotalBadge';
 import { useSettingsModal } from '../context/SettingsModalContext';
 import { useAuth } from '../context/AuthContext';
 import { getAvailableRootUnits } from '../data/rootUnits';
@@ -55,6 +56,8 @@ const TRANSLATIONS = {
     title: 'Isshin 英文词根斩',
     locked: '锁定',
     unlocked: '未解锁',
+    words: '词',
+    collected: '收录',
     completed: '完成',
     fullCompleted: '全通',
     toast: '第 1 单元轰炸流程即将接入，当前为占位反馈。',
@@ -64,6 +67,8 @@ const TRANSLATIONS = {
     title: 'Isshin English Root Kill',
     locked: 'LOCKED',
     unlocked: 'Not Unlocked',
+    words: 'words',
+    collected: 'Collected',
     completed: 'Done',
     fullCompleted: 'Full',
     toast: 'Unit 1 bombarding process is coming soon.',
@@ -157,6 +162,10 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
 
   const unitCount = availableUnits.length;
   const gridRows = Math.ceil(unitCount / GRID_COLS);
+  const totalWords = availableUnits.reduce(
+    (sum, unit) => sum + (unit.wordCount ?? 0),
+    0
+  );
 
   useLayoutEffect(() => {
     const ul = gridRef.current;
@@ -195,8 +204,16 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
     <div className="relative flex h-screen min-h-0 flex-col bg-zinc-950 text-zinc-100">
       <AmbientBackdrop />
 
-      <header className={cn('relative z-20 flex w-full shrink-0 items-center border-b border-white/[0.08] bg-zinc-950/20 py-1.5 backdrop-blur-md md:py-2', APP_HEADER_INSET)}>
+      <header className={cn('relative z-20 flex w-full shrink-0 items-center gap-3 border-b border-white/[0.08] bg-zinc-950/20 py-1.5 backdrop-blur-md md:py-2', APP_HEADER_INSET)}>
         <SiteBrand title={t.title} logoClassName="h-12 w-12 md:h-14 md:w-14" />
+        {!unitsLoading ? (
+          <WordTotalBadge
+            total={totalWords}
+            collectedLabel={t.collected}
+            wordsLabel={t.words}
+            locale={lang === 'zh' ? 'zh-CN' : 'en-US'}
+          />
+        ) : null}
       </header>
 
       <div className="relative z-10 flex min-h-0 min-w-0 flex-1">
