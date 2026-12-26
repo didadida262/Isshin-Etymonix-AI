@@ -7,7 +7,7 @@ Drill English word roots with **bombard sessions** and **AI grading**.
 ```text
 frontend/   React + Vite + TypeScript
 backend/    FastAPI + PostgreSQL + JWT
-ios/        SwiftUI iPhone app (same /api)
+ios/        SwiftUI iPhone / iPad app (same /api)
 deploy/     Docker Compose (Aliyun / local)
 docs/       Local notes (gitignored)
 ```

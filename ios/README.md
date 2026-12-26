@@ -10,7 +10,7 @@ xcodegen generate
 open Etymonix.xcodeproj
 ```
 
-Select an iPhone simulator (iOS 17+) and Run.
+Select an iPhone or iPad simulator (iOS 17+) and Run. The app target supports both device families.
 
 ## API base URL
 

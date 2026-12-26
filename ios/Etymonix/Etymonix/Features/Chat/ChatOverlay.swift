@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ChatOverlay: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var draft = ""
     /// Dock input lives in UIKit — only track emptiness for the send button.
     @State private var dockHasText = false
@@ -223,11 +224,13 @@ struct ChatOverlay: View {
     }
 
     private var freePanel: some View {
-        panelChrome(showClose: true, maxHeight: 360) {
+        panelChrome(showClose: true, maxHeight: AppLayout.isRegular(horizontalSizeClass) ? 440 : 360) {
             inputBar()
         }
+        .frame(maxWidth: AppLayout.isRegular(horizontalSizeClass) ? 560 : .infinity)
         .padding(.horizontal, 12)
         .padding(.bottom, 12)
+        .frame(maxWidth: .infinity)
     }
 
     private func panelChrome<Footer: View>(

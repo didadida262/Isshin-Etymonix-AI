@@ -11,8 +11,12 @@ private struct FlatCard: Hashable {
 
 struct BombardView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     let unitNo: Int
     let library: VocabLibrary
+
+    private var isRegular: Bool { AppLayout.isRegular(horizontalSizeClass) }
+    private var pagePadding: CGFloat { AppLayout.pagePadding(for: horizontalSizeClass) }
 
     @State private var payload: UnitPayload?
     @State private var loading = true
@@ -43,6 +47,7 @@ struct BombardView: View {
     @State private var noteEditor: WordNoteDraft?
     @State private var noteSaving = false
     @State private var noteError: String?
+    @State private var previewWidth: CGFloat = 390
 
     /// Shared header tool chip size.
     private let headerToolSize: CGFloat = 30
@@ -212,7 +217,7 @@ struct BombardView: View {
                 .fixedSize()
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, pagePadding)
         .padding(.vertical, 12)
         .background(Color.black.opacity(0.22))
         .overlay(alignment: .bottom) {
@@ -346,9 +351,20 @@ struct BombardView: View {
             if !game.active {
                 ScrollView {
                     previewCardGrid
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, pagePadding)
                         .padding(.top, 8)
                         .padding(.bottom, 160)
+                        .frame(maxWidth: AppLayout.contentMaxWidth)
+                        .frame(maxWidth: .infinity)
+                        .background(
+                            GeometryReader { geo in
+                                Color.clear
+                                    .onAppear { previewWidth = geo.size.width }
+                                    .onChange(of: geo.size.width) { _, width in
+                                        previewWidth = width
+                                    }
+                            }
+                        )
                 }
             } else {
                 // Center card in the visible band between timer and docked input
@@ -357,18 +373,20 @@ struct BombardView: View {
                     let dockReserve: CGFloat = 78
                     let timerReserve: CGFloat = 60
                     let band = max(geo.size.height - dockReserve - timerReserve, 120)
+                    let cardMaxHeight = min(isRegular ? 380 : 280, band * 0.78)
                     VStack(spacing: 0) {
                         timerBar
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, pagePadding)
                             .padding(.top, 8)
                             .frame(height: timerReserve, alignment: .top)
 
                         Spacer(minLength: 0)
 
                         cardFace
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal, isRegular ? 28 : 20)
+                            .frame(maxWidth: isRegular ? AppLayout.bombardCardMaxWidth : .infinity)
                             .frame(maxWidth: .infinity)
-                            .frame(maxHeight: min(280, band * 0.78))
+                            .frame(maxHeight: cardMaxHeight)
 
                         Spacer(minLength: 0)
                     }
@@ -385,9 +403,10 @@ struct BombardView: View {
 
     private var bottomDock: some View {
         startButton
-            .padding(.horizontal, 16)
+            .padding(.horizontal, pagePadding)
             .padding(.top, 12)
             .padding(.bottom, 12)
+            .frame(maxWidth: isRegular ? AppLayout.startButtonMaxWidth : .infinity)
             .frame(maxWidth: .infinity)
             .background {
                 ZStack {
@@ -474,11 +493,10 @@ struct BombardView: View {
                         }
 
                         LazyVGrid(
-                            columns: [
-                                GridItem(.flexible(), spacing: 12),
-                                GridItem(.flexible(), spacing: 12),
-                                GridItem(.flexible(), spacing: 12),
-                            ],
+                            columns: Array(
+                                repeating: GridItem(.flexible(), spacing: 12),
+                                count: AppLayout.previewColumnCount(for: previewWidth)
+                            ),
                             spacing: 12
                         ) {
                             ForEach(Array(root.words.enumerated()), id: \.offset) { wi, word in

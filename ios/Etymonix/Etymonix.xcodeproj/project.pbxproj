@@ -14,6 +14,7 @@
 		1B1328849069AA2CC3872A52 /* NoteAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4243E09485E19F32C7E9C8 /* NoteAPI.swift */; };
 		23DBE20E4F45CFB11AA86122 /* JudgeScaleIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC77261DD3CFD1A3FEB92155 /* JudgeScaleIcon.swift */; };
 		24272B359905C2CDFA47B94B /* LoginBackdropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3122D20CE0042B521FB154 /* LoginBackdropView.swift */; };
+		2A0017568E7AB351F5760304 /* AppLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0F08E81CED5E3FE3F27B5A /* AppLayout.swift */; };
 		2B89C658BF359363524A5181 /* StudyAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCE5EFEBC28A33BF4E852A17 /* StudyAPI.swift */; };
 		2CABA5BBA2955DE5AA0D38AE /* AppModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6998C3E969D6B66448451ADA /* AppModal.swift */; };
 		2FFB14FCA2B6E0F7E3FC025F /* NavigationInteractivePopDisable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5A732771C37A26178B21DF /* NavigationInteractivePopDisable.swift */; };
@@ -80,7 +81,7 @@
 		5CB974C767957226DC822BFA /* AuthBootstrapLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthBootstrapLoadingView.swift; sourceTree = "<group>"; };
 		67EB2477CF32397C0C002594 /* AuthAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthAPI.swift; sourceTree = "<group>"; };
 		6998C3E969D6B66448451ADA /* AppModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModal.swift; sourceTree = "<group>"; };
-		6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Etymonix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6AE5264ECA0FBA641C7ACE7F /* Etymonix.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Etymonix.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C5A732771C37A26178B21DF /* NavigationInteractivePopDisable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationInteractivePopDisable.swift; sourceTree = "<group>"; };
 		6E198987CF487665B9B3F684 /* IeltsUnitTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitTitle.swift; sourceTree = "<group>"; };
 		71048DA0A702D697DB4B42FB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
@@ -89,6 +90,7 @@
 		798C2DE8EDAF34F59A49F9A8 /* IeltsUnitIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IeltsUnitIcon.swift; sourceTree = "<group>"; };
 		7B4F98EE98E5D11795233F92 /* NavigationSwipeGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSwipeGesture.swift; sourceTree = "<group>"; };
 		7BC2F0BE937BEA044CEBBF74 /* MainShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainShellView.swift; sourceTree = "<group>"; };
+		7C0F08E81CED5E3FE3F27B5A /* AppLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLayout.swift; sourceTree = "<group>"; };
 		83FAC49B2850F94754EA32BD /* StudyLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyLogSheet.swift; sourceTree = "<group>"; };
 		853939233A5701A0830EDED3 /* LanguageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageStore.swift; sourceTree = "<group>"; };
 		8D871B61730572505E34C8B9 /* ScoreGrade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreGrade.swift; sourceTree = "<group>"; };
@@ -184,6 +186,7 @@
 		36B7F031D8D3F5FA915A71CC /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				7C0F08E81CED5E3FE3F27B5A /* AppLayout.swift */,
 				FFEC5805022DAA626E2FFC02 /* KeyboardDismiss.swift */,
 				6C5A732771C37A26178B21DF /* NavigationInteractivePopDisable.swift */,
 				7B4F98EE98E5D11795233F92 /* NavigationSwipeGesture.swift */,
@@ -371,6 +374,7 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					4D0591CE14120A835E28CE9A = {
+						DevelopmentTeam = 7A8K96L6JL;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -416,6 +420,7 @@
 				637E4E862F73A8AD8D8A22FA /* APIClient.swift in Sources */,
 				60BB3702356E952162F016D6 /* APIError.swift in Sources */,
 				9D07BE3370C9472D7CC94676 /* AppConfig.swift in Sources */,
+				2A0017568E7AB351F5760304 /* AppLayout.swift in Sources */,
 				632223B9A9132CBB7D83B9F2 /* AppLoadingView.swift in Sources */,
 				2CABA5BBA2955DE5AA0D38AE /* AppModal.swift in Sources */,
 				3FC5846DD7A2A8CA480D907F /* AppModel.swift in Sources */,
@@ -485,7 +490,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.isshin.etymonix;
 				PRODUCT_NAME = Etymonix;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -524,6 +529,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 7A8K96L6JL;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -542,7 +548,7 @@
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -581,6 +587,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 7A8K96L6JL;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -606,7 +613,7 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -627,7 +634,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.isshin.etymonix;
 				PRODUCT_NAME = Etymonix;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};

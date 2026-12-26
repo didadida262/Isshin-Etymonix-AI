@@ -14,7 +14,13 @@ struct AppModal<Content: View>: View {
     var onClose: () -> Void
     @ViewBuilder var content: () -> Content
 
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var appeared = false
+
+    private var resolvedMaxWidth: CGFloat? {
+        if let maxWidth { return maxWidth }
+        return AppLayout.isRegular(horizontalSizeClass) ? AppLayout.modalMaxWidth : nil
+    }
 
     var body: some View {
         ZStack {
@@ -37,7 +43,7 @@ struct AppModal<Content: View>: View {
                         alignment: .top
                     )
             }
-            .frame(maxWidth: maxWidth ?? .infinity)
+            .frame(maxWidth: resolvedMaxWidth ?? .infinity)
             .fixedSize(horizontal: false, vertical: fitsContent)
             .frame(maxHeight: fitsContent ? nil : maxHeight, alignment: .top)
             .background(panelBackground)

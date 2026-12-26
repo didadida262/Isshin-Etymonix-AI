@@ -11,7 +11,10 @@ private enum UnitOpenPhase: Equatable {
 struct UnitsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     let library: VocabLibrary
+
+    private var pagePadding: CGFloat { AppLayout.pagePadding(for: horizontalSizeClass) }
 
     @State private var units: [UnitSummary] = []
     @State private var sprintIds: Set<Int> = []
@@ -112,13 +115,13 @@ struct UnitsView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            BrandHeader(title: title, logoSize: 36)
+            BrandHeader(title: title, logoSize: AppLayout.isRegular(horizontalSizeClass) ? 40 : 36)
             Spacer(minLength: 8)
             if !loading && totalWords > 0 {
                 wordTotalBadge
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, pagePadding)
         .padding(.vertical, 12)
         .background(Color.black.opacity(0.22))
         .overlay(alignment: .bottom) {
@@ -192,24 +195,27 @@ struct UnitsView: View {
                 .foregroundStyle(AppTheme.textSecondary)
             Spacer()
         } else {
-            ScrollView {
-                LazyVGrid(
-                    columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)],
-                    spacing: 10
-                ) {
-                    ForEach(units) { unit in
-                        unitCard(unit)
+            GeometryReader { geo in
+                let count = AppLayout.unitColumnCount(for: geo.size.width)
+                let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: count)
+                ScrollView {
+                    LazyVGrid(columns: columns, spacing: 12) {
+                        ForEach(units) { unit in
+                            unitCard(unit)
+                        }
                     }
+                    .padding(pagePadding)
+                    .padding(.bottom, 100)
+                    .frame(maxWidth: AppLayout.contentMaxWidth)
+                    .frame(maxWidth: .infinity)
+                    // PC: grid fades during disappearing / moving / whiteout
+                    .opacity(isTransitioning ? 0 : 1)
+                    .animation(
+                        .easeOut(duration: reduceMotion ? 0.15 : 0.8),
+                        value: isTransitioning
+                    )
+                    .allowsHitTesting(!isTransitioning)
                 }
-                .padding(16)
-                .padding(.bottom, 100)
-                // PC: grid fades during disappearing / moving / whiteout
-                .opacity(isTransitioning ? 0 : 1)
-                .animation(
-                    .easeOut(duration: reduceMotion ? 0.15 : 0.8),
-                    value: isTransitioning
-                )
-                .allowsHitTesting(!isTransitioning)
             }
         }
     }
@@ -219,7 +225,8 @@ struct UnitsView: View {
         let done = tier != .none
         let mastered = tier == .full
         let locked = !unit.unlocked
-        let minH: CGFloat = library == .ielts ? 118 : 108
+        let regular = AppLayout.isRegular(horizontalSizeClass)
+        let minH: CGFloat = library == .ielts ? (regular ? 136 : 118) : (regular ? 124 : 108)
         let accent = mastered ? AppTheme.gold : AppTheme.success
 
         return Button {
