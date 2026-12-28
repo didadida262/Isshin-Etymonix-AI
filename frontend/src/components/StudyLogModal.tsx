@@ -125,7 +125,7 @@ function RoundRow({
   const canExport = item.wrong_count > 0;
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-colors hover:border-cyan-500/25 hover:bg-white/[0.05]">
+    <div className="w-full overflow-hidden rounded-xl border border-white/[0.16] bg-zinc-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-cyan-400/35 hover:bg-zinc-800">
       <button
         type="button"
         onClick={onOpen}
@@ -192,11 +192,11 @@ function RoundRow({
             ) : null}
           </div>
       </button>
-      <div className="flex items-center border-t border-white/[0.08] bg-black/25">
+      <div className="flex items-center border-t border-white/[0.10] bg-zinc-950/80">
         <button
           type="button"
           onClick={onOpen}
-          className="flex min-w-0 flex-1 items-center justify-between px-3 py-1.5 text-[11px] text-zinc-400 transition-colors hover:bg-black/20 hover:text-zinc-300 sm:px-3.5"
+          className="flex min-w-0 flex-1 items-center justify-between px-3 py-1.5 text-[11px] text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-zinc-300 sm:px-3.5"
         >
           <span>{t.answers(answerCount)}</span>
           <span>{formatTime(item.started_at, lang)}</span>
@@ -228,7 +228,7 @@ function AnswerCard({ item, lang }: { item: AnswerLogDto; lang: 'zh' | 'en' }) {
   const ok = item.verdict.includes('正确');
 
   return (
-    <article className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+    <article className="rounded-xl border border-white/[0.16] bg-zinc-900 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
         <span>{t.roundNo(item.round_no)}</span>
         <span>·</span>
@@ -552,7 +552,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
               <AnimatePresence mode="wait" initial={false} custom={slideDir}>
                 <motion.div
                   key={inDetail ? `detail-${selected?.id ?? 'x'}` : 'list'}
-                  className="absolute inset-0 overflow-y-auto px-4 py-3"
+                  className="absolute inset-0 overflow-y-auto bg-black/40 px-4 py-3"
                   custom={slideDir}
                   variants={{
                     enter: (dir: number) => ({
@@ -627,7 +627,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                     type="button"
                     disabled={loadingMore}
                     onClick={() => void loadRounds(rounds.length, true)}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-white/[0.07] disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/[0.14] bg-zinc-900 px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-zinc-800 disabled:opacity-60"
                   >
                     {loadingMore ? (
                       <AppSpinner className="h-3.5 w-3.5" />
