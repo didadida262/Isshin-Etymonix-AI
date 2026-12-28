@@ -253,18 +253,17 @@ private struct StudyRoundRow: View {
                         : model.language.t("studyLog.exportEmpty")
                 )
             }
-            .background(Color.black.opacity(0.45))
             .overlay(alignment: .top) {
                 Rectangle()
-                    .fill(Color.white.opacity(0.10))
+                    .fill(Color.white.opacity(0.12))
                     .frame(height: 1)
             }
         }
-        .background(Color(red: 0.09, green: 0.09, blue: 0.11))
+        .background(Color(red: 0.15, green: 0.15, blue: 0.165))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.16), lineWidth: 1)
+                .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
         )
     }
 
@@ -469,11 +468,11 @@ private struct StudyAnswerCard: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(red: 0.09, green: 0.09, blue: 0.11))
+        .background(Color(red: 0.15, green: 0.15, blue: 0.165))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.16), lineWidth: 1)
+                .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
         )
     }
 

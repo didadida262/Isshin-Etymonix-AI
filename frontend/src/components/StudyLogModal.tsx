@@ -125,7 +125,7 @@ function RoundRow({
   const canExport = item.wrong_count > 0;
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-white/[0.16] bg-zinc-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-cyan-400/35 hover:bg-zinc-800">
+    <div className="w-full overflow-hidden rounded-xl border border-white/[0.18] bg-zinc-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-cyan-400/40 hover:bg-zinc-700">
       <button
         type="button"
         onClick={onOpen}
@@ -192,7 +192,7 @@ function RoundRow({
             ) : null}
           </div>
       </button>
-      <div className="flex items-center border-t border-white/[0.10] bg-zinc-950/80">
+      <div className="flex items-center border-t border-white/[0.12]">
         <button
           type="button"
           onClick={onOpen}
@@ -228,7 +228,7 @@ function AnswerCard({ item, lang }: { item: AnswerLogDto; lang: 'zh' | 'en' }) {
   const ok = item.verdict.includes('正确');
 
   return (
-    <article className="rounded-xl border border-white/[0.16] bg-zinc-900 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+    <article className="rounded-xl border border-white/[0.18] bg-zinc-800 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
         <span>{t.roundNo(item.round_no)}</span>
         <span>·</span>
@@ -552,7 +552,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
               <AnimatePresence mode="wait" initial={false} custom={slideDir}>
                 <motion.div
                   key={inDetail ? `detail-${selected?.id ?? 'x'}` : 'list'}
-                  className="absolute inset-0 overflow-y-auto bg-black/40 px-4 py-3"
+                  className="absolute inset-0 overflow-y-auto bg-black/50 px-4 py-3"
                   custom={slideDir}
                   variants={{
                     enter: (dir: number) => ({
