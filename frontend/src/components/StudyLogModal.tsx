@@ -93,6 +93,9 @@ const COPY = {
   },
 } as const;
 
+const LOG_CARD =
+  'relative overflow-hidden rounded-xl border bg-[linear-gradient(165deg,#15202b_0%,#0d141c_52%,#0a1016_100%)]';
+
 function formatTime(iso: string, lang: 'zh' | 'en'): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
@@ -125,7 +128,16 @@ function RoundRow({
   const canExport = item.wrong_count > 0;
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-white/[0.18] bg-zinc-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-cyan-400/40 hover:bg-zinc-700">
+    <div
+      className={cn(
+        LOG_CARD,
+        'group border-[#1b3a44] shadow-[0_0_22px_-14px_rgba(34,211,238,0.35)] transition-[border-color,box-shadow] hover:border-cyan-500/35 hover:shadow-[0_0_26px_-10px_rgba(34,211,238,0.45)]'
+      )}
+    >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-y-2 left-0 w-px bg-gradient-to-b from-transparent via-cyan-300/80 to-transparent opacity-70 transition-opacity group-hover:opacity-100"
+      />
       <button
         type="button"
         onClick={onOpen}
@@ -135,8 +147,8 @@ function RoundRow({
             {t.unit(displayStudyUnitNo(item.unit_id))}
           </p>
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            <div className="flex items-stretch overflow-hidden rounded-xl border border-white/10 bg-zinc-950/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-white/10 bg-emerald-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+            <div className="flex items-stretch overflow-hidden rounded-xl border border-cyan-950 bg-zinc-950/80">
+              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-cyan-950 bg-emerald-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
                 <span className="font-display text-lg font-bold tabular-nums leading-none text-emerald-300 sm:text-xl">
                   {item.correct_count}
                 </span>
@@ -192,7 +204,7 @@ function RoundRow({
             ) : null}
           </div>
       </button>
-      <div className="flex items-center border-t border-white/[0.12]">
+      <div className="flex items-center border-t border-[#1b3a44]">
         <button
           type="button"
           onClick={onOpen}
@@ -228,7 +240,22 @@ function AnswerCard({ item, lang }: { item: AnswerLogDto; lang: 'zh' | 'en' }) {
   const ok = item.verdict.includes('正确');
 
   return (
-    <article className="rounded-xl border border-white/[0.18] bg-zinc-800 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+    <article
+      className={cn(
+        LOG_CARD,
+        'p-3.5',
+        ok
+          ? 'border-emerald-800/70 shadow-[0_0_22px_-14px_rgba(52,211,153,0.32)]'
+          : 'border-rose-900/70 shadow-[0_0_22px_-14px_rgba(251,113,133,0.30)]'
+      )}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          'pointer-events-none absolute inset-y-3 left-0 w-px bg-gradient-to-b from-transparent to-transparent',
+          ok ? 'via-emerald-300/80' : 'via-rose-300/80'
+        )}
+      />
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
         <span>{t.roundNo(item.round_no)}</span>
         <span>·</span>
@@ -452,13 +479,13 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
             role="dialog"
             aria-modal
             aria-label={inDetail ? t.detailTitle : t.title}
-            className="flex h-[min(88vh,800px)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl shadow-black/50"
+            className="flex h-[min(88vh,800px)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#1a333c] bg-[#070b10] shadow-[0_0_48px_rgba(34,211,238,0.10),0_25px_50px_-12px_rgba(0,0,0,0.65)]"
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.18 }}
           >
-            <header className="flex h-14 shrink-0 items-center gap-2 border-b border-white/[0.08] px-4">
+            <header className="flex h-14 shrink-0 items-center gap-2 border-b border-[#163038] px-4">
               <AnimatePresence mode="wait" initial={false}>
                 {inDetail ? (
                   <motion.button
@@ -552,7 +579,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
               <AnimatePresence mode="wait" initial={false} custom={slideDir}>
                 <motion.div
                   key={inDetail ? `detail-${selected?.id ?? 'x'}` : 'list'}
-                  className="absolute inset-0 overflow-y-auto bg-black/50 px-4 py-3"
+                  className="absolute inset-0 overflow-y-auto bg-[#05080c] px-4 py-3"
                   custom={slideDir}
                   variants={{
                     enter: (dir: number) => ({
@@ -620,23 +647,21 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
               </AnimatePresence>
             </div>
 
-            <div className="h-[3.25rem] shrink-0 border-t border-white/[0.08]">
-              {!inDetail && hasMore && !loading && !error ? (
-                <div className="p-3">
-                  <button
-                    type="button"
-                    disabled={loadingMore}
-                    onClick={() => void loadRounds(rounds.length, true)}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/[0.14] bg-zinc-900 px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-zinc-800 disabled:opacity-60"
-                  >
-                    {loadingMore ? (
-                      <AppSpinner className="h-3.5 w-3.5" />
-                    ) : null}
-                    {t.loadMore}
-                  </button>
-                </div>
-              ) : null}
-            </div>
+            {!inDetail && hasMore && !loading && !error ? (
+              <div className="shrink-0 border-t border-[#163038] p-3">
+                <button
+                  type="button"
+                  disabled={loadingMore}
+                  onClick={() => void loadRounds(rounds.length, true)}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1b3a44] bg-[#0d141c] px-3 py-2 text-sm text-cyan-100/90 transition-colors hover:border-cyan-500/35 hover:bg-cyan-500/10 disabled:opacity-60"
+                >
+                  {loadingMore ? (
+                    <AppSpinner className="h-3.5 w-3.5" />
+                  ) : null}
+                  {t.loadMore}
+                </button>
+              </div>
+            ) : null}
           </motion.div>
         </motion.div>
       )}

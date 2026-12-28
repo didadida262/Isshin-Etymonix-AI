@@ -255,16 +255,27 @@ private struct StudyRoundRow: View {
             }
             .overlay(alignment: .top) {
                 Rectangle()
-                    .fill(Color.white.opacity(0.12))
+                    .fill(Color(red: 0.11, green: 0.23, blue: 0.27))
                     .frame(height: 1)
             }
         }
-        .background(Color(red: 0.15, green: 0.15, blue: 0.165))
+        .background(
+            LinearGradient(
+                colors: [
+                    Color(red: 0.08, green: 0.125, blue: 0.17),
+                    Color(red: 0.05, green: 0.08, blue: 0.11),
+                    Color(red: 0.04, green: 0.063, blue: 0.086),
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        )
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
+                .strokeBorder(Color(red: 0.11, green: 0.23, blue: 0.27), lineWidth: 1)
         )
+        .shadow(color: AppTheme.cyan.opacity(0.12), radius: 10, y: 0)
     }
 
     private var scoreBlock: some View {
@@ -468,11 +479,24 @@ private struct StudyAnswerCard: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(red: 0.15, green: 0.15, blue: 0.165))
+        .background(
+            LinearGradient(
+                colors: [
+                    Color(red: 0.08, green: 0.125, blue: 0.17),
+                    Color(red: 0.05, green: 0.08, blue: 0.11),
+                    Color(red: 0.04, green: 0.063, blue: 0.086),
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        )
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
+                .strokeBorder(
+                    (ok ? AppTheme.success : AppTheme.danger).opacity(0.22),
+                    lineWidth: 1
+                )
         )
     }
 
