@@ -1,9 +1,9 @@
 import {
   faChevronLeft,
   faClockRotateLeft,
+  faBullseye,
   faDownload,
   faFileWord,
-  faRotateLeft,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -232,10 +232,9 @@ function RoundRow({
           }}
           title={canPractice ? t.practiceWrong : t.practiceEmpty}
           aria-label={canPractice ? t.practiceWrong : t.practiceEmpty}
-          className="inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-[11px] text-rose-300/90 transition-colors hover:bg-rose-500/10 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-30"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-rose-300/90 transition-colors hover:bg-rose-500/10 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-30"
         >
-          <FontAwesomeIcon icon={faRotateLeft} className="h-3 w-3" />
-          <span className="hidden sm:inline">{t.practiceWrong}</span>
+          <FontAwesomeIcon icon={faBullseye} className="h-3.5 w-3.5" />
         </button>
         <button
           type="button"
@@ -593,10 +592,12 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                   title={
                     selected.wrong_count <= 0 ? t.practiceEmpty : t.practiceWrong
                   }
-                  className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-400/25 px-2.5 text-xs text-rose-200 transition-colors hover:bg-rose-500/10 hover:text-rose-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  aria-label={
+                    selected.wrong_count <= 0 ? t.practiceEmpty : t.practiceWrong
+                  }
+                  className="mr-1 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-400/25 text-rose-200 transition-colors hover:bg-rose-500/10 hover:text-rose-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <FontAwesomeIcon icon={faRotateLeft} className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">{t.practiceWrong}</span>
+                  <FontAwesomeIcon icon={faBullseye} className="h-3.5 w-3.5" />
                 </button>
               ) : null}
               {inDetail && isPc && selected ? (
