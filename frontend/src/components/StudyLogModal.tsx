@@ -3,6 +3,7 @@ import {
   faClockRotateLeft,
   faDownload,
   faFileWord,
+  faRotateLeft,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -21,9 +22,11 @@ import {
   downloadWrongWordsDoc,
   fetchRoundAnswers,
   fetchRounds,
+  IELTS_STUDY_UNIT_BASE,
   type AnswerLogDto,
   type StudyRoundDto,
 } from '../lib/studyApi';
+import { wrongPracticeHash } from '../lib/wrongPracticeDeck';
 import { AppSpinner } from './AppSpinner';
 import { UnitsGridLoading } from './UnitsGridLoading';
 
@@ -61,6 +64,8 @@ const COPY = {
     exportWrong: '导出错误词',
     exportEmpty: '本轮没有错误词',
     exportFailed: '导出失败，请稍后重试',
+    practiceWrong: '错题练习',
+    practiceEmpty: '本轮没有错题',
   },
   en: {
     title: 'Challenge log',
@@ -90,6 +95,8 @@ const COPY = {
     exportWrong: 'Export wrong words',
     exportEmpty: 'No wrong words in this round',
     exportFailed: 'Export failed. Please try again.',
+    practiceWrong: 'Practice misses',
+    practiceEmpty: 'No wrong words in this round',
   },
 } as const;
 
@@ -113,12 +120,14 @@ function RoundRow({
   exporting,
   onOpen,
   onExport,
+  onPractice,
 }: {
   item: StudyRoundDto;
   lang: 'zh' | 'en';
   exporting: boolean;
   onOpen: () => void;
   onExport: () => void;
+  onPractice: () => void;
 }) {
   const t = COPY[lang];
   const answerCount = item.answer_count ?? 0;
@@ -126,6 +135,7 @@ function RoundRow({
   const accuracyPct =
     total > 0 ? Math.round((item.correct_count / total) * 100) : null;
   const canExport = item.wrong_count > 0;
+  const canPractice = item.wrong_count > 0;
 
   return (
     <div
@@ -212,6 +222,20 @@ function RoundRow({
         >
           <span>{t.answers(answerCount)}</span>
           <span>{formatTime(item.started_at, lang)}</span>
+        </button>
+        <button
+          type="button"
+          disabled={!canPractice}
+          onClick={(e) => {
+            e.stopPropagation();
+            onPractice();
+          }}
+          title={canPractice ? t.practiceWrong : t.practiceEmpty}
+          aria-label={canPractice ? t.practiceWrong : t.practiceEmpty}
+          className="inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-[11px] text-rose-300/90 transition-colors hover:bg-rose-500/10 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          <FontAwesomeIcon icon={faRotateLeft} className="h-3 w-3" />
+          <span className="hidden sm:inline">{t.practiceWrong}</span>
         </button>
         <button
           type="button"
@@ -400,6 +424,25 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
     setExportHint('');
   }, []);
 
+  const startWrongPractice = useCallback(
+    (round: StudyRoundDto) => {
+      if (round.wrong_count <= 0) {
+        setExportHint(t.practiceEmpty);
+        return;
+      }
+      const unitNo = displayStudyUnitNo(round.unit_id);
+      const library =
+        round.unit_id >= IELTS_STUDY_UNIT_BASE ? 'ielts' : 'weixiaolv';
+      onClose();
+      window.location.hash = wrongPracticeHash({
+        unitNo,
+        library,
+        roundId: round.id,
+      });
+    },
+    [onClose, t.practiceEmpty]
+  );
+
   const exportWrong = useCallback(
     async (round: StudyRoundDto) => {
       if (exporting) return;
@@ -542,6 +585,20 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                   </motion.h2>
                 </AnimatePresence>
               </div>
+              {inDetail && selected ? (
+                <button
+                  type="button"
+                  disabled={selected.wrong_count <= 0}
+                  onClick={() => startWrongPractice(selected)}
+                  title={
+                    selected.wrong_count <= 0 ? t.practiceEmpty : t.practiceWrong
+                  }
+                  className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-400/25 px-2.5 text-xs text-rose-200 transition-colors hover:bg-rose-500/10 hover:text-rose-100 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <FontAwesomeIcon icon={faRotateLeft} className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t.practiceWrong}</span>
+                </button>
+              ) : null}
               {inDetail && isPc && selected ? (
                 <button
                   type="button"
@@ -639,6 +696,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                           exporting={exportingRoundId === item.id}
                           onOpen={() => void openRound(item)}
                           onExport={() => void exportWrong(item)}
+                          onPractice={() => startWrongPractice(item)}
                         />
                       ))}
                     </div>

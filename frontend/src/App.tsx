@@ -38,6 +38,17 @@ function getLibraryFromHash(): VocabLibrary {
   return 'weixiaolv';
 }
 
+function getWrongRoundFromHash(): string | null {
+  const hash = window.location.hash;
+  const match = hash.match(/[?&]wrong=([^&]+)/);
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return match[1];
+  }
+}
+
 function navigateTo(
   page: AppPage,
   unitId?: number,
@@ -62,12 +73,16 @@ export default function App() {
   const [page, setPage] = useState<AppPage>(() => getPageFromHash());
   const [unitId, setUnitId] = useState<number>(() => getUnitIdFromHash());
   const [library, setLibrary] = useState<VocabLibrary>(() => getLibraryFromHash());
+  const [wrongRoundId, setWrongRoundId] = useState<string | null>(() =>
+    getWrongRoundFromHash()
+  );
 
   useEffect(() => {
     const handleHashChange = () => {
       setPage(getPageFromHash());
       setUnitId(getUnitIdFromHash());
       setLibrary(getLibraryFromHash());
+      setWrongRoundId(getWrongRoundFromHash());
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
@@ -97,6 +112,7 @@ export default function App() {
               }
               unitId={unitId}
               library={library}
+              wrongRoundId={wrongRoundId}
             />
           ) : page === 'weixiaolv' ? (
             <RootBombardPage

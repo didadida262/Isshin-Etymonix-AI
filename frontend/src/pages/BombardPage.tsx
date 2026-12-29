@@ -27,6 +27,7 @@ import brainLogoUrl from '../assets/brain.png';
 import logoUrl from '../assets/logo_Isshin-Etymonix-AI.png';
 import {
   MAX_ROUNDS,
+  isSequentialPractice,
   useGameSession,
   type PracticeMode,
 } from '../context/GameSessionContext';
@@ -57,9 +58,11 @@ import {
   abandonStudyRound,
   createStudyRound,
   endStudyRound,
+  fetchRoundAnswers,
   fullWrongTolerance,
   recordAnswer,
 } from '../lib/studyApi';
+import { buildWrongPracticeDeck } from '../lib/wrongPracticeDeck';
 
 /* ── 卡牌：竖版 2:3，卡背参考图二 ── */
 const CARD_ASPECT = 'aspect-[2/3]';
@@ -349,6 +352,7 @@ const BOMBARD_UI = {
     back: '← 返回',
     backShort: '←',
     start: '开始轰炸',
+    startWrong: '开始练习',
     stop: '停止轰炸',
     startShort: '开始',
     stopShort: '停止',
@@ -372,6 +376,11 @@ const BOMBARD_UI = {
     modeBannerFullTitle: '全量练习',
     modeBannerSprintDetail: '每轮随机 5 个词',
     modeBannerFullDetail: '按顺序练完本单元全部词',
+    modeBannerWrongKicker: '错题练习',
+    modeBannerWrongTitle: '错题重练',
+    modeBannerWrongDetail: '按原顺序练完本回合错词',
+    wrongLoadFailed: '错题加载失败，请稍后重试',
+    wrongEmpty: '这一轮没有错题',
     tipCorrect: '回答正确',
     tipWrong: '回答错误',
     tipTimeout: '超时未答',
@@ -400,6 +409,7 @@ const BOMBARD_UI = {
     back: '← Back',
     backShort: '←',
     start: 'Start Bombard',
+    startWrong: 'Start practice',
     stop: 'Stop Bombard',
     startShort: 'Start',
     stopShort: 'Stop',
@@ -423,6 +433,11 @@ const BOMBARD_UI = {
     modeBannerFullTitle: 'Full',
     modeBannerSprintDetail: '5 random words per run',
     modeBannerFullDetail: 'Practice every word in order',
+    modeBannerWrongKicker: 'WRONG WORDS',
+    modeBannerWrongTitle: 'Retry',
+    modeBannerWrongDetail: 'Practice this round’s misses in order',
+    wrongLoadFailed: 'Could not load wrong words. Please try again.',
+    wrongEmpty: 'No wrong words in this round',
     tipCorrect: 'Correct',
     tipWrong: 'Incorrect',
     tipTimeout: 'Timed out',
@@ -455,10 +470,12 @@ export function BombardPage({
   onBack,
   unitId,
   library = 'weixiaolv',
+  wrongRoundId = null,
 }: {
   onBack: () => void;
   unitId: number;
   library?: VocabLibrary;
+  wrongRoundId?: string | null;
 }) {
   const reduceMotion = useReducedMotion();
   const { openSettings } = useSettingsModal();
@@ -467,6 +484,7 @@ export function BombardPage({
   const ui = BOMBARD_UI[lang];
   const game = useGameSession();
   const isIelts = library === 'ielts';
+  const isWrongPractice = !!wrongRoundId;
   const studyUnitId = isIelts ? 1000 + unitId : unitId;
   const titleSuffix = isIelts ? ui.titleSuffixIelts : ui.titleSuffix;
   const roundRef = useRef(0);
@@ -489,7 +507,9 @@ export function BombardPage({
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [practiceMode, setPracticeMode] = useState<PracticeMode>(loadPracticeMode);
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>(() =>
+    wrongRoundId ? 'wrong' : loadPracticeMode()
+  );
   const [modeBanner, setModeBanner] = useState<PracticeMode | null>(null);
   const modeBannerTimerRef = useRef<number | null>(null);
 
@@ -518,9 +538,13 @@ export function BombardPage({
   }, []);
 
   const chapterTitle = isIelts ? apiTitle : null;
-  const unitTitle = isIelts
-    ? `${lang === 'zh' ? '单元' : 'Unit'} ${unitId} · ${apiTitle}`
-    : apiTitle || (lang === 'zh' ? `单元 ${unitId}` : `Unit ${unitId}`);
+  const unitTitle = isWrongPractice
+    ? lang === 'zh'
+      ? `第${unitId}单元 · 错题练习`
+      : `Unit ${unitId} · Wrong words`
+    : isIelts
+      ? `${lang === 'zh' ? '单元' : 'Unit'} ${unitId} · ${apiTitle}`
+      : apiTitle || (lang === 'zh' ? `单元 ${unitId}` : `Unit ${unitId}`);
 
   useEffect(() => {
     preloadBrainLogo();
@@ -560,14 +584,29 @@ export function BombardPage({
           return;
         }
         const payload = await loadUnitData(unitId, token, library, lang);
-        if (mounted) {
-          setApiTitle(payload.title);
-          setUnitData(payload.roots);
-
-          if (payload.roots.length === 0) {
-            setError(isIelts ? ui.emptyUnit(unitId) : ui.noServerData(unitId));
-          }
+        if (!mounted) return;
+        setApiTitle(payload.title);
+        if (payload.roots.length === 0) {
+          setUnitData([]);
+          setError(isIelts ? ui.emptyUnit(unitId) : ui.noServerData(unitId));
+          return;
         }
+        if (wrongRoundId) {
+          const answers = await fetchRoundAnswers(token, wrongRoundId);
+          if (!mounted) return;
+          if (!answers) {
+            setUnitData([]);
+            setError(ui.wrongLoadFailed);
+            return;
+          }
+          const deck = buildWrongPracticeDeck(payload.roots, answers.items);
+          setUnitData(deck);
+          if (deck.length === 0) {
+            setError(ui.wrongEmpty);
+          }
+          return;
+        }
+        setUnitData(payload.roots);
       } catch (err) {
         if (mounted) {
           setError(
@@ -593,7 +632,7 @@ export function BombardPage({
       mounted = false;
       window.clearTimeout(phaseTimer);
     };
-  }, [unitId, getAccessToken, library, isIelts, lang, ui]);
+  }, [unitId, getAccessToken, library, isIelts, lang, ui, wrongRoundId]);
 
   useEffect(() => {
     let mounted = true;
@@ -864,7 +903,7 @@ export function BombardPage({
 
       try {
         const card =
-          practiceModeRef.current === 'full'
+          isSequentialPractice(practiceModeRef.current)
             ? allCards[nextRoundNum - 1]
             : pickRandom(allCards, usedCardKeysRef.current);
         if (!card) {
@@ -967,12 +1006,12 @@ export function BombardPage({
   }, []);
 
   const togglePracticeMode = useCallback(() => {
-    if (running || starting) return;
+    if (running || starting || isWrongPractice) return;
     const next: PracticeMode = practiceMode === 'sprint' ? 'full' : 'sprint';
     persistPracticeMode(next);
     setPracticeMode(next);
     showModeBanner(next);
-  }, [practiceMode, running, showModeBanner, starting]);
+  }, [isWrongPractice, practiceMode, running, showModeBanner, starting]);
 
   /* ── 开始轰炸（本单元） ── */
   const startBombard = useCallback(() => {
@@ -996,16 +1035,19 @@ export function BombardPage({
 
         roundRef.current = 0;
         usedCardKeysRef.current.clear();
-        const mode = practiceModeRef.current;
-        const sessionMaxRounds =
-          mode === 'full'
-            ? Math.max(1, allCards.length)
-            : MAX_ROUNDS;
+        const mode: PracticeMode = isWrongPractice
+          ? 'wrong'
+          : practiceModeRef.current;
+        const sessionMaxRounds = isSequentialPractice(mode)
+          ? Math.max(1, allCards.length)
+          : MAX_ROUNDS;
         maxRoundsRef.current = sessionMaxRounds;
         const token = await getAccessToken();
-        const server = token
-          ? await createStudyRound(token, studyUnitId, sessionMaxRounds)
-          : null;
+        // 错题练习不入库，避免短局满分被记成单元冲刺/全量通过
+        const server =
+          token && !isWrongPractice
+            ? await createStudyRound(token, studyUnitId, sessionMaxRounds)
+            : null;
         game.startSession({
           unitId: studyUnitId,
           serverRoundId: server?.id ?? null,
@@ -1028,6 +1070,7 @@ export function BombardPage({
     flipped,
     game,
     getAccessToken,
+    isWrongPractice,
     library,
     nextRound,
     reduceMotion,
@@ -1121,9 +1164,32 @@ export function BombardPage({
     roundRef.current = 0;
     usedCardKeysRef.current.clear();
   }, [clearCountdownHud, clearTimers, game]);
-  
+
+  useEffect(() => {
+    setPracticeMode(wrongRoundId ? 'wrong' : loadPracticeMode());
+  }, [wrongRoundId]);
+
   /* 性能优化：缓存 allCards 长度 */
   const cardsCount = allCards.length;
+
+  const autoStartedWrongRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!wrongRoundId || loading || error || cardsCount === 0) return;
+    if (autoStartedWrongRef.current === wrongRoundId) return;
+    if (running || starting) return;
+    autoStartedWrongRef.current = wrongRoundId;
+    showModeBanner('wrong');
+    startBombard();
+  }, [
+    cardsCount,
+    error,
+    loading,
+    running,
+    showModeBanner,
+    startBombard,
+    starting,
+    wrongRoundId,
+  ]);
 
   useEffect(() => {
     currentRef.current = current;
@@ -1310,19 +1376,25 @@ export function BombardPage({
             key={modeBanner}
             mode={modeBanner}
             kicker={
-              modeBanner === 'full'
-                ? ui.modeBannerFullKicker
-                : ui.modeBannerSprintKicker
+              modeBanner === 'wrong'
+                ? ui.modeBannerWrongKicker
+                : modeBanner === 'full'
+                  ? ui.modeBannerFullKicker
+                  : ui.modeBannerSprintKicker
             }
             title={
-              modeBanner === 'full'
-                ? ui.modeBannerFullTitle
-                : ui.modeBannerSprintTitle
+              modeBanner === 'wrong'
+                ? ui.modeBannerWrongTitle
+                : modeBanner === 'full'
+                  ? ui.modeBannerFullTitle
+                  : ui.modeBannerSprintTitle
             }
             detail={
-              modeBanner === 'full'
-                ? ui.modeBannerFullDetail
-                : ui.modeBannerSprintDetail
+              modeBanner === 'wrong'
+                ? ui.modeBannerWrongDetail
+                : modeBanner === 'full'
+                  ? ui.modeBannerFullDetail
+                  : ui.modeBannerSprintDetail
             }
             reduceMotion={!!reduceMotion}
           />
@@ -1446,7 +1518,9 @@ export function BombardPage({
                 ? ui.starting
                 : running
                   ? ui.stop
-                  : ui.start}
+                  : isWrongPractice
+                    ? ui.startWrong
+                    : ui.start}
             </span>
             <span className="inline sm:hidden">
               {starting
@@ -1576,6 +1650,7 @@ export function BombardPage({
               </button>
 
               <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
+              {!isWrongPractice ? (
               <motion.button
                 type="button"
                 onClick={togglePracticeMode}
@@ -1652,6 +1727,7 @@ export function BombardPage({
                   </motion.span>
                 </AnimatePresence>
               </motion.button>
+              ) : null}
               <button
                 type="button"
                 onClick={toggleTestRevealAll}

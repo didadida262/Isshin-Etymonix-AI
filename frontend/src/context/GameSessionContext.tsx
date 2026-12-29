@@ -11,7 +11,11 @@ import {
 /** 默认「五词冲刺」模式轮数 */
 export const MAX_ROUNDS = 5;
 
-export type PracticeMode = 'sprint' | 'full';
+export type PracticeMode = 'sprint' | 'full' | 'wrong';
+
+export function isSequentialPractice(mode: PracticeMode): boolean {
+  return mode === 'full' || mode === 'wrong';
+}
 
 export interface ActiveCard {
   word: string;

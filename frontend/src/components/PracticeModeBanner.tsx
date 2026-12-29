@@ -1,4 +1,4 @@
-import { faBolt, faLayerGroup } from '@fortawesome/free-solid-svg-icons';
+import { faBolt, faLayerGroup, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion } from 'framer-motion';
 import type { PracticeMode } from '../context/GameSessionContext';
@@ -18,6 +18,8 @@ export function PracticeModeBanner({
   reduceMotion: boolean;
 }) {
   const isFull = mode === 'full';
+  const isWrong = mode === 'wrong';
+  const accent = isWrong ? 'wrong' : isFull ? 'full' : 'sprint';
 
   return (
     <motion.div
@@ -38,9 +40,11 @@ export function PracticeModeBanner({
         transition={{ type: 'spring', stiffness: 380, damping: 26 }}
         className={cn(
           'relative w-full max-w-[312px] overflow-hidden rounded-[24px] px-7 pb-6 pt-6 text-center',
-          isFull
+          accent === 'full'
             ? 'shadow-[0_8px_28px_rgba(139,92,246,0.42),0_14px_24px_rgba(0,0,0,0.55)]'
-            : 'shadow-[0_8px_28px_rgba(34,211,238,0.42),0_14px_24px_rgba(0,0,0,0.55)]'
+            : accent === 'wrong'
+              ? 'shadow-[0_8px_28px_rgba(251,113,133,0.42),0_14px_24px_rgba(0,0,0,0.55)]'
+              : 'shadow-[0_8px_28px_rgba(34,211,238,0.42),0_14px_24px_rgba(0,0,0,0.55)]'
         )}
         style={{
           background:
@@ -50,16 +54,22 @@ export function PracticeModeBanner({
         <div
           className={cn(
             'pointer-events-none absolute inset-0',
-            isFull
+            accent === 'full'
               ? 'bg-[radial-gradient(ellipse_80%_55%_at_50%_0%,rgba(139,92,246,0.22),transparent_70%)]'
-              : 'bg-[radial-gradient(ellipse_80%_55%_at_50%_0%,rgba(34,211,238,0.22),transparent_70%)]'
+              : accent === 'wrong'
+                ? 'bg-[radial-gradient(ellipse_80%_55%_at_50%_0%,rgba(251,113,133,0.22),transparent_70%)]'
+                : 'bg-[radial-gradient(ellipse_80%_55%_at_50%_0%,rgba(34,211,238,0.22),transparent_70%)]'
           )}
           aria-hidden
         />
         <div
           className={cn(
             'pointer-events-none absolute inset-0 rounded-[24px] border',
-            isFull ? 'border-violet-400/75' : 'border-cyan-400/75'
+            accent === 'full'
+              ? 'border-violet-400/75'
+              : accent === 'wrong'
+                ? 'border-rose-400/75'
+                : 'border-cyan-400/75'
           )}
           aria-hidden
         />
@@ -79,7 +89,11 @@ export function PracticeModeBanner({
               <motion.span
                 className={cn(
                   'absolute h-[86px] w-[86px] rounded-full border',
-                  isFull ? 'border-violet-400/30' : 'border-cyan-400/30'
+                  accent === 'full'
+                    ? 'border-violet-400/30'
+                    : accent === 'wrong'
+                      ? 'border-rose-400/30'
+                      : 'border-cyan-400/30'
                 )}
                 initial={{ scale: 0.88, opacity: 0.85 }}
                 animate={{ scale: 1.22, opacity: 0 }}
@@ -89,13 +103,15 @@ export function PracticeModeBanner({
             <span
               className={cn(
                 'flex h-[68px] w-[68px] items-center justify-center rounded-full border',
-                isFull
+                accent === 'full'
                   ? 'border-violet-300/55 bg-[radial-gradient(circle,rgba(139,92,246,0.34),rgba(139,92,246,0.06))] text-violet-200 shadow-[0_0_18px_rgba(139,92,246,0.55)]'
-                  : 'border-cyan-300/55 bg-[radial-gradient(circle,rgba(34,211,238,0.34),rgba(34,211,238,0.06))] text-cyan-200 shadow-[0_0_18px_rgba(34,211,238,0.55)]'
+                  : accent === 'wrong'
+                    ? 'border-rose-300/55 bg-[radial-gradient(circle,rgba(251,113,133,0.34),rgba(251,113,133,0.06))] text-rose-200 shadow-[0_0_18px_rgba(251,113,133,0.55)]'
+                    : 'border-cyan-300/55 bg-[radial-gradient(circle,rgba(34,211,238,0.34),rgba(34,211,238,0.06))] text-cyan-200 shadow-[0_0_18px_rgba(34,211,238,0.55)]'
               )}
             >
               <FontAwesomeIcon
-                icon={isFull ? faLayerGroup : faBolt}
+                icon={accent === 'full' ? faLayerGroup : accent === 'wrong' ? faRotateLeft : faBolt}
                 className="h-7 w-7"
               />
             </span>
@@ -104,7 +120,11 @@ export function PracticeModeBanner({
           <p
             className={cn(
               'text-[11px] font-bold tracking-[0.26em]',
-              isFull ? 'text-violet-200/90' : 'text-cyan-200/90'
+              accent === 'full'
+                ? 'text-violet-200/90'
+                : accent === 'wrong'
+                  ? 'text-rose-200/90'
+                  : 'text-cyan-200/90'
             )}
           >
             {kicker}
@@ -112,9 +132,11 @@ export function PracticeModeBanner({
           <p
             className={cn(
               'font-display text-[28px] font-extrabold leading-none text-white',
-              isFull
+              accent === 'full'
                 ? 'drop-shadow-[0_0_12px_rgba(139,92,246,0.55)]'
-                : 'drop-shadow-[0_0_12px_rgba(34,211,238,0.55)]'
+                : accent === 'wrong'
+                  ? 'drop-shadow-[0_0_12px_rgba(251,113,133,0.55)]'
+                  : 'drop-shadow-[0_0_12px_rgba(34,211,238,0.55)]'
             )}
           >
             {title}

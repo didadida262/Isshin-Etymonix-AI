@@ -16,6 +16,7 @@ const COPY = {
   zh: {
     titleSprint: '五轮斩词 · 终局裁定',
     titleFull: '全量练习 · 终局裁定',
+    titleWrong: '错题练习 · 终局裁定',
     scoreRate: '得分率',
     correct: '正确',
     wrong: '错误',
@@ -25,6 +26,7 @@ const COPY = {
   en: {
     titleSprint: '5 Rounds · Final Verdict',
     titleFull: 'Full Practice · Final Verdict',
+    titleWrong: 'Wrong-word Practice · Final Verdict',
     scoreRate: 'Score',
     correct: 'Correct',
     wrong: 'Wrong',
@@ -51,7 +53,12 @@ export function FinaleOverlay({
 
   const total = maxRounds;
   const grade = getScoreGrade(correct, total, lang);
-  const title = practiceMode === 'full' ? t.titleFull : t.titleSprint;
+  const title =
+    practiceMode === 'wrong'
+      ? t.titleWrong
+      : practiceMode === 'full'
+        ? t.titleFull
+        : t.titleSprint;
 
   return (
     <motion.div
