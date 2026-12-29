@@ -6,9 +6,19 @@ export interface ScoreGrade {
   glow: string;
 }
 
+export type ScoreBand = 'excellent' | 'good' | 'pass' | 'fail';
+
 export function calcScoreRate(correct: number, total: number): number {
   if (total <= 0) return 0;
   return Math.round((correct / total) * 100);
+}
+
+/** 与终局裁定同一套分档：90 优秀 / 80 良好 / 60 及格 / 其余不及格 */
+export function scoreBand(score: number): ScoreBand {
+  if (score >= 90) return 'excellent';
+  if (score >= 80) return 'good';
+  if (score >= 60) return 'pass';
+  return 'fail';
 }
 
 export function getScoreGrade(
@@ -18,8 +28,9 @@ export function getScoreGrade(
 ): ScoreGrade {
   const score = calcScoreRate(correct, total);
   const zh = lang === 'zh';
+  const band = scoreBand(score);
 
-  if (score >= 90) {
+  if (band === 'excellent') {
     return {
       score,
       label: zh ? '优秀' : 'Excellent',
@@ -30,7 +41,7 @@ export function getScoreGrade(
       glow: 'from-emerald-500/40 via-cyan-500/30 to-violet-500/40',
     };
   }
-  if (score >= 80) {
+  if (band === 'good') {
     return {
       score,
       label: zh ? '良好' : 'Good',
@@ -41,7 +52,7 @@ export function getScoreGrade(
       glow: 'from-cyan-500/35 via-indigo-500/25 to-emerald-500/30',
     };
   }
-  if (score >= 60) {
+  if (band === 'pass') {
     return {
       score,
       label: zh ? '及格' : 'Pass',

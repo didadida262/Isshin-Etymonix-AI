@@ -26,6 +26,7 @@ import {
   type AnswerLogDto,
   type StudyRoundDto,
 } from '../lib/studyApi';
+import { scoreBand, type ScoreBand } from '../lib/scoreGrade';
 import { wrongPracticeHash } from '../lib/wrongPracticeDeck';
 import { AppSpinner } from './AppSpinner';
 import { UnitsGridLoading } from './UnitsGridLoading';
@@ -103,6 +104,32 @@ const COPY = {
 const LOG_CARD =
   'relative overflow-hidden rounded-xl border bg-[linear-gradient(165deg,#15202b_0%,#0d141c_52%,#0a1016_100%)]';
 
+const ACCURACY_TONE: Record<
+  ScoreBand,
+  { box: string; pct: string; label: string }
+> = {
+  excellent: {
+    box: 'border border-emerald-400/55 bg-gradient-to-b from-emerald-500/25 to-emerald-700/15 shadow-[0_0_16px_-4px_rgba(52,211,153,0.5)]',
+    pct: 'text-emerald-300',
+    label: 'text-emerald-400/90',
+  },
+  good: {
+    box: 'border border-cyan-400/55 bg-gradient-to-b from-cyan-500/25 to-cyan-700/15 shadow-[0_0_16px_-4px_rgba(34,211,238,0.45)]',
+    pct: 'text-cyan-300',
+    label: 'text-cyan-400/90',
+  },
+  pass: {
+    box: 'border border-orange-400/55 bg-gradient-to-b from-orange-500/25 to-orange-700/15 shadow-[0_0_16px_-4px_rgba(251,146,60,0.5)]',
+    pct: 'text-orange-300',
+    label: 'text-orange-400/90',
+  },
+  fail: {
+    box: 'border border-rose-400/55 bg-gradient-to-b from-rose-500/25 to-rose-700/15 shadow-[0_0_16px_-4px_rgba(244,63,94,0.5)]',
+    pct: 'text-rose-200',
+    label: 'text-rose-300/90',
+  },
+};
+
 function formatTime(iso: string, lang: 'zh' | 'en'): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
@@ -134,6 +161,8 @@ function RoundRow({
   const total = item.correct_count + item.wrong_count;
   const accuracyPct =
     total > 0 ? Math.round((item.correct_count / total) * 100) : null;
+  const accuracyTone =
+    accuracyPct != null ? ACCURACY_TONE[scoreBand(accuracyPct)] : null;
   const canExport = item.wrong_count > 0;
   const canPractice = item.wrong_count > 0;
 
@@ -175,25 +204,17 @@ function RoundRow({
                 </span>
               </div>
             </div>
-            {accuracyPct != null ? (
+            {accuracyPct != null && accuracyTone ? (
               <div
                 className={cn(
                   'hidden min-w-[3.25rem] flex-col items-center justify-center gap-0.5 self-stretch rounded-xl px-2.5 py-1.5 sm:flex sm:min-w-[3.75rem] sm:px-3',
-                  accuracyPct >= 100
-                    ? 'border border-amber-400/55 bg-gradient-to-b from-amber-400/25 to-amber-600/15 shadow-[0_0_16px_-4px_rgba(251,191,36,0.55)]'
-                    : accuracyPct < 60
-                      ? 'border border-rose-400/55 bg-gradient-to-b from-rose-500/25 to-rose-700/15 shadow-[0_0_16px_-4px_rgba(244,63,94,0.5)]'
-                      : 'border border-emerald-400/45 bg-emerald-500/15'
+                  accuracyTone.box
                 )}
               >
                 <span
                   className={cn(
                     'font-display text-lg font-bold tabular-nums leading-none sm:text-xl',
-                    accuracyPct >= 100
-                      ? 'text-amber-200'
-                      : accuracyPct < 60
-                        ? 'text-rose-200'
-                        : 'text-emerald-300'
+                    accuracyTone.pct
                   )}
                 >
                   {accuracyPct}%
@@ -201,11 +222,7 @@ function RoundRow({
                 <span
                   className={cn(
                     'whitespace-nowrap text-[10px] font-medium uppercase tracking-wide',
-                    accuracyPct >= 100
-                      ? 'text-amber-300/90'
-                      : accuracyPct < 60
-                        ? 'text-rose-300/90'
-                        : 'text-emerald-400/90'
+                    accuracyTone.label
                   )}
                 >
                   {t.accuracy}

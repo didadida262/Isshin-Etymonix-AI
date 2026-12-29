@@ -352,27 +352,35 @@ private struct StudyRoundRow: View {
     }
 
     private func accuracyStyle(_ pct: Int) -> (fg: Color, bg: Color, border: Color, glow: Color) {
-        if pct >= 100 {
+        if pct >= 90 {
             return (
-                Color(red: 0.99, green: 0.88, blue: 0.55),
-                Color(red: 0.96, green: 0.75, blue: 0.15).opacity(0.20),
-                Color(red: 0.96, green: 0.75, blue: 0.15).opacity(0.55),
-                Color(red: 0.98, green: 0.75, blue: 0.15).opacity(0.35)
+                Color(red: 0.55, green: 0.95, blue: 0.70),
+                AppTheme.success.opacity(0.20),
+                AppTheme.success.opacity(0.55),
+                AppTheme.success.opacity(0.30)
             )
         }
-        if pct < 60 {
+        if pct >= 80 {
             return (
-                Color(red: 1.0, green: 0.75, blue: 0.80),
-                Color(red: 0.95, green: 0.25, blue: 0.40).opacity(0.20),
-                Color(red: 0.95, green: 0.35, blue: 0.45).opacity(0.55),
-                Color(red: 0.95, green: 0.25, blue: 0.40).opacity(0.30)
+                Color(red: 0.45, green: 0.95, blue: 1.0),
+                AppTheme.cyan.opacity(0.20),
+                AppTheme.cyan.opacity(0.55),
+                AppTheme.cyan.opacity(0.30)
+            )
+        }
+        if pct >= 60 {
+            return (
+                Color(red: 1.0, green: 0.70, blue: 0.38),
+                Color(red: 0.98, green: 0.45, blue: 0.12).opacity(0.20),
+                Color(red: 0.98, green: 0.55, blue: 0.18).opacity(0.55),
+                Color(red: 0.98, green: 0.50, blue: 0.15).opacity(0.32)
             )
         }
         return (
-            Color(red: 0.55, green: 0.95, blue: 0.70),
-            AppTheme.success.opacity(0.15),
-            AppTheme.success.opacity(0.45),
-            .clear
+            Color(red: 1.0, green: 0.75, blue: 0.80),
+            Color(red: 0.95, green: 0.25, blue: 0.40).opacity(0.20),
+            Color(red: 0.95, green: 0.35, blue: 0.45).opacity(0.55),
+            Color(red: 0.95, green: 0.25, blue: 0.40).opacity(0.30)
         )
     }
 
