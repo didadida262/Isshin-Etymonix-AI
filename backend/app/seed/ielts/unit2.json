@@ -2,7 +2,7 @@
   "unit_no": 2,
   "chapter_no": 2,
   "title": "水土环境",
-  "word_count": 102,
+  "word_count": 103,
   "roots": [
     {
       "root": "_flat",
@@ -19,6 +19,10 @@
         },
         {
           "word": "shower",
+          "definition": ""
+        },
+        {
+          "word": "drizzle",
           "definition": ""
         },
         {
