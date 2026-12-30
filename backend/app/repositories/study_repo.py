@@ -7,6 +7,9 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models.answer_record import AnswerRecord
+from app.models.content_root import ContentRoot
+from app.models.content_unit import IELTS_ID_BASE, LIBRARY_IELTS, LIBRARY_WEIXIAOLV, ContentUnit
+from app.models.content_word import ContentWord
 from app.models.study_round import StudyRound
 from app.models.unit_wrong_pool import UnitWrongPoolMonth, UnitWrongPoolWord
 
@@ -483,6 +486,44 @@ def list_full_rounds_in_range(
         ).all()
     )
     return [row for row in rows if is_full_round(row)]
+
+
+def list_study_unit_word_keys(db: Session, *, unit_id: int) -> set[str]:
+    """Current vocabulary keys for a study unit_id (IELTS is 1000+unitNo)."""
+    if unit_id >= IELTS_ID_BASE:
+        library = LIBRARY_IELTS
+        unit_no = unit_id - IELTS_ID_BASE
+    else:
+        library = LIBRARY_WEIXIAOLV
+        unit_no = unit_id
+    rows = db.scalars(
+        select(ContentWord.word)
+        .join(ContentRoot, ContentRoot.id == ContentWord.root_id)
+        .join(ContentUnit, ContentUnit.id == ContentRoot.unit_id)
+        .where(
+            ContentUnit.library == library,
+            ContentUnit.unit_no == unit_no,
+        )
+    ).all()
+    return {word_key(word) for word in rows if word_key(word)}
+
+
+def prune_pool_words_not_in_unit(
+    db: Session, *, user_id: UUID, unit_id: int, month_key: str
+) -> None:
+    allowed = list_study_unit_word_keys(db, unit_id=unit_id)
+    if not allowed:
+        return
+    rows = list_pool_words(
+        db, user_id=user_id, unit_id=unit_id, month_key=month_key
+    )
+    removed = False
+    for row in rows:
+        if row.word_key not in allowed:
+            db.delete(row)
+            removed = True
+    if removed:
+        db.commit()
 
 
 def list_wrong_words_for_rounds(

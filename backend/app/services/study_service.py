@@ -79,6 +79,10 @@ def ensure_wrong_pool(
             month_key=month_key,
             words=words,
         )
+    # 词库调整后，池里可能残留已不在本单元的旧错词
+    study_repo.prune_pool_words_not_in_unit(
+        db, user_id=user_id, unit_id=unit_id, month_key=month_key
+    )
     rows = study_repo.list_pool_words(
         db, user_id=user_id, unit_id=unit_id, month_key=month_key
     )
@@ -163,6 +167,12 @@ def finish_round(
             unit_id=row.unit_id,
             month_key=month_key,
             words=wrong_words,
+        )
+        study_repo.prune_pool_words_not_in_unit(
+            db,
+            user_id=user_id,
+            unit_id=row.unit_id,
+            month_key=month_key,
         )
     answer_count = study_repo.count_answers_for_round(db, round_id=row.id)
     return _round_out(row, answer_count=answer_count)

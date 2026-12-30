@@ -93,13 +93,20 @@ const CARD_CORNER =
 const DimmedCardWall = React.memo(function DimmedCardWall({
   unitData,
   isIelts,
+  isWordVisible,
 }: {
   unitData: RootGroup[];
   isIelts: boolean;
+  isWordVisible?: (word: string) => boolean;
 }) {
   return (
     <>
-      {unitData.map((root, ri) => (
+      {unitData.map((root, ri) => {
+        const words = root.words
+          .map((word, wi) => ({ word, wi }))
+          .filter(({ word }) => !isWordVisible || isWordVisible(word.word));
+        if (words.length === 0) return null;
+        return (
         <div
           key={isIelts ? `ielts-dim-${ri}` : root.root || `root-dim-${ri}`}
           className="scroll-mt-32 overflow-visible md:scroll-mt-36"
@@ -114,7 +121,7 @@ const DimmedCardWall = React.memo(function DimmedCardWall({
               </div>
             ) : null}
             <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-5 overflow-visible sm:grid-cols-3 sm:gap-x-7 sm:gap-y-6 md:grid-cols-4 md:gap-x-9 lg:gap-x-11">
-              {root.words.map((_, wi) => (
+              {words.map(({ wi }) => (
                 <div
                   key={wi}
                   className={cn(CARD_WRAPPER, 'pointer-events-none opacity-55')}
@@ -137,7 +144,8 @@ const DimmedCardWall = React.memo(function DimmedCardWall({
             </div>
           </div>
         </div>
-      ))}
+        );
+      })}
     </>
   );
 });
@@ -346,9 +354,11 @@ const BOMBARD_UI = {
     back: '← 返回',
     backShort: '←',
     start: '开始轰炸',
+    startStrike: '开始直击',
     startWrong: '开始练习',
     stop: '停止轰炸',
     startShort: '开始',
+    startStrikeShort: '直击',
     stopShort: '停止',
     starting: '启动中…',
     startingShort: '…',
@@ -404,9 +414,11 @@ const BOMBARD_UI = {
     back: '← Back',
     backShort: '←',
     start: 'Start Bombard',
+    startStrike: 'Start Strike',
     startWrong: 'Start practice',
     stop: 'Stop Bombard',
     startShort: 'Start',
+    startStrikeShort: 'Strike',
     stopShort: 'Stop',
     starting: 'Starting…',
     startingShort: '…',
@@ -510,7 +522,8 @@ export function BombardPage({
   );
   const [modeBanner, setModeBanner] = useState<PracticeMode | null>(null);
   const modeBannerTimerRef = useRef<number | null>(null);
-  const [strikeCount, setStrikeCount] = useState(0);
+  const [strikeKeys, setStrikeKeys] = useState<Set<string>>(() => new Set());
+  const [strikePoolReady, setStrikePoolReady] = useState(false);
 
   useEffect(() => {
     practiceModeRef.current = practiceMode;
@@ -571,6 +584,7 @@ export function BombardPage({
     const loadData = async () => {
       setLoading(true);
       setError(null);
+      setStrikePoolReady(false);
 
       try {
         const token = await getAccessToken();
@@ -639,7 +653,8 @@ export function BombardPage({
         words.map((word) => studyWordKey(word)).filter((key) => key.length > 0)
       );
       strikeKeysRef.current = keys;
-      setStrikeCount(keys.size);
+      setStrikeKeys(keys);
+      setStrikePoolReady(true);
       if (
         keys.size === 0 &&
         practiceModeRef.current === 'strike' &&
@@ -780,6 +795,30 @@ export function BombardPage({
       root.words.map((word, wi) => ({ rootIdx: ri, wordIdx: wi, root, word })),
     );
   }, [unitData]);
+
+  const isStrikePreview = practiceMode === 'strike';
+  const isPreviewWordVisible = useCallback(
+    (word: string) =>
+      !isStrikePreview || strikeKeys.has(studyWordKey(word)),
+    [isStrikePreview, strikeKeys]
+  );
+  const previewCount = useMemo(() => {
+    if (!isStrikePreview) return allCards.length;
+    return filterStrikeCards(allCards, strikeKeys).length;
+  }, [allCards, isStrikePreview, strikeKeys]);
+
+  useEffect(() => {
+    if (!strikePoolReady || loading || isWrongPractice) return;
+    if (practiceMode !== 'strike' || previewCount > 0) return;
+    persistPracticeMode('full');
+    setPracticeMode('full');
+  }, [
+    isWrongPractice,
+    loading,
+    practiceMode,
+    previewCount,
+    strikePoolReady,
+  ]);
 
   /* ── 清理超时（显示倒计时由 CountdownHud 自管） ── */
   const clearTimers = useCallback(() => {
@@ -1048,7 +1087,7 @@ export function BombardPage({
 
   const togglePracticeMode = useCallback(() => {
     if (running || starting || isWrongPractice) return;
-    if (strikeCount <= 0) return;
+    if (previewCount <= 0) return;
     const next: PracticeMode = practiceMode === 'strike' ? 'full' : 'strike';
     persistPracticeMode(next);
     setPracticeMode(next);
@@ -1059,7 +1098,7 @@ export function BombardPage({
     running,
     showModeBanner,
     starting,
-    strikeCount,
+    previewCount,
   ]);
 
   /* ── 开始轰炸（本单元） ── */
@@ -1562,19 +1601,23 @@ export function BombardPage({
           <button
             type="button"
             onClick={toggleRunning}
-            disabled={loading || starting || (!running && cardsCount === 0)}
+            disabled={loading || starting || (!running && previewCount === 0)}
             aria-busy={starting || undefined}
             className={cn(
               'pointer-events-auto inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3.5',
               'text-sm font-semibold tracking-wide transition-all md:h-12 md:min-w-[7.5rem] md:gap-2 md:px-6 md:text-base',
               running
                 ? STOP_BTN_CLASSES
-                : starting
-                  ? 'border-emerald-400/40 bg-gradient-to-b from-emerald-800/55 to-emerald-950/80 text-emerald-100/90 shadow-[0_0_22px_-6px_rgba(52,211,153,0.35)]'
-                  : 'border-emerald-400/50 bg-gradient-to-b from-emerald-800/70 to-emerald-950/90 text-emerald-50 shadow-[0_0_28px_-6px_rgba(52,211,153,0.5)] hover:from-emerald-700/75 hover:to-emerald-900/90',
+                : practiceMode === 'strike'
+                  ? starting
+                    ? 'border-cyan-300/45 bg-gradient-to-b from-cyan-700/60 to-cyan-950/85 text-cyan-50 shadow-[0_0_22px_-6px_rgba(34,211,238,0.4)]'
+                    : 'border-cyan-300/60 bg-gradient-to-b from-cyan-600/80 to-cyan-950/95 text-cyan-50 shadow-[0_0_28px_-6px_rgba(34,211,238,0.55)] hover:from-cyan-500/80 hover:to-cyan-900/90'
+                  : starting
+                    ? 'border-emerald-400/40 bg-gradient-to-b from-emerald-800/55 to-emerald-950/80 text-emerald-100/90 shadow-[0_0_22px_-6px_rgba(52,211,153,0.35)]'
+                    : 'border-emerald-400/50 bg-gradient-to-b from-emerald-800/70 to-emerald-950/90 text-emerald-50 shadow-[0_0_28px_-6px_rgba(52,211,153,0.5)] hover:from-emerald-700/75 hover:to-emerald-900/90',
               !running && 'min-w-[6rem] md:min-w-[9.5rem]',
               running && 'min-w-[5.5rem] md:min-w-[7.5rem]',
-              (loading || (!running && cardsCount === 0)) &&
+              (loading || (!running && previewCount === 0)) &&
                 'cursor-not-allowed opacity-50',
               starting && 'cursor-wait'
             )}
@@ -1583,7 +1626,7 @@ export function BombardPage({
               <AppSpinner className="h-3.5 w-3.5 md:h-4 md:w-4" />
             ) : (
               <FontAwesomeIcon
-                icon={running ? faStop : faPlay}
+                icon={running ? faStop : practiceMode === 'strike' ? faBolt : faPlay}
                 className="h-3.5 w-3.5 md:h-4 md:w-4"
               />
             )}
@@ -1594,14 +1637,18 @@ export function BombardPage({
                   ? ui.stop
                   : isWrongPractice
                     ? ui.startWrong
-                    : ui.start}
+                    : practiceMode === 'strike'
+                      ? ui.startStrike
+                      : ui.start}
             </span>
             <span className="inline sm:hidden">
               {starting
                 ? ui.startingShort
                 : running
                   ? ui.stopShort
-                  : ui.startShort}
+                  : practiceMode === 'strike'
+                    ? ui.startStrikeShort
+                    : ui.startShort}
             </span>
           </button>
           {running ? (
@@ -1724,7 +1771,7 @@ export function BombardPage({
               </button>
 
               <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
-              {!isWrongPractice && strikeCount > 0 ? (
+              {!isWrongPractice && previewCount > 0 ? (
               <motion.button
                 type="button"
                 onClick={togglePracticeMode}
@@ -1734,12 +1781,12 @@ export function BombardPage({
                     ? ui.modeSwitchHint
                     : practiceMode === 'full'
                       ? `${ui.modeFullTitle}（${cardsCount}）`
-                      : `${ui.modeStrikeTitle}（${strikeCount}）`
+                      : `${ui.modeStrikeTitle}（${previewCount}）`
                 }
                 aria-label={
                   practiceMode === 'full'
                     ? `${ui.modeFullTitle}（${cardsCount}）`
-                    : `${ui.modeStrikeTitle}（${strikeCount}）`
+                    : `${ui.modeStrikeTitle}（${previewCount}）`
                 }
                 aria-pressed={practiceMode === 'full'}
                 whileTap={
@@ -1796,7 +1843,7 @@ export function BombardPage({
                       className="h-3 w-3"
                     />
                     <span>
-                      {practiceMode === 'full' ? cardsCount : strikeCount}
+                      {practiceMode === 'full' ? cardsCount : previewCount}
                     </span>
                   </motion.span>
                 </AnimatePresence>
@@ -1805,7 +1852,7 @@ export function BombardPage({
               <button
                 type="button"
                 onClick={toggleTestRevealAll}
-                disabled={loading || cardsCount === 0}
+                disabled={loading || previewCount === 0}
                 title={
                   testRevealAll
                     ? '恢复所有卡片为背面'
@@ -1971,9 +2018,18 @@ export function BombardPage({
         {!loading && !error && cardsCount > 0 && (
           showIeltsStage ? (
             // Full FlipCard wall × 150+ during IELTS bombard is the main jank source.
-            <DimmedCardWall unitData={unitData} isIelts />
+            <DimmedCardWall
+              unitData={unitData}
+              isIelts
+              isWordVisible={isPreviewWordVisible}
+            />
           ) : (
-          unitData.map((root, ri) => (
+          unitData.map((root, ri) => {
+            const visibleWords = root.words
+              .map((word, wi) => ({ word, wi }))
+              .filter(({ word }) => isPreviewWordVisible(word.word));
+            if (visibleWords.length === 0) return null;
+            return (
             <div
               key={isIelts ? `ielts-${ri}` : root.root || `root-${ri}`}
               ref={(el) => {
@@ -1998,7 +2054,7 @@ export function BombardPage({
               ) : null}
 
               <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-5 overflow-visible sm:grid-cols-3 sm:gap-x-7 sm:gap-y-6 md:grid-cols-4 md:gap-x-9 lg:gap-x-11">
-                {root.words.map((word, wi) => {
+                {visibleWords.map(({ word, wi }) => {
                   const isFlipped = testRevealAll || !!flipped[ri]?.[wi];
                   const isCurrent =
                     current?.rootIdx === ri && current?.wordIdx === wi;
@@ -2042,7 +2098,8 @@ export function BombardPage({
               </div>
               </div>
             </div>
-          ))
+            );
+          })
           )
         )}
           </div>

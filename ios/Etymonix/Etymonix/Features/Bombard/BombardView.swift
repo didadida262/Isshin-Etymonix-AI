@@ -315,21 +315,22 @@ struct BombardView: View {
     }
 
     private var revealAllButton: some View {
-        let allOpen = !deck.isEmpty && previewFlipped.count == deck.count
+        let visible = previewDeck
+        let allOpen = !visible.isEmpty && visible.allSatisfy { previewFlipped.contains($0.key) }
         return Button {
             withAnimation(WordFlipCard.flipAnimation(opening: !allOpen)) {
                 if allOpen {
                     previewFlipped.removeAll()
                 } else {
-                    previewFlipped = Set(deck.map(\.key))
+                    previewFlipped = Set(visible.map(\.key))
                 }
             }
         } label: {
             headerToolIcon(allOpen ? "eye.slash.fill" : "eye.fill", active: allOpen)
         }
         .buttonStyle(.plain)
-        .disabled(deck.isEmpty)
-        .opacity(deck.isEmpty ? 0.5 : 1)
+        .disabled(visible.isEmpty)
+        .opacity(visible.isEmpty ? 0.5 : 1)
         .accessibilityLabel(allOpen ? model.language.t("bombard.restore") : model.language.t("bombard.reveal"))
     }
 
@@ -438,10 +439,14 @@ struct BombardView: View {
                 if starting {
                     AppLoadingIndicator(size: 18)
                 } else {
-                    Image(systemName: "play.fill")
+                    Image(systemName: practiceMode == .strike ? "bolt.fill" : "play.fill")
                         .font(.system(size: 14, weight: .semibold))
                 }
-                Text(starting ? model.language.t("bombard.starting") : model.language.t("bombard.start"))
+                Text(
+                    starting
+                        ? model.language.t("bombard.starting")
+                        : model.language.t(practiceMode == .strike ? "bombard.start.strike" : "bombard.start")
+                )
                     .font(.subheadline.weight(.semibold))
                     .tracking(0.4)
             }
@@ -452,15 +457,7 @@ struct BombardView: View {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(
                         LinearGradient(
-                            colors: starting
-                                ? [
-                                    Color(red: 0.02, green: 0.35, blue: 0.25).opacity(0.55),
-                                    Color(red: 0.01, green: 0.18, blue: 0.14).opacity(0.80),
-                                ]
-                                : [
-                                    Color(red: 0.02, green: 0.42, blue: 0.30).opacity(0.70),
-                                    Color(red: 0.01, green: 0.16, blue: 0.14).opacity(0.90),
-                                ],
+                            colors: startButtonFill,
                             startPoint: .top,
                             endPoint: .bottom
                         )
@@ -468,13 +465,44 @@ struct BombardView: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(AppTheme.success.opacity(starting ? 0.40 : 0.50), lineWidth: 1)
+                    .strokeBorder(startButtonAccent.opacity(starting ? 0.40 : 0.50), lineWidth: 1)
             )
-            .shadow(color: AppTheme.success.opacity(starting ? 0.28 : 0.42), radius: 14, y: 2)
+            .shadow(color: startButtonAccent.opacity(starting ? 0.28 : 0.42), radius: 14, y: 2)
         }
         .buttonStyle(.plain)
-        .disabled(starting || deck.isEmpty)
-        .opacity(deck.isEmpty ? 0.5 : 1)
+        .disabled(starting || previewDeck.isEmpty)
+        .opacity(previewDeck.isEmpty ? 0.5 : 1)
+    }
+
+    private var startButtonAccent: Color {
+        practiceMode == .strike ? AppTheme.cyan : AppTheme.success
+    }
+
+    private var startButtonFill: [Color] {
+        if practiceMode == .strike {
+            return starting
+                ? [
+                    Color(red: 0.04, green: 0.32, blue: 0.42).opacity(0.55),
+                    Color(red: 0.02, green: 0.14, blue: 0.20).opacity(0.80),
+                ]
+                : [
+                    Color(red: 0.05, green: 0.42, blue: 0.52).opacity(0.78),
+                    Color(red: 0.02, green: 0.16, blue: 0.22).opacity(0.92),
+                ]
+        }
+        return starting
+            ? [
+                Color(red: 0.02, green: 0.35, blue: 0.25).opacity(0.55),
+                Color(red: 0.01, green: 0.18, blue: 0.14).opacity(0.80),
+            ]
+            : [
+                Color(red: 0.02, green: 0.42, blue: 0.30).opacity(0.70),
+                Color(red: 0.01, green: 0.16, blue: 0.14).opacity(0.90),
+            ]
+    }
+
+    private var previewDeck: [FlatCard] {
+        practiceMode == .strike ? strikeSessionDeck() : deck
     }
 
     @ViewBuilder
@@ -482,6 +510,11 @@ struct BombardView: View {
         if let payload {
             LazyVStack(alignment: .leading, spacing: 18) {
                 ForEach(Array(payload.roots.enumerated()), id: \.offset) { ri, root in
+                    let visibleWords = root.words.enumerated().filter { _, word in
+                        practiceMode != .strike
+                            || strikeWordKeys.contains(Self.strikeWordKey(word.word))
+                    }
+                    if !visibleWords.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         if library != .ielts, !root.root.isEmpty {
                             HStack(spacing: 8) {
@@ -504,7 +537,7 @@ struct BombardView: View {
                             ),
                             spacing: 12
                         ) {
-                            ForEach(Array(root.words.enumerated()), id: \.offset) { wi, word in
+                            ForEach(visibleWords, id: \.offset) { wi, word in
                                 let key = "\(ri)-\(wi)"
                                 WordFlipCard(
                                     word: word.word,
@@ -524,6 +557,7 @@ struct BombardView: View {
                                 )
                             }
                         }
+                    }
                     }
                 }
             }
@@ -795,8 +829,8 @@ struct BombardView: View {
     private func applyStrikePool(_ words: [String]) {
         let keys = Set(words.map { Self.strikeWordKey($0) }.filter { !$0.isEmpty })
         strikeWordKeys = keys
-        strikeCount = keys.count
-        if keys.isEmpty, practiceMode == .strike {
+        strikeCount = strikeSessionDeck().count
+        if strikeCount == 0, practiceMode == .strike {
             practiceMode = .full
             UserDefaults.standard.set(PracticeMode.full.rawValue, forKey: "etymonix-practice-mode")
         }
