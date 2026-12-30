@@ -114,7 +114,9 @@ struct StudyLogSheet: View {
         defer { loading = false }
         do {
             let token = try await model.auth.getAccessToken()
-            rounds = await StudyAPI.fetchRounds(accessToken: token)?.items ?? []
+            let items = await StudyAPI.fetchRounds(accessToken: token)?.items ?? []
+            // Hide unfinished rounds and 5-question practice runs.
+            rounds = items.filter { $0.endedAt != nil && $0.maxRounds > 5 }
         } catch {
             self.error = error.localizedDescription
         }
@@ -201,8 +203,9 @@ private struct StudyRoundRow: View {
             Button(action: onOpen) {
                 HStack(alignment: .center, spacing: 10) {
                     Text(unitTitle(StudyUnitID.displayNo(round.unitId)))
-                        .font(.system(size: 17, weight: .semibold, design: .rounded))
-                        .foregroundStyle(Color(red: 0.96, green: 0.96, blue: 0.97))
+                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color(red: 0.65, green: 0.95, blue: 0.99))
+                        .shadow(color: Color(red: 0.13, green: 0.83, blue: 0.93).opacity(0.50), radius: 8)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
                     scoreBlock
@@ -240,7 +243,11 @@ private struct StudyRoundRow: View {
                                 .font(.system(size: 13, weight: .semibold))
                         }
                     }
-                    .foregroundStyle(Color(red: 0.55, green: 0.55, blue: 0.58))
+                    .foregroundStyle(
+                        canExport
+                            ? Color(red: 0.13, green: 0.83, blue: 0.93)
+                            : Color(red: 0.55, green: 0.55, blue: 0.58)
+                    )
                     .frame(width: 28, height: 28)
                 }
                 .buttonStyle(.plain)
@@ -255,27 +262,16 @@ private struct StudyRoundRow: View {
             }
             .overlay(alignment: .top) {
                 Rectangle()
-                    .fill(Color(red: 0.11, green: 0.23, blue: 0.27))
+                    .fill(Color.white.opacity(0.08))
                     .frame(height: 1)
             }
         }
-        .background(
-            LinearGradient(
-                colors: [
-                    Color(red: 0.08, green: 0.125, blue: 0.17),
-                    Color(red: 0.05, green: 0.08, blue: 0.11),
-                    Color(red: 0.04, green: 0.063, blue: 0.086),
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
+        .background(Color.white.opacity(0.04))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color(red: 0.11, green: 0.23, blue: 0.27), lineWidth: 1)
+                .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
         )
-        .shadow(color: AppTheme.cyan.opacity(0.12), radius: 10, y: 0)
     }
 
     private var scoreBlock: some View {
@@ -283,59 +279,60 @@ private struct StudyRoundRow: View {
             VStack(spacing: 2) {
                 Text("\(round.correctCount)")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color(red: 0.55, green: 0.95, blue: 0.70))
+                    .foregroundStyle(Color(red: 0.65, green: 0.95, blue: 0.82))
                     .monospacedDigit()
                 Text(model.language.t("studyLog.hit"))
                     .font(.system(size: 10, weight: .medium))
                     .textCase(.uppercase)
-                    .foregroundStyle(AppTheme.success.opacity(0.80))
+                    .foregroundStyle(Color(red: 0.43, green: 0.91, blue: 0.72))
             }
             .frame(minWidth: 48)
             .padding(.vertical, 6)
             .padding(.horizontal, 8)
-            .background(AppTheme.success.opacity(0.10))
+            .background(Color(red: 0.06, green: 0.73, blue: 0.51).opacity(0.25))
 
             Rectangle()
-                .fill(Color.white.opacity(0.10))
+                .fill(Color(red: 0.20, green: 0.83, blue: 0.60).opacity(0.30))
                 .frame(width: 1)
 
             VStack(spacing: 2) {
                 Text("\(round.wrongCount)")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color(red: 1.0, green: 0.55, blue: 0.55))
+                    .foregroundStyle(Color(red: 1.0, green: 0.79, blue: 0.79))
                     .monospacedDigit()
                 Text(model.language.t("studyLog.miss"))
                     .font(.system(size: 10, weight: .medium))
                     .textCase(.uppercase)
-                    .foregroundStyle(AppTheme.danger.opacity(0.80))
+                    .foregroundStyle(Color(red: 0.99, green: 0.65, blue: 0.65))
             }
             .frame(minWidth: 48)
             .padding(.vertical, 6)
             .padding(.horizontal, 8)
-            .background(AppTheme.danger.opacity(0.10))
+            .background(Color(red: 0.94, green: 0.27, blue: 0.27).opacity(0.25))
         }
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
         )
         .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color(red: 0.035, green: 0.035, blue: 0.04).opacity(0.80))
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Color(red: 0.035, green: 0.035, blue: 0.04).opacity(0.70))
         )
+        .shadow(color: Color(red: 0.20, green: 0.83, blue: 0.60).opacity(0.28), radius: 8)
     }
 
     private func accuracyBlock(_ pct: Int) -> some View {
         let style = accuracyStyle(pct)
         return VStack(spacing: 2) {
             Text("\(pct)%")
-                .font(.system(size: 16, weight: .bold, design: .rounded))
+                .font(.system(size: 18, weight: .bold, design: .rounded))
                 .foregroundStyle(style.fg)
                 .monospacedDigit()
             Text(model.language.t("studyLog.accuracy"))
                 .font(.system(size: 9, weight: .medium))
                 .textCase(.uppercase)
-                .foregroundStyle(style.fg.opacity(0.9))
+                .foregroundStyle(style.label)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
@@ -343,44 +340,48 @@ private struct StudyRoundRow: View {
         .padding(.vertical, 6)
         .padding(.horizontal, 6)
         .background(style.bg)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .strokeBorder(style.border, lineWidth: 1)
         )
         .shadow(color: style.glow, radius: 8)
     }
 
-    private func accuracyStyle(_ pct: Int) -> (fg: Color, bg: Color, border: Color, glow: Color) {
+    private func accuracyStyle(_ pct: Int) -> (fg: Color, label: Color, bg: Color, border: Color, glow: Color) {
         if pct >= 90 {
             return (
-                Color(red: 0.55, green: 0.95, blue: 0.70),
-                AppTheme.success.opacity(0.20),
-                AppTheme.success.opacity(0.55),
-                AppTheme.success.opacity(0.30)
+                Color(red: 0.65, green: 0.95, blue: 0.82),
+                Color(red: 0.43, green: 0.91, blue: 0.72),
+                Color(red: 0.06, green: 0.73, blue: 0.51).opacity(0.30),
+                Color(red: 0.43, green: 0.91, blue: 0.72).opacity(0.70),
+                Color(red: 0.20, green: 0.83, blue: 0.60).opacity(0.45)
             )
         }
         if pct >= 80 {
             return (
-                Color(red: 0.45, green: 0.95, blue: 1.0),
-                AppTheme.cyan.opacity(0.20),
-                AppTheme.cyan.opacity(0.55),
-                AppTheme.cyan.opacity(0.30)
+                Color(red: 0.65, green: 0.95, blue: 0.99),
+                Color(red: 0.40, green: 0.91, blue: 0.98),
+                Color(red: 0.02, green: 0.71, blue: 0.83).opacity(0.30),
+                Color(red: 0.40, green: 0.91, blue: 0.98).opacity(0.70),
+                Color(red: 0.13, green: 0.83, blue: 0.93).opacity(0.42)
             )
         }
         if pct >= 60 {
             return (
-                Color(red: 1.0, green: 0.70, blue: 0.38),
-                Color(red: 0.98, green: 0.45, blue: 0.12).opacity(0.20),
-                Color(red: 0.98, green: 0.55, blue: 0.18).opacity(0.55),
-                Color(red: 0.98, green: 0.50, blue: 0.15).opacity(0.32)
+                Color(red: 1.0, green: 0.84, blue: 0.67),
+                Color(red: 0.99, green: 0.73, blue: 0.45),
+                Color(red: 0.98, green: 0.45, blue: 0.09).opacity(0.30),
+                Color(red: 0.99, green: 0.73, blue: 0.45).opacity(0.70),
+                Color(red: 0.98, green: 0.57, blue: 0.24).opacity(0.42)
             )
         }
         return (
-            Color(red: 1.0, green: 0.75, blue: 0.80),
-            Color(red: 0.95, green: 0.25, blue: 0.40).opacity(0.20),
-            Color(red: 0.95, green: 0.35, blue: 0.45).opacity(0.55),
-            Color(red: 0.95, green: 0.25, blue: 0.40).opacity(0.30)
+            Color(red: 1.0, green: 0.80, blue: 0.84),
+            Color(red: 0.99, green: 0.64, blue: 0.69),
+            Color(red: 0.96, green: 0.25, blue: 0.37).opacity(0.30),
+            Color(red: 0.99, green: 0.64, blue: 0.69).opacity(0.70),
+            Color(red: 0.96, green: 0.25, blue: 0.37).opacity(0.42)
         )
     }
 
@@ -487,24 +488,11 @@ private struct StudyAnswerCard: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            LinearGradient(
-                colors: [
-                    Color(red: 0.08, green: 0.125, blue: 0.17),
-                    Color(red: 0.05, green: 0.08, blue: 0.11),
-                    Color(red: 0.04, green: 0.063, blue: 0.086),
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
+        .background(Color.white.opacity(0.04))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(
-                    (ok ? AppTheme.success : AppTheme.danger).opacity(0.22),
-                    lineWidth: 1
-                )
+                .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
         )
     }
 

@@ -22,6 +22,7 @@ import {
   downloadWrongWordsDoc,
   fetchRoundAnswers,
   fetchRounds,
+  isCountedStudyRound,
   IELTS_STUDY_UNIT_BASE,
   type AnswerLogDto,
   type StudyRoundDto,
@@ -178,24 +179,24 @@ function RoundRow({
         onClick={onOpen}
         className="flex w-full items-center gap-3 px-3 py-2.5 text-left sm:px-3.5 sm:py-3"
       >
-          <p className="min-w-0 flex-1 text-base font-semibold text-white sm:text-lg">
+          <p className="min-w-0 flex-1 text-xl font-bold tracking-tight text-cyan-200 drop-shadow-[0_0_12px_rgba(34,211,238,0.5)] sm:text-2xl">
             {t.unit(displayStudyUnitNo(item.unit_id))}
           </p>
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            <div className="flex items-stretch overflow-hidden rounded-lg border border-white/15">
-              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-emerald-400/25 bg-emerald-500/30 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
-                <span className="text-lg font-bold tabular-nums leading-none text-emerald-200 sm:text-xl">
+            <div className="flex items-stretch overflow-hidden rounded-lg border border-white/10 bg-zinc-950/70 shadow-[0_0_12px_-6px_rgba(52,211,153,0.35)]">
+              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-emerald-400/30 bg-emerald-500/25 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+                <span className="font-display text-lg font-bold tabular-nums leading-none text-emerald-200 sm:text-xl">
                   {item.correct_count}
                 </span>
                 <span className="text-[10px] font-medium uppercase tracking-wide text-emerald-300">
                   {t.hit}
                 </span>
               </div>
-              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 bg-rose-500/30 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
-                <span className="text-lg font-bold tabular-nums leading-none text-rose-200 sm:text-xl">
+              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 bg-red-500/25 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+                <span className="font-display text-lg font-bold tabular-nums leading-none text-red-200 sm:text-xl">
                   {item.wrong_count}
                 </span>
-                <span className="text-[10px] font-medium uppercase tracking-wide text-rose-300">
+                <span className="text-[10px] font-medium uppercase tracking-wide text-red-300">
                   {t.miss}
                 </span>
               </div>
@@ -372,8 +373,8 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
           setError(t.loadFailed);
           return;
         }
-        // 仅展示已正常结束的回合（未完成不入库 / 不显示）
-        const items = data.items.filter((r) => r.ended_at != null);
+        // 仅展示已正常结束的全量回合；五题小试牛刀不显示
+        const items = data.items.filter(isCountedStudyRound);
         setTotal(data.total);
         setRounds((prev) => (append ? [...prev, ...items] : items));
       } finally {

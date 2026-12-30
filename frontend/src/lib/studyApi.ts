@@ -213,20 +213,30 @@ export async function downloadWrongWordsDoc(
 
 export type UnitCompletionTier = 'none' | 'sprint' | 'full';
 
+/** 五题一轮为小试牛刀，不计入高亮、统计和挑战记录 */
+export const SPRINT_MAX_ROUNDS = 5;
+
 /** 全量容错：题数的 5%，向上取整。124 → 7 */
 export function fullWrongTolerance(questionCount: number): number {
   if (questionCount <= 0) return 0;
   return Math.floor((questionCount + 19) / 20);
 }
 
+export function isCountedStudyRound(round: {
+  max_rounds: number;
+  ended_at?: string | null;
+}): boolean {
+  return round.ended_at != null && round.max_rounds > SPRINT_MAX_ROUNDS;
+}
+
 export interface TodayCompletedUnitsDto {
-  /** 冲刺+全量并集（兼容旧逻辑） */
+  /** 当月全量通过的单元（兼容旧客户端） */
   unit_ids: number[];
-  /** 五词冲刺满分 */
+  /** 保留字段；五题小试牛刀不计入，新后端始终为空 */
   sprint_unit_ids?: number[];
-  /** 全量训练通过（错题 ≤ 题数 5% 向上取整，展示优先） */
+  /** 全量训练通过（错题 ≤ 题数 5% 向上取整） */
   full_unit_ids?: number[];
-  /** 当月每单元通过次数（冲刺+全量合计；JSON key 可能是 string） */
+  /** 当月每单元全量通过次数（JSON key 可能是 string） */
   unit_perfect_counts?: Record<string, number> | Record<number, number>;
   local_date: string;
 }
@@ -267,7 +277,7 @@ export function parsePerfectCountMap(
   return map;
 }
 
-/** 当月已通过的 study unit_id 列表（冲刺满分 / 全量错题 ≤ 题数 5% 向上取整） */
+/** 当月全量通过的 study unit_id 列表（错题 ≤ 题数 5% 向上取整） */
 export async function fetchTodayCompletedUnits(
   accessToken: string
 ): Promise<TodayCompletedUnitsDto | null> {
@@ -285,13 +295,45 @@ export async function fetchTodayCompletedUnits(
   }
 }
 
-/** 全量通过优先于冲刺满分 */
-export function unitCompletionTier(
-  unitId: number,
-  sprintIds: Set<number>,
-  fullIds: Set<number>
-): UnitCompletionTier {
-  if (fullIds.has(unitId)) return 'full';
-  if (sprintIds.has(unitId)) return 'sprint';
+/** 从当月完成接口取出全量通过集合与次数；冲刺记录一律忽略。 */
+export function parseFullPassState(dto: TodayCompletedUnitsDto): {
+  fullIds: Set<number>;
+  counts: Map<number, number>;
+} {
+  const sprint = dto.sprint_unit_ids ?? [];
+  const full = dto.full_unit_ids ?? [];
+  const counts = parsePerfectCountMap(dto.unit_perfect_counts);
+  let fullIds = new Set(full);
+  // 旧后端无拆分字段时，unit_ids 按全量通过处理
+  if (full.length === 0 && sprint.length === 0 && dto.unit_ids.length) {
+    fullIds = new Set(dto.unit_ids);
+  }
+  if (counts.size === 0) {
+    for (const id of fullIds) counts.set(id, 1);
+  }
+  return { fullIds, counts };
+}
+
+/** 按多个候选 id（内容 id / 单元号 / 雅思 study id）读取当月全量通过次数 */
+export function lookupFullPassCount(
+  counts: Map<number, number>,
+  fullIds: Set<number>,
+  ids: Array<number | undefined>
+): number {
+  let passed = false;
+  let count = 0;
+  for (const id of ids) {
+    if (id == null || !Number.isFinite(id)) continue;
+    if (fullIds.has(id)) passed = true;
+    count = Math.max(count, counts.get(id) ?? 0);
+  }
+  if (!passed) return 0;
+  return count > 0 ? count : 1;
+}
+
+/** 当月全量通过 1 次为绿色，超过 1 次为黄色 */
+export function unitCompletionTier(passCount: number): UnitCompletionTier {
+  if (passCount > 1) return 'full';
+  if (passCount === 1) return 'sprint';
   return 'none';
 }

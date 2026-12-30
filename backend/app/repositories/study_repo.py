@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from uuid import UUID
 
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models.answer_record import AnswerRecord
@@ -124,10 +124,11 @@ def list_rounds_for_user(
     limit: int = 50,
     offset: int = 0,
 ) -> tuple[list[tuple[StudyRound, int]], int]:
-    # 仅已正常结束的回合；未完成（ended_at 为空）不入库展示。
+    # 仅已正常结束的全量回合；五题小试牛刀和未完成回合不展示。
     completed = (
         StudyRound.user_id == user_id,
         StudyRound.ended_at.is_not(None),
+        StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
     )
     total = (
         db.scalar(
@@ -198,14 +199,14 @@ def list_perfect_unit_ids_in_range(
     range_start: datetime,
     range_end: datetime,
 ) -> list[int]:
-    """已结束回合：时间窗内通过的 distinct unit_id（冲刺须满分，全量错题不超过题数 5% 向上取整）。"""
+    """已结束全量回合：时间窗内错题不超过题数 5% 向上取整的 distinct unit_id。"""
     by_mode = list_perfect_units_by_mode_in_range(
         db,
         user_id=user_id,
         range_start=range_start,
         range_end=range_end,
     )
-    return sorted(set(by_mode["sprint_unit_ids"]) | set(by_mode["full_unit_ids"]))
+    return list(by_mode["full_unit_ids"])
 
 
 def list_perfect_units_by_mode_in_range(
@@ -215,11 +216,11 @@ def list_perfect_units_by_mode_in_range(
     range_start: datetime,
     range_end: datetime,
 ) -> dict:
-    """通过单元按模式拆分，并统计时段内每单元通过次数。
+    """只统计全量通过，并记录时段内每单元通过次数。
 
-    - sprint（max_rounds<=5）：wrong_count == 0
+    - 五题小试牛刀（max_rounds<=5）不计入
     - full（max_rounds>5）：wrong_count <= ceil(max_rounds * 5%)
-    - unit_perfect_counts：该时段内每单元通过回合数（冲刺+全量合计）
+    - unit_perfect_counts：该时段内每单元全量通过回合数
     """
     rows = list(
         db.execute(
@@ -233,58 +234,62 @@ def list_perfect_units_by_mode_in_range(
                 StudyRound.ended_at >= range_start,
                 StudyRound.ended_at < range_end,
                 StudyRound.correct_count > 0,
-                or_(
-                    and_(
-                        StudyRound.max_rounds <= SPRINT_MAX_ROUNDS,
-                        StudyRound.wrong_count == 0,
-                    ),
-                    StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
-                ),
+                StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
             )
         ).all()
     )
-    sprint: set[int] = set()
     full: set[int] = set()
     counts: dict[int, int] = {}
     for unit_id, max_rounds, wrong_count in rows:
         rounds = int(max_rounds)
         wrong = int(wrong_count)
-        if rounds > SPRINT_MAX_ROUNDS and wrong > full_wrong_tolerance(rounds):
+        if wrong > full_wrong_tolerance(rounds):
             continue
         uid = int(unit_id)
         counts[uid] = counts.get(uid, 0) + 1
-        if rounds > SPRINT_MAX_ROUNDS:
-            full.add(uid)
-        else:
-            sprint.add(uid)
+        full.add(uid)
     return {
-        "sprint_unit_ids": sorted(sprint),
+        "sprint_unit_ids": [],
         "full_unit_ids": sorted(full),
         "unit_perfect_counts": counts,
     }
 
 
 def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict:
+    counted_answers = (
+        AnswerRecord.user_id == user_id,
+        StudyRound.id == AnswerRecord.round_id,
+        StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+    )
     total = db.scalar(
-        select(func.count()).select_from(AnswerRecord).where(
-            AnswerRecord.user_id == user_id
-        )
+        select(func.count())
+        .select_from(AnswerRecord)
+        .join(StudyRound, StudyRound.id == AnswerRecord.round_id)
+        .where(*counted_answers)
     ) or 0
     correct = db.scalar(
         select(func.count())
         .select_from(AnswerRecord)
-        .where(AnswerRecord.user_id == user_id, AnswerRecord.verdict == "正确")
+        .join(StudyRound, StudyRound.id == AnswerRecord.round_id)
+        .where(*counted_answers, AnswerRecord.verdict == "正确")
     ) or 0
     wrong = total - correct
     rounds_completed = db.scalar(
         select(func.count())
         .select_from(StudyRound)
-        .where(StudyRound.user_id == user_id, StudyRound.ended_at.is_not(None))
+        .where(
+            StudyRound.user_id == user_id,
+            StudyRound.ended_at.is_not(None),
+            StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+        )
     ) or 0
     recent = list(
         db.scalars(
             select(StudyRound)
-            .where(StudyRound.user_id == user_id)
+            .where(
+                StudyRound.user_id == user_id,
+                StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+            )
             .order_by(StudyRound.started_at.desc())
             .limit(recent_limit)
         ).all()

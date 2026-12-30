@@ -91,7 +91,7 @@
     mix-blend-mode: lighten;
   }
 
-  /** 单元卡格子底纹：仅完成高亮（冲刺 / 全通） */
+  /** 单元卡格子底纹：仅完成高亮（一次全量 / 多次全量） */
   .unit-card-grid {
     pointer-events: none;
     position: absolute;

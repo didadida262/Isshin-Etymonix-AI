@@ -23,7 +23,9 @@ import { ieltsUnitIcon } from '../data/ieltsUnitIcons';
 import { getAvailableRootUnits } from '../data/rootUnits';
 import {
   fetchTodayCompletedUnits,
-  parsePerfectCountMap,
+  IELTS_STUDY_UNIT_BASE,
+  lookupFullPassCount,
+  parseFullPassState,
   unitCompletionTier,
   type UnitCompletionTier,
 } from '../lib/studyApi';
@@ -84,7 +86,6 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
 
   const [units, setUnits] = useState<RootUnit[]>([]);
   const [unitsLoading, setUnitsLoading] = useState(true);
-  const [sprintIds, setSprintIds] = useState<Set<number>>(() => new Set());
   const [fullIds, setFullIds] = useState<Set<number>>(() => new Set());
   const [perfectCounts, setPerfectCounts] = useState<Map<number, number>>(
     () => new Map()
@@ -111,18 +112,11 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
         if (!mounted) return;
         setUnits(list);
         if (completed) {
-          const sprint = completed.sprint_unit_ids ?? [];
-          const full = completed.full_unit_ids ?? [];
-          // 旧后端无拆分字段时，并集记为冲刺高亮
-          if (sprint.length === 0 && full.length === 0 && completed.unit_ids.length) {
-            setSprintIds(new Set(completed.unit_ids));
-            setFullIds(new Set());
-          } else {
-            setSprintIds(new Set(sprint));
-            setFullIds(new Set(full));
-          }
-          setPerfectCounts(parsePerfectCountMap(completed.unit_perfect_counts));
+          const parsed = parseFullPassState(completed);
+          setFullIds(parsed.fullIds);
+          setPerfectCounts(parsed.counts);
         } else {
+          setFullIds(new Set());
           setPerfectCounts(new Map());
         }
       } finally {
@@ -218,8 +212,12 @@ export function IeltsUnitsPage({ onBack, onOpenUnit }: IeltsUnitsPageProps) {
                 )}
               >
                 {units.map((unit, index) => {
-                  const tier = unitCompletionTier(unit.id, sprintIds, fullIds);
-                  const perfectCount = perfectCounts.get(unit.id) ?? 0;
+                  const perfectCount = lookupFullPassCount(perfectCounts, fullIds, [
+                    unit.id,
+                    unit.unitNo,
+                    IELTS_STUDY_UNIT_BASE + unit.unitNo,
+                  ]);
+                  const tier = unitCompletionTier(perfectCount);
                   return (
                     <UnitCard
                       key={unit.id}

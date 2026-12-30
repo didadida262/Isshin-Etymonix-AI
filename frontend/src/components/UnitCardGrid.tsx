@@ -1,7 +1,7 @@
 import type { UnitCompletionTier } from '../lib/studyApi';
 import { cn } from '../lib/cn';
 
-/** 仅完成高亮（冲刺绿 / 全通金）时显示格子底纹 */
+/** 仅完成高亮（一次全量绿 / 多次全量金）时显示格子底纹 */
 export function UnitCardGrid({
   tier = 'none',
 }: {

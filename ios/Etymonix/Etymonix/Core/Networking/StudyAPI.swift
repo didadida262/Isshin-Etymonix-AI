@@ -63,7 +63,7 @@ struct TodayCompletedUnits: Codable {
     let unitIds: [Int]
     let sprintUnitIds: [Int]
     let fullUnitIds: [Int]
-    /// unit_id → this month's pass count (sprint perfect + full within ceil(5%) wrong)
+    /// unit_id → this month's full-pass count (wrong ≤ ceil(5%); sprint is excluded)
     let unitPerfectCounts: [Int: Int]
     let localDate: String
 

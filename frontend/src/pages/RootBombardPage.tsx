@@ -28,7 +28,8 @@ import {
 } from '../lib/unitCardChrome';
 import {
   fetchTodayCompletedUnits,
-  parsePerfectCountMap,
+  lookupFullPassCount,
+  parseFullPassState,
   unitCompletionTier,
   type UnitCompletionTier,
 } from '../lib/studyApi';
@@ -106,7 +107,6 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
   // 动态加载可用单元（解锁状态来自后端词库）
   const [availableUnits, setAvailableUnits] = useState<RootUnit[]>([]);
   const [unitsLoading, setUnitsLoading] = useState(true);
-  const [sprintIds, setSprintIds] = useState<Set<number>>(() => new Set());
   const [fullIds, setFullIds] = useState<Set<number>>(() => new Set());
   const [perfectCounts, setPerfectCounts] = useState<Map<number, number>>(
     () => new Map()
@@ -128,7 +128,6 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
                 locked: true,
               }))
             );
-            setSprintIds(new Set());
             setFullIds(new Set());
             setPerfectCounts(new Map());
           }
@@ -141,17 +140,11 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
         if (!mounted) return;
         setAvailableUnits(units);
         if (completed) {
-          const sprint = completed.sprint_unit_ids ?? [];
-          const full = completed.full_unit_ids ?? [];
-          if (sprint.length === 0 && full.length === 0 && completed.unit_ids.length) {
-            setSprintIds(new Set(completed.unit_ids));
-            setFullIds(new Set());
-          } else {
-            setSprintIds(new Set(sprint));
-            setFullIds(new Set(full));
-          }
-          setPerfectCounts(parsePerfectCountMap(completed.unit_perfect_counts));
+          const parsed = parseFullPassState(completed);
+          setFullIds(parsed.fullIds);
+          setPerfectCounts(parsed.counts);
         } else {
+          setFullIds(new Set());
           setPerfectCounts(new Map());
         }
       } finally {
@@ -268,18 +261,11 @@ export function RootBombardPage({ onStartBombard, onBack }: RootBombardPageProps
                 )}
               >
                 {availableUnits.map((unit: RootUnit, index: number) => {
-                  const byId = unitCompletionTier(unit.id, sprintIds, fullIds);
-                  const byNo = unitCompletionTier(unit.unitNo, sprintIds, fullIds);
-                  const tier: UnitCompletionTier =
-                    byId === 'full' || byNo === 'full'
-                      ? 'full'
-                      : byId === 'sprint' || byNo === 'sprint'
-                        ? 'sprint'
-                        : 'none';
-                  const perfectCount =
-                    perfectCounts.get(unit.id) ??
-                    perfectCounts.get(unit.unitNo) ??
-                    0;
+                  const perfectCount = lookupFullPassCount(perfectCounts, fullIds, [
+                    unit.id,
+                    unit.unitNo,
+                  ]);
+                  const tier = unitCompletionTier(perfectCount);
                   return (
                     <UnitCard
                       key={unit.id}

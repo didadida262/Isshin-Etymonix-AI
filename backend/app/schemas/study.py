@@ -83,10 +83,10 @@ class StatsSummary(BaseModel):
 class TodayCompletedUnitsOut(BaseModel):
     """当月通过的单元（study unit_id，雅思为 1000+unitNo）。
 
-    - sprint_unit_ids：五词冲刺满分（max_rounds <= 5，wrong_count == 0）
+    - sprint_unit_ids：保留字段，五题小试牛刀不计入，始终为空
     - full_unit_ids：全量训练通过（max_rounds > 5，wrong_count <= ceil(题数 * 5%)）
-    - unit_ids：二者并集（兼容旧客户端）
-    - unit_perfect_counts：各单元当月通过次数（冲刺+全量合计）
+    - unit_ids：与 full_unit_ids 相同（兼容旧客户端）
+    - unit_perfect_counts：各单元当月全量通过次数
     """
 
     unit_ids: list[int]

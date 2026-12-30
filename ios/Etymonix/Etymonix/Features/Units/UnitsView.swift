@@ -17,7 +17,6 @@ struct UnitsView: View {
     private var pagePadding: CGFloat { AppLayout.pagePadding(for: horizontalSizeClass) }
 
     @State private var units: [UnitSummary] = []
-    @State private var sprintIds: Set<Int> = []
     @State private var fullIds: Set<Int> = []
     @State private var perfectCounts: [Int: Int] = [:]
     @State private var loading = true
@@ -392,23 +391,20 @@ struct UnitsView: View {
         )
     }
 
-    private func idsContain(_ set: Set<Int>, unit: UnitSummary) -> Bool {
-        let studyId = StudyUnitID.resolve(unitNo: unit.unitNo, library: library, contentId: unit.id)
-        return set.contains(unit.id) || set.contains(studyId) || set.contains(unit.unitNo)
-    }
-
     private func completionTier(_ unit: UnitSummary) -> UnitCompletionTier {
-        if idsContain(fullIds, unit: unit) { return .full }
-        if idsContain(sprintIds, unit: unit) { return .sprint }
+        let count = perfectCount(for: unit)
+        if count > 1 { return .full }
+        if count == 1 { return .sprint }
         return .none
     }
 
     private func perfectCount(for unit: UnitSummary) -> Int {
         let studyId = StudyUnitID.resolve(unitNo: unit.unitNo, library: library, contentId: unit.id)
-        return perfectCounts[unit.id]
-            ?? perfectCounts[studyId]
-            ?? perfectCounts[unit.unitNo]
-            ?? 0
+        let ids = [unit.id, studyId, unit.unitNo]
+        let passed = ids.contains { fullIds.contains($0) }
+        guard passed else { return 0 }
+        let count = ids.compactMap { perfectCounts[$0] }.max() ?? 0
+        return count > 0 ? count : 1
     }
 
     /// PC timings: disappear 0 → move 800ms → whiteout 1800ms → navigate 3000ms.
@@ -477,16 +473,17 @@ struct UnitsView: View {
             if let completed {
                 let sprint = completed.sprintUnitIds
                 let full = completed.fullUnitIds
-                if sprint.isEmpty && full.isEmpty && !completed.unitIds.isEmpty {
-                    sprintIds = Set(completed.unitIds)
-                    fullIds = []
+                if full.isEmpty && sprint.isEmpty && !completed.unitIds.isEmpty {
+                    fullIds = Set(completed.unitIds)
                 } else {
-                    sprintIds = Set(sprint)
                     fullIds = Set(full)
                 }
-                perfectCounts = completed.unitPerfectCounts
+                if completed.unitPerfectCounts.isEmpty {
+                    perfectCounts = Dictionary(uniqueKeysWithValues: fullIds.map { ($0, 1) })
+                } else {
+                    perfectCounts = completed.unitPerfectCounts
+                }
             } else {
-                sprintIds = []
                 fullIds = []
                 perfectCounts = [:]
             }

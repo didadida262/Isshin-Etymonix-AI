@@ -184,7 +184,7 @@ def _local_month_bounds(now_local: datetime) -> tuple[datetime, datetime]:
 def today_completed_units(
     db: Session, *, user_id: UUID, tz_offset_minutes: int = 0
 ) -> TodayCompletedUnitsOut:
-    """按客户端时区「当月」：冲刺满分，或全量错题不超过题数 5%（向上取整）的单元。"""
+    """按客户端时区「当月」：全量错题不超过题数 5%（向上取整）的单元。五题小试牛刀不计入。"""
     # 与 Date.getTimezoneOffset() 相反：东八区传 +480
     offset = max(-14 * 60, min(14 * 60, int(tz_offset_minutes)))
     tz = timezone(timedelta(minutes=offset))
@@ -196,12 +196,11 @@ def today_completed_units(
         range_start=month_start_local.astimezone(timezone.utc),
         range_end=month_end_local.astimezone(timezone.utc),
     )
-    sprint_ids = by_mode["sprint_unit_ids"]
     full_ids = by_mode["full_unit_ids"]
     counts = by_mode.get("unit_perfect_counts") or {}
     return TodayCompletedUnitsOut(
-        unit_ids=sorted(set(sprint_ids) | set(full_ids)),
-        sprint_unit_ids=sprint_ids,
+        unit_ids=list(full_ids),
+        sprint_unit_ids=[],
         full_unit_ids=full_ids,
         unit_perfect_counts={int(k): int(v) for k, v in counts.items()},
         local_date=now_local.date().isoformat(),
