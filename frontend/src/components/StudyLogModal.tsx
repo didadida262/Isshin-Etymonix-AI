@@ -102,31 +102,31 @@ const COPY = {
 } as const;
 
 const LOG_CARD =
-  'relative overflow-hidden rounded-xl border bg-[linear-gradient(165deg,#15202b_0%,#0d141c_52%,#0a1016_100%)]';
+  'relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]';
 
 const ACCURACY_TONE: Record<
   ScoreBand,
   { box: string; pct: string; label: string }
 > = {
   excellent: {
-    box: 'border border-emerald-400/55 bg-gradient-to-b from-emerald-500/25 to-emerald-700/15 shadow-[0_0_16px_-4px_rgba(52,211,153,0.5)]',
-    pct: 'text-emerald-300',
-    label: 'text-emerald-400/90',
+    box: 'border border-emerald-300/70 bg-emerald-500/30 shadow-[0_0_14px_-4px_rgba(52,211,153,0.55)]',
+    pct: 'text-emerald-200',
+    label: 'text-emerald-300',
   },
   good: {
-    box: 'border border-cyan-400/55 bg-gradient-to-b from-cyan-500/25 to-cyan-700/15 shadow-[0_0_16px_-4px_rgba(34,211,238,0.45)]',
-    pct: 'text-cyan-300',
-    label: 'text-cyan-400/90',
+    box: 'border border-cyan-300/70 bg-cyan-500/30 shadow-[0_0_14px_-4px_rgba(34,211,238,0.5)]',
+    pct: 'text-cyan-200',
+    label: 'text-cyan-300',
   },
   pass: {
-    box: 'border border-orange-400/55 bg-gradient-to-b from-orange-500/25 to-orange-700/15 shadow-[0_0_16px_-4px_rgba(251,146,60,0.5)]',
-    pct: 'text-orange-300',
-    label: 'text-orange-400/90',
+    box: 'border border-orange-300/70 bg-orange-500/30 shadow-[0_0_14px_-4px_rgba(251,146,60,0.5)]',
+    pct: 'text-orange-200',
+    label: 'text-orange-300',
   },
   fail: {
-    box: 'border border-rose-400/55 bg-gradient-to-b from-rose-500/25 to-rose-700/15 shadow-[0_0_16px_-4px_rgba(244,63,94,0.5)]',
+    box: 'border border-rose-300/70 bg-rose-500/30 shadow-[0_0_14px_-4px_rgba(244,63,94,0.5)]',
     pct: 'text-rose-200',
-    label: 'text-rose-300/90',
+    label: 'text-rose-300',
   },
 };
 
@@ -170,36 +170,32 @@ function RoundRow({
     <div
       className={cn(
         LOG_CARD,
-        'group border-[#1b3a44] shadow-[0_0_22px_-14px_rgba(34,211,238,0.35)] transition-[border-color,box-shadow] hover:border-cyan-500/35 hover:shadow-[0_0_26px_-10px_rgba(34,211,238,0.45)]'
+        'transition-colors hover:border-white/20 hover:bg-white/[0.06]'
       )}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-y-2 left-0 w-px bg-gradient-to-b from-transparent via-cyan-300/80 to-transparent opacity-70 transition-opacity group-hover:opacity-100"
-      />
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full items-center gap-3 px-2.5 py-2.5 text-left sm:px-3.5 sm:py-3"
+        className="flex w-full items-center gap-3 px-3 py-2.5 text-left sm:px-3.5 sm:py-3"
       >
-          <p className="min-w-0 flex-1 font-display text-base font-semibold tracking-wide text-zinc-100 sm:text-lg">
+          <p className="min-w-0 flex-1 text-base font-semibold text-white sm:text-lg">
             {t.unit(displayStudyUnitNo(item.unit_id))}
           </p>
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            <div className="flex items-stretch overflow-hidden rounded-xl border border-cyan-950 bg-zinc-950/80">
-              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-cyan-950 bg-emerald-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
-                <span className="font-display text-lg font-bold tabular-nums leading-none text-emerald-300 sm:text-xl">
+            <div className="flex items-stretch overflow-hidden rounded-lg border border-white/15">
+              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 border-r border-emerald-400/25 bg-emerald-500/30 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+                <span className="text-lg font-bold tabular-nums leading-none text-emerald-200 sm:text-xl">
                   {item.correct_count}
                 </span>
-                <span className="text-[10px] font-medium uppercase tracking-wide text-emerald-400/80">
+                <span className="text-[10px] font-medium uppercase tracking-wide text-emerald-300">
                   {t.hit}
                 </span>
               </div>
-              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 bg-red-500/10 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
-                <span className="font-display text-lg font-bold tabular-nums leading-none text-red-300 sm:text-xl">
+              <div className="flex min-w-[3.25rem] flex-col items-center justify-center gap-0.5 bg-rose-500/30 px-2.5 py-1.5 sm:min-w-[3.75rem] sm:px-3">
+                <span className="text-lg font-bold tabular-nums leading-none text-rose-200 sm:text-xl">
                   {item.wrong_count}
                 </span>
-                <span className="text-[10px] font-medium uppercase tracking-wide text-red-400/80">
+                <span className="text-[10px] font-medium uppercase tracking-wide text-rose-300">
                   {t.miss}
                 </span>
               </div>
@@ -207,13 +203,13 @@ function RoundRow({
             {accuracyPct != null && accuracyTone ? (
               <div
                 className={cn(
-                  'hidden min-w-[3.25rem] flex-col items-center justify-center gap-0.5 self-stretch rounded-xl px-2.5 py-1.5 sm:flex sm:min-w-[3.75rem] sm:px-3',
+                  'hidden min-w-[3.25rem] flex-col items-center justify-center gap-0.5 self-stretch rounded-lg px-2.5 py-1.5 sm:flex sm:min-w-[3.75rem] sm:px-3',
                   accuracyTone.box
                 )}
               >
                 <span
                   className={cn(
-                    'font-display text-lg font-bold tabular-nums leading-none sm:text-xl',
+                    'text-lg font-bold tabular-nums leading-none sm:text-xl',
                     accuracyTone.pct
                   )}
                 >
@@ -231,7 +227,7 @@ function RoundRow({
             ) : null}
           </div>
       </button>
-      <div className="flex items-center border-t border-[#1b3a44]">
+      <div className="flex items-center border-t border-white/[0.08]">
         <button
           type="button"
           onClick={onOpen}
@@ -249,7 +245,7 @@ function RoundRow({
           }}
           title={canPractice ? t.practiceWrong : t.practiceEmpty}
           aria-label={canPractice ? t.practiceWrong : t.practiceEmpty}
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-rose-300/90 transition-colors hover:bg-rose-500/10 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-30"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-rose-400 transition-colors hover:bg-white/5 hover:text-rose-300 disabled:cursor-not-allowed disabled:text-zinc-500 disabled:opacity-40"
         >
           <FontAwesomeIcon icon={faBullseye} className="h-3.5 w-3.5" />
         </button>
@@ -262,7 +258,7 @@ function RoundRow({
           }}
           title={canExport ? t.exportWrong : t.exportEmpty}
           aria-label={canExport ? t.exportWrong : t.exportEmpty}
-          className="mr-1.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-white/5 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-30 sm:mr-2"
+          className="mr-1.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-cyan-400 transition-colors hover:bg-white/5 hover:text-cyan-300 disabled:cursor-not-allowed disabled:text-zinc-500 disabled:opacity-40 sm:mr-2"
         >
           {exporting ? (
             <AppSpinner className="h-3.5 w-3.5" />
@@ -280,43 +276,26 @@ function AnswerCard({ item, lang }: { item: AnswerLogDto; lang: 'zh' | 'en' }) {
   const ok = item.verdict.includes('正确');
 
   return (
-    <article
-      className={cn(
-        LOG_CARD,
-        'p-3.5',
-        ok
-          ? 'border-emerald-800/70 shadow-[0_0_22px_-14px_rgba(52,211,153,0.32)]'
-          : 'border-rose-900/70 shadow-[0_0_22px_-14px_rgba(251,113,133,0.30)]'
-      )}
-    >
-      <span
-        aria-hidden
-        className={cn(
-          'pointer-events-none absolute inset-y-3 left-0 w-px bg-gradient-to-b from-transparent to-transparent',
-          ok ? 'via-emerald-300/80' : 'via-rose-300/80'
-        )}
-      />
+    <article className={cn(LOG_CARD, 'p-3.5')}>
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
         <span>{t.roundNo(item.round_no)}</span>
         <span>·</span>
         <span>{formatTime(item.created_at, lang)}</span>
         <span
           className={cn(
-            'ml-auto rounded-md border px-1.5 py-0.5 text-[10px] font-medium',
-            ok
-              ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-              : 'border-red-500/35 bg-red-500/10 text-red-300'
+            'ml-auto rounded-md border border-white/10 px-1.5 py-0.5 text-[10px] font-medium',
+            ok ? 'text-emerald-400' : 'text-rose-300'
           )}
         >
           {ok ? t.correct : t.wrong}
         </span>
       </div>
 
-      <h3 className="mt-2 font-display text-base font-semibold text-cyan-50">
+      <h3 className="mt-2 text-base font-semibold text-white">
         {item.word}
       </h3>
       <p className="mt-0.5 text-xs text-zinc-400">
-        {t.root}: <span className="text-cyan-300/90">{item.root}</span>
+        {t.root}: <span className="text-zinc-200">{item.root}</span>
         {item.root_meaning ? ` · ${item.root_meaning}` : ''}
       </p>
       {item.definition ? (
@@ -526,7 +505,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] sm:p-6"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -538,13 +517,13 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
             role="dialog"
             aria-modal
             aria-label={inDetail ? t.detailTitle : t.title}
-            className="flex h-[min(88vh,800px)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#1a333c] bg-[#070b10] shadow-[0_0_48px_rgba(34,211,238,0.10),0_25px_50px_-12px_rgba(0,0,0,0.65)]"
+            className="flex h-[min(88vh,800px)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-2xl"
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.18 }}
           >
-            <header className="flex h-14 shrink-0 items-center gap-2 border-b border-[#163038] px-4">
+            <header className="flex h-14 shrink-0 items-center gap-2 border-b border-white/[0.08] px-4">
               <AnimatePresence mode="wait" initial={false}>
                 {inDetail ? (
                   <motion.button
@@ -571,7 +550,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                   >
                     <FontAwesomeIcon
                       icon={faClockRotateLeft}
-                      className="h-4 w-4 text-cyan-400"
+                      className="h-4 w-4 text-zinc-400"
                     />
                   </motion.span>
                 )}
@@ -580,7 +559,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.h2
                     key={inDetail ? 'detail' : 'list'}
-                    className="truncate font-display text-sm font-semibold text-white"
+                    className="truncate text-sm font-semibold text-white"
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
@@ -612,7 +591,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
                   aria-label={
                     selected.wrong_count <= 0 ? t.practiceEmpty : t.practiceWrong
                   }
-                  className="mr-1 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-400/25 text-rose-200 transition-colors hover:bg-rose-500/10 hover:text-rose-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mr-1 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <FontAwesomeIcon icon={faBullseye} className="h-3.5 w-3.5" />
                 </button>
@@ -654,7 +633,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
               <AnimatePresence mode="wait" initial={false} custom={slideDir}>
                 <motion.div
                   key={inDetail ? `detail-${selected?.id ?? 'x'}` : 'list'}
-                  className="absolute inset-0 overflow-y-auto bg-[#05080c] px-4 py-3"
+                  className="absolute inset-0 overflow-y-auto bg-zinc-900 px-4 py-3"
                   custom={slideDir}
                   variants={{
                     enter: (dir: number) => ({
@@ -724,12 +703,12 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
             </div>
 
             {!inDetail && hasMore && !loading && !error ? (
-              <div className="shrink-0 border-t border-[#163038] p-3">
+              <div className="shrink-0 border-t border-white/[0.08] p-3">
                 <button
                   type="button"
                   disabled={loadingMore}
                   onClick={() => void loadRounds(rounds.length, true)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1b3a44] bg-[#0d141c] px-3 py-2 text-sm text-cyan-100/90 transition-colors hover:border-cyan-500/35 hover:bg-cyan-500/10 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-white/5 disabled:opacity-60"
                 >
                   {loadingMore ? (
                     <AppSpinner className="h-3.5 w-3.5" />
