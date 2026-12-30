@@ -18,6 +18,7 @@ from app.schemas.study import (
     RoundOut,
     StatsSummary,
     TodayCompletedUnitsOut,
+    WrongPoolOut,
 )
 from app.services import study_service
 
@@ -114,6 +115,26 @@ def stats_summary(
     user: User = Depends(get_current_user),
 ) -> StatsSummary:
     return study_service.summary(db, user_id=user.id)
+
+
+@router.get("/stats/wrong-pool", response_model=WrongPoolOut)
+def wrong_pool(
+    unit_id: int = Query(ge=1),
+    tz_offset_minutes: int = Query(
+        default=0,
+        ge=-840,
+        le=840,
+        description="客户端本地时区相对 UTC 的分钟偏移（东八区为 480）",
+    ),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> WrongPoolOut:
+    return study_service.get_wrong_pool(
+        db,
+        user_id=user.id,
+        unit_id=unit_id,
+        tz_offset_minutes=tz_offset_minutes,
+    )
 
 
 @router.get("/stats/today-completed-units", response_model=TodayCompletedUnitsOut)

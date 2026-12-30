@@ -10,7 +10,7 @@ struct ActiveCard: Equatable {
 }
 
 enum PracticeMode: String {
-    case sprint
+    case strike
     case full
 }
 
@@ -18,8 +18,8 @@ enum PracticeMode: String {
 final class GameSessionStore {
     var active = false
     var round = 0
-    var maxRounds = AppConfig.maxSprintRounds
-    var practiceMode: PracticeMode = .sprint
+    var maxRounds = 1
+    var practiceMode: PracticeMode = .full
     var correct = 0
     var wrong = 0
     var judgedThisRound = false
@@ -60,7 +60,7 @@ final class GameSessionStore {
         self.serverRoundId = serverRoundId
         self.unitId = unitId
         self.library = library
-        self.maxRounds = maxRounds > 0 ? maxRounds : AppConfig.maxSprintRounds
+        self.maxRounds = max(maxRounds, 1)
         self.practiceMode = practiceMode
         active = true
         dockKeyboardSticky = true
@@ -97,8 +97,8 @@ final class GameSessionStore {
         unitId = nil
         active = false
         round = 0
-        maxRounds = AppConfig.maxSprintRounds
-        practiceMode = .sprint
+        maxRounds = 1
+        practiceMode = .full
         judgedThisRound = false
         isJudging = false
         paused = false

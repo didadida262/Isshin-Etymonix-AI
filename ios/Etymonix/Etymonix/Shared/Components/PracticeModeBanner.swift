@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Centered HUD shown when switching sprint / full practice.
+/// Centered HUD shown when switching strike / full practice.
 struct PracticeModeBanner: View {
     let mode: PracticeMode
     let kicker: String

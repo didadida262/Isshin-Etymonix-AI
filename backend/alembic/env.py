@@ -12,6 +12,8 @@ from app.models import (  # noqa: F401
     ContentWord,
     RefreshToken,
     StudyRound,
+    UnitWrongPoolMonth,
+    UnitWrongPoolWord,
     User,
     UserWordNote,
 )

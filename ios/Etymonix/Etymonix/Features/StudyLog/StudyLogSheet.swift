@@ -115,8 +115,8 @@ struct StudyLogSheet: View {
         do {
             let token = try await model.auth.getAccessToken()
             let items = await StudyAPI.fetchRounds(accessToken: token)?.items ?? []
-            // Hide unfinished rounds and 5-question practice runs.
-            rounds = items.filter { $0.endedAt != nil && $0.maxRounds > 5 }
+            // Full rounds, plus strike clears that emptied the monthly miss pool.
+            rounds = items.filter(isLoggedStudyRound)
         } catch {
             self.error = error.localizedDescription
         }

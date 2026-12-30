@@ -26,7 +26,6 @@ import { useAuth } from '../context/AuthContext';
 import brainLogoUrl from '../assets/brain.png';
 import logoUrl from '../assets/logo_Isshin-Etymonix-AI.png';
 import {
-  MAX_ROUNDS,
   isSequentialPractice,
   useGameSession,
   type PracticeMode,
@@ -59,8 +58,10 @@ import {
   createStudyRound,
   endStudyRound,
   fetchRoundAnswers,
+  fetchWrongPool,
   fullWrongTolerance,
   recordAnswer,
+  studyWordKey,
 } from '../lib/studyApi';
 import { buildWrongPracticeDeck } from '../lib/wrongPracticeDeck';
 
@@ -310,29 +311,22 @@ function cardKey(card: { rootIdx: number; wordIdx: number }) {
   return `${card.rootIdx}-${card.wordIdx}`;
 }
 
-/** 本轮内不重复；池抽空后才允许再洗牌 */
-function pickRandom(cards: FlatCard[], usedKeys: Set<string>): FlatCard {
-  if (cards.length === 0) {
-    throw new Error('No cards to pick');
-  }
-  const pool = cards.filter((c) => !usedKeys.has(cardKey(c)));
-  const source = pool.length > 0 ? pool : cards;
-  if (pool.length === 0) {
-    usedKeys.clear();
-  }
-  return source[Math.floor(Math.random() * source.length)];
-}
-
 const PRACTICE_MODE_STORAGE_KEY = 'etymonix-practice-mode';
 
 function loadPracticeMode(): PracticeMode {
   try {
     const saved = localStorage.getItem(PRACTICE_MODE_STORAGE_KEY);
-    if (saved === 'full' || saved === 'sprint') return saved;
+    if (saved === 'full') return 'full';
+    if (saved === 'strike' || saved === 'sprint') return 'strike';
   } catch {
     /* ignore */
   }
-  return 'sprint';
+  return 'full';
+}
+
+function filterStrikeCards(cards: FlatCard[], keys: Set<string>): FlatCard[] {
+  if (keys.size === 0) return [];
+  return cards.filter((card) => keys.has(studyWordKey(card.word.word)));
 }
 
 function persistPracticeMode(mode: PracticeMode) {
@@ -364,18 +358,19 @@ const BOMBARD_UI = {
     settings: '设置',
     language: '切换语言',
     signOut: '退出登录',
-    modeSprint: '五词',
+    modeStrike: '要害',
     modeFull: '全量',
-    modeSprintTitle: '五词冲刺：每轮随机 5 个词',
+    modeStrikeTitle: '直击要害：按顺序练完本月错词',
     modeFullTitle: '全量练习：按顺序练完本单元全部词',
     modeFullCount: (n: number) => `全量 · ${n}`,
     modeSwitchHint: '练习中不可切换模式',
-    modeBannerSprintKicker: '冲刺模式',
+    modeBannerStrikeKicker: '直击模式',
     modeBannerFullKicker: '全量模式',
-    modeBannerSprintTitle: '五词冲刺',
+    modeBannerStrikeTitle: '直击要害',
     modeBannerFullTitle: '全量练习',
-    modeBannerSprintDetail: '每轮随机 5 个词',
+    modeBannerStrikeDetail: '按顺序练完本月错词',
     modeBannerFullDetail: '按顺序练完本单元全部词',
+    strikeEmpty: '错题池已清空，已切回全量练习',
     modeBannerWrongKicker: '错题练习',
     modeBannerWrongTitle: '错题重练',
     modeBannerWrongDetail: '按原顺序练完本回合错词',
@@ -421,18 +416,19 @@ const BOMBARD_UI = {
     settings: 'Settings',
     language: 'Language',
     signOut: 'Sign out',
-    modeSprint: '5-word',
+    modeStrike: 'Strike',
     modeFull: 'Full',
-    modeSprintTitle: 'Sprint: 5 random words per run',
+    modeStrikeTitle: 'Strike: practice this month’s misses in order',
     modeFullTitle: 'Full: practice every word in order',
     modeFullCount: (n: number) => `Full · ${n}`,
     modeSwitchHint: 'Cannot switch mode while running',
-    modeBannerSprintKicker: 'SPRINT',
+    modeBannerStrikeKicker: 'STRIKE',
     modeBannerFullKicker: 'FULL RUN',
-    modeBannerSprintTitle: 'Sprint',
+    modeBannerStrikeTitle: 'Strike',
     modeBannerFullTitle: 'Full',
-    modeBannerSprintDetail: '5 random words per run',
+    modeBannerStrikeDetail: 'Practice this month’s misses in order',
     modeBannerFullDetail: 'Practice every word in order',
+    strikeEmpty: 'Miss pool is empty. Switched back to full practice.',
     modeBannerWrongKicker: 'WRONG WORDS',
     modeBannerWrongTitle: 'Retry',
     modeBannerWrongDetail: 'Practice this round’s misses in order',
@@ -492,8 +488,10 @@ export function BombardPage({
   /** 本轮轰炸已抽过的卡，避免同轮重复词 */
   const usedCardKeysRef = useRef<Set<string>>(new Set());
   /** 本局目标轮数 / 模式（避免 nextRound 闭包读到旧值） */
-  const maxRoundsRef = useRef(MAX_ROUNDS);
-  const practiceModeRef = useRef<PracticeMode>('sprint');
+  const maxRoundsRef = useRef(1);
+  const practiceModeRef = useRef<PracticeMode>('full');
+  const sessionCardsRef = useRef<FlatCard[]>([]);
+  const strikeKeysRef = useRef<Set<string>>(new Set());
   const gameRef = useRef(game);
   gameRef.current = game;
   const runningRef = useRef(false);
@@ -512,6 +510,7 @@ export function BombardPage({
   );
   const [modeBanner, setModeBanner] = useState<PracticeMode | null>(null);
   const modeBannerTimerRef = useRef<number | null>(null);
+  const [strikeCount, setStrikeCount] = useState(0);
 
   useEffect(() => {
     practiceModeRef.current = practiceMode;
@@ -633,6 +632,42 @@ export function BombardPage({
       window.clearTimeout(phaseTimer);
     };
   }, [unitId, getAccessToken, library, isIelts, lang, ui, wrongRoundId]);
+
+  const applyWrongPool = useCallback(
+    (words: string[]) => {
+      const keys = new Set(
+        words.map((word) => studyWordKey(word)).filter((key) => key.length > 0)
+      );
+      strikeKeysRef.current = keys;
+      setStrikeCount(keys.size);
+      if (
+        keys.size === 0 &&
+        practiceModeRef.current === 'strike' &&
+        !isWrongPractice
+      ) {
+        persistPracticeMode('full');
+        setPracticeMode('full');
+      }
+    },
+    [isWrongPractice]
+  );
+
+  const refreshStrikePool = useCallback(async () => {
+    if (isWrongPractice) {
+      applyWrongPool([]);
+      return;
+    }
+    const token = await getAccessToken();
+    if (!token) return;
+    const dto = await fetchWrongPool(token, studyUnitId);
+    if (!dto) return;
+    applyWrongPool(dto.words);
+  }, [applyWrongPool, getAccessToken, isWrongPractice, studyUnitId]);
+
+  useEffect(() => {
+    if (loading || error || isWrongPractice) return;
+    void refreshStrikePool();
+  }, [error, isWrongPractice, loading, refreshStrikePool]);
 
   useEffect(() => {
     let mounted = true;
@@ -868,7 +903,8 @@ export function BombardPage({
   /* ── 进入下一轮 ── */
   const nextRound = useCallback(
     async (prev: FlatCard | null) => {
-      if (allCards.length === 0) return;
+      const sessionCards = sessionCardsRef.current;
+      if (sessionCards.length === 0) return;
 
       if (prev) {
         setActiveCardTransform(null);
@@ -888,24 +924,26 @@ export function BombardPage({
         usedCardKeysRef.current.clear();
         const ended = game.completeSession();
         void (async () => {
-          if (!ended.serverRoundId) return;
-          const token = await getAccessToken();
-          if (!token) return;
-          await endStudyRound(
-            token,
-            ended.serverRoundId,
-            ended.correct,
-            ended.wrong
-          );
+          if (ended.serverRoundId) {
+            const token = await getAccessToken();
+            if (token) {
+              await endStudyRound(
+                token,
+                ended.serverRoundId,
+                ended.correct,
+                ended.wrong
+              );
+            }
+          }
+          await refreshStrikePool();
         })();
         return;
       }
 
       try {
-        const card =
-          isSequentialPractice(practiceModeRef.current)
-            ? allCards[nextRoundNum - 1]
-            : pickRandom(allCards, usedCardKeysRef.current);
+        const card = isSequentialPractice(practiceModeRef.current)
+          ? sessionCards[nextRoundNum - 1]
+          : undefined;
         if (!card) {
           clearTimers();
           setRunning(false);
@@ -916,15 +954,18 @@ export function BombardPage({
           usedCardKeysRef.current.clear();
           const ended = game.completeSession();
           void (async () => {
-            if (!ended.serverRoundId) return;
-            const token = await getAccessToken();
-            if (!token) return;
-            await endStudyRound(
-              token,
-              ended.serverRoundId,
-              ended.correct,
-              ended.wrong
-            );
+            if (ended.serverRoundId) {
+              const token = await getAccessToken();
+              if (token) {
+                await endStudyRound(
+                  token,
+                  ended.serverRoundId,
+                  ended.correct,
+                  ended.wrong
+                );
+              }
+            }
+            await refreshStrikePool();
           })();
           return;
         }
@@ -971,7 +1012,6 @@ export function BombardPage({
       }
     },
     [
-      allCards,
       armCountdown,
       centerCardInView,
       clearCountdownHud,
@@ -981,6 +1021,7 @@ export function BombardPage({
       game,
       getAccessToken,
       isIelts,
+      refreshStrikePool,
       scrollToCard,
       settleAfterScroll,
     ],
@@ -1007,11 +1048,19 @@ export function BombardPage({
 
   const togglePracticeMode = useCallback(() => {
     if (running || starting || isWrongPractice) return;
-    const next: PracticeMode = practiceMode === 'sprint' ? 'full' : 'sprint';
+    if (strikeCount <= 0) return;
+    const next: PracticeMode = practiceMode === 'strike' ? 'full' : 'strike';
     persistPracticeMode(next);
     setPracticeMode(next);
     showModeBanner(next);
-  }, [isWrongPractice, practiceMode, running, showModeBanner, starting]);
+  }, [
+    isWrongPractice,
+    practiceMode,
+    running,
+    showModeBanner,
+    starting,
+    strikeCount,
+  ]);
 
   /* ── 开始轰炸（本单元） ── */
   const startBombard = useCallback(() => {
@@ -1035,19 +1084,43 @@ export function BombardPage({
 
         roundRef.current = 0;
         usedCardKeysRef.current.clear();
-        const mode: PracticeMode = isWrongPractice
+        const token = await getAccessToken();
+        if (!isWrongPractice && token) {
+          const pool = await fetchWrongPool(token, studyUnitId);
+          if (pool) applyWrongPool(pool.words);
+        }
+        let mode: PracticeMode = isWrongPractice
           ? 'wrong'
           : practiceModeRef.current;
-        const sessionMaxRounds = isSequentialPractice(mode)
-          ? Math.max(1, allCards.length)
-          : MAX_ROUNDS;
+        if (mode === 'strike' && strikeKeysRef.current.size === 0) {
+          mode = 'full';
+          persistPracticeMode('full');
+          setPracticeMode('full');
+        }
+        const sessionCards =
+          mode === 'strike'
+            ? filterStrikeCards(allCards, strikeKeysRef.current)
+            : allCards;
+        if (sessionCards.length === 0) {
+          game.stopSession();
+          setRunning(false);
+          return;
+        }
+        sessionCardsRef.current = sessionCards;
+        const sessionMaxRounds = Math.max(1, sessionCards.length);
         maxRoundsRef.current = sessionMaxRounds;
-        const token = await getAccessToken();
-        // 错题练习不入库，避免短局满分被记成单元冲刺/全量通过
+        // 错题练习不入库，避免短局被记成单元通过
         const server =
           token && !isWrongPractice
-            ? await createStudyRound(token, studyUnitId, sessionMaxRounds)
+            ? await createStudyRound(token, studyUnitId, sessionMaxRounds, {
+                mode: mode === 'strike' ? 'strike' : 'full',
+              })
             : null;
+        if (mode === 'strike' && token && !server) {
+          game.stopSession();
+          setRunning(false);
+          return;
+        }
         game.startSession({
           unitId: studyUnitId,
           serverRoundId: server?.id ?? null,
@@ -1066,7 +1139,8 @@ export function BombardPage({
       }
     })();
   }, [
-    allCards.length,
+    allCards,
+    applyWrongPool,
     flipped,
     game,
     getAccessToken,
@@ -1380,21 +1454,21 @@ export function BombardPage({
                 ? ui.modeBannerWrongKicker
                 : modeBanner === 'full'
                   ? ui.modeBannerFullKicker
-                  : ui.modeBannerSprintKicker
+                  : ui.modeBannerStrikeKicker
             }
             title={
               modeBanner === 'wrong'
                 ? ui.modeBannerWrongTitle
                 : modeBanner === 'full'
                   ? ui.modeBannerFullTitle
-                  : ui.modeBannerSprintTitle
+                  : ui.modeBannerStrikeTitle
             }
             detail={
               modeBanner === 'wrong'
                 ? ui.modeBannerWrongDetail
                 : modeBanner === 'full'
                   ? ui.modeBannerFullDetail
-                  : ui.modeBannerSprintDetail
+                  : ui.modeBannerStrikeDetail
             }
             reduceMotion={!!reduceMotion}
           />
@@ -1650,7 +1724,7 @@ export function BombardPage({
               </button>
 
               <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
-              {!isWrongPractice ? (
+              {!isWrongPractice && strikeCount > 0 ? (
               <motion.button
                 type="button"
                 onClick={togglePracticeMode}
@@ -1660,12 +1734,12 @@ export function BombardPage({
                     ? ui.modeSwitchHint
                     : practiceMode === 'full'
                       ? `${ui.modeFullTitle}（${cardsCount}）`
-                      : ui.modeSprintTitle
+                      : `${ui.modeStrikeTitle}（${strikeCount}）`
                 }
                 aria-label={
                   practiceMode === 'full'
                     ? `${ui.modeFullTitle}（${cardsCount}）`
-                    : ui.modeSprintTitle
+                    : `${ui.modeStrikeTitle}（${strikeCount}）`
                 }
                 aria-pressed={practiceMode === 'full'}
                 whileTap={
@@ -1722,7 +1796,7 @@ export function BombardPage({
                       className="h-3 w-3"
                     />
                     <span>
-                      {practiceMode === 'full' ? cardsCount : '5'}
+                      {practiceMode === 'full' ? cardsCount : strikeCount}
                     </span>
                   </motion.span>
                 </AnimatePresence>

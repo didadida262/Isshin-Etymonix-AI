@@ -135,12 +135,13 @@ python scripts/import_ielts_from_docx.py            # JSON + 本地 DB
 | POST | `/api/judge` | Sync grading |
 | POST | `/api/judge/stream` | SSE grading |
 | GET | `/api/models` | Proxy upstream model list |
-| POST | `/api/rounds` | Start a study round |
-| GET | `/api/rounds` | List rounds for current user (`limit`/`offset`) |
-| PATCH | `/api/rounds/{id}` | End round + scores |
+| POST | `/api/rounds` | Start a study round (`mode`: `full` / `strike`, plus `tz_offset_minutes`) |
+| GET | `/api/rounds` | List logged rounds (full runs and strike clears) |
+| PATCH | `/api/rounds/{id}` | End round + scores; full runs add misses to the monthly pool |
 | GET | `/api/rounds/{id}/answers` | Answers in a round (ordered by `round_no`) |
-| POST | `/api/answers` | Persist one answer (`round_id` + word/root/explanation/verdict/feedback) |
-| GET | `/api/stats/summary` | Accuracy / recent rounds |
+| POST | `/api/answers` | Persist one answer; a correct strike answer removes that word from the pool |
+| GET | `/api/stats/summary` | Accuracy / recent rounds (full practice only) |
+| GET | `/api/stats/wrong-pool` | Current-month wrong-word pool for a unit (`unit_id`, `tz_offset_minutes`) |
 | GET | `/api/units` | Curriculum units 1–30 with unlock flags |
 | GET | `/api/units/{id}` | Unit roots + words (404 if empty/unpublished) |
 | GET | `/api/word-notes` | Current user's personal word notes (not used for judging) |

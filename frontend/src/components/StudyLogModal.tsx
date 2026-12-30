@@ -373,7 +373,7 @@ export function StudyLogModal({ open, onClose }: StudyLogModalProps) {
           setError(t.loadFailed);
           return;
         }
-        // 仅展示已正常结束的全量回合；五题小试牛刀不显示
+        // 仅展示已正常结束的全量回合，以及清空错题池的直击要害
         const items = data.items.filter(isCountedStudyRound);
         setTotal(data.total);
         setRounds((prev) => (append ? [...prev, ...items] : items));

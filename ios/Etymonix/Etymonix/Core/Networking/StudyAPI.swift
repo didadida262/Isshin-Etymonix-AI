@@ -4,6 +4,7 @@ struct StudyRound: Codable, Identifiable, Hashable {
     let id: String
     let unitId: Int
     let maxRounds: Int
+    let mode: String?
     let correctCount: Int
     let wrongCount: Int
     let startedAt: String
@@ -14,6 +15,7 @@ struct StudyRound: Codable, Identifiable, Hashable {
         case id
         case unitId = "unit_id"
         case maxRounds = "max_rounds"
+        case mode
         case correctCount = "correct_count"
         case wrongCount = "wrong_count"
         case startedAt = "started_at"
@@ -57,6 +59,33 @@ struct AnswerLog: Codable, Identifiable, Hashable {
 struct AnswerList: Codable {
     let items: [AnswerLog]
     let total: Int
+}
+
+struct WrongPool: Codable {
+    let unitId: Int
+    let words: [String]
+    let count: Int
+    let monthKey: String
+
+    enum CodingKeys: String, CodingKey {
+        case words, count
+        case unitId = "unit_id"
+        case monthKey = "month_key"
+    }
+}
+
+func inferStudyRoundMode(mode: String?, maxRounds: Int) -> String {
+    let raw = (mode ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    if raw == "full" || raw == "strike" || raw == "sprint" { return raw }
+    return maxRounds <= AppConfig.maxSprintRounds ? "sprint" : "full"
+}
+
+func isLoggedStudyRound(_ round: StudyRound) -> Bool {
+    guard round.endedAt != nil else { return false }
+    let mode = inferStudyRoundMode(mode: round.mode, maxRounds: round.maxRounds)
+    if mode == "sprint" { return false }
+    if mode == "strike" { return round.wrongCount == 0 && round.correctCount > 0 }
+    return true
 }
 
 struct TodayCompletedUnits: Codable {
@@ -103,10 +132,18 @@ enum StudyAPI {
     private struct CreateBody: Encodable {
         let unitId: Int
         let maxRounds: Int
+        let mode: String
+        let tzOffsetMinutes: Int
         enum CodingKeys: String, CodingKey {
             case unitId = "unit_id"
             case maxRounds = "max_rounds"
+            case mode
+            case tzOffsetMinutes = "tz_offset_minutes"
         }
+    }
+
+    static var tzOffsetMinutes: Int {
+        TimeZone.current.secondsFromGMT() / 60
     }
 
     private struct EndBody: Encodable {
@@ -143,13 +180,31 @@ enum StudyAPI {
     static func createRound(
         accessToken: String,
         unitId: Int,
-        maxRounds: Int = AppConfig.maxSprintRounds
+        maxRounds: Int,
+        mode: String
     ) async -> StudyRound? {
         try? await APIClient.shared.request(
             "POST",
             path: "rounds",
-            body: CreateBody(unitId: unitId, maxRounds: maxRounds),
+            body: CreateBody(
+                unitId: unitId,
+                maxRounds: maxRounds,
+                mode: mode,
+                tzOffsetMinutes: tzOffsetMinutes
+            ),
             accessToken: accessToken
+        )
+    }
+
+    static func fetchWrongPool(accessToken: String, unitId: Int) async -> WrongPool? {
+        try? await APIClient.shared.request(
+            "GET",
+            path: "stats/wrong-pool",
+            accessToken: accessToken,
+            query: [
+                URLQueryItem(name: "unit_id", value: String(unitId)),
+                URLQueryItem(name: "tz_offset_minutes", value: String(tzOffsetMinutes)),
+            ]
         )
     }
 
@@ -265,7 +320,6 @@ enum StudyAPI {
     static func fetchTodayCompletedUnits(accessToken: String) async -> TodayCompletedUnits? {
         // Match web: -Date.getTimezoneOffset() → east-of-UTC is positive (CST = +480).
         // TimeZone.secondsFromGMT is already local−UTC minutes when divided by 60.
-        let tzOffsetMinutes = TimeZone.current.secondsFromGMT() / 60
         return try? await APIClient.shared.request(
             "GET",
             path: "stats/today-completed-units",

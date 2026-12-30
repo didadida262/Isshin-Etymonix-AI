@@ -22,17 +22,19 @@ struct BombardView: View {
     @State private var loading = true
     @State private var error: String?
     @State private var practiceMode: PracticeMode = {
-        if let raw = UserDefaults.standard.string(forKey: "etymonix-practice-mode"),
-           let mode = PracticeMode(rawValue: raw) {
-            return mode
-        }
-        return .sprint
+        let raw = UserDefaults.standard.string(forKey: "etymonix-practice-mode")
+        if raw == "strike" || raw == "sprint" { return .strike }
+        if let raw, let mode = PracticeMode(rawValue: raw) { return mode }
+        return .full
     }()
     @State private var starting = false
     @State private var secondsLeft = AppConfig.revealSeconds
     @State private var timerTask: Task<Void, Never>?
     @State private var usedKeys = Set<String>()
     @State private var deck: [FlatCard] = []
+    @State private var sessionDeck: [FlatCard] = []
+    @State private var strikeWordKeys: Set<String> = []
+    @State private var strikeCount = 0
     @State private var flipped = false
     @State private var showDefinition = false
     @State private var previewFlipped: Set<String> = []
@@ -108,15 +110,15 @@ struct BombardView: View {
                     kicker: model.language.t(
                         modeBanner == .full
                             ? "bombard.mode.banner.full.kicker"
-                            : "bombard.mode.banner.sprint.kicker"
+                            : "bombard.mode.banner.strike.kicker"
                     ),
                     title: model.language.t(
-                        modeBanner == .full ? "bombard.full" : "bombard.sprint"
+                        modeBanner == .full ? "bombard.full" : "bombard.strike"
                     ),
                     detail: model.language.t(
                         modeBanner == .full
                             ? "bombard.mode.banner.full.detail"
-                            : "bombard.mode.banner.sprint.detail"
+                            : "bombard.mode.banner.strike.detail"
                     )
                 )
                 .transition(
@@ -211,7 +213,9 @@ struct BombardView: View {
                     .fixedSize()
             } else {
                 HStack(spacing: 8) {
-                    modeToggleButton
+                    if strikeCount > 0 {
+                        modeToggleButton
+                    }
                     revealAllButton
                 }
                 .fixedSize()
@@ -278,7 +282,8 @@ struct BombardView: View {
     private var modeToggleButton: some View {
         let isFull = practiceMode == .full
         return Button {
-            let next: PracticeMode = isFull ? .sprint : .full
+            guard strikeCount > 0 else { return }
+            let next: PracticeMode = isFull ? .strike : .full
             withAnimation(.easeInOut(duration: 0.2)) {
                 practiceMode = next
                 UserDefaults.standard.set(next.rawValue, forKey: "etymonix-practice-mode")
@@ -291,7 +296,7 @@ struct BombardView: View {
         .buttonStyle(.plain)
         .disabled(starting || deck.isEmpty)
         .opacity(starting || deck.isEmpty ? 0.5 : 1)
-        .accessibilityLabel(isFull ? model.language.t("bombard.full") : model.language.t("bombard.sprint"))
+        .accessibilityLabel(isFull ? model.language.t("bombard.full") : model.language.t("bombard.strike"))
     }
 
     private func showModeBanner(_ mode: PracticeMode) {
@@ -723,6 +728,7 @@ struct BombardView: View {
             }
             applyPayload(data)
             await loadNotes()
+            await refreshStrikePool()
         } catch {
             self.error = error.localizedDescription
         }
@@ -786,6 +792,34 @@ struct BombardView: View {
     }
 
     @MainActor
+    private func applyStrikePool(_ words: [String]) {
+        let keys = Set(words.map { Self.strikeWordKey($0) }.filter { !$0.isEmpty })
+        strikeWordKeys = keys
+        strikeCount = keys.count
+        if keys.isEmpty, practiceMode == .strike {
+            practiceMode = .full
+            UserDefaults.standard.set(PracticeMode.full.rawValue, forKey: "etymonix-practice-mode")
+        }
+    }
+
+    @MainActor
+    private func refreshStrikePool() async {
+        guard let token = try? await model.auth.getAccessToken() else { return }
+        guard let pool = await StudyAPI.fetchWrongPool(accessToken: token, unitId: studyUnitId) else {
+            return
+        }
+        applyStrikePool(pool.words)
+    }
+
+    private static func strikeWordKey(_ word: String) -> String {
+        word.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
+    private func strikeSessionDeck() -> [FlatCard] {
+        deck.filter { strikeWordKeys.contains(Self.strikeWordKey($0.word.word)) }
+    }
+
+    @MainActor
     private func startBombard() async {
         starting = true
         usedKeys.removeAll()
@@ -793,20 +827,47 @@ struct BombardView: View {
         sessionBootKeyboardReady = false
         sessionBootStartedAt = Date()
 
+        await refreshStrikePool()
+        if practiceMode == .strike, strikeCount == 0 {
+            practiceMode = .full
+        }
+        sessionDeck = practiceMode == .strike ? strikeSessionDeck() : deck
+        guard !sessionDeck.isEmpty else {
+            starting = false
+            return
+        }
+
         // MainShell mounts this above the dock — must be set before startSession.
         model.bombardSessionLoadingTitle = payload?.title
         model.bombardSessionLoading = true
 
-        let maxRounds = practiceMode == .sprint
-            ? min(AppConfig.maxSprintRounds, max(deck.count, 1))
-            : max(deck.count, 1)
-
+        let maxRounds = max(sessionDeck.count, 1)
         let studyId = studyUnitId
+        let modeName = practiceMode == .strike ? "strike" : "full"
+
+        var serverRoundId: String?
+        if let token = try? await model.auth.getAccessToken() {
+            serverRoundId = await StudyAPI.createRound(
+                accessToken: token,
+                unitId: studyId,
+                maxRounds: maxRounds,
+                mode: modeName
+            )?.id
+            if practiceMode == .strike, serverRoundId == nil {
+                model.bombardSessionLoading = false
+                starting = false
+                return
+            }
+        } else if practiceMode == .strike {
+            model.bombardSessionLoading = false
+            starting = false
+            return
+        }
 
         // Start UI under the gate — keyboard arms while loading covers the hitch.
         game.startSession(
             unitId: studyId,
-            serverRoundId: nil,
+            serverRoundId: serverRoundId,
             library: library,
             maxRounds: maxRounds,
             practiceMode: practiceMode
@@ -820,17 +881,6 @@ struct BombardView: View {
             try? await Task.sleep(nanoseconds: 700_000_000)
             guard model.bombardSessionLoading, game.active else { return }
             tryFinishSessionBoot(force: true)
-        }
-
-        Task { @MainActor in
-            guard let token = try? await model.auth.getAccessToken() else { return }
-            if let id = await StudyAPI.createRound(
-                accessToken: token,
-                unitId: studyId,
-                maxRounds: maxRounds
-            )?.id, game.active {
-                game.serverRoundId = id
-            }
         }
     }
 
@@ -869,7 +919,7 @@ struct BombardView: View {
 
     @MainActor
     private func dealNext(round: Int) {
-        guard !deck.isEmpty else { return }
+        guard !sessionDeck.isEmpty else { return }
         let card = pickCard(round: round)
         usedKeys.insert(card.key)
         let mode = library == .ielts || card.root.root.isEmpty ? "words" : "roots"
@@ -907,20 +957,10 @@ struct BombardView: View {
         }
     }
 
-    /// Full practice follows deck order, same as PC `allCards[round - 1]`.
+    /// Full and strike follow session deck order, same as PC.
     private func pickCard(round: Int) -> FlatCard {
-        if game.practiceMode == .full {
-            let index = min(max(round - 1, 0), deck.count - 1)
-            return deck[index]
-        }
-        return pickRandom()
-    }
-
-    private func pickRandom() -> FlatCard {
-        let pool = deck.filter { !usedKeys.contains($0.key) }
-        let source = pool.isEmpty ? deck : pool
-        if pool.isEmpty { usedKeys.removeAll() }
-        return source.randomElement()!
+        let index = min(max(round - 1, 0), sessionDeck.count - 1)
+        return sessionDeck[index]
     }
 
     private func startTimer(reset: Bool = true) {
@@ -1025,17 +1065,17 @@ struct BombardView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
             KeyboardDismiss.resign()
         }
-        if let rid = snapshot.serverRoundId {
-            Task {
-                if let token = try? await model.auth.getAccessToken() {
-                    _ = await StudyAPI.endRound(
-                        accessToken: token,
-                        roundId: rid,
-                        correctCount: snapshot.correct,
-                        wrongCount: snapshot.wrong
-                    )
-                }
+        Task {
+            if let rid = snapshot.serverRoundId,
+               let token = try? await model.auth.getAccessToken() {
+                _ = await StudyAPI.endRound(
+                    accessToken: token,
+                    roundId: rid,
+                    correctCount: snapshot.correct,
+                    wrongCount: snapshot.wrong
+                )
             }
+            await refreshStrikePool()
         }
     }
 

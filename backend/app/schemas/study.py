@@ -9,6 +9,8 @@ from pydantic import BaseModel, Field
 class RoundCreate(BaseModel):
     unit_id: int = Field(ge=1)
     max_rounds: int = Field(default=5, ge=1, le=500)
+    mode: str | None = Field(default=None, max_length=16, pattern="^(full|strike|sprint)$")
+    tz_offset_minutes: int = Field(default=0, ge=-840, le=840)
 
 
 class RoundEnd(BaseModel):
@@ -20,6 +22,7 @@ class RoundOut(BaseModel):
     id: UUID
     unit_id: int
     max_rounds: int
+    mode: str = "full"
     correct_count: int
     wrong_count: int
     started_at: datetime
@@ -84,9 +87,9 @@ class TodayCompletedUnitsOut(BaseModel):
     """当月通过的单元（study unit_id，雅思为 1000+unitNo）。
 
     - sprint_unit_ids：保留字段，五题小试牛刀不计入，始终为空
-    - full_unit_ids：全量训练通过（max_rounds > 5，wrong_count <= ceil(题数 * 5%)）
+    - full_unit_ids：当月通过的单元（全量达标，或直击要害清空错题池）
     - unit_ids：与 full_unit_ids 相同（兼容旧客户端）
-    - unit_perfect_counts：各单元当月全量通过次数
+    - unit_perfect_counts：各单元当月通过次数（全量达标 + 直击要害清池）
     """
 
     unit_ids: list[int]
@@ -94,3 +97,10 @@ class TodayCompletedUnitsOut(BaseModel):
     full_unit_ids: list[int] = Field(default_factory=list)
     unit_perfect_counts: dict[int, int] = Field(default_factory=dict)
     local_date: str
+
+
+class WrongPoolOut(BaseModel):
+    unit_id: int
+    words: list[str]
+    count: int
+    month_key: str

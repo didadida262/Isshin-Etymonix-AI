@@ -17,15 +17,34 @@ export function displayStudyUnitNo(unitId: number): number {
     : unitId;
 }
 
+export type StudyRoundMode = 'full' | 'strike' | 'sprint';
+
 export interface StudyRoundDto {
   id: string;
   unit_id: number;
   max_rounds: number;
+  mode?: StudyRoundMode | string | null;
   correct_count: number;
   wrong_count: number;
   started_at: string;
   ended_at: string | null;
   answer_count?: number;
+}
+
+export interface WrongPoolDto {
+  unit_id: number;
+  words: string[];
+  count: number;
+  month_key: string;
+}
+
+/** JS getTimezoneOffset 为 UTC-local（分钟），后端要 local-UTC，取负 */
+export function clientTzOffsetMinutes(): number {
+  return -new Date().getTimezoneOffset();
+}
+
+export function studyWordKey(word: string): string {
+  return word.trim().toLowerCase();
 }
 
 export interface RoundListDto {
@@ -58,16 +77,39 @@ export interface AnswerListDto {
 export async function createStudyRound(
   accessToken: string,
   unitId: number,
-  maxRounds = 5
+  maxRounds = 5,
+  opts?: { mode?: 'full' | 'strike'; tzOffsetMinutes?: number }
 ): Promise<StudyRoundDto | null> {
   try {
     const res = await fetch(`${API_BASE}/rounds`, {
       method: 'POST',
       headers: authHeaders(accessToken),
-      body: JSON.stringify({ unit_id: unitId, max_rounds: maxRounds }),
+      body: JSON.stringify({
+        unit_id: unitId,
+        max_rounds: maxRounds,
+        mode: opts?.mode ?? 'full',
+        tz_offset_minutes: opts?.tzOffsetMinutes ?? clientTzOffsetMinutes(),
+      }),
     });
     if (!res.ok) return null;
     return (await res.json()) as StudyRoundDto;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchWrongPool(
+  accessToken: string,
+  unitId: number
+): Promise<WrongPoolDto | null> {
+  const tzOffsetMinutes = clientTzOffsetMinutes();
+  try {
+    const res = await fetch(
+      `${API_BASE}/stats/wrong-pool?unit_id=${unitId}&tz_offset_minutes=${tzOffsetMinutes}`,
+      { headers: authHeaders(accessToken) }
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as WrongPoolDto;
   } catch {
     return null;
   }
@@ -213,8 +255,17 @@ export async function downloadWrongWordsDoc(
 
 export type UnitCompletionTier = 'none' | 'sprint' | 'full';
 
-/** 五题一轮为小试牛刀，不计入高亮、统计和挑战记录 */
+/** 旧五词冲刺默认题数；无 mode 时用来识别历史冲刺局 */
 export const SPRINT_MAX_ROUNDS = 5;
+
+export function inferStudyRoundMode(round: {
+  mode?: string | null;
+  max_rounds: number;
+}): StudyRoundMode {
+  const raw = (round.mode ?? '').trim().toLowerCase();
+  if (raw === 'full' || raw === 'strike' || raw === 'sprint') return raw;
+  return round.max_rounds <= SPRINT_MAX_ROUNDS ? 'sprint' : 'full';
+}
 
 /** 全量容错：题数的 5%，向上取整。124 → 7 */
 export function fullWrongTolerance(questionCount: number): number {
@@ -223,10 +274,19 @@ export function fullWrongTolerance(questionCount: number): number {
 }
 
 export function isCountedStudyRound(round: {
+  mode?: string | null;
   max_rounds: number;
   ended_at?: string | null;
+  correct_count?: number;
+  wrong_count?: number;
 }): boolean {
-  return round.ended_at != null && round.max_rounds > SPRINT_MAX_ROUNDS;
+  if (round.ended_at == null) return false;
+  const mode = inferStudyRoundMode(round);
+  if (mode === 'sprint') return false;
+  if (mode === 'strike') {
+    return (round.wrong_count ?? 0) === 0 && (round.correct_count ?? 0) > 0;
+  }
+  return true;
 }
 
 export interface TodayCompletedUnitsDto {
@@ -281,8 +341,7 @@ export function parsePerfectCountMap(
 export async function fetchTodayCompletedUnits(
   accessToken: string
 ): Promise<TodayCompletedUnitsDto | null> {
-  // JS getTimezoneOffset 为 UTC-local（分钟），后端要 local-UTC，取负
-  const tzOffsetMinutes = -new Date().getTimezoneOffset();
+  const tzOffsetMinutes = clientTzOffsetMinutes();
   try {
     const res = await fetch(
       `${API_BASE}/stats/today-completed-units?tz_offset_minutes=${tzOffsetMinutes}`,

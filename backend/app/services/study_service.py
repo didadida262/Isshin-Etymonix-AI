@@ -17,6 +17,7 @@ from app.schemas.study import (
     RoundOut,
     StatsSummary,
     TodayCompletedUnitsOut,
+    WrongPoolOut,
 )
 from app.services.wrong_words_export import build_wrong_words_doc
 
@@ -26,6 +27,7 @@ def _round_out(row, answer_count: int = 0) -> RoundOut:
         id=row.id,
         unit_id=row.unit_id,
         max_rounds=row.max_rounds,
+        mode=study_repo.infer_round_mode(getattr(row, "mode", None), int(row.max_rounds)),
         correct_count=row.correct_count,
         wrong_count=row.wrong_count,
         started_at=row.started_at,
@@ -34,11 +36,96 @@ def _round_out(row, answer_count: int = 0) -> RoundOut:
     )
 
 
+def _clamp_tz_offset(tz_offset_minutes: int) -> int:
+    return max(-14 * 60, min(14 * 60, int(tz_offset_minutes)))
+
+
+def _month_context(tz_offset_minutes: int) -> tuple[str, datetime, datetime]:
+    offset = _clamp_tz_offset(tz_offset_minutes)
+    tz = timezone(timedelta(minutes=offset))
+    now_local = datetime.now(tz)
+    month_start_local, month_end_local = _local_month_bounds(now_local)
+    return (
+        now_local.strftime("%Y-%m"),
+        month_start_local.astimezone(timezone.utc),
+        month_end_local.astimezone(timezone.utc),
+    )
+
+
+def ensure_wrong_pool(
+    db: Session, *, user_id: UUID, unit_id: int, tz_offset_minutes: int
+) -> tuple[str, list[str]]:
+    month_key, range_start, range_end = _month_context(tz_offset_minutes)
+    if not study_repo.pool_month_initialized(
+        db, user_id=user_id, unit_id=unit_id, month_key=month_key
+    ):
+        rounds = study_repo.list_full_rounds_in_range(
+            db,
+            user_id=user_id,
+            unit_id=unit_id,
+            range_start=range_start,
+            range_end=range_end,
+        )
+        words = study_repo.list_wrong_words_for_rounds(
+            db, user_id=user_id, round_ids=[row.id for row in rounds]
+        )
+        study_repo.mark_pool_month(
+            db, user_id=user_id, unit_id=unit_id, month_key=month_key
+        )
+        study_repo.add_pool_words(
+            db,
+            user_id=user_id,
+            unit_id=unit_id,
+            month_key=month_key,
+            words=words,
+        )
+    rows = study_repo.list_pool_words(
+        db, user_id=user_id, unit_id=unit_id, month_key=month_key
+    )
+    return month_key, [row.word for row in rows]
+
+
+def get_wrong_pool(
+    db: Session, *, user_id: UUID, unit_id: int, tz_offset_minutes: int = 0
+) -> WrongPoolOut:
+    month_key, words = ensure_wrong_pool(
+        db,
+        user_id=user_id,
+        unit_id=unit_id,
+        tz_offset_minutes=tz_offset_minutes,
+    )
+    return WrongPoolOut(
+        unit_id=unit_id,
+        words=words,
+        count=len(words),
+        month_key=month_key,
+    )
+
+
 def start_round(db: Session, *, user_id: UUID, body: RoundCreate) -> RoundOut:
     # 开新局前清掉该用户所有未完成半截回合，避免残留答卷进历史
     study_repo.delete_incomplete_rounds_for_user(db, user_id=user_id)
+    mode = study_repo.infer_round_mode(body.mode, body.max_rounds)
+    tz_offset = _clamp_tz_offset(body.tz_offset_minutes)
+    if mode == study_repo.MODE_STRIKE:
+        _, words = ensure_wrong_pool(
+            db,
+            user_id=user_id,
+            unit_id=body.unit_id,
+            tz_offset_minutes=tz_offset,
+        )
+        if not words:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Wrong-word pool is empty",
+            )
     row = study_repo.create_round(
-        db, user_id=user_id, unit_id=body.unit_id, max_rounds=body.max_rounds
+        db,
+        user_id=user_id,
+        unit_id=body.unit_id,
+        max_rounds=body.max_rounds,
+        mode=mode,
+        tz_offset_minutes=tz_offset,
     )
     return _round_out(row, answer_count=0)
 
@@ -55,6 +142,28 @@ def finish_round(
         correct_count=body.correct_count,
         wrong_count=body.wrong_count,
     )
+    # 每次全量练习完成后入池；是否达到全量通过不影响加词。
+    if study_repo.is_full_round(row):
+        tz_offset = int(row.tz_offset_minutes or 0)
+        month_key, _ = ensure_wrong_pool(
+            db,
+            user_id=user_id,
+            unit_id=row.unit_id,
+            tz_offset_minutes=tz_offset,
+        )
+        answers = study_repo.list_answers_for_round(
+            db, user_id=user_id, round_id=row.id
+        ) or []
+        wrong_words = [
+            item.word for item in answers if item.verdict != "正确"
+        ]
+        study_repo.add_pool_words(
+            db,
+            user_id=user_id,
+            unit_id=row.unit_id,
+            month_key=month_key,
+            words=wrong_words,
+        )
     answer_count = study_repo.count_answers_for_round(db, round_id=row.id)
     return _round_out(row, answer_count=answer_count)
 
@@ -100,6 +209,20 @@ def record_answer(db: Session, *, user_id: UUID, body: AnswerCreate) -> AnswerOu
         verdict=verdict,
         feedback=body.feedback.strip(),
     )
+    if study_repo.is_strike_round(round_) and verdict == "正确":
+        month_key, _ = ensure_wrong_pool(
+            db,
+            user_id=user_id,
+            unit_id=round_.unit_id,
+            tz_offset_minutes=int(round_.tz_offset_minutes or 0),
+        )
+        study_repo.remove_pool_word(
+            db,
+            user_id=user_id,
+            unit_id=round_.unit_id,
+            month_key=month_key,
+            word=body.word,
+        )
     return AnswerOut.model_validate(row)
 
 
@@ -184,7 +307,7 @@ def _local_month_bounds(now_local: datetime) -> tuple[datetime, datetime]:
 def today_completed_units(
     db: Session, *, user_id: UUID, tz_offset_minutes: int = 0
 ) -> TodayCompletedUnitsOut:
-    """按客户端时区「当月」：全量错题不超过题数 5%（向上取整）的单元。五题小试牛刀不计入。"""
+    """按客户端时区「当月」：全量达标，或直击要害清空错题池。"""
     # 与 Date.getTimezoneOffset() 相反：东八区传 +480
     offset = max(-14 * 60, min(14 * 60, int(tz_offset_minutes)))
     tz = timezone(timedelta(minutes=offset))

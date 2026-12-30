@@ -3,11 +3,42 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models.answer_record import AnswerRecord
 from app.models.study_round import StudyRound
+from app.models.unit_wrong_pool import UnitWrongPoolMonth, UnitWrongPoolWord
+
+MODE_FULL = "full"
+MODE_STRIKE = "strike"
+MODE_SPRINT = "sprint"
+
+# 旧五词冲刺默认 max_rounds；无 mode 字段时更大视为全量训练
+SPRINT_MAX_ROUNDS = 5
+# 全量模式容错：题数的 5%，向上取整。例：124 题 → 6.2 → 7
+FULL_WRONG_RATIO_DEN = 20
+
+
+def word_key(word: str) -> str:
+    return word.strip().lower()
+
+
+def infer_round_mode(mode: str | None, max_rounds: int) -> str:
+    raw = (mode or "").strip().lower()
+    if raw in {MODE_FULL, MODE_STRIKE, MODE_SPRINT}:
+        return raw
+    return MODE_SPRINT if max_rounds <= SPRINT_MAX_ROUNDS else MODE_FULL
+
+
+def is_full_round(round_: StudyRound) -> bool:
+    mode = infer_round_mode(getattr(round_, "mode", None), int(round_.max_rounds))
+    return mode == MODE_FULL
+
+
+def is_strike_round(round_: StudyRound) -> bool:
+    mode = infer_round_mode(getattr(round_, "mode", None), int(round_.max_rounds))
+    return mode == MODE_STRIKE
 
 
 def create_round(
@@ -16,8 +47,16 @@ def create_round(
     user_id: UUID,
     unit_id: int,
     max_rounds: int,
+    mode: str,
+    tz_offset_minutes: int = 0,
 ) -> StudyRound:
-    row = StudyRound(user_id=user_id, unit_id=unit_id, max_rounds=max_rounds)
+    row = StudyRound(
+        user_id=user_id,
+        unit_id=unit_id,
+        max_rounds=max_rounds,
+        mode=mode,
+        tz_offset_minutes=tz_offset_minutes,
+    )
     db.add(row)
     db.commit()
     db.refresh(row)
@@ -117,6 +156,22 @@ def create_answer(
     return row
 
 
+def _logged_round_clause():
+    """挑战记录：已结束的全量，或直击要害清池通过。"""
+    return or_(
+        StudyRound.mode == MODE_FULL,
+        and_(
+            StudyRound.mode == MODE_STRIKE,
+            StudyRound.wrong_count == 0,
+            StudyRound.correct_count > 0,
+        ),
+        and_(
+            StudyRound.mode.notin_([MODE_FULL, MODE_STRIKE, MODE_SPRINT]),
+            StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+        ),
+    )
+
+
 def list_rounds_for_user(
     db: Session,
     *,
@@ -124,11 +179,10 @@ def list_rounds_for_user(
     limit: int = 50,
     offset: int = 0,
 ) -> tuple[list[tuple[StudyRound, int]], int]:
-    # 仅已正常结束的全量回合；五题小试牛刀和未完成回合不展示。
     completed = (
         StudyRound.user_id == user_id,
         StudyRound.ended_at.is_not(None),
-        StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+        _logged_round_clause(),
     )
     total = (
         db.scalar(
@@ -180,12 +234,6 @@ def list_answers_for_round(
     )
 
 
-# 五词冲刺默认 max_rounds；更大视为全量训练
-SPRINT_MAX_ROUNDS = 5
-# 全量模式容错：题数的 5%，向上取整。例：124 题 → 6.2 → 7
-FULL_WRONG_RATIO_DEN = 20
-
-
 def full_wrong_tolerance(question_count: int) -> int:
     if question_count <= 0:
         return 0
@@ -199,7 +247,6 @@ def list_perfect_unit_ids_in_range(
     range_start: datetime,
     range_end: datetime,
 ) -> list[int]:
-    """已结束全量回合：时间窗内错题不超过题数 5% 向上取整的 distinct unit_id。"""
     by_mode = list_perfect_units_by_mode_in_range(
         db,
         user_id=user_id,
@@ -216,11 +263,11 @@ def list_perfect_units_by_mode_in_range(
     range_start: datetime,
     range_end: datetime,
 ) -> dict:
-    """只统计全量通过，并记录时段内每单元通过次数。
+    """当月通过：全量达标，或直击要害清空错题池。
 
-    - 五题小试牛刀（max_rounds<=5）不计入
-    - full（max_rounds>5）：wrong_count <= ceil(max_rounds * 5%)
-    - unit_perfect_counts：该时段内每单元全量通过回合数
+    - full：wrong_count <= ceil(max_rounds * 5%)
+    - strike：wrong_count == 0 且 correct_count > 0
+    - 旧五词冲刺不计入
     """
     rows = list(
         db.execute(
@@ -228,22 +275,30 @@ def list_perfect_units_by_mode_in_range(
                 StudyRound.unit_id,
                 StudyRound.max_rounds,
                 StudyRound.wrong_count,
+                StudyRound.correct_count,
+                StudyRound.mode,
             ).where(
                 StudyRound.user_id == user_id,
                 StudyRound.ended_at.is_not(None),
                 StudyRound.ended_at >= range_start,
                 StudyRound.ended_at < range_end,
                 StudyRound.correct_count > 0,
-                StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
             )
         ).all()
     )
     full: set[int] = set()
     counts: dict[int, int] = {}
-    for unit_id, max_rounds, wrong_count in rows:
+    for unit_id, max_rounds, wrong_count, correct_count, mode in rows:
         rounds = int(max_rounds)
         wrong = int(wrong_count)
-        if wrong > full_wrong_tolerance(rounds):
+        correct = int(correct_count)
+        resolved = infer_round_mode(mode, rounds)
+        passed = False
+        if resolved == MODE_FULL and wrong <= full_wrong_tolerance(rounds):
+            passed = True
+        elif resolved == MODE_STRIKE and wrong == 0 and correct > 0:
+            passed = True
+        if not passed:
             continue
         uid = int(unit_id)
         counts[uid] = counts.get(uid, 0) + 1
@@ -259,7 +314,7 @@ def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict
     counted_answers = (
         AnswerRecord.user_id == user_id,
         StudyRound.id == AnswerRecord.round_id,
-        StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+        StudyRound.mode == MODE_FULL,
     )
     total = db.scalar(
         select(func.count())
@@ -280,7 +335,7 @@ def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict
         .where(
             StudyRound.user_id == user_id,
             StudyRound.ended_at.is_not(None),
-            StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+            StudyRound.mode == MODE_FULL,
         )
     ) or 0
     recent = list(
@@ -288,7 +343,7 @@ def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict
             select(StudyRound)
             .where(
                 StudyRound.user_id == user_id,
-                StudyRound.max_rounds > SPRINT_MAX_ROUNDS,
+                StudyRound.mode == MODE_FULL,
             )
             .order_by(StudyRound.started_at.desc())
             .limit(recent_limit)
@@ -303,3 +358,155 @@ def stats_for_user(db: Session, *, user_id: UUID, recent_limit: int = 5) -> dict
         "rounds_completed": rounds_completed,
         "recent_rounds": recent,
     }
+
+
+def pool_month_initialized(
+    db: Session, *, user_id: UUID, unit_id: int, month_key: str
+) -> bool:
+    row = db.scalar(
+        select(UnitWrongPoolMonth.id).where(
+            UnitWrongPoolMonth.user_id == user_id,
+            UnitWrongPoolMonth.unit_id == unit_id,
+            UnitWrongPoolMonth.month_key == month_key,
+        )
+    )
+    return row is not None
+
+
+def mark_pool_month(
+    db: Session, *, user_id: UUID, unit_id: int, month_key: str
+) -> None:
+    if pool_month_initialized(
+        db, user_id=user_id, unit_id=unit_id, month_key=month_key
+    ):
+        return
+    db.add(
+        UnitWrongPoolMonth(
+            user_id=user_id, unit_id=unit_id, month_key=month_key
+        )
+    )
+    db.commit()
+
+
+def list_pool_words(
+    db: Session, *, user_id: UUID, unit_id: int, month_key: str
+) -> list[UnitWrongPoolWord]:
+    return list(
+        db.scalars(
+            select(UnitWrongPoolWord)
+            .where(
+                UnitWrongPoolWord.user_id == user_id,
+                UnitWrongPoolWord.unit_id == unit_id,
+                UnitWrongPoolWord.month_key == month_key,
+            )
+            .order_by(UnitWrongPoolWord.created_at.asc(), UnitWrongPoolWord.word.asc())
+        ).all()
+    )
+
+
+def add_pool_words(
+    db: Session,
+    *,
+    user_id: UUID,
+    unit_id: int,
+    month_key: str,
+    words: list[str],
+) -> None:
+    existing = {
+        row.word_key
+        for row in list_pool_words(
+            db, user_id=user_id, unit_id=unit_id, month_key=month_key
+        )
+    }
+    added = False
+    for word in words:
+        key = word_key(word)
+        if not key or key in existing:
+            continue
+        db.add(
+            UnitWrongPoolWord(
+                user_id=user_id,
+                unit_id=unit_id,
+                month_key=month_key,
+                word=word.strip(),
+                word_key=key,
+            )
+        )
+        existing.add(key)
+        added = True
+    if added:
+        db.commit()
+
+
+def remove_pool_word(
+    db: Session,
+    *,
+    user_id: UUID,
+    unit_id: int,
+    month_key: str,
+    word: str,
+) -> None:
+    key = word_key(word)
+    if not key:
+        return
+    row = db.scalar(
+        select(UnitWrongPoolWord).where(
+            UnitWrongPoolWord.user_id == user_id,
+            UnitWrongPoolWord.unit_id == unit_id,
+            UnitWrongPoolWord.month_key == month_key,
+            UnitWrongPoolWord.word_key == key,
+        )
+    )
+    if row is None:
+        return
+    db.delete(row)
+    db.commit()
+
+
+def list_full_rounds_in_range(
+    db: Session,
+    *,
+    user_id: UUID,
+    unit_id: int,
+    range_start: datetime,
+    range_end: datetime,
+) -> list[StudyRound]:
+    rows = list(
+        db.scalars(
+            select(StudyRound).where(
+                StudyRound.user_id == user_id,
+                StudyRound.unit_id == unit_id,
+                StudyRound.ended_at.is_not(None),
+                StudyRound.ended_at >= range_start,
+                StudyRound.ended_at < range_end,
+            )
+        ).all()
+    )
+    return [row for row in rows if is_full_round(row)]
+
+
+def list_wrong_words_for_rounds(
+    db: Session, *, user_id: UUID, round_ids: list[UUID]
+) -> list[str]:
+    if not round_ids:
+        return []
+    rows = list(
+        db.scalars(
+            select(AnswerRecord)
+            .where(
+                AnswerRecord.user_id == user_id,
+                AnswerRecord.round_id.in_(round_ids),
+                AnswerRecord.verdict != "正确",
+            )
+            .order_by(AnswerRecord.created_at.asc())
+        ).all()
+    )
+    words: list[str] = []
+    seen: set[str] = set()
+    for row in rows:
+        key = word_key(row.word)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        words.append(row.word)
+    return words

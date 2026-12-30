@@ -14,7 +14,7 @@ const SPARKS = Array.from({ length: 24 }, (_, i) => ({
 
 const COPY = {
   zh: {
-    titleSprint: '五轮斩词 · 终局裁定',
+    titleStrike: '直击要害 · 终局裁定',
     titleFull: '全量练习 · 终局裁定',
     titleWrong: '错题练习 · 终局裁定',
     scoreRate: '得分率',
@@ -24,7 +24,7 @@ const COPY = {
     close: '返回词卡',
   },
   en: {
-    titleSprint: '5 Rounds · Final Verdict',
+    titleStrike: 'Strike · Final Verdict',
     titleFull: 'Full Practice · Final Verdict',
     titleWrong: 'Wrong-word Practice · Final Verdict',
     scoreRate: 'Score',
@@ -58,7 +58,7 @@ export function FinaleOverlay({
       ? t.titleWrong
       : practiceMode === 'full'
         ? t.titleFull
-        : t.titleSprint;
+        : t.titleStrike;
 
   return (
     <motion.div

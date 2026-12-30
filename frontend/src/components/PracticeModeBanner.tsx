@@ -19,7 +19,7 @@ export function PracticeModeBanner({
 }) {
   const isFull = mode === 'full';
   const isWrong = mode === 'wrong';
-  const accent = isWrong ? 'wrong' : isFull ? 'full' : 'sprint';
+  const accent = isWrong ? 'wrong' : isFull ? 'full' : 'strike';
 
   return (
     <motion.div

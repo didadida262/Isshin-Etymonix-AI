@@ -8,13 +8,13 @@ import {
   type ReactNode,
 } from 'react';
 
-/** 默认「五词冲刺」模式轮数 */
+/** 会话轮数兜底；直击要害 / 全量都以本局牌数为准 */
 export const MAX_ROUNDS = 5;
 
-export type PracticeMode = 'sprint' | 'full' | 'wrong';
+export type PracticeMode = 'strike' | 'full' | 'wrong';
 
 export function isSequentialPractice(mode: PracticeMode): boolean {
-  return mode === 'full' || mode === 'wrong';
+  return mode === 'full' || mode === 'strike' || mode === 'wrong';
 }
 
 export interface ActiveCard {
@@ -75,7 +75,7 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(false);
   const [round, setRound] = useState(0);
   const [maxRounds, setMaxRounds] = useState(MAX_ROUNDS);
-  const [practiceMode, setPracticeMode] = useState<PracticeMode>('sprint');
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>('full');
   const [correct, setCorrect] = useState(0);
   const [wrong, setWrong] = useState(0);
   const [judgedThisRound, setJudgedThisRound] = useState(false);
@@ -102,7 +102,7 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
     setMaxRounds(
       opts?.maxRounds && opts.maxRounds > 0 ? opts.maxRounds : MAX_ROUNDS
     );
-    setPracticeMode(opts?.practiceMode ?? 'sprint');
+    setPracticeMode(opts?.practiceMode ?? 'full');
     setActive(true);
     setRound(0);
     setCorrect(0);
@@ -123,7 +123,7 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
     setActive(false);
     setRound(0);
     setMaxRounds(MAX_ROUNDS);
-    setPracticeMode('sprint');
+    setPracticeMode('full');
     setJudgedThisRound(false);
     setIsJudging(false);
     setPausedState(false);
