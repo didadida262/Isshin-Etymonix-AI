@@ -21,6 +21,8 @@ import { cn } from '../lib/cn';
 import { preloadBrainLogo } from '../lib/preloadBrainLogo';
 import {
   unitCardAccentClass,
+  unitCardBadgeClass,
+  unitCardCountClass,
   unitCardShellClass,
   unitCardTitleClass,
 } from '../lib/unitCardChrome';
@@ -504,12 +506,10 @@ const UnitCard = React.memo(({
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 exit={{ opacity: 0, scale: 0.5, rotate: -45 }}
                 className={cn(
-                  'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white',
+                  'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[8px]',
                   selected
-                    ? 'bg-cyan-500'
-                    : isFull
-                      ? 'bg-gradient-to-br from-[rgb(255,199,64)] to-[rgb(242,115,31)]'
-                      : 'bg-[rgb(64,242,166)]'
+                    ? 'bg-cyan-500 text-white'
+                    : unitCardBadgeClass(completionTier)
                 )}
                 title={selected ? undefined : doneLabel}
                 aria-label={selected ? undefined : doneLabel}
@@ -548,10 +548,8 @@ const UnitCard = React.memo(({
           {showCount && !selected ? (
             <span
               className={cn(
-                'pointer-events-none absolute bottom-2 left-2.5 z-10 inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight text-black/90',
-                isFull
-                  ? 'bg-[rgb(250,199,64)] shadow-[0_1px_4px_rgba(250,199,64,0.45)]'
-                  : 'bg-[rgb(64,242,166)] shadow-[0_1px_4px_rgba(64,242,166,0.45)]'
+                'pointer-events-none absolute bottom-2 left-2.5 z-10 inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight',
+                unitCardCountClass(completionTier)
               )}
             >
               ×{perfectCount}

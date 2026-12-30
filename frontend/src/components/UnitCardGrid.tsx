@@ -10,12 +10,15 @@ export function UnitCardGrid({
   if (tier === 'none') return null;
 
   return (
-    <span
-      className={cn(
-        'unit-card-grid',
-        tier === 'full' ? 'unit-card-grid--full' : 'unit-card-grid--sprint'
-      )}
-      aria-hidden
-    />
+    <>
+      <span
+        className={cn(
+          'unit-card-grid',
+          tier === 'full' ? 'unit-card-grid--full' : 'unit-card-grid--sprint'
+        )}
+        aria-hidden
+      />
+      {tier === 'full' ? <span className="unit-card-sheen--full" aria-hidden /> : null}
+    </>
   );
 }

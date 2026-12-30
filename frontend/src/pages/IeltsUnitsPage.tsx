@@ -32,6 +32,8 @@ import { APP_HEADER_INSET } from '../lib/appChrome';
 import { cn } from '../lib/cn';
 import {
   unitCardAccentClass,
+  unitCardBadgeClass,
+  unitCardCountClass,
   unitCardShellClass,
   unitCardTitleClass,
 } from '../lib/unitCardChrome';
@@ -458,10 +460,8 @@ const UnitCard = React.memo(function UnitCard({
         {completed ? (
           <span
             className={cn(
-              'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white',
-              isFull
-                ? 'bg-gradient-to-br from-[rgb(255,199,64)] to-[rgb(242,115,31)]'
-                : 'bg-[rgb(64,242,166)]'
+              'absolute right-2 top-2 z-20 flex h-4 w-4 items-center justify-center rounded-full text-[8px]',
+              unitCardBadgeClass(completionTier)
             )}
             title={completedLabel}
             aria-label={completedLabel}
@@ -494,10 +494,8 @@ const UnitCard = React.memo(function UnitCard({
         {showCount ? (
           <span
             className={cn(
-              'pointer-events-none absolute bottom-2 left-2.5 z-10 inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight text-black/90',
-              isFull
-                ? 'bg-[rgb(250,199,64)] shadow-[0_1px_4px_rgba(250,199,64,0.45)]'
-                : 'bg-[rgb(64,242,166)] shadow-[0_1px_4px_rgba(64,242,166,0.45)]'
+              'pointer-events-none absolute bottom-2 left-2.5 z-10 inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tabular-nums tracking-tight',
+              unitCardCountClass(completionTier)
             )}
             title={`${perfectCount}`}
           >
