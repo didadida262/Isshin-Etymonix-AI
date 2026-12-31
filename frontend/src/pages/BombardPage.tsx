@@ -16,6 +16,7 @@ import { FinaleOverlay } from '../components/FinaleOverlay';
 import { PracticeModeBanner } from '../components/PracticeModeBanner';
 import { Scoreboard } from '../components/Scoreboard';
 import { SettingsButton } from '../components/SettingsButton';
+import { StatsButton } from '../components/StatsButton';
 import { StudyLogButton } from '../components/StudyLogButton';
 import { TiltLogo } from '../components/TiltLogo';
 import { AppSpinner } from '../components/AppSpinner';
@@ -1873,6 +1874,7 @@ export function BombardPage({
                   className="h-4 w-4"
                 />
               </button>
+              <StatsButton />
               <StudyLogButton />
               <SettingsButton onClick={openSettings} />
               <button

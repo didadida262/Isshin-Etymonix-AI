@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from sqlalchemy import and_, func, or_, select
@@ -524,6 +524,132 @@ def prune_pool_words_not_in_unit(
             removed = True
     if removed:
         db.commit()
+
+
+def month_activity_summary(
+    db: Session,
+    *,
+    user_id: UUID,
+    range_start: datetime,
+    range_end: datetime,
+    tz_offset_minutes: int,
+) -> dict:
+    """Summarize completed full / strike rounds in [range_start, range_end)."""
+    rows = list(
+        db.scalars(
+            select(StudyRound).where(
+                StudyRound.user_id == user_id,
+                StudyRound.ended_at.is_not(None),
+                StudyRound.ended_at >= range_start,
+                StudyRound.ended_at < range_end,
+            )
+        ).all()
+    )
+    tz = timezone(timedelta(minutes=int(tz_offset_minutes)))
+    full_round_ids: list[UUID] = []
+    practiced_units: set[int] = set()
+    pass_counts: dict[int, int] = {}
+    full_rounds = 0
+    strike_clears = 0
+    practice_days: set = set()
+
+    for row in rows:
+        mode = infer_round_mode(getattr(row, "mode", None), int(row.max_rounds))
+        if mode == MODE_SPRINT:
+            continue
+        ended = row.ended_at
+        if ended is not None:
+            if ended.tzinfo is None:
+                ended = ended.replace(tzinfo=timezone.utc)
+            practice_days.add(ended.astimezone(tz).date())
+        uid = int(row.unit_id)
+        if mode == MODE_FULL:
+            full_rounds += 1
+            full_round_ids.append(row.id)
+            practiced_units.add(uid)
+            if int(row.correct_count) > 0 and int(row.wrong_count) <= full_wrong_tolerance(
+                int(row.max_rounds)
+            ):
+                pass_counts[uid] = pass_counts.get(uid, 0) + 1
+        elif mode == MODE_STRIKE:
+            if int(row.wrong_count) == 0 and int(row.correct_count) > 0:
+                strike_clears += 1
+                practiced_units.add(uid)
+                pass_counts[uid] = pass_counts.get(uid, 0) + 1
+
+    total_answers = 0
+    correct_answers = 0
+    if full_round_ids:
+        total_answers = (
+            db.scalar(
+                select(func.count())
+                .select_from(AnswerRecord)
+                .where(
+                    AnswerRecord.user_id == user_id,
+                    AnswerRecord.round_id.in_(full_round_ids),
+                )
+            )
+            or 0
+        )
+        correct_answers = (
+            db.scalar(
+                select(func.count())
+                .select_from(AnswerRecord)
+                .where(
+                    AnswerRecord.user_id == user_id,
+                    AnswerRecord.round_id.in_(full_round_ids),
+                    AnswerRecord.verdict == "正确",
+                )
+            )
+            or 0
+        )
+    wrong_answers = max(0, total_answers - correct_answers)
+    accuracy = (correct_answers / total_answers) if total_answers else 0.0
+    cleared_units = []
+    for unit_id, count in sorted(pass_counts.items()):
+        if unit_id >= IELTS_ID_BASE:
+            library = LIBRARY_IELTS
+            unit_no = unit_id - IELTS_ID_BASE
+        else:
+            library = LIBRARY_WEIXIAOLV
+            unit_no = unit_id
+        cleared_units.append(
+            {
+                "unit_id": unit_id,
+                "unit_no": unit_no,
+                "library": library,
+                "pass_count": count,
+            }
+        )
+    has_activity = bool(full_rounds or strike_clears or total_answers or practice_days)
+    return {
+        "has_activity": has_activity,
+        "cleared_unit_count": len(pass_counts),
+        "pass_count": sum(pass_counts.values()),
+        "repeat_cleared_unit_count": sum(1 for n in pass_counts.values() if n > 1),
+        "practiced_unit_count": len(practiced_units),
+        "full_rounds": full_rounds,
+        "strike_clears": strike_clears,
+        "total_answers": int(total_answers),
+        "correct_answers": int(correct_answers),
+        "wrong_answers": int(wrong_answers),
+        "accuracy": round(accuracy, 4),
+        "practice_days": len(practice_days),
+        "cleared_units": cleared_units,
+    }
+
+
+def list_completed_rounds_for_user(
+    db: Session, *, user_id: UUID
+) -> list[StudyRound]:
+    return list(
+        db.scalars(
+            select(StudyRound).where(
+                StudyRound.user_id == user_id,
+                StudyRound.ended_at.is_not(None),
+            )
+        ).all()
+    )
 
 
 def list_wrong_words_for_rounds(

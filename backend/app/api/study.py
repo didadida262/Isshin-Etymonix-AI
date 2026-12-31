@@ -16,6 +16,8 @@ from app.schemas.study import (
     RoundEnd,
     RoundListOut,
     RoundOut,
+    MonthHistoryOut,
+    MonthSummaryOut,
     StatsSummary,
     TodayCompletedUnitsOut,
     WrongPoolOut,
@@ -134,6 +136,48 @@ def wrong_pool(
         user_id=user.id,
         unit_id=unit_id,
         tz_offset_minutes=tz_offset_minutes,
+    )
+
+
+@router.get("/stats/months", response_model=MonthHistoryOut)
+def month_history(
+    tz_offset_minutes: int = Query(
+        default=0,
+        ge=-840,
+        le=840,
+        description="客户端本地时区相对 UTC 的分钟偏移（东八区为 480）",
+    ),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> MonthHistoryOut:
+    """有练习记录的月份列表，窗口按客户端时区划分。"""
+    return study_service.list_month_history(
+        db, user_id=user.id, tz_offset_minutes=tz_offset_minutes
+    )
+
+
+@router.get("/stats/month-summary", response_model=MonthSummaryOut)
+def month_summary(
+    tz_offset_minutes: int = Query(
+        default=0,
+        ge=-840,
+        le=840,
+        description="客户端本地时区相对 UTC 的分钟偏移（东八区为 480）",
+    ),
+    month_key: str | None = Query(
+        default=None,
+        pattern=r"^\d{4}-\d{2}$",
+        description="指定月份 YYYY-MM；省略则返回上个月",
+    ),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> MonthSummaryOut:
+    """月度总结。默认上个月；传入 month_key 可查指定月。"""
+    return study_service.month_summary(
+        db,
+        user_id=user.id,
+        tz_offset_minutes=tz_offset_minutes,
+        month_key=month_key,
     )
 
 

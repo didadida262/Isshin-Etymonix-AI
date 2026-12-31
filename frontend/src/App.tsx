@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChatPanel } from './components/ChatPanel';
 import { AuthLoadingScreen } from './components/AuthLoadingScreen';
+import { MonthSummaryGate } from './components/MonthSummaryGate';
 import { useAuth } from './context/AuthContext';
 import { GameSessionProvider } from './context/GameSessionContext';
 import { LlmSettingsProvider } from './context/LlmSettingsContext';
@@ -139,6 +140,7 @@ export default function App() {
             />
           )}
           <ChatPanel />
+          <MonthSummaryGate />
         </GameSessionProvider>
       </SettingsModalProvider>
     </LlmSettingsProvider>

@@ -104,3 +104,44 @@ class WrongPoolOut(BaseModel):
     words: list[str]
     count: int
     month_key: str
+
+
+class MonthClearedUnitOut(BaseModel):
+    unit_id: int
+    unit_no: int
+    library: str
+    pass_count: int
+
+
+class MonthSummaryOut(BaseModel):
+    """客户端时区某个月的练习总结。"""
+
+    month_key: str
+    current_month_key: str
+    has_activity: bool
+    cleared_unit_count: int
+    pass_count: int
+    repeat_cleared_unit_count: int
+    practiced_unit_count: int
+    full_rounds: int
+    strike_clears: int
+    total_answers: int
+    correct_answers: int
+    wrong_answers: int
+    accuracy: float
+    practice_days: int
+    cleared_units: list[MonthClearedUnitOut] = Field(default_factory=list)
+
+
+class MonthHistoryItemOut(BaseModel):
+    month_key: str
+    has_activity: bool
+    cleared_unit_count: int
+    pass_count: int
+    practice_days: int
+    full_rounds: int
+
+
+class MonthHistoryOut(BaseModel):
+    current_month_key: str
+    months: list[MonthHistoryItemOut] = Field(default_factory=list)

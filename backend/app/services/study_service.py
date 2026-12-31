@@ -15,6 +15,9 @@ from app.schemas.study import (
     RoundEnd,
     RoundListOut,
     RoundOut,
+    MonthHistoryItemOut,
+    MonthHistoryOut,
+    MonthSummaryOut,
     StatsSummary,
     TodayCompletedUnitsOut,
     WrongPoolOut,
@@ -302,6 +305,153 @@ def summary(db: Session, *, user_id: UUID) -> StatsSummary:
         rounds_completed=data["rounds_completed"],
         recent_rounds=[_round_out(s) for s in data["recent_rounds"]],
     )
+
+
+def _previous_month_bounds(now_local: datetime) -> tuple[datetime, datetime, str]:
+    """上个月 [月初, 本月初)，以及上个月 YYYY-MM。"""
+    this_start, _ = _local_month_bounds(now_local)
+    if this_start.month == 1:
+        prev_start = this_start.replace(year=this_start.year - 1, month=12)
+    else:
+        prev_start = this_start.replace(month=this_start.month - 1)
+    return prev_start, this_start, prev_start.strftime("%Y-%m")
+
+
+def _parse_month_key(month_key: str) -> tuple[int, int]:
+    raw = (month_key or "").strip()
+    try:
+        year_s, month_s = raw.split("-", 1)
+        year = int(year_s)
+        month = int(month_s)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="month_key must be YYYY-MM",
+        ) from exc
+    if year < 2000 or year > 2100 or month < 1 or month > 12:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="month_key must be YYYY-MM",
+        )
+    return year, month
+
+
+def _month_bounds_for_key(
+    month_key: str, tz: timezone
+) -> tuple[datetime, datetime, str]:
+    year, month = _parse_month_key(month_key)
+    start = datetime(year, month, 1, tzinfo=tz)
+    if month == 12:
+        end = datetime(year + 1, 1, 1, tzinfo=tz)
+    else:
+        end = datetime(year, month + 1, 1, tzinfo=tz)
+    return start, end, f"{year:04d}-{month:02d}"
+
+
+def _month_summary_for_range(
+    db: Session,
+    *,
+    user_id: UUID,
+    month_key: str,
+    current_month_key: str,
+    range_start: datetime,
+    range_end: datetime,
+    tz_offset_minutes: int,
+) -> MonthSummaryOut:
+    data = study_repo.month_activity_summary(
+        db,
+        user_id=user_id,
+        range_start=range_start.astimezone(timezone.utc),
+        range_end=range_end.astimezone(timezone.utc),
+        tz_offset_minutes=tz_offset_minutes,
+    )
+    return MonthSummaryOut(
+        month_key=month_key,
+        current_month_key=current_month_key,
+        **data,
+    )
+
+
+def last_month_summary(
+    db: Session, *, user_id: UUID, tz_offset_minutes: int = 0
+) -> MonthSummaryOut:
+    return month_summary(
+        db, user_id=user_id, tz_offset_minutes=tz_offset_minutes, month_key=None
+    )
+
+
+def month_summary(
+    db: Session,
+    *,
+    user_id: UUID,
+    tz_offset_minutes: int = 0,
+    month_key: str | None = None,
+) -> MonthSummaryOut:
+    offset = _clamp_tz_offset(tz_offset_minutes)
+    tz = timezone(timedelta(minutes=offset))
+    now_local = datetime.now(tz)
+    current_month_key = now_local.strftime("%Y-%m")
+    if month_key:
+        start, end, resolved = _month_bounds_for_key(month_key, tz)
+        if resolved > current_month_key:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="month_key cannot be in the future",
+            )
+    else:
+        start, end, resolved = _previous_month_bounds(now_local)
+    return _month_summary_for_range(
+        db,
+        user_id=user_id,
+        month_key=resolved,
+        current_month_key=current_month_key,
+        range_start=start,
+        range_end=end,
+        tz_offset_minutes=offset,
+    )
+
+
+def list_month_history(
+    db: Session, *, user_id: UUID, tz_offset_minutes: int = 0
+) -> MonthHistoryOut:
+    offset = _clamp_tz_offset(tz_offset_minutes)
+    tz = timezone(timedelta(minutes=offset))
+    now_local = datetime.now(tz)
+    current_month_key = now_local.strftime("%Y-%m")
+    month_keys: set[str] = set()
+    for row in study_repo.list_completed_rounds_for_user(db, user_id=user_id):
+        mode = study_repo.infer_round_mode(
+            getattr(row, "mode", None), int(row.max_rounds)
+        )
+        if mode == study_repo.MODE_SPRINT:
+            continue
+        ended = row.ended_at
+        if ended is None:
+            continue
+        if ended.tzinfo is None:
+            ended = ended.replace(tzinfo=timezone.utc)
+        key = ended.astimezone(tz).strftime("%Y-%m")
+        if key <= current_month_key:
+            month_keys.add(key)
+    items: list[MonthHistoryItemOut] = []
+    for key in sorted(month_keys, reverse=True):
+        summary = month_summary(
+            db,
+            user_id=user_id,
+            tz_offset_minutes=offset,
+            month_key=key,
+        )
+        items.append(
+            MonthHistoryItemOut(
+                month_key=summary.month_key,
+                has_activity=summary.has_activity,
+                cleared_unit_count=summary.cleared_unit_count,
+                pass_count=summary.pass_count,
+                practice_days=summary.practice_days,
+                full_rounds=summary.full_rounds,
+            )
+        )
+    return MonthHistoryOut(current_month_key=current_month_key, months=items)
 
 
 def _local_month_bounds(now_local: datetime) -> tuple[datetime, datetime]:

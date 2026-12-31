@@ -142,6 +142,8 @@ python scripts/import_ielts_from_docx.py            # JSON + 本地 DB
 | POST | `/api/answers` | Persist one answer; a correct strike answer removes that word from the pool |
 | GET | `/api/stats/summary` | Accuracy / recent rounds (full practice only) |
 | GET | `/api/stats/wrong-pool` | Current-month wrong-word pool for a unit (`unit_id`, `tz_offset_minutes`) |
+| GET | `/api/stats/month-summary` | Month recap (`tz_offset_minutes`; optional `month_key`, default last month) |
+| GET | `/api/stats/months` | Months that have full or strike records (`tz_offset_minutes`) |
 | GET | `/api/units` | Curriculum units 1–30 with unlock flags |
 | GET | `/api/units/{id}` | Unit roots + words (404 if empty/unpublished) |
 | GET | `/api/word-notes` | Current user's personal word notes (not used for judging) |

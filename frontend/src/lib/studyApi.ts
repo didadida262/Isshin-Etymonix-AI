@@ -337,6 +337,79 @@ export function parsePerfectCountMap(
   return map;
 }
 
+export interface MonthClearedUnitDto {
+  unit_id: number;
+  unit_no: number;
+  library: 'ielts' | 'weixiaolv' | string;
+  pass_count: number;
+}
+
+export interface MonthSummaryDto {
+  month_key: string;
+  current_month_key: string;
+  has_activity: boolean;
+  cleared_unit_count: number;
+  pass_count: number;
+  repeat_cleared_unit_count: number;
+  practiced_unit_count: number;
+  full_rounds: number;
+  strike_clears: number;
+  total_answers: number;
+  correct_answers: number;
+  wrong_answers: number;
+  accuracy: number;
+  practice_days: number;
+  cleared_units: MonthClearedUnitDto[];
+}
+
+export async function fetchMonthSummary(
+  accessToken: string,
+  monthKey?: string
+): Promise<MonthSummaryDto | null> {
+  const tzOffsetMinutes = clientTzOffsetMinutes();
+  const monthQs = monthKey ? `&month_key=${encodeURIComponent(monthKey)}` : '';
+  try {
+    const res = await fetch(
+      `${API_BASE}/stats/month-summary?tz_offset_minutes=${tzOffsetMinutes}${monthQs}`,
+      { headers: authHeaders(accessToken) }
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as MonthSummaryDto;
+  } catch {
+    return null;
+  }
+}
+
+export interface MonthHistoryItemDto {
+  month_key: string;
+  has_activity: boolean;
+  cleared_unit_count: number;
+  pass_count: number;
+  practice_days: number;
+  full_rounds: number;
+}
+
+export interface MonthHistoryDto {
+  current_month_key: string;
+  months: MonthHistoryItemDto[];
+}
+
+export async function fetchMonthHistory(
+  accessToken: string
+): Promise<MonthHistoryDto | null> {
+  const tzOffsetMinutes = clientTzOffsetMinutes();
+  try {
+    const res = await fetch(
+      `${API_BASE}/stats/months?tz_offset_minutes=${tzOffsetMinutes}`,
+      { headers: authHeaders(accessToken) }
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as MonthHistoryDto;
+  } catch {
+    return null;
+  }
+}
+
 /** 当月全量通过的 study unit_id 列表（错题 ≤ 题数 5% 向上取整） */
 export async function fetchTodayCompletedUnits(
   accessToken: string
