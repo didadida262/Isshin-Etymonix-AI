@@ -113,6 +113,12 @@ class MonthClearedUnitOut(BaseModel):
     pass_count: int
 
 
+class MonthDayCountOut(BaseModel):
+    day: int
+    date: str
+    full_rounds: int
+
+
 class MonthSummaryOut(BaseModel):
     """客户端时区某个月的练习总结。"""
 
@@ -131,6 +137,7 @@ class MonthSummaryOut(BaseModel):
     accuracy: float
     practice_days: int
     cleared_units: list[MonthClearedUnitOut] = Field(default_factory=list)
+    daily_full_rounds: list[MonthDayCountOut] = Field(default_factory=list)
 
 
 class MonthHistoryItemOut(BaseModel):

@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { useAppLanguage } from '../context/AppLanguageContext';
 import { cn } from '../lib/cn';
 import type { MonthSummaryDto } from '../lib/studyApi';
+import { DailyFullRoundsChart } from './DailyFullRoundsChart';
 
 interface MonthSummaryModalProps {
   open: boolean;
@@ -126,6 +127,8 @@ export function MonthSummaryStats({ summary }: { summary: MonthSummaryDto }) {
           value={String(summary.practiced_unit_count)}
         />
       </div>
+
+      <DailyFullRoundsChart days={summary.daily_full_rounds ?? []} />
     </>
   );
 }
@@ -202,7 +205,7 @@ export function MonthSummaryModal({
             role="dialog"
             aria-modal
             aria-label={t.title(formatMonthLabel(summary.month_key, lang))}
-            className="flex max-h-[min(90vh,760px)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-2xl"
+            className="flex max-h-[min(92vh,860px)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-2xl"
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}

@@ -344,6 +344,12 @@ export interface MonthClearedUnitDto {
   pass_count: number;
 }
 
+export interface MonthDayCountDto {
+  day: number;
+  date: string;
+  full_rounds: number;
+}
+
 export interface MonthSummaryDto {
   month_key: string;
   current_month_key: string;
@@ -360,6 +366,7 @@ export interface MonthSummaryDto {
   accuracy: number;
   practice_days: number;
   cleared_units: MonthClearedUnitDto[];
+  daily_full_rounds?: MonthDayCountDto[];
 }
 
 export async function fetchMonthSummary(

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from calendar import monthrange
+from datetime import date, datetime, timedelta, timezone
 from uuid import UUID
 
 from sqlalchemy import and_, func, or_, select
@@ -552,21 +553,26 @@ def month_activity_summary(
     full_rounds = 0
     strike_clears = 0
     practice_days: set = set()
+    daily_full: dict[date, int] = {}
 
     for row in rows:
         mode = infer_round_mode(getattr(row, "mode", None), int(row.max_rounds))
         if mode == MODE_SPRINT:
             continue
         ended = row.ended_at
+        local_day = None
         if ended is not None:
             if ended.tzinfo is None:
                 ended = ended.replace(tzinfo=timezone.utc)
-            practice_days.add(ended.astimezone(tz).date())
+            local_day = ended.astimezone(tz).date()
+            practice_days.add(local_day)
         uid = int(row.unit_id)
         if mode == MODE_FULL:
             full_rounds += 1
             full_round_ids.append(row.id)
             practiced_units.add(uid)
+            if local_day is not None:
+                daily_full[local_day] = daily_full.get(local_day, 0) + 1
             if int(row.correct_count) > 0 and int(row.wrong_count) <= full_wrong_tolerance(
                 int(row.max_rounds)
             ):
@@ -622,6 +628,18 @@ def month_activity_summary(
             }
         )
     has_activity = bool(full_rounds or strike_clears or total_answers or practice_days)
+    month_start_local = range_start.astimezone(tz)
+    year = month_start_local.year
+    month = month_start_local.month
+    last_day = monthrange(year, month)[1]
+    daily_full_rounds = [
+        {
+            "day": day,
+            "date": date(year, month, day).isoformat(),
+            "full_rounds": daily_full.get(date(year, month, day), 0),
+        }
+        for day in range(1, last_day + 1)
+    ]
     return {
         "has_activity": has_activity,
         "cleared_unit_count": len(pass_counts),
@@ -636,6 +654,7 @@ def month_activity_summary(
         "accuracy": round(accuracy, 4),
         "practice_days": len(practice_days),
         "cleared_units": cleared_units,
+        "daily_full_rounds": daily_full_rounds,
     }
 
 
