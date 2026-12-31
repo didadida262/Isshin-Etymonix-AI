@@ -585,6 +585,8 @@ export function BombardPage({
       setLoading(true);
       setError(null);
       setStrikePoolReady(false);
+      strikeKeysRef.current = new Set();
+      setStrikeKeys(new Set());
 
       try {
         const token = await getAccessToken();
@@ -802,21 +804,22 @@ export function BombardPage({
       !isStrikePreview || strikeKeys.has(studyWordKey(word)),
     [isStrikePreview, strikeKeys]
   );
-  const previewCount = useMemo(() => {
-    if (!isStrikePreview) return allCards.length;
-    return filterStrikeCards(allCards, strikeKeys).length;
-  }, [allCards, isStrikePreview, strikeKeys]);
+  const strikeCount = useMemo(
+    () => filterStrikeCards(allCards, strikeKeys).length,
+    [allCards, strikeKeys]
+  );
+  const previewCount = isStrikePreview ? strikeCount : allCards.length;
 
   useEffect(() => {
     if (!strikePoolReady || loading || isWrongPractice) return;
-    if (practiceMode !== 'strike' || previewCount > 0) return;
+    if (practiceMode !== 'strike' || strikeCount > 0) return;
     persistPracticeMode('full');
     setPracticeMode('full');
   }, [
     isWrongPractice,
     loading,
     practiceMode,
-    previewCount,
+    strikeCount,
     strikePoolReady,
   ]);
 
@@ -1087,7 +1090,7 @@ export function BombardPage({
 
   const togglePracticeMode = useCallback(() => {
     if (running || starting || isWrongPractice) return;
-    if (previewCount <= 0) return;
+    if (strikeCount <= 0) return;
     const next: PracticeMode = practiceMode === 'strike' ? 'full' : 'strike';
     persistPracticeMode(next);
     setPracticeMode(next);
@@ -1098,7 +1101,7 @@ export function BombardPage({
     running,
     showModeBanner,
     starting,
-    previewCount,
+    strikeCount,
   ]);
 
   /* ── 开始轰炸（本单元） ── */
@@ -1771,7 +1774,7 @@ export function BombardPage({
               </button>
 
               <div className="mt-auto flex flex-col items-center gap-3 pb-2 md:pb-4">
-              {!isWrongPractice && previewCount > 0 ? (
+              {!isWrongPractice && strikePoolReady && strikeCount > 0 ? (
               <motion.button
                 type="button"
                 onClick={togglePracticeMode}
@@ -1781,12 +1784,12 @@ export function BombardPage({
                     ? ui.modeSwitchHint
                     : practiceMode === 'full'
                       ? `${ui.modeFullTitle}（${cardsCount}）`
-                      : `${ui.modeStrikeTitle}（${previewCount}）`
+                      : `${ui.modeStrikeTitle}（${strikeCount}）`
                 }
                 aria-label={
                   practiceMode === 'full'
                     ? `${ui.modeFullTitle}（${cardsCount}）`
-                    : `${ui.modeStrikeTitle}（${previewCount}）`
+                    : `${ui.modeStrikeTitle}（${strikeCount}）`
                 }
                 aria-pressed={practiceMode === 'full'}
                 whileTap={
@@ -1843,7 +1846,7 @@ export function BombardPage({
                       className="h-3 w-3"
                     />
                     <span>
-                      {practiceMode === 'full' ? cardsCount : previewCount}
+                      {practiceMode === 'full' ? cardsCount : strikeCount}
                     </span>
                   </motion.span>
                 </AnimatePresence>

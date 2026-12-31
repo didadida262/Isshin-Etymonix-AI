@@ -502,7 +502,7 @@ struct BombardView: View {
     }
 
     private var previewDeck: [FlatCard] {
-        practiceMode == .strike ? strikeSessionDeck() : deck
+        practiceMode == .strike && strikeCount > 0 ? strikeSessionDeck() : deck
     }
 
     @ViewBuilder
@@ -512,6 +512,7 @@ struct BombardView: View {
                 ForEach(Array(payload.roots.enumerated()), id: \.offset) { ri, root in
                     let visibleWords = root.words.enumerated().filter { _, word in
                         practiceMode != .strike
+                            || strikeCount == 0
                             || strikeWordKeys.contains(Self.strikeWordKey(word.word))
                     }
                     if !visibleWords.isEmpty {
@@ -746,6 +747,8 @@ struct BombardView: View {
     private func loadUnit() async {
         loading = true
         error = nil
+        strikeWordKeys = []
+        strikeCount = 0
         defer { loading = false }
         do {
             let data: UnitPayload
