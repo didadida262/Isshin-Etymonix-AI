@@ -112,6 +112,8 @@ enum L10n {
         "note.cancel": [.zh: "取消", .en: "Cancel"],
         "note.saveFailed": [.zh: "保存失败，请稍后重试", .en: "Could not save. Please try again."],
         "note.edit": [.zh: "编辑我的理解", .en: "Edit my understanding"],
+        "word.copy": [.zh: "点击复制", .en: "Click to copy"],
+        "word.copied": [.zh: "已复制", .en: "Copied"],
 
         // Judge chat — match chatUiI18n
         "chat.title": [.zh: "判官", .en: "Judge"],

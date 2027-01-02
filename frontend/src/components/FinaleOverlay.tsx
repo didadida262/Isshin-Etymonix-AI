@@ -59,6 +59,10 @@ export function FinaleOverlay({
       : practiceMode === 'full'
         ? t.titleFull
         : t.titleStrike;
+  /** 直击全对后错题池已空，再开一局会误切到全量练习 */
+  const strikeCleared = practiceMode === 'strike' && wrong === 0;
+  const primaryLabel = strikeCleared ? t.close : t.restart;
+  const onPrimary = strikeCleared ? onExitToUnits : onRestart;
 
   return (
     <motion.div
@@ -189,7 +193,7 @@ export function FinaleOverlay({
 
         <motion.button
           type="button"
-          onClick={onRestart}
+          onClick={onPrimary}
           className="mt-8 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-8 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:opacity-90"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -197,7 +201,7 @@ export function FinaleOverlay({
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
         >
-          {t.restart}
+          {primaryLabel}
         </motion.button>
       </motion.div>
     </motion.div>

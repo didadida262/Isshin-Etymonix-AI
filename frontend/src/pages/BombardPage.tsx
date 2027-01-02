@@ -46,6 +46,7 @@ import {
 } from '../lib/cardFocusLayout';
 import { APP_HEADER_INSET } from '../lib/appChrome';
 import { cn } from '../lib/cn';
+import { copyTextToClipboard } from '../lib/copyText';
 import type { VocabLibrary } from '../lib/contentApi';
 import { loadUnitData, type RootGroup, type WordItem } from '../lib/loadUnitData';
 import {
@@ -1254,20 +1255,6 @@ export function BombardPage({
     if (remaining > 0) armCountdown(remaining);
   }, [armCountdown, clearTimers, game, running, starting]);
 
-  /** 终局：本单元重新斩词 */
-  const handleFinaleRestart = useCallback(() => {
-    game.dismissFinale();
-    clearTimers();
-    setRunning(false);
-    setCurrent(null);
-    setActiveCardTransform(null);
-    clearCountdownHud();
-    setFlipped({});
-    roundRef.current = 0;
-    usedCardKeysRef.current.clear();
-    startBombard();
-  }, [clearCountdownHud, clearTimers, game, startBombard]);
-
   /** 终局关闭：留在本单元词卡预览（不回单元列表） */
   const handleFinaleExitToCards = useCallback(() => {
     game.dismissFinale();
@@ -1281,6 +1268,24 @@ export function BombardPage({
     roundRef.current = 0;
     usedCardKeysRef.current.clear();
   }, [clearCountdownHud, clearTimers, game]);
+
+  /** 终局：本单元重新斩词 */
+  const handleFinaleRestart = useCallback(() => {
+    if (game.practiceMode === 'strike' && strikeKeysRef.current.size === 0) {
+      handleFinaleExitToCards();
+      return;
+    }
+    game.dismissFinale();
+    clearTimers();
+    setRunning(false);
+    setCurrent(null);
+    setActiveCardTransform(null);
+    clearCountdownHud();
+    setFlipped({});
+    roundRef.current = 0;
+    usedCardKeysRef.current.clear();
+    startBombard();
+  }, [clearCountdownHud, clearTimers, game, handleFinaleExitToCards, startBombard]);
 
   useEffect(() => {
     setPracticeMode(wrongRoundId ? 'wrong' : loadPracticeMode());
@@ -2167,9 +2172,36 @@ const FlipCard = React.memo(
   ) {
   const openMs = reduceMotion ? 0 : FLIP_OPEN_MS;
   const closeMs = reduceMotion ? 0 : FLIP_CLOSE_MS;
+  const { lang } = useAppLanguage();
+  const copyLabel = lang === 'zh' ? '点击复制' : 'Click to copy';
+  const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
 
   /* 翻开 20s 后才显示释义 */
   const [showDef, setShowDef] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copiedTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current != null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyWord = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    const ok = await copyTextToClipboard(word.word);
+    if (!ok) return;
+    setCopied(true);
+    if (copiedTimerRef.current != null) {
+      window.clearTimeout(copiedTimerRef.current);
+    }
+    copiedTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      copiedTimerRef.current = null;
+    }, 1600);
+  };
   
   useEffect(() => {
     if (!flipped) {
@@ -2221,7 +2253,10 @@ const FlipCard = React.memo(
       >
         {/* 背面 */}
         <div
-          className="absolute inset-0 overflow-hidden rounded-xl [backface-visibility:hidden] [transform:rotateY(0deg)_translateZ(1px)]"
+          className={cn(
+            'absolute inset-0 overflow-hidden rounded-xl [backface-visibility:hidden] [transform:rotateY(0deg)_translateZ(1px)]',
+            flipped && 'pointer-events-none'
+          )}
           style={{ WebkitBackfaceVisibility: 'hidden' }}
         >
           <CardFrame
@@ -2245,7 +2280,10 @@ const FlipCard = React.memo(
 
         {/* 正面：独立 3D 层，与背面对齐 */}
         <div
-          className="absolute inset-0 overflow-hidden rounded-xl [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(1px)]"
+          className={cn(
+            'absolute inset-0 overflow-hidden rounded-xl [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(1px)]',
+            !flipped && 'pointer-events-none'
+          )}
           style={{ WebkitBackfaceVisibility: 'hidden' }}
         >
           <CardFrame face="front" highlighted={highlighted} fill className="h-full w-full">
@@ -2264,9 +2302,23 @@ const FlipCard = React.memo(
             </div>
             <div className="relative z-10 flex h-full min-h-0 flex-col px-3.5 pb-3.5 pt-3.5 sm:px-4 sm:pb-4 sm:pt-4">
               <div className="shrink-0 text-left">
-                <span className="font-display text-sm font-semibold leading-snug break-words text-cyan-50 sm:text-base">
+                <button
+                  type="button"
+                  title={copied ? copiedLabel : copyLabel}
+                  aria-label={`${copied ? copiedLabel : copyLabel}: ${word.word}`}
+                  onClick={(event) => {
+                    void handleCopyWord(event);
+                  }}
+                  onPointerDown={(event) => event.stopPropagation()}
+                  className="max-w-full cursor-copy text-left font-display text-sm font-semibold leading-snug break-words text-cyan-50 transition-colors hover:text-white sm:text-base"
+                >
                   {word.word}
-                </span>
+                </button>
+                {copied ? (
+                  <span className="ml-1.5 align-middle text-[10px] font-medium text-cyan-300/90">
+                    {copiedLabel}
+                  </span>
+                ) : null}
               </div>
 
               <div className="mt-2 h-px w-full shrink-0 bg-cyan-400/20" aria-hidden />

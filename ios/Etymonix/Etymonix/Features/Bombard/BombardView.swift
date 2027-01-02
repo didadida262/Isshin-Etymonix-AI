@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 private struct FlatCard: Hashable {
     let rootIdx: Int
@@ -84,6 +85,7 @@ struct BombardView: View {
                 FinaleView(
                     correct: game.correct,
                     wrong: game.wrong,
+                    practiceMode: game.practiceMode,
                     onAgain: {
                         KeyboardDismiss.resign()
                         restartSession()
@@ -548,6 +550,8 @@ struct BombardView: View {
                                     userNote: wordNotes[NoteAPI.wordKey(word.word)] ?? "",
                                     canEditNote: previewFlipped.contains(key) && !game.active,
                                     editNoteLabel: model.language.t("note.edit"),
+                                    copyHint: model.language.t("word.copy"),
+                                    copiedHint: model.language.t("word.copied"),
                                     onEditNote: {
                                         noteError = nil
                                         noteEditor = WordNoteDraft(
@@ -736,7 +740,9 @@ struct BombardView: View {
                     flipped: flipped,
                     compact: false,
                     emphasizedBody: wrongReveal && (!authoredMeaning.isEmpty || !noteText.isEmpty),
-                    userNote: wrongReveal ? noteText : ""
+                    userNote: wrongReveal ? noteText : "",
+                    copyHint: model.language.t("word.copy"),
+                    copiedHint: model.language.t("word.copied")
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -1138,6 +1144,16 @@ struct BombardView: View {
 
     @MainActor
     private func restartSession() {
+        if game.practiceMode == .strike, strikeCount == 0 {
+            timerTask?.cancel()
+            awaitingFirstKeyboard = false
+            model.bombardSessionLoading = false
+            game.releaseDockKeyboard()
+            KeyboardDismiss.resign()
+            game.dismissFinale()
+            model.chatExpanded = false
+            return
+        }
         game.dismissFinale()
         Task { await startBombard() }
     }
@@ -1156,7 +1172,10 @@ struct WordFlipCard: View {
     var userNote: String = ""
     var canEditNote: Bool = false
     var editNoteLabel: String = "Edit note"
+    var copyHint: String = "Click to copy"
+    var copiedHint: String = "Copied"
     var onEditNote: (() -> Void)? = nil
+    @State private var copied = false
 
     /// Match web FLIP_OPEN_MS / FLIP_CLOSE_MS + ease [0.4, 0, 0.2, 1]
     static func flipAnimation(opening: Bool) -> Animation {
@@ -1240,17 +1259,34 @@ struct WordFlipCard: View {
                         .lineLimit(1)
                 }
 
-                Text(word)
-                    .font(
-                        compact
-                            ? .system(size: 13, weight: .semibold, design: .rounded)
-                            : .system(size: 28, weight: .semibold, design: .rounded)
-                    )
-                    .foregroundStyle(Color(red: 0.90, green: 0.98, blue: 1.0))
-                    .multilineTextAlignment(.leading)
-                    .minimumScaleFactor(0.65)
-                    .lineLimit(compact ? 3 : 4)
+                Button {
+                    UIPasteboard.general.string = word
+                    copied = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) {
+                        copied = false
+                    }
+                } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(word)
+                            .font(
+                                compact
+                                    ? .system(size: 13, weight: .semibold, design: .rounded)
+                                    : .system(size: 28, weight: .semibold, design: .rounded)
+                            )
+                            .foregroundStyle(Color(red: 0.90, green: 0.98, blue: 1.0))
+                            .multilineTextAlignment(.leading)
+                            .minimumScaleFactor(0.65)
+                            .lineLimit(compact ? 3 : 4)
+                        if copied {
+                            Text(copiedHint)
+                                .font(.system(size: compact ? 9 : 11, weight: .medium))
+                                .foregroundStyle(AppTheme.cyan.opacity(0.9))
+                        }
+                    }
                     .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(copied ? copiedHint : "\(copyHint): \(word)")
 
                 if !definition.isEmpty || !rootMeaning.isEmpty {
                     Rectangle()
@@ -1435,6 +1471,7 @@ struct FinaleView: View {
     @Environment(AppModel.self) private var model
     let correct: Int
     let wrong: Int
+    var practiceMode: PracticeMode = .full
     let onAgain: () -> Void
     let onDone: () -> Void
 
@@ -1485,42 +1522,61 @@ struct FinaleView: View {
                 .padding(.top, 4)
 
                 VStack(spacing: 10) {
-                    Button(action: onAgain) {
-                        Text(model.language.t("bombard.again"))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 48)
-                            .background(
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(
-                                        LinearGradient(
-                                            colors: [
-                                                grade.color.opacity(0.95),
-                                                grade.color.opacity(0.65),
-                                            ],
-                                            startPoint: .topLeading,
-                                            endPoint: .bottomTrailing
+                    if !(practiceMode == .strike && wrong == 0) {
+                        Button(action: onAgain) {
+                            Text(model.language.t("bombard.again"))
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 48)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .fill(
+                                            LinearGradient(
+                                                colors: [
+                                                    grade.color.opacity(0.95),
+                                                    grade.color.opacity(0.65),
+                                                ],
+                                                startPoint: .topLeading,
+                                                endPoint: .bottomTrailing
+                                            )
                                         )
-                                    )
-                            )
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
-                            )
-                            .shadow(color: grade.glow.opacity(0.45), radius: 14, y: 4)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                                )
+                                .shadow(color: grade.glow.opacity(0.45), radius: 14, y: 4)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
 
                     Button(action: onDone) {
                         Text(model.language.t("bombard.done"))
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.white.opacity(0.88))
+                            .foregroundStyle(
+                                practiceMode == .strike && wrong == 0
+                                    ? Color.white
+                                    : Color.white.opacity(0.88)
+                            )
                             .frame(maxWidth: .infinity)
-                            .frame(height: 46)
+                            .frame(height: practiceMode == .strike && wrong == 0 ? 48 : 46)
                             .background(
                                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(Color.white.opacity(0.08))
+                                    .fill(
+                                        practiceMode == .strike && wrong == 0
+                                            ? AnyShapeStyle(
+                                                LinearGradient(
+                                                    colors: [
+                                                        grade.color.opacity(0.95),
+                                                        grade.color.opacity(0.65),
+                                                    ],
+                                                    startPoint: .topLeading,
+                                                    endPoint: .bottomTrailing
+                                                )
+                                            )
+                                            : AnyShapeStyle(Color.white.opacity(0.08))
+                                    )
                             )
                             .overlay(
                                 RoundedRectangle(cornerRadius: 14, style: .continuous)
