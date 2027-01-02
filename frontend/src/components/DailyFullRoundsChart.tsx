@@ -93,7 +93,7 @@ export function DailyFullRoundsChart({ days }: DailyFullRoundsChartProps) {
   };
 
   return (
-    <div className="mt-4 overflow-hidden rounded-2xl border border-cyan-400/20 bg-[radial-gradient(120%_90%_at_8%_0%,rgba(34,211,238,0.16),transparent_48%),radial-gradient(80%_70%_at_100%_100%,rgba(167,139,250,0.12),transparent_42%),linear-gradient(180deg,rgba(7,16,26,0.95),rgba(8,8,12,0.98))] p-3 shadow-[0_0_32px_rgba(34,211,238,0.12)]">
+    <div className="mt-4 overflow-hidden rounded-2xl border border-cyan-400/20 bg-[radial-gradient(120%_90%_at_8%_0%,rgba(34,211,238,0.12),transparent_52%),linear-gradient(180deg,rgba(7,16,26,0.95),rgba(8,8,12,0.98))] p-3 shadow-[0_0_24px_rgba(34,211,238,0.08)]">
       <div className="mb-2 flex items-center justify-between gap-3 px-1">
         <div className="text-xs font-medium tracking-wide text-cyan-100/85">
           {t.title}
@@ -120,14 +120,9 @@ export function DailyFullRoundsChart({ days }: DailyFullRoundsChartProps) {
           onMouseLeave={() => setHover(null)}
         >
           <defs>
-            <linearGradient id={`${uid}-line`} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#22d3ee" />
-              <stop offset="55%" stopColor="#67e8f9" />
-              <stop offset="100%" stopColor="#c4b5fd" />
-            </linearGradient>
             <linearGradient id={`${uid}-area`} x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(34,211,238,0.42)" />
-              <stop offset="55%" stopColor="rgba(34,211,238,0.12)" />
+              <stop offset="0%" stopColor="rgba(34,211,238,0.28)" />
+              <stop offset="55%" stopColor="rgba(34,211,238,0.08)" />
               <stop offset="100%" stopColor="rgba(34,211,238,0)" />
             </linearGradient>
             <filter
@@ -137,7 +132,7 @@ export function DailyFullRoundsChart({ days }: DailyFullRoundsChartProps) {
               width="140%"
               height="180%"
             >
-              <feGaussianBlur stdDeviation="3.4" result="blur" />
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -176,8 +171,8 @@ export function DailyFullRoundsChart({ days }: DailyFullRoundsChartProps) {
           <motion.path
             d={chart.line}
             fill="none"
-            stroke={`url(#${uid}-line)`}
-            strokeWidth="2.8"
+            stroke="#67e8f9"
+            strokeWidth="2.4"
             strokeLinejoin="round"
             strokeLinecap="round"
             filter={`url(#${uid}-glow)`}
@@ -209,7 +204,7 @@ export function DailyFullRoundsChart({ days }: DailyFullRoundsChartProps) {
                         cx={point.x}
                         cy={point.y}
                         r="8"
-                        fill="rgba(251,191,36,0.16)"
+                        fill="rgba(34,211,238,0.18)"
                         animate={
                           reduceMotion
                             ? undefined
@@ -222,8 +217,8 @@ export function DailyFullRoundsChart({ days }: DailyFullRoundsChartProps) {
                       cx={point.x}
                       cy={point.y}
                       r={isHover ? 4.8 : isPeak ? 4.1 : 3.2}
-                      fill={isPeak ? '#fff7ed' : '#ecfeff'}
-                      stroke={isPeak ? '#fbbf24' : '#22d3ee'}
+                      fill={isPeak ? '#f0fdff' : '#ecfeff'}
+                      stroke={isPeak ? '#a5f3fc' : '#22d3ee'}
                       strokeWidth="1.7"
                     />
                   </>
